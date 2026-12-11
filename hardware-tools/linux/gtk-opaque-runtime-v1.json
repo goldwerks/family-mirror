@@ -1,0 +1,7 @@
+{
+  "schema": "mirror-gtk-opaque-runtime-v1",
+  "library_path": "/usr/local/lib/family-mirror/libmirror-gtk-opaque-page-runtime-v1.so",
+  "library_sha256": "a92c1753fa286cc5e015371fc4f4048994f20c7892911a4705d821694fca100b",
+  "gdk_path": "/usr/lib/aarch64-linux-gnu/libgdk-3.so.0.2417.32",
+  "gdk_sha256": "4e6c156bd76bf00ad727cdf5f9760e75da00b4c7f6798aeac97330f171c31be0"
+}

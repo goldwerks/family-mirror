@@ -1,0 +1,211 @@
+/* FUI Cinematic: GOLOVINOV pill geometry with quiet instrument-like depth. */
+body[data-style="fui-cinematic"] {
+  --bg: #05080b;
+  --surface: #202b35;
+  --text: #eff5f8;
+  --muted: #b0bec9;
+  --soft: #8e9fab;
+  --line: #334450;
+  --focus: #b5e8f0;
+  --mirror-panel: #121a22;
+  --mirror-edge: #a8d5e42d;
+  --mirror-bevel: inset 0 1px 0 #deefff13, inset 0 -1px 0 #0008;
+  --panel: #121a22;
+  --card: #202c36;
+  --blue: #b5e8f0;
+  --border: #a8d5e426;
+  --cinematic-ice: #b5e8f0;
+  --cinematic-amber: #e9bd7e;
+  color: #eff5f8;
+  background: #05080b;
+}
+
+body[data-style="fui-cinematic"] .mirror-frame {
+  box-shadow: 0 0 0 1px #9ec5d548, inset 0 0 0 5px #090e13;
+}
+body[data-style="fui-cinematic"] .mirror-display {
+  isolation: isolate;
+  background: #030608;
+}
+body[data-style="fui-cinematic"] .mirror-display::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #a6c9d526;
+  border-radius: 34px;
+  box-shadow: inset 0 0 0 4px #081015, inset 0 0 0 5px #b9d3df0c;
+  pointer-events: none;
+  z-index: -1;
+}
+body[data-style="fui-cinematic"] .mirror-display::after {
+  content: "";
+  position: absolute;
+  left: 62px;
+  bottom: 24px;
+  width: 132px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #e9bd7eaa, #dceaf5cc, transparent);
+  opacity: .65;
+  pointer-events: none;
+  animation: cinematic-margin-rail 24s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+body[data-style="fui-cinematic"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) {
+  background: #121a22;
+  border-top-color: #d9e7f643;
+  border-right-color: #92aab622;
+  border-bottom-color: #0009;
+  border-left-color: #8eb2c62d;
+  box-shadow: inset 0 1px 0 #d5ebf509, inset 0 -1px 0 #0007, inset 0 0 0 5px #02090e35;
+}
+body[data-style="fui-cinematic"] .mirror-display .clock {
+  background: linear-gradient(145deg, #1b2630, #121a22 72%);
+}
+body[data-style="fui-cinematic"] .mirror-display #clock-value { color: #edf6fb; }
+body[data-style="fui-cinematic"] .mirror-display :is(.eyebrow, #clock-period) { color: #a9becd; }
+body[data-style="fui-cinematic"] .mirror-display .weather {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+body[data-style="fui-cinematic"] .mirror-display .weather > * { position: relative; z-index: 1; }
+body[data-style="fui-cinematic"] .mirror-display .weather::before {
+  content: "";
+  position: absolute;
+  width: 122px;
+  height: 122px;
+  right: -63px;
+  top: -66px;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, #b5e8f066 0deg 68deg, transparent 68deg 120deg, #e9bd7e77 120deg 151deg, transparent 151deg 245deg, #b5e8f033 245deg 310deg, transparent 310deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 54px, #000 55px 57px, transparent 58px);
+  mask: radial-gradient(circle, transparent 0 54px, #000 55px 57px, transparent 58px);
+  pointer-events: none;
+  opacity: .72;
+  animation: cinematic-instrument-turn 48s linear infinite;
+  animation-play-state: paused;
+}
+body[data-style="fui-cinematic"] .mirror-display .weather-symbol { color: #e9bd7e; }
+body[data-style="fui-cinematic"] .mirror-display .weather-temperature { color: #e8f4f8; }
+body[data-style="fui-cinematic"] .mirror-display :is(.event-info, .all-day-card) {
+  background: #202c36;
+  border-top-color: #c2d8e42b;
+  border-right-color: #7e9baa24;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #e0f0f606, inset 0 -1px 0 #0004;
+}
+body[data-style="fui-cinematic"] .mirror-display .chore-row {
+  background: #202c36;
+  border-color: #9ebfce24;
+  border-top-color: #d1e4ed33;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #e0f0f606;
+}
+body[data-style="fui-cinematic"] .mirror-display :is(.event-meta, .all-day-card p, .chore-meta) { color: #b1c0ca; }
+body[data-style="fui-cinematic"] .mirror-display .section-heading > span:not(:empty) {
+  background: #263642;
+  color: #c2dbe5;
+  box-shadow: inset 0 1px 0 #c9e8f514, inset 0 -1px 0 #0007;
+}
+body[data-style="fui-cinematic"] .mirror-display :is(.is-current .event-time, .chore-row.waiting .chore-meta) { color: #b5e8f0; }
+body[data-style="fui-cinematic"] .mirror-display .chore-meta.overdue { color: #efc38a; }
+body[data-style="fui-cinematic"] .mirror-display .event-row.is-past .event-title { color: #9baebc; }
+body[data-style="fui-cinematic"] input[type="checkbox"] { accent-color: #b5e8f0; }
+
+body[data-style="fui-cinematic"] :is(dialog, .pair-panel, .empty-list) {
+  background: #141e27;
+  border-color: #9dc0d332;
+  border-top-color: #d7e7f250;
+  box-shadow: inset 0 1px 0 #e2efff0b, 0 24px 70px #0008;
+}
+body[data-style="fui-cinematic"] :is(input, select) {
+  color: #eff5f8;
+  background-color: #0c131a;
+  border-color: #6c8a9f55;
+}
+body[data-style="fui-cinematic"] :is(button, input, select, a):focus-visible { outline-color: #b5e8f0; }
+body[data-style="fui-cinematic"] :is(.view-switch button[aria-pressed="true"], .filters button[aria-pressed="true"], .quiet-button) {
+  color: #eff7fa;
+  background: linear-gradient(145deg, #354855, #23343f);
+  border-color: #b3d4e339 #9ab7c526 #0008;
+  box-shadow: inset 0 1px 0 #d2e9f218, inset 0 -1px 0 #0005;
+}
+body[data-style="fui-cinematic"] .toolbar button:hover,
+body[data-style="fui-cinematic"] .toolbar button:focus-visible,
+body[data-style="fui-cinematic"] .mirror-display .quiet-button:hover {
+  color: #ccf1f6;
+  background: #263d49;
+  border-color: #a6dbe262;
+}
+body[data-style="fui-cinematic"] :is(.phone-address, #chore-timer-status, .timer-note) { color: #b5e8f0; }
+body[data-style="fui-cinematic"] :is(.phone-code-box, .setup-box) { background: #1b2832; border-color: #9db7ca2b; }
+
+/* The phone uses the same surfaces, without the mirror's fixed-size ornament. */
+body[data-style="fui-cinematic"] .phone-shell .page-heading {
+  position: relative;
+  isolation: isolate;
+}
+body[data-style="fui-cinematic"] .phone-shell .page-heading::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: -13px;
+  width: 48px;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e9bd7eaa, #b5e8f0aa, transparent);
+  pointer-events: none;
+  opacity: .65;
+  animation: cinematic-phone-rail 18s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+body[data-style="fui-cinematic"] .phone-shell .primary,
+body[data-style="fui-cinematic"] #chore-editor .primary {
+  color: #0b1b23;
+  background: linear-gradient(145deg, #d3edf2, #9dcbd7);
+  border-color: #ecfbff99 #afdbe1 #6392a0;
+  box-shadow: inset 0 1px 0 #ffffff66;
+}
+body[data-style="fui-cinematic"] .phone-shell .filters { background: #101921; border-color: #9bbccc1f; }
+body[data-style="fui-cinematic"] .phone-shell .chore-card {
+  background: #17232d;
+  border-color: #9ab4c52a;
+  border-top-color: #c6dbe63e;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #e4f3fc07, inset 0 -1px 0 #0004;
+}
+body[data-style="fui-cinematic"] .phone-shell .chore-card.waiting { border-top-color: #b5e8f05e; }
+body[data-style="fui-cinematic"] .phone-shell :is(.chore-details, .eyebrow, .connection-bar p) { color: #adbecb; }
+body[data-style="fui-cinematic"] .phone-shell .chore-due { color: #cad7df; }
+body[data-style="fui-cinematic"] .phone-shell .waiting .chore-due { color: #b5e8f0; }
+body[data-style="fui-cinematic"] .phone-shell :is(.chore-due.overdue, .connection-bar[data-online="false"] p) { color: #efc38a; }
+body[data-style="fui-cinematic"] .phone-shell .check-mark { border-color: #839cad; background: #091218; }
+body[data-style="fui-cinematic"] .phone-shell .completion-control input:checked + .check-mark { background: #b5e8f0; border-color: #b5e8f0; }
+body[data-style="fui-cinematic"] .phone-shell .chore-edit:not(:disabled):hover { color: #c8edf4; }
+
+body[data-style="fui-cinematic"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .mirror-display::after,
+body[data-style="fui-cinematic"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .mirror-display .weather::before,
+body[data-style="fui-cinematic"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .phone-shell .page-heading::after { animation-play-state: running; }
+
+/* Promote only the small Subtle decorations, leaving the panel surfaces flat. */
+body[data-style="fui-cinematic"][data-motion-level="subtle"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .mirror-display::after,
+body[data-style="fui-cinematic"][data-motion-level="subtle"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .mirror-display .weather::before {
+  will-change: transform, opacity;
+}
+
+@keyframes cinematic-margin-rail {
+  0%, 12% { transform: translateX(0); opacity: .4; }
+  48% { opacity: .72; }
+  88%, 100% { transform: translateX(750px); opacity: .4; }
+}
+@keyframes cinematic-instrument-turn { to { transform: rotate(360deg); } }
+@keyframes cinematic-phone-rail {
+  0%, 15% { transform: translateX(0); opacity: .45; }
+  85%, 100% { transform: translateX(96px); opacity: .75; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="fui-cinematic"] .mirror-display::after,
+  body[data-style="fui-cinematic"] .mirror-display .weather::before,
+  body[data-style="fui-cinematic"] .phone-shell .page-heading::after { animation: none !important; will-change: auto; }
+}

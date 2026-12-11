@@ -1,0 +1,11 @@
+--- a/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/NonCompositedFrameRenderer.cpp
++++ b/Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/NonCompositedFrameRenderer.cpp
+@@ -216,8 +216,6 @@
+         if (m_context)
+             PlatformDisplay::sharedDisplay().skiaGLContext()->makeContextCurrent();
+ 
+-        m_surface->clear({ });
+-
+         canvas->save();
+         GraphicsContextSkia graphicsContext(*canvas, m_context ? RenderingMode::Accelerated : RenderingMode::Unaccelerated, RenderingPurpose::DOM);
+         graphicsContext.applyDeviceScaleFactor(webPage->deviceScaleFactor());

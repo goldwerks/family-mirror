@@ -1,0 +1,87 @@
+{
+  "id": "cyberpunk-retro",
+  "name": "Cyberpunk Retro",
+  "status": "experimental",
+  "source": "Original periodic wireframe mountains and valleys over pure-black faces and sky",
+  "nativeUiSize": [
+    1080,
+    1920
+  ],
+  "backgroundSize": [
+    540,
+    960
+  ],
+  "backgroundFps": 24,
+  "backgroundDurationSeconds": 16,
+  "files": [
+    {
+      "path": "cyberpunk-retro-loop.mp4",
+      "sha256": "58d2f553c0e6870cb5c3c4b9d77522c0262a5c2e11438462bfe851e70e591314"
+    },
+    {
+      "path": "cyberpunk-retro-poster.jpg",
+      "sha256": "36014fd84afcc933064933c9183a55cb99ced2fd6d408e028636dcf016592cdb"
+    },
+    {
+      "path": "decode-framehash.txt",
+      "sha256": "7e375a656bd794915973f887191ad26ef425a7d3d5d60c61b11673efbff5b483"
+    },
+    {
+      "path": "decode-receipt.txt",
+      "sha256": "844da080f9735b6da39a56aec9b9eb1248a738a8bcb31ebbb89c1e570747850d"
+    },
+    {
+      "path": "headers-receipt.txt",
+      "sha256": "ba97287bd9bab046f604822d0fb38c9a5572a219a965a8982a80779a59c1c82b"
+    },
+    {
+      "path": "phone.css",
+      "sha256": "1abcbaa3aa344be905b9a01f06fdd10813c038c0c9453cd616bca58209ff1910"
+    },
+    {
+      "path": "preview-background.png",
+      "sha256": "a4e9e5fc3968d94a17ca125cedde6dc8d2789828e4b214271d231da5c486c5d4"
+    },
+    {
+      "path": "preview-dashboard.png",
+      "sha256": "27ac9610d90cf2ea1992abe2cf67f7b7cd876ad712b9fe4bdb007246125d8891"
+    },
+    {
+      "path": "preview-phone-settings.png",
+      "sha256": "f0577a118fb50dbb0679435663247a52821ed1503859c80420f553ee3e99b0c6"
+    },
+    {
+      "path": "preview-phone.png",
+      "sha256": "864e9412fe4a1e03c7b736801cd4abaa3c5a609ca651ff3878e7c3ce360c9a88"
+    },
+    {
+      "path": "render-receipt.json",
+      "sha256": "9e68ee36b6217cbfb33da115008a5a095c804ec42312595e62bc442e97e79bdf"
+    },
+    {
+      "path": "render-scene.js",
+      "sha256": "6ba030caa15c279ae53d8b38617d0595a73585c055700a93c87326eb9f4ffe4f"
+    },
+    {
+      "path": "render.mjs",
+      "sha256": "2d7078f69df8b5af524c5f583d72e0d9f436195e598c76b67b60618fd86de98f"
+    },
+    {
+      "path": "scene.js",
+      "sha256": "56b5da0589a80c19c89a6dbc84f154b3b546991906aca7083038beb0603704e3"
+    },
+    {
+      "path": "SOURCE.md",
+      "sha256": "4f570f1ebbe69cfc944362fee8f80874b98c196bb5c7165f3487cdd5a77febcd"
+    },
+    {
+      "path": "style.css",
+      "sha256": "98a0dedffa1aa7c7a62a4aadb765e873d50fa32b4bb82aed2742965ca0bacd5e"
+    },
+    {
+      "path": "STYLE.md",
+      "sha256": "0b2ecab8d14d4f11171245a739045007d83b8508fbf9f7ad4d7cfc7d05d728e2"
+    }
+  ],
+  "revision": "landscape-black-v2"
+}

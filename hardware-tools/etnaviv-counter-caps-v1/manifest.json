@@ -1,0 +1,26 @@
+{
+  "schema": "etnaviv-counter-caps-v1",
+  "staged_only": true,
+  "compile_and_run_owner": "parent",
+  "header_copied_from": "../etnaviv-submit-trace-v2/headers/etnaviv_drm.h",
+  "header_identical_to_existing": true,
+  "uapi_source": "https://raw.githubusercontent.com/torvalds/linux/v6.18/include/uapi/drm/etnaviv_drm.h",
+  "allowed_requests": [
+    "DRM_IOCTL_VERSION",
+    "DRM_IOCTL_ETNAVIV_GET_PARAM",
+    "DRM_IOCTL_ETNAVIV_PM_QUERY_DOM",
+    "DRM_IOCTL_ETNAVIV_PM_QUERY_SIG"
+  ],
+  "files": {
+    "counter-caps.c": "e501e4ff728127b7a0b9edf485c1c4ce33bfa98b31cf5df923c8f4ca78305d16",
+    "test-caps.c": "799d0e208a589f914e3c79b551331a51be37c32c718bbc06a97210d467c28f9a",
+    "check-test-output.py": "529963dad074ce4f26ae88b508f013e06fdcc3e385a8251fa3e2233da74cdc4e",
+    "build-and-test.sh": "e3148a1395952818793632bbb453d0281662955650893a312a2f1d7c30e1e7c6",
+    "etnaviv_drm.h": "63226644e8c128a5738b53629a7d33382423c9a759018acfe04c0828c411e860",
+    "README.md": "55518adc85b8eb9a68a900341272372ff0ad2bdce89f43ee45648d731fa17727"
+  },
+  "header_search_order": [
+    "pkg-config --cflags libdrm",
+    "-I../etnaviv-submit-trace-v2/headers"
+  ]
+}

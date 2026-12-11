@@ -1,0 +1,460 @@
+:root{color-scheme:dark;--bg:#111214;--surface:#191b20;--text:#f2f3f5;--muted:#a9adb6;--line:#30333a;--soft:#737986;--focus:#c8dcff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box}body{margin:0;min-height:100svh}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);padding:9px 13px;cursor:pointer;line-height:1.3}button:hover{background:#2b2e35}button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:4px}input,select{background:#101115;color:var(--text);border:1px solid #494d57;border-radius:5px;padding:10px 11px;min-width:0;width:100%;line-height:1.4}input[type="checkbox"]{width:18px;height:18px;flex:none;padding:0;accent-color:#dce6f3;margin:0;cursor:pointer}input[type="file"]{padding:12px}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23d0d4dc' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:35px}a{color:#d4e2fa;text-underline-offset:4px}h1,h2,h3,h4,p,ul,ol{margin:0}h1,h2,h3,h4{font-weight:450}h3{font-size:20px}h4{font-size:17px}[hidden]{display:none!important}.muted{color:var(--muted)}.small{font-size:14px;line-height:1.55}.eyebrow{color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.065em}.toolbar{max-width:1220px;margin:auto;min-height:88px;display:flex;align-items:center;gap:20px;padding:15px 28px}.wordmark{text-decoration:none;color:var(--text);font-size:20px;font-weight:500;white-space:nowrap;margin-right:auto}.wordmark span{font-weight:400;color:var(--muted);font-size:16px;margin-left:5px}.view-switch,.toolbar-actions{display:flex;gap:6px;align-items:center}.toolbar button{font-size:14px}.view-switch button[aria-pressed="true"]{background:#f2f3f5;color:#111214;border-color:#f2f3f5}.notice{max-width:1100px;margin:0 auto 12px;padding:12px 16px;border:1px solid #6d5035;background:#241e17;color:#f4cf9a;border-radius:6px;font-size:14px;line-height:1.5}.mirror-stage{display:flex;justify-content:center;padding:5px 24px 24px}.mirror-display{width:590px;max-width:100%;padding:40px 44px;background:#000;min-height:calc(100svh - 155px);border:1px solid #32353c;border-radius:5px;display:flex;flex-direction:column}.mirror-header{display:flex;align-items:center;justify-content:space-between;gap:28px}.mirror-time{display:flex;align-items:baseline;gap:10px;line-height:1.2}#clock-value{font-size:clamp(56px,6vw,76px);letter-spacing:-.055em;font-variant-numeric:tabular-nums;font-weight:350}#clock-period{font-size:14px;color:var(--muted)}.weather{text-align:right;flex:none;max-width:180px;font-size:14px;color:var(--muted);line-height:1.5}.weather-symbol{display:block;font-size:29px;line-height:1.05;color:var(--text)}.weather-temperature{font-size:34px;line-height:1.2;color:var(--text);font-weight:400;margin:7px 0 3px}.weather-error{font-size:12px;color:#e9c28e;margin-top:5px}.weather #weather-location{font-size:12px;color:#9197a3;margin-top:4px}.calendar-area{margin-top:42px}.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}.section-heading h1{font-size:30px;letter-spacing:-.03em}.section-heading h2{font-size:23px;letter-spacing:-.02em}.section-heading>span{font-size:14px;color:var(--muted);white-space:nowrap}.event-list{list-style:none;padding:0}.event-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:13px 0}.event-time{font-size:19px;font-variant-numeric:tabular-nums;line-height:1.35;color:#dce0e7}.event-time .time-period{display:block;font-size:13px;color:var(--muted);margin-top:1px}.event-time.all-day{font-size:14px;line-height:1.5;padding-top:3px}.event-info{min-width:0;border-left:2px solid var(--calendar-color,#666e7f);padding-left:14px}.event-title{font-size:22px;line-height:1.3;font-weight:400;letter-spacing:-.015em;overflow-wrap:anywhere}.event-meta{font-size:14px;line-height:1.5;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.event-row.is-past .event-title{color:#b7bbc4}.event-row.is-past .event-time{color:#8a909c}.ongoing-label{color:#d4e2fa}.empty-state{color:var(--muted);font-size:16px;line-height:1.6;padding:14px 0}.empty-state p{margin-bottom:12px}.empty-state button{font-size:14px}.tomorrow-preview{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.tomorrow-preview h3{font-size:14px;color:var(--muted);margin-bottom:7px}.tomorrow-preview p{font-size:16px;line-height:1.5;overflow-wrap:anywhere}.reflection-space{min-height:80px;flex:1}.chore-list{list-style:none;padding:0}.chore-row{display:flex;align-items:flex-start;gap:8px;padding:10px 0}.chore-label{display:flex;align-items:flex-start;gap:13px;flex:1;min-width:0;cursor:pointer}.chore-label input{margin-top:4px}.chore-copy{min-width:0}.chore-name{font-size:17px;display:block;line-height:1.45;overflow-wrap:anywhere}.chore-meta{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}.chore-row.completed .chore-name{color:#8b929e;text-decoration:line-through}.chore-row.completed .chore-meta{color:#7d8593}.chore-meta.overdue{color:#edc28c}.chore-edit{background:none;border:0;color:var(--soft);font-size:13px;padding:5px 0 5px 8px;flex:none}.chore-edit:hover{color:var(--text);background:none}.chore-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px;flex-wrap:wrap}.quiet-button{background:none;padding:8px 0;border:0;font-size:15px;color:#c6cedc}.quiet-button:hover{color:#fff;background:none}.show-finished{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}.show-finished input{width:14px;height:14px}.mirror-footer{margin-top:34px;display:flex;gap:12px;justify-content:space-between;color:#8e96a3;font-size:12px;line-height:1.5;flex-wrap:wrap}.page-footer{max-width:1100px;margin:0 auto 24px;display:flex;justify-content:center;gap:18px;color:var(--soft);font-size:12px;flex-wrap:wrap;padding:0 20px}.page-footer a{color:var(--muted)}.day-group{padding:15px 0;border-bottom:1px solid var(--line)}.day-group:first-child{padding-top:0}.day-group:last-child{border:0}.day-heading{display:flex;align-items:baseline;gap:10px;font-size:18px;margin-bottom:6px}.day-heading span{font-size:13px;color:var(--muted)}.day-group .event-row{padding:9px 0;grid-template-columns:64px minmax(0,1fr);gap:14px}.day-group .event-title{font-size:18px}.day-group .event-time{font-size:15px}.day-group .event-time.all-day{font-size:13px}.day-group .event-meta{font-size:13px;margin-top:3px}.day-group .empty-state{font-size:14px;padding:7px 0}.inline-notice{color:#e9c28e;font-size:14px;line-height:1.55;margin:0 0 15px}.inline-error{color:#f0b5a9;background:#2a1b1b;padding:11px 13px;border-radius:5px;font-size:14px;line-height:1.5;margin:12px 0}.inline-success{color:#c4d9cd;font-size:14px;margin:12px 0}.toast{position:fixed;z-index:30;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 40px);width:max-content;padding:12px 18px;background:#30343e;border:1px solid #525866;border-radius:8px;box-shadow:0 12px 32px #0008;color:var(--text);font-size:14px;line-height:1.4}.toast.error{background:#352320;border-color:#9b6056}
+dialog{background:#181a1f;color:var(--text);border:1px solid #444955;border-radius:12px;padding:28px;max-width:calc(100vw - 32px);max-height:calc(100svh - 50px);width:680px;overflow:auto;box-shadow:0 25px 90px #000b}dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}.dialog-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}.dialog-heading h2{font-size:27px;letter-spacing:-.02em}.dialog-heading .eyebrow{font-size:12px;margin-bottom:5px}.icon-button{border:0;background:none;padding:0 5px;font-size:28px;line-height:1.1;color:var(--muted)}.icon-button:hover{background:none;color:var(--text)}.settings-section{padding:24px 0;border-top:1px solid var(--line)}.settings-section>h3{margin-bottom:10px}.settings-section>p{font-size:15px;line-height:1.6;margin:10px 0}.settings-section>button{margin-top:12px}.setup-box{padding:17px;background:#111318;border:1px solid var(--line);border-radius:7px;margin:18px 0}.setup-box h4{margin-bottom:9px}.setup-box p{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:12px}.setup-box a{font-size:14px}.file-label{display:block;margin:18px 0 8px;font-size:14px}.setup-box .small{margin:9px 0 0;font-size:12px}.account-list{display:flex;flex-direction:column;gap:10px;margin-top:15px}.account-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}.account-label{font-size:15px;overflow-wrap:anywhere;min-width:0}.account-label span{display:block;color:var(--muted);font-size:13px;margin-top:4px}.account-label .account-error{color:#edc28c}.account-row button{font-size:13px;padding:7px 9px;flex:none}.calendar-group{margin:22px 0 16px;border:0;padding:0}.calendar-group legend{font-size:14px;color:var(--muted);margin-bottom:10px;overflow-wrap:anywhere;width:100%}.calendar-option{display:flex;align-items:flex-start;gap:10px;padding:9px 0;font-size:15px;cursor:pointer}.calendar-option input{margin-top:2px}.calendar-swatch{width:9px;height:9px;flex:none;border-radius:50%;margin-top:7px;background:var(--calendar-color,#8996b1)}.calendar-option-copy{line-height:1.4;overflow-wrap:anywhere;min-width:0}.calendar-option-copy small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.calendar-group .muted{font-size:14px;line-height:1.5}.search-form>label{font-size:14px;display:block;margin:17px 0 8px}.input-with-button{display:flex;gap:9px}.input-with-button input{flex:1}.location-results{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:10px 0}.location-results button{text-align:left;font-size:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.form-grid label,label:has(>input){font-size:14px;line-height:1.5}.form-grid input,.form-grid select{margin-top:7px}.form-grid{margin:18px 0}.settings-section form>button{margin-top:6px}.settings-section form>p{margin-top:12px}.local-note p{font-size:14px}.chore-dialog{width:460px}.chore-dialog form>label{display:block;font-size:14px;margin:17px 0}.chore-dialog form>label input{display:block;margin-top:7px}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:25px}.danger-button{margin-right:auto;background:none;border-color:#754942;color:#edb3a8}.danger-button:hover{background:#352320}.dialog-actions button[type="submit"]{background:#eef1f5;color:#111318;border-color:#eef1f5}
+body.display-mode{background:#000}body.display-mode .toolbar,body.display-mode .controls-only{display:none!important}body.display-mode .mirror-stage{padding:0}body.display-mode .mirror-display{border:0;border-radius:0;min-height:100svh}body.display-mode .notice{margin:0;border-radius:0}body.display-mode .chore-label{cursor:default}body.display-mode .chore-label input{pointer-events:none;cursor:default;opacity:1}body.display-mode .toast{display:none!important}
+@media(min-width:1000px) and (max-height:950px){.mirror-display{width:1100px;padding:33px 42px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:75px;align-content:start}.mirror-header,.mirror-footer{grid-column:1/-1}.calendar-area{grid-column:1;grid-row:2}.chore-area{grid-column:2;grid-row:2;margin-top:42px}.reflection-space{display:none}.mirror-footer{margin-top:38px}body.display-mode .mirror-display{max-width:1280px;width:100%;padding:40px 55px}.weather{max-width:250px}}
+@media(max-width:1050px){.toolbar{flex-wrap:wrap;gap:12px;padding:15px 22px}.wordmark{flex:1}.toolbar-actions{flex-basis:100%;justify-content:flex-end}.notice{margin:0 22px 12px}.toolbar button{font-size:14px;padding:8px 11px}}
+@media(max-width:600px){.toolbar{padding:14px 16px}.wordmark span{display:none}.toolbar-actions{justify-content:flex-start;gap:5px;flex-wrap:wrap}.toolbar-actions button{font-size:13px;padding:8px 9px}.mirror-stage{padding:0 12px 20px}.mirror-display{padding:28px 24px;min-height:calc(100svh - 200px)}.mirror-header{gap:16px}.eyebrow{font-size:12px;letter-spacing:.03em}#clock-value{font-size:56px}.weather{font-size:12px;max-width:135px}.weather-temperature{font-size:29px}.weather-symbol{font-size:25px}.event-row{grid-template-columns:51px minmax(0,1fr);gap:12px}.event-title{font-size:20px}.event-info{padding-left:11px}.section-heading h1{font-size:28px}.calendar-area{margin-top:32px}.reflection-space{min-height:60px}.mirror-footer{flex-direction:column;gap:4px}.chore-controls{gap:10px}.chore-name{font-size:16px}.page-footer{gap:8px}.notice{margin-left:12px;margin-right:12px}dialog{padding:22px;max-height:calc(100svh - 24px);max-width:calc(100vw - 20px)}.form-grid{grid-template-columns:1fr;gap:12px}.dialog-heading h2{font-size:25px}.day-group .event-row{gap:10px;grid-template-columns:55px minmax(0,1fr)}body.display-mode .mirror-display{padding:28px 24px}.chore-controls .show-finished{font-size:12px}}
+.weather-attribution{color:inherit}.settings-section>p{font-size:16px}
+@media(prefers-reduced-motion:no-preference){button,a{transition:background-color .15s,color .15s}dialog[open]{animation:appear .16s ease-out}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+
+/* The active LCD is a fixed portrait canvas. Its wrapper, not the document, scales. */
+html{height:100%;overflow:hidden}body{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.toolbar{flex:none;width:100%;min-height:74px;padding-top:12px;padding-bottom:12px}.notice{flex:none;max-height:70px;overflow:auto;width:calc(100% - 40px)}
+.mirror-stage,body.display-mode .mirror-stage{flex:1;min-height:0;width:100%;display:grid;place-items:center;padding:8px 20px 10px;overflow:hidden}
+body.display-mode .mirror-stage{padding:0}.page-footer{flex:none;min-height:24px;margin:0;padding:0 12px 8px;text-align:center}
+.mirror-frame{position:relative;flex:none;overflow:hidden;width:360px;height:640px;box-shadow:0 0 0 1px #343840;border-radius:5px}
+body.display-mode .mirror-frame{box-shadow:none;border-radius:0}
+.mirror-frame .mirror-display,body.display-mode .mirror-frame .mirror-display{position:absolute;top:0;left:0;transform:scale(var(--mirror-scale,.333333));transform-origin:top left;width:1080px;max-width:none;height:1920px;min-height:0;padding:60px 64px 48px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:210px minmax(0,1fr) 480px;gap:32px;border:0;border-radius:0;overflow:hidden;font-size:30px;line-height:1.3;align-content:stretch}
+.mirror-display .mirror-header{grid-column:1;grid-row:1;gap:35px;min-width:0;align-items:flex-start}.mirror-display .clock{padding-top:18px;min-width:0}.mirror-display .eyebrow{font-size:27px;letter-spacing:.04em;white-space:nowrap}.mirror-display .mirror-time{gap:18px;line-height:1.12}.mirror-display #clock-value{font-size:144px;line-height:1.12}.mirror-display #clock-period{font-size:28px}.mirror-display .weather{font-size:26px;line-height:1.28;max-width:330px}.mirror-display .weather-symbol{font-size:38px;line-height:1}.mirror-display .weather-temperature{font-size:70px;line-height:1.05;margin:3px 0}.mirror-display .weather #weather-location{font-size:21px;line-height:1.3;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mirror-display .weather-error{font-size:19px;margin-top:3px;max-height:26px;overflow:hidden}
+.mirror-display .calendar-area{grid-column:1;grid-row:2;margin:0;min-height:0;overflow:hidden;display:grid;grid-template-rows:60px var(--calendar-notice-height,0px) var(--all-day-height,0px) minmax(0,1fr) 44px;gap:0}
+.mirror-display .calendar-area.has-all-day{--all-day-height:144px}.mirror-display .calendar-area.has-notice{--calendar-notice-height:48px}
+.mirror-display .section-heading{min-width:0;gap:20px;margin:0;align-items:baseline;overflow:hidden}.mirror-display .section-heading h1{font-size:48px;line-height:1.1}.mirror-display .section-heading h2{font-size:40px;line-height:1.2}.mirror-display .section-heading>span{font-size:25px;line-height:1.3}
+.mirror-display #calendar-notice{grid-row:2;font-size:21px;line-height:1.14;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;align-self:start}.mirror-display #agenda-content{grid-row:4;min-height:0;overflow:hidden;padding-top:6px}.mirror-display .empty-state{font-size:30px;line-height:1.45;padding:16px 0}.mirror-display .empty-state button{font-size:26px;padding:12px 18px}.mirror-display .event-list{padding:0;margin:0}.mirror-display .event-row,.mirror-display .day-group .event-row{height:auto;padding:5px 0;grid-template-columns:110px minmax(0,1fr);gap:24px;overflow:hidden}.mirror-display .event-time,.mirror-display .day-group .event-time{font-size:34px;line-height:1.2;padding-top:3px}.mirror-display .event-time .time-period{font-size:23px}.mirror-display .event-time.all-day,.mirror-display .day-group .event-time.all-day{font-size:25px;line-height:1.3}.mirror-display .event-info{border-left-width:3px;padding-left:20px;min-width:0;overflow:hidden}.mirror-display .event-title,.mirror-display .day-group .event-title{font-size:34px;line-height:1.14;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:78px}.mirror-display .event-meta,.mirror-display .day-group .event-meta{font-size:23px;line-height:1.2;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mirror-display .ongoing-label{display:none}.mirror-display .is-current .event-time{color:#fff;font-weight:600}
+.mirror-display .tomorrow-preview{grid-row:5;height:96px;min-height:0;margin:0;padding:10px 0 0;overflow:hidden}.mirror-display .tomorrow-preview h3{font-size:23px;margin:0 0 5px}.mirror-display .tomorrow-preview p{font-size:27px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mirror-display .tomorrow-preview .event-meta{font-size:21px;margin:4px 0 0}.mirror-display #agenda-pagination{grid-row:5}.mirror-display .reflection-space{display:none}
+.mirror-display .day-group{padding:0;margin:0;border:0}.mirror-display .day-heading{height:44px;font-size:28px;line-height:1.35;gap:12px;margin:0;overflow:hidden}.mirror-display .day-heading span{font-size:22px}.mirror-display .day-group .empty-state{height:40px;font-size:24px;padding:0;line-height:1.4;overflow:hidden}
+.mirror-display .all-day-strip{grid-row:3;display:grid;grid-template-rows:28px 92px 24px;min-width:0;overflow:hidden}.all-day-heading{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.all-day-heading h2{font-size:23px;color:var(--muted);font-weight:450;letter-spacing:.03em}.all-day-heading>span{font-size:21px;color:var(--muted)}.all-day-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}.all-day-card{min-width:0;border-left:3px solid var(--calendar-color,#8996b1);padding:6px 10px;overflow:hidden;background:#0b0c0e;border-radius:2px}.all-day-card h3{font-size:24px;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:54px;overflow-wrap:anywhere}.all-day-card p{font-size:17px;color:var(--muted);line-height:1.2;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mirror-display .chore-area{grid-column:1;grid-row:3;margin:0;min-height:0;overflow:hidden;display:grid;grid-template-rows:54px minmax(0,1fr) 40px 54px;gap:0}.mirror-display .chore-list,.mirror-display #chores-empty{grid-row:2;min-height:0;overflow:hidden}.mirror-display .chore-row{height:108px;padding:6px 0;gap:14px;overflow:hidden}.mirror-display .chore-label{gap:20px;min-height:0}.mirror-display .chore-label input{width:28px;height:28px;margin-top:5px}.mirror-display .chore-name{font-size:30px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:70px}.mirror-display .chore-meta{font-size:22px;line-height:1.15;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mirror-display .chore-edit{font-size:24px;padding:9px 0 9px 10px}.mirror-display .chore-controls{grid-row:4;gap:20px;margin:0;flex-wrap:nowrap;overflow:hidden}.mirror-display .quiet-button{font-size:27px;padding:8px 0}.mirror-display .show-finished{font-size:23px;white-space:nowrap}.mirror-display .show-finished input{width:22px;height:22px}.mirror-display #chore-pagination{grid-row:3}
+.pagination{min-height:0;display:flex;align-items:center;justify-content:space-between;gap:18px;color:var(--muted);font-size:23px;line-height:1.2;overflow:hidden}.pagination:empty{visibility:hidden}.pagination button{font-size:23px;padding:3px 9px;background:transparent;border:0;color:#d2d9e5}.pagination .page-count{margin-left:auto;white-space:nowrap}.all-day-strip .pagination,.all-day-strip .pagination button{font-size:20px}.pagination .auto-note{font-size:20px;color:#8f98a7;white-space:nowrap}
+.mirror-display .mirror-footer{grid-column:1;grid-row:4;margin:0;padding:0;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:nowrap;gap:18px;min-width:0;overflow:hidden;font-size:20px;line-height:1.3}.mirror-display .mirror-footer>span,.mirror-display .mirror-footer>a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mirror-display #calendar-status{max-width:42%}.mirror-display .weather-attribution{flex-shrink:0;font-size:18px}
+@media(max-width:600px){.toolbar{padding:8px 12px;gap:8px;min-height:0}.toolbar-actions{gap:5px}.toolbar button,.toolbar-actions button{font-size:13px;padding:6px 8px}.mirror-stage{padding:4px 10px 8px}.page-footer{font-size:11px;line-height:1.3;min-height:32px}}
+/* Explicit columns prevent an empty list from creating an implicit second column. */
+.mirror-display .chore-area{grid-template-columns:minmax(0,1fr)}
+.mirror-display .chore-area>*{grid-column:1}
+.mirror-display .chore-row{padding:4px 0}
+.mirror-display .mirror-footer{flex-direction:row}
+.mirror-display .clock{padding-top:10px}
+.mirror-display #clock-value{font-size:136px}
+.mirror-display .weather{font-size:22px;line-height:1.2;max-width:330px}
+.mirror-display .weather-symbol{font-size:32px}
+.mirror-display .weather-temperature{font-size:64px}
+.mirror-display .weather #weather-location{font-size:20px;line-height:1.2;margin-top:3px}
+.mirror-display .weather-error{font-size:18px;line-height:1.2;max-height:22px}
+
+.page-footer{align-self:center}
+/* GOLOVINOV surfaces: matte reading areas, softly beveled pills, quiet controls. */
+:root {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  --bg: #050505;
+  --surface: #202022;
+  --text: #f5f5f7;
+  --muted: #b9b9c2;
+  --soft: #92929a;
+  --line: #333337;
+  --focus: #88bcef;
+  --mirror-panel: #19191c;
+  --mirror-edge: #ffffff12;
+  --mirror-bevel: inset 0 1px 0 #ffffff05, inset 0 -1px 0 #0005;
+}
+body { background: var(--bg); }
+button { border-radius: 13px; font-weight: 500; }
+button:hover { background: #292a2d; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline-color: #88bcef; }
+.toolbar { max-width: 1220px; gap: 18px; }
+.wordmark { font-size: 21px; font-weight: 800; letter-spacing: -.05em; }
+.wordmark span { font-size: 14px; font-weight: 400; letter-spacing: -.02em; }
+.toolbar button { min-height: 40px; background: transparent; border-color: transparent; font-weight: 600; letter-spacing: -.02em; }
+.toolbar button:hover, .toolbar button:focus-visible { background: #202b38; border-color: #b7d8ff55; color: #a6d1ff; }
+.view-switch button[aria-pressed="true"] {
+  color: #f5f5f7;
+  background: linear-gradient(145deg, #353538, #2a2a2d);
+  border-color: #ffffff16 #ffffff0c #0005;
+  box-shadow: inset 0 1px 0 #ffffff08, 0 2px 5px #0003;
+}
+.mirror-frame { border-radius: 24px; box-shadow: 0 0 0 1px #39393d; }
+.mirror-frame .mirror-display, body.display-mode .mirror-frame .mirror-display {
+  padding: 48px;
+  grid-template-rows: 244px minmax(0, 1fr) 520px;
+  gap: 24px;
+}
+.mirror-display .mirror-header { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; align-items: stretch; }
+.mirror-display .clock, .mirror-display .weather, .mirror-display .calendar-area, .mirror-display .chore-area {
+  background: var(--mirror-panel);
+  border: 1px solid var(--mirror-edge);
+  border-top-color: #ffffff1b;
+  border-bottom-color: #0008;
+  box-shadow: var(--mirror-bevel);
+  border-radius: 30px;
+}
+.mirror-display .clock { padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.mirror-display .eyebrow { font-size: 24px; line-height: 1.2; letter-spacing: .04em; color: #a1a1a6; }
+.mirror-display .mirror-time { gap: 16px; }
+.mirror-display #clock-value { font-size: 136px; line-height: 1.1; font-weight: 500; letter-spacing: -.065em; }
+.mirror-display #clock-period { font-size: 27px; font-weight: 500; color: #92929a; }
+.mirror-display .weather {
+  width: 100%; max-width: none; min-width: 0; padding: 18px 22px;
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: 70px 26px 26px 24px 24px;
+  align-content: center; column-gap: 8px; text-align: left; font-size: 22px; line-height: 1.15;
+}
+.mirror-display .weather-symbol { grid-column: 1; grid-row: 1; align-self: center; font-size: 34px; color: #d6d6dc; }
+.mirror-display .weather-temperature { grid-column: 2; grid-row: 1; align-self: center; font-size: 64px; font-weight: 550; letter-spacing: -.05em; margin: 0; }
+.mirror-display #weather-condition { grid-column: 1 / -1; grid-row: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mirror-display #weather-range { grid-column: 1 / -1; grid-row: 3; font-size: 20px; color: #a1a1a6; }
+.mirror-display .weather #weather-location { grid-column: 1 / -1; grid-row: 4; margin: 0; font-size: 18px; line-height: 1.25; color: #92929a; }
+.mirror-display .weather-error { grid-column: 1 / -1; grid-row: 5; margin: 1px 0 0; font-size: 17px; line-height: 1.2; }
+.mirror-display .calendar-area { padding: 24px 26px 18px; border-radius: 32px; grid-template-rows: 64px var(--calendar-notice-height, 0px) var(--all-day-height, 0px) minmax(0, 1fr) 38px; }
+.mirror-display .calendar-area.has-all-day { --all-day-height: 116px; }
+.mirror-display .section-heading { align-items: center; padding-bottom: 10px; }
+.mirror-display .section-heading h1 { font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -.04em; }
+.mirror-display .section-heading h2 { font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -.035em; }
+.mirror-display .section-heading > span:not(:empty) { font-size: 20px; font-weight: 500; line-height: 1.2; padding: 8px 13px; border-radius: 30px; background: #28282c; color: #b9b9c2; }
+.mirror-display .all-day-strip { grid-template-rows: 24px 70px 22px; }
+.all-day-heading h2 { font-size: 18px; font-weight: 500; letter-spacing: .035em; }
+.all-day-heading > span { font-size: 17px; color: #92929a; }
+.all-day-list { gap: 10px; }
+.all-day-card {
+  border: 1px solid #ffffff0f; border-left: 3px solid var(--calendar-color, #8996b1);
+  border-top-color: #ffffff1b; border-bottom-color: #0006; border-radius: 17px;
+  background: #252528; box-shadow: inset 0 1px 0 #ffffff05; padding: 2px 10px;
+}
+.all-day-card h3 { font-size: 21px; line-height: 22px; max-height: 44px; font-weight: 500; letter-spacing: -.02em; }
+.all-day-card p { font-size: 16px; line-height: 18px; margin-top: 2px; color: #a1a1a6; }
+.mirror-display .event-time, .mirror-display .day-group .event-time { letter-spacing: -.035em; }
+.mirror-display .event-info { border: 1px solid #ffffff0f; border-left: 3px solid var(--calendar-color, #8996b1); border-top-color: #ffffff1b; border-bottom-color: #0006; border-radius: 17px; background: #252528; box-shadow: inset 0 1px 0 #ffffff05; padding: 5px 14px 5px 18px; }
+.mirror-display .event-title, .mirror-display .day-group .event-title { font-weight: 400; letter-spacing: -.025em; }
+.mirror-display .event-meta, .mirror-display .day-group .event-meta { color: #a1a1a6; font-size: 21px; line-height: 1.2; }
+.mirror-display .is-current .event-time { color: #8abfff; }
+.mirror-display .event-row.is-past .event-title { color: #a9a9b0; }
+.mirror-display .event-row.is-past .event-time { color: #85858e; }
+
+/* A functional reminder: one small pill outline, with no text/layout animation. */
+.mirror-display .event-row.is-starting-soon .event-info { position: relative; }
+.mirror-display .event-row.is-starting-soon .event-info::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 2px solid var(--calendar-color, var(--focus)); opacity: .65;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.meeting-pulse-awake:not([data-motion="off"]):not(:has(dialog[open])) .mirror-display .event-row.is-starting-soon .event-info::after {
+    animation: meeting-soon-pulse 3.2s ease-in-out infinite;
+  }
+}
+@keyframes meeting-soon-pulse { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+.mirror-display .day-heading { font-weight: 600; letter-spacing: -.025em; }
+.mirror-display .day-heading span { color: #92929a; font-weight: 400; }
+.mirror-display .chore-area { padding: 22px; border-radius: 30px; grid-template-rows: 58px minmax(0, 1fr) 34px 48px; }
+.mirror-display .chore-area:has(#chores-empty:not([hidden])) { align-self: start; grid-template-rows: 58px 70px 0 48px; }
+body.display-mode .mirror-display .chore-area:has(#chores-empty:not([hidden])) { grid-template-rows: 58px 70px 0 0; }
+.mirror-display #chores-empty { font-size: 26px; color: #92929a; }
+.mirror-display .chore-name { letter-spacing: -.02em; }
+.mirror-display .chore-meta { color: #a1a1a6; }
+.mirror-display .quiet-button { font-size: 23px; font-weight: 500; padding: 8px 16px; border: 1px solid #ffffff0f; border-top-color: #ffffff1b; border-bottom-color: #0006; border-radius: 30px; background: linear-gradient(145deg, #353538, #2a2a2d); box-shadow: var(--mirror-bevel); }
+.mirror-display .quiet-button:hover { color: #a6d1ff; border-color: #b7d8ff55; background: #202b38; }
+.mirror-display .show-finished { font-size: 20px; color: #a1a1a6; }
+.pagination { font-size: 20px; gap: 12px; }
+.pagination .auto-note { font-size: 17px; color: #92929a; }
+.pagination button { width: 32px; height: 32px; padding: 0; border-radius: 50%; background: #28282c; color: #d6d6dc; }
+.all-day-strip .pagination, .all-day-strip .pagination button { font-size: 18px; }
+.all-day-strip .pagination button { width: 22px; height: 22px; }
+.page-footer { color: #777780; }
+dialog { border-radius: 28px; background: linear-gradient(145deg, #1e1e21, #111113); border: 1px solid #ffffff24; border-top-color: #ffffff30; box-shadow: inset 0 1px 0 #ffffff08, 0 24px 90px #0009; }
+.dialog-heading h2 { font-weight: 600; letter-spacing: -.04em; }
+.icon-button { width: 34px; height: 34px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: #2a2a2e; }
+.icon-button:hover { background: #353539; }
+input, select { border-radius: 13px; background-color: #131315; border-color: #39393f; }
+.setup-box { border-radius: 18px; background: #151517; border-color: #ffffff10; }
+@media (max-width: 600px) {
+  .toolbar button, .toolbar-actions button { min-height: 40px; }
+  .toolbar { gap: 6px; }
+  .wordmark { font-size: 19px; }
+  dialog { border-radius: 24px; }
+}
+.mirror-display .chore-row.waiting .chore-name { color: #c4c4cc; }
+.mirror-display .chore-row.waiting .chore-meta { color: #8abfff; }
+.mirror-display .chore-meta.overdue { color: #edc28c; }
+#chore-timer-status { margin-top: 12px; color: #8abfff; }
+input:disabled, select:disabled { opacity: .6; cursor: default; }
+.phone-address { display: block; overflow-wrap: anywhere; margin: 10px 0 16px; font-size: 18px; color: #8abfff; }
+.phone-code-box { margin-top: 16px; padding: 16px 20px; background: #252528; border: 1px solid #ffffff14; border-radius: 18px; }
+#phone-pair-code { display: block; color: #f5f5f7; font-size: 40px; letter-spacing: .16em; font-variant-numeric: tabular-nums; }
+.mirror-display .chore-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 76px; gap: 8px 12px; align-content: start; }
+.mirror-display .chore-row { height: 76px; min-width: 0; padding: 10px 12px; gap: 8px; align-items: center; background: #252528; border: 1px solid #ffffff0f; border-top-color: #ffffff1b; border-bottom-color: #0006; border-radius: 17px; box-shadow: inset 0 1px 0 #ffffff05; }
+.mirror-display .chore-label { align-items: center; gap: 12px; }
+.mirror-display .chore-label input { width: 24px; height: 24px; margin: 0; }
+.mirror-display .chore-copy { flex: 1; }
+.mirror-display .chore-name { display: block; font-size: 24px; line-height: 1.15; white-space: nowrap; text-overflow: ellipsis; max-height: none; }
+.mirror-display .chore-meta { font-size: 18px; line-height: 1.2; margin-top: 4px; }
+.mirror-display .chore-edit { font-size: 18px; padding: 8px 0 8px 4px; }
+
+/* Finished appointments become a single-line history, roughly one quarter of
+   a normal timed row. The same measured heights drive both calendar pagers. */
+.mirror-display .event-row.is-past,
+.mirror-display .day-group .event-row.is-past {
+  height: 24px; min-height: 24px; padding: 1px 0; align-items: center;
+}
+.mirror-display .event-row.is-past .event-time {
+  display: flex; align-items: baseline; gap: 4px;
+  font-size: 17px; line-height: 20px; padding: 0; white-space: nowrap;
+}
+.mirror-display .event-row.is-past .event-time .time-period {
+  display: inline; font-size: 12px; line-height: 1; margin: 0;
+}
+.mirror-display .event-row.is-past .event-time.all-day { font-size: 14px; }
+.mirror-display .event-row.is-past .event-info {
+  height: 22px; padding: 0 12px 0 18px; border-radius: 8px;
+}
+.mirror-display .event-row.is-past .event-title {
+  display: block; font-size: 18px; line-height: 20px; max-height: 20px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mirror-display .event-row.is-past .event-meta { display: none; }
+
+/* The physical mirror needs black behind the UI so its reflection stays visible.
+   Keep Base's pill outlines and calendar accents without illuminating gray fills. */
+body.display-mode[data-style="base-style-1"] {
+  --mirror-panel: #000;
+  --mirror-bevel: none;
+  background: #000;
+}
+body.display-mode[data-style="base-style-1"] .mirror-display :is(
+  .all-day-card, .event-info, .chore-row, .section-heading > span:not(:empty)
+) {
+  background: transparent;
+  box-shadow: none;
+}
+body.display-mode[data-style="base-style-1"] .mirror-display :is(
+  .clock, .weather, .calendar-area, .chore-area, .chore-row
+) {
+  border-color: #ffffff14;
+}
+body.display-mode[data-style="base-style-1"] .mirror-display :is(.all-day-card, .event-info) {
+  border-top-color: #ffffff14;
+  border-right-color: #ffffff14;
+  border-bottom-color: #ffffff14;
+}
+
+/* Today and Tomorrow share the same calendar pill and all-day strip. Each day
+   keeps its own measured page of timed events at the actual half-column width. */
+.mirror-display .calendar-area.split-days .day-columns {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 24px;
+  height: 100%;
+  min-height: 0;
+}
+.mirror-display .calendar-area.split-days .day-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.mirror-display .calendar-area.split-days .day-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 44px;
+  height: 44px;
+  font-size: 27px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.mirror-display .calendar-area.split-days .day-heading span {
+  font-size: 17px;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.mirror-display .calendar-area.split-days .day-column-events {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.mirror-display .calendar-area.split-days .event-row {
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 0;
+}
+.mirror-display .calendar-area.split-days .event-time { font-size: 25px; line-height: 1.2; }
+.mirror-display .calendar-area.split-days .event-time .time-period { font-size: 17px; }
+.mirror-display .calendar-area.split-days .event-time.all-day { font-size: 16px; }
+.mirror-display .calendar-area.split-days .event-info { padding: 5px 10px 5px 12px; }
+.mirror-display .calendar-area.split-days .event-title { font-size: 25px; line-height: 1.14; max-height: 58px; }
+.mirror-display .calendar-area.split-days .event-meta { font-size: 17px; line-height: 1.2; margin-top: 3px; }
+.mirror-display .calendar-area.split-days .day-group .empty-state { font-size: 22px; }
+.mirror-display .calendar-area.split-days .event-row.is-past { height: 24px; min-height: 24px; padding: 1px 0; }
+.mirror-display .calendar-area.split-days .event-row.is-past .event-time { font-size: 17px; line-height: 20px; }
+.mirror-display .calendar-area.split-days .event-row.is-past .time-period { font-size: 12px; }
+.mirror-display .calendar-area.split-days .event-row.is-past .event-time.all-day { font-size: 14px; }
+.mirror-display .calendar-area.split-days .event-row.is-past .event-info { height: 22px; padding: 0 8px 0 10px; }
+.mirror-display .calendar-area.split-days .event-row.is-past .event-title { font-size: 18px; line-height: 20px; max-height: 20px; }
+
+/* One shallow header gives the calendar the height previously used by two cards.
+   Keep the existing clock/weather DOM so clock timing and instruments stay shared. */
+.mirror-frame .mirror-display, body.display-mode .mirror-frame .mirror-display {
+  grid-template-rows: 112px minmax(0, 1fr) 520px;
+  row-gap: 16px;
+}
+body[data-style] .mirror-display .mirror-header {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  padding: 5px 24px;
+  background: var(--mirror-panel);
+  border: 1px solid var(--mirror-edge);
+  border-top-color: #ffffff1b;
+  border-bottom-color: #0008;
+  box-shadow: var(--mirror-bevel);
+  border-radius: 30px;
+  overflow: hidden;
+}
+body[data-style="fui-amber"] .mirror-display .mirror-header { background: linear-gradient(145deg, #1d1c19, #171715); border-top-color: #dfb77542; }
+body[data-style="fui-cyan"] .mirror-display .mirror-header { background: linear-gradient(145deg, #16252b, #121a1e); }
+body[data-style="fui-cinematic"] .mirror-display .mirror-header { background: linear-gradient(145deg, #1b2630, #121a22 72%); border-top-color: #d9e7f643; }
+body[data-style="ocean"] .mirror-display .mirror-header {
+  background: radial-gradient(ellipse at 0% 0%, #22d4b839, transparent 65%), linear-gradient(125deg, #08747dc9, #074467d9 60%, #112856e6);
+  border-top-color: #b5ffe05e;
+}
+body[data-style][data-motion-level] .mirror-display .mirror-header :is(.clock, .weather) {
+  margin: 0; padding: 0; min-width: 0; height: 100%;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+body[data-style] .mirror-display .mirror-header :is(.clock, .weather)::before,
+body[data-style] .mirror-display .mirror-header :is(.clock, .weather)::after,
+body[data-style][data-motion-level] .mirror-display .mirror-header :is(.clock, .weather) > .fui-atmosphere,
+body[data-style] .mirror-display .fui-rail:is([data-panel="clock"], [data-panel="weather"]) { display: none; }
+body[data-style] .mirror-display .mirror-header .clock { position: relative; justify-content: center; }
+body[data-style] .mirror-display .mirror-header .eyebrow { font-size: 20px; line-height: 24px; }
+body[data-style] .mirror-display .mirror-header .mirror-time { gap: 12px; line-height: 1; }
+body[data-style] .mirror-display .mirror-header #clock-value { font-size: 76px; line-height: 1; }
+body[data-style] .mirror-display .mirror-header #clock-period { font-size: 22px; }
+body[data-style][data-motion-level] .mirror-display .mirror-header .clock > .fui-clock-instrument { top: 8px; right: 20px; width: 84px; height: 84px; }
+body[data-style] .mirror-display .mirror-header .fui-clock-instrument svg { width: 84px; height: 84px; }
+body[data-style] .mirror-display .mirror-header .fui-dial-seconds { font-size: 24px; }
+body[data-style] .mirror-display .mirror-header .fui-dial-unit { margin-top: 4px; }
+body[data-style] .mirror-display .mirror-header .weather {
+  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-rows: 52px 22px 22px;
+  align-content: center;
+  column-gap: 8px;
+  font-size: 19px;
+  line-height: 22px;
+}
+body[data-style] .mirror-display .mirror-header .weather-symbol { font-size: 30px; }
+body[data-style] .mirror-display .mirror-header .weather-temperature { font-size: 52px; line-height: 1; }
+body[data-style] .mirror-display .mirror-header #weather-range { font-size: 18px; }
+body[data-style] .mirror-display .mirror-header .weather:has(.weather-error:not([hidden])) { grid-template-rows: 42px 18px 18px 18px; font-size: 17px; line-height: 18px; }
+body[data-style] .mirror-display .mirror-header .weather:has(.weather-error:not([hidden])) .weather-temperature { font-size: 42px; }
+body[data-style] .mirror-display .mirror-header .weather-error { grid-row: 4; font-size: 14px; line-height: 18px; }
+
+/* All-day chips wrap into two short rows; four or fewer use only one row. */
+.mirror-display .calendar-area.has-all-day {
+  --all-day-height: calc(24px + var(--all-day-rows, 1) * 48px + (var(--all-day-rows, 1) - 1) * 6px + var(--all-day-footer-height, 8px));
+}
+.mirror-display .all-day-strip { grid-template-rows: 24px minmax(0, 1fr) var(--all-day-footer-height, 8px); }
+.mirror-display .all-day-list { grid-template-rows: repeat(var(--all-day-rows, 1), 48px); gap: 6px 10px; align-content: start; }
+.mirror-display .all-day-card { height: 48px; padding: 3px 10px; border-radius: 15px; }
+.mirror-display .all-day-card h3 { display: block; font-size: 19px; line-height: 22px; max-height: 22px; white-space: nowrap; text-overflow: ellipsis; }
+.mirror-display .all-day-card p { font-size: 14px; line-height: 16px; margin-top: 2px; }
+
+/* The individual day labels already identify the two-column calendar. */
+.mirror-display .calendar-area.split-days { grid-template-rows: 0 var(--calendar-notice-height, 0px) var(--all-day-height, 0px) minmax(0, 1fr) 38px; }
+.mirror-display .calendar-area.split-days > .section-heading { display: none; }
+
+/* Tomorrow is a compact stack. Today keeps its existing timed-event typography.
+   Vertical separation stays inside row padding so measured pagination is exact. */
+.mirror-display .calendar-area.split-days .day-column.is-tomorrow .event-row { grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 2px 0; }
+.mirror-display .calendar-area.split-days .day-column.is-tomorrow .event-time { font-size: 21px; line-height: 26px; white-space: nowrap; }
+.mirror-display .calendar-area.split-days .day-column.is-tomorrow .time-period { display: inline; font-size: 12px; margin: 0 0 0 3px; }
+.mirror-display .calendar-area.split-days .day-column.is-tomorrow .event-time.all-day { font-size: 15px; }
+.mirror-display .calendar-area.split-days .day-column.is-tomorrow .event-info { padding: 3px 9px 3px 11px; border-radius: 14px; }
+.mirror-display .calendar-area.split-days .day-column.is-tomorrow .event-title { font-size: 21px; line-height: 23px; max-height: 46px; }
+.mirror-display .calendar-area.split-days .day-column.is-tomorrow .event-meta { font-size: 16px; line-height: 18px; margin-top: 2px; }
+
+/* Reuse the existing 520px lower region; the calendar keeps its full height.
+   Four 76px chore rows + three 8px gaps still fit above the quiet daily verse. */
+body[data-style] .mirror-display .chore-area {
+  position: relative; align-self: start; height: 434px; padding: 16px;
+  grid-template-rows: 40px minmax(0, 1fr) 32px 0;
+}
+body[data-style] .mirror-display .chore-area > .section-heading { padding: 0 0 7px; margin: 0; }
+body[data-style] .mirror-display .chore-area > .section-heading h2 { font-size: 28px; line-height: 33px; }
+body[data-style] .mirror-display .chore-area:has(#chores-empty:not([hidden])) {
+  height: auto; grid-template-rows: 40px 70px 0 0;
+}
+body[data-style] .mirror-display .chore-controls {
+  position: absolute; grid-row: auto; grid-column: auto;
+  top: 16px; right: 16px; height: 33px; gap: 16px;
+}
+body[data-style] .mirror-display .chore-controls .quiet-button { font-size: 19px; padding: 4px 12px; }
+body[data-style] .mirror-display .chore-controls .show-finished { font-size: 18px; }
+body[data-style] .mirror-display .daily-quote {
+  grid-column: 1; grid-row: 3; align-self: end; display: flex;
+  flex-direction: column; justify-content: flex-end; gap: 4px;
+  height: 70px; min-width: 0; margin: 0; padding: 0 22px;
+  text-align: center; color: var(--text); font-size: 22px; line-height: 24px;
+  border-radius: 20px; text-shadow: 0 1px 3px #000;
+  background: linear-gradient(90deg, #0000, #0009 12%, #0009 88%, #0000);
+}
+body[data-style] .mirror-display .daily-quote p { margin: 0; font-weight: 400; }
+body[data-style] .mirror-display .daily-quote cite { font-size: 15px; line-height: 18px; font-style: normal; letter-spacing: .035em; }
+
+/* A continuation is a word label, not a clock value. Keep it inside its gutter. */
+.mirror-display .event-time.continues, .mirror-display .day-group .event-time.continues {
+  min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; font-size: 18px; line-height: 1.3;
+}
+.mirror-display .calendar-area.split-days .day-column .event-time.continues {
+  font-size: 14px; line-height: 20px; letter-spacing: -.02em;
+}
+
+/* Three days keep the same transparent calendar pill and full-height columns.
+   Compact typography applies only to this view; the two-day layout is unchanged. */
+.mirror-display .calendar-area.split-days.three-days .day-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.mirror-display .calendar-area.split-days.three-days .day-heading {
+  gap: 6px; flex-basis: 40px; height: 40px; font-size: 23px;
+}
+.mirror-display .calendar-area.split-days.three-days .day-heading span { font-size: 15px; }
+.mirror-display .calendar-area.split-days.three-days .day-column .event-row {
+  grid-template-columns: 58px minmax(0, 1fr); gap: 6px; padding: 2px 0;
+}
+.mirror-display .calendar-area.split-days.three-days .day-column .event-time {
+  font-size: 20px; line-height: 24px; white-space: nowrap;
+}
+.mirror-display .calendar-area.split-days.three-days .day-column .time-period {
+  display: block; font-size: 11px; line-height: 14px; margin: 0;
+}
+.mirror-display .calendar-area.split-days.three-days .day-column .event-info {
+  min-width: 0; padding: 4px 8px 4px 10px; border-radius: 14px;
+}
+.mirror-display .calendar-area.split-days.three-days .day-column .event-title {
+  font-size: 20px; line-height: 23px; max-height: 46px;
+}
+.mirror-display .calendar-area.split-days.three-days .day-column .event-meta {
+  font-size: 14px; line-height: 18px; margin-top: 2px;
+}
+.mirror-display .calendar-area.split-days.three-days .day-group .empty-state { font-size: 18px; }
+.mirror-display .calendar-area.split-days.three-days .day-column .event-row.is-past {
+  height: 24px; min-height: 24px; padding: 1px 0;
+}
+.mirror-display .calendar-area.split-days.three-days .event-row.is-past .event-time {
+  font-size: 15px; line-height: 20px;
+}
+.mirror-display .calendar-area.split-days.three-days .event-row.is-past .time-period {
+  display: inline; font-size: 10px; line-height: 20px; margin-left: 2px;
+}
+.mirror-display .calendar-area.split-days.three-days .event-row.is-past .event-info {
+  height: 22px; padding: 0 6px 0 8px;
+}
+.mirror-display .calendar-area.split-days.three-days .event-row.is-past .event-title {
+  font-size: 16px; line-height: 20px; max-height: 20px;
+}
+.mirror-display .calendar-area.split-days.three-days .day-column .event-time.continues {
+  font-size: 12px; line-height: 20px;
+}
+

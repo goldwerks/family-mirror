@@ -1,0 +1,15 @@
+{
+  "source": "sources/pexels-17177445.mp4",
+  "filters": "crop=608:1080:656:0,scale=540:960:flags=lanczos,curves=master='0/0 0.08/0 0.20/0.065 0.50/0.40 1/0.95',eq=saturation=1.16,format=yuv420p",
+  "source_trim": [
+    7.5,
+    19.5
+  ],
+  "slowdown": 2,
+  "slow_clip_seconds": 24,
+  "loop_overlap_seconds": 4,
+  "output_seconds": 20,
+  "fps": 24,
+  "poster_source_time": 15,
+  "selection": "Root-approved center crop x656 and gentler highlight grade after four composition comparisons."
+}

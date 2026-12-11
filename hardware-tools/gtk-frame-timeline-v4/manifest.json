@@ -1,0 +1,24 @@
+{
+  "version": 4,
+  "remote_directory": "/home/mirror/family-mirror-browser-test/gtk-frame-timeline-v4",
+  "helper": "libmirror-gtk-timeline-v4.so",
+  "helper_sha256": "a7487a1a6f1c1ea5bd6adf0df4391bdea83895f71525e919dfdc0ea9f47136b7",
+  "base_v3_source_sha256": "75b799e586eeb2f2311db74a00a7892a543875647359fd3fcd9e2363a22b58ed",
+  "base_removal_query_unchanged": true,
+  "linux_sync_file_header": "/usr/include/linux/sync_file.h",
+  "linux_sync_file_header_sha256": "4a7f2cbd3eb737352ee14d44c61a8bea2623288d441f11455f5efbe297a94a7f",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "build_command": "sh build.sh",
+  "runtime_dependencies": "\nDynamic section at offset 0xfdd0 contains 26 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0xc58\n 0x000000000000000d (FINI)               0x2890\n 0x0000000000000019 (INIT_ARRAY)         0x1fda8\n 0x000000000000001b (INIT_ARRAYSZ)       24 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x1fdc0\n 0x000000000000001c (FINI_ARRAYSZ)       16 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x228\n 0x0000000000000005 (STRTAB)             0x620\n 0x0000000000000006 (SYMTAB)             0x260\n 0x000000000000000a (STRSZ)              464 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x1ffe8\n 0x0000000000000002 (PLTRELSZ)           720 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x988\n 0x000000006ffffef6 (TLSDESC_PLT)        0xe70\n 0x000000006ffffef7 (TLSDESC_GOT)        0x1ffe0\n 0x0000000000000007 (RELA)               0x880\n 0x0000000000000008 (RELASZ)             264 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x840\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x7f0\n 0x000000006ffffff9 (RELACOUNT)          6\n 0x0000000000000000 (NULL)               0x0\n",
+  "files": {
+    "timeline_v4.c": "d48e5c31e0350caa0409fc9be749961e9ed6239c23c22bc4ad0ffea6de40c84a",
+    "timeline_abi.h": "cc3b7e2ee301bf310dfcb4335eebd705619a50bd82458cac89f60e08e7c2b27b",
+    "decode.py": "1935cc706beacf92759720080507d90ae7836ed9c51332f5643256a215451134",
+    "build.sh": "c77231eadec5cb41aba4b4808a641b773598dac1a2349efc20ee3b63b657f12c",
+    "test_sync.c": "e5a4b687505aaef364df875b6871f057994fd36f635a88c3dc8bf76099055eb6",
+    "test_sync_stub.c": "a3ab32c4fe8a53e417c2a8e6266a355353948fa52cb2d907dd3fc2f3bd730d8f",
+    "test_sync.py": "e9af05990bd97723193d2ae59856c3647fff8fccf392d59015aea274fc23a224",
+    "test-result.json": "1c1f45901c704675e34adabb535c17e595e12380d997d3a2a53c30d07921887e",
+    "README.md": "7ad2ae660228b374d4b50b06f470c8dc304153ddbfa9947f6494acc8bbd304c0"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "digital-rise",
+  "name": "Digital Rise",
+  "status": "experimental",
+  "nativeUiSize": [
+    1080,
+    1920
+  ],
+  "backgroundSize": [
+    540,
+    960
+  ],
+  "backgroundFps": 24,
+  "files": [
+    {
+      "path": "digital-rise.css",
+      "bytes": 6016,
+      "sha256": "98e26f21cad23f2b11e6789e2888038722b7153b50f28ecd32f9efc8c77773f5"
+    },
+    {
+      "path": "digital-rise-phone.css",
+      "bytes": 2393,
+      "sha256": "65d4b9a43136646b06e7ada1475a369490ba5846ffa2bc4f5c74047911af5eb8"
+    },
+    {
+      "path": "digital-rise-scene.js",
+      "bytes": 7077,
+      "sha256": "fd82d5c60c1d6813792c90a1482ea9bf84a55d976abacd3fa444e48acdda251b"
+    },
+    {
+      "path": "digital-rise-loop.mp4",
+      "bytes": 2853251,
+      "sha256": "ec1f5264c0d9b4f8f63e8c3d047b7978e4aa37535847fdddd160b938b303dbfc"
+    },
+    {
+      "path": "digital-rise-poster.jpg",
+      "bytes": 49746,
+      "sha256": "dac63654445a16898a91601d0e8bc3dc4739f9da88f8af2a3ffe4348acdac039"
+    },
+    {
+      "path": "render.mjs",
+      "bytes": 4764,
+      "sha256": "3ea817516821396c5473a59a2be0813d873d6ee57391a5aedbf8f335a4dc2c4e"
+    },
+    {
+      "path": "render-scene.js",
+      "bytes": 4671,
+      "sha256": "8de04d5e379d2997bdd30c760adcaf5e0b496222764d51c48261258b27c0c30f"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 2340,
+      "sha256": "db1b859ea5ed02701b49d03c51b140277b480c1115a03c1edaf707026954de0e"
+    },
+    {
+      "path": "SOURCE.md",
+      "bytes": 1633,
+      "sha256": "3e044776d1272e721af0fe25f2c101453459c90b5df3db8dd69d974005872a96"
+    },
+    {
+      "path": "render-receipt.json",
+      "bytes": 1564,
+      "sha256": "cd505d120ef9b1cf97a35560330e3916d473074b7f19b1614a9b3b075b2c828f"
+    },
+    {
+      "path": "media-check.json",
+      "bytes": 593,
+      "sha256": "f2d6a84d4e3d8d777f708d4b9b61a7fe89ffc14db6866a925b746b775ffc6f65"
+    },
+    {
+      "path": "motion-check.json",
+      "bytes": 180,
+      "sha256": "711878f99c529adbe1e22a48c4e2eed516510e89616af4a1aab34d0fa640f295"
+    }
+  ]
+}

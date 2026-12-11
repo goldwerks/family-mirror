@@ -1,0 +1,111 @@
+# FamilyMirror
+
+A private calendar, weather and chores dashboard for a repurposed lululemon Mirror. This project keeps the original i.MX8M Mini processor board and drives a native **1080 × 1920** interface with transparent, rounded panels over animated video.
+
+On the tested BOE Mirror V1.1, the native video path reaches approximately **24 advancing video frames per second** while the clock, calendar and chores remain live. The background video is **540 × 960**; the dashboard and display stay full resolution. This is a device-specific source release, not a universal firmware image or one-click conversion kit.
+
+<img src="docs/images/dashboard-demo.png" width="420" alt="FamilyMirror with three calendar columns and compact chores on a black background">
+
+*Synthetic demonstration: all people, events and chores shown above are fictional.*
+
+## What it does
+
+- Combines read-only Google calendars, including shared schedules; events are still edited in Google Calendar.
+- Offers Today, Today + Tomorrow, three-day and week views, compact all-day events and smaller finished appointments.
+- Highlights the next timed meeting when no timed meeting is in progress. All-day events do not receive that treatment.
+- Shares one-off and repeating chores with paired phones. Completing a repeating chore starts its next interval; it stays out of the main list until 24 hours before it is due. The phone's Timers view keeps every running timer manageable.
+- Shows a synchronized clock, weather and a daily Buddhist quote. Weather requests are cached for twelve hours.
+- Lets a phone change the mirror's appearance and supported display settings. The phone's own theme is independent.
+- Runs locally with Node.js. Home Assistant and a cloud-hosted application server are not required.
+
+## Try it on a computer
+
+Install Node.js 22 or later, then run these commands from this folder:
+
+```sh
+npm ci
+npm start
+```
+
+Open [http://127.0.0.1:8792](http://127.0.0.1:8792). Use [mirror mode](http://127.0.0.1:8792/?display=1) for the fixed portrait canvas; it scales to fit the browser window. The source package starts with Base Style 1 and contains no connected accounts or household data. Change the example London location, Celsius units and time zone in Settings.
+
+On Windows, `Start Mirror.ps1` optionally runs the server in the background and opens the browser; `Stop Mirror.ps1` stops only its launcher-owned process. Neither script installs an automatic startup task. The terminal method above also works on Windows.
+
+On Raspberry Pi or another Linux desktop, the same Node.js app can run in a normal browser. Configure portrait output and browser kiosk mode yourself. The specialized original-board native renderer below is a separate integration; it is not required for a desktop preview or a Pi deployment.
+
+## Connect Google Calendar
+
+Each installation uses its owner's Google Cloud project and credentials. No shared Google client or token is included.
+
+1. Open the local [setup guide](http://127.0.0.1:8792/setup.html), create a Google Cloud project and enable the Calendar API.
+2. Configure the OAuth audience. For an External project in Testing, add every account that will sign in as a test user.
+3. Create a **Desktop app** OAuth client and download its JSON file. Import it through the local app's Settings.
+4. Connect each account in the regular browser and select the calendars to display. One account is enough if it can already read the shared calendars.
+
+The requested scopes are `calendar.calendarlist.readonly`, `calendar.events.readonly`, `openid` and `email`. The app cannot create, edit or delete Google events. Authorization uses a system-browser flow, PKCE, nonce and a one-use callback state. Complete it on the host serving the loopback address, or through a deliberate SSH loopback tunnel to that host. See Google's [desktop authorization guide](https://developers.google.com/identity/protocols/oauth2/native-app).
+
+Google's External/Testing refresh tokens normally expire after seven days when Calendar scopes are requested. Reconnect when prompted and review the appropriate audience/publishing setup for continued use; publishing this source repository does not publish or verify anyone's OAuth app. See Google's [token-expiration guidance](https://developers.google.com/identity/protocols/oauth2#expiration).
+
+Optional local labels in `config.calendarLabels` change how calendar sources appear without renaming the original Google calendars. See [configuration and data boundaries](docs/CONFIGURATION.md).
+
+## Use a phone as the remote
+
+Keep the server running and connect the phone to the same trusted home network. In the desktop app, open **Settings → Phone controls**, generate a pairing code, then open the displayed address on the phone and enter it. Each code expires after five minutes and works once. Pair each phone separately.
+
+The phone offers To do, Timers and Finished chore views, plus mirror settings. **Mirror settings → Style** changes the shared display; **Appearance → Phone style** changes only that phone. Browser Add to Home Screen creates a convenient shortcut. It does not make the server independent of the host or provide offline writes.
+
+Phone controls use a separate listener, normally port 8793, with pairing, session and CSRF checks. The local dashboard and Google setup stay on loopback port 8792. No router port forwarding is needed. This is a trusted-LAN HTTP interface, not an internet-facing hosted service. See [security and privacy](SECURITY.md).
+
+## Styles and optional video
+
+| Style | Direction |
+| --- | --- |
+| Base Style 1 | Static GOLOVINOV rounded panels |
+| FUI Cyan | Cool light traces |
+| FUI Cinematic | Indigo instrument frames with moving highlights |
+| FUI Amber | Warm copper gradients and soft light inside the panels |
+| Ocean | Aerial shoreline video |
+| Cyberpunk Retro | Black terrain with cyan/violet/magenta wireframe mountains |
+| Digital Rise | Cyan squares and short trails rising through deep navy |
+| Deep Sea | Real jellyfish in dark water |
+| Aquarium | Five distinct dark aquarium takes in a 5½-minute sequence; local tests only in this release |
+
+Motion can be disabled and respects reduced-motion, hidden-page, dialog and display-power states. Video styles use one baked background; phone themes do not load the video.
+
+**Video clips and posters are deliberately not bundled.** Base and FUI styles work without them. [Media preparation](docs/MEDIA.md) explains the included procedural generators, licensed source links, exact source hashes and output filenames. Installing media is optional and does not require changing UI resolution.
+
+## The original-board rendering path
+
+The tested hardware is the original BOE lululemon Mirror V1.1 with an NXP i.MX8M Mini, etnaviv-reported Vivante GC600 revision 4653 and Hantro hardware decoding. The reference stack uses Debian ARM64, WebKitGTK 2.54.3, GTK3, GStreamer 1.26.2 and a private Mesa 26.1.6 alongside system libraries.
+
+The efficient video route is:
+
+```text
+H.264 → Hantro decoder → NV12 DMA-BUF → Wayland → Cage → RGB display plane
+Live WebKit UI → transparent SHM buffer → ARGB hardware overlay
+```
+
+Cage still converts and rotates video into the display's RGB primary plane. This is not direct NV12 scanout or a claim that every operation is zero-copy. The UI uses an exact-build WebKit repaint correction so partial updates retain the static calendar and chore pixels.
+
+- [Runtime architecture, dependencies and fallback](hardware-tools/linux/live-dashboard-v1/README.md)
+- [Source patch and evidence for the WebKit correction](hardware-tools/linux/live-dashboard-v1/webkit-software-fix/README.md)
+- [Graphics investigation: useful fixes, failures and measurement limits](docs/GRAPHICS_INVESTIGATION.md)
+- [Preservation index for source and private test evidence](docs/GRAPHICS_TEST_ARCHIVE.md)
+
+Recent device counters were approximately 23.98 advancing video buffers/s, with zero skipped generations in the recorded 60–120-second checks. Actual display-buffer checks retained the complete translucent UI. Earlier cached-UI, callback-only and withdrawn tests are labeled separately. No universal hardware compatibility, uniform frame spacing, reboot reliability or indefinite soak-test result is claimed.
+
+The native package assumes a particular working Linux installation, kernel/display setup, user and paths. It contains source and build records, not the kernel, bootloader, root filesystem, extracted development packages or prebuilt libraries. Do not apply exact-build offsets to a different WebKit binary. Installing Linux on a stock unit is outside this initial release.
+
+**Known prerelease limitation:** reloading the live UI can trip the native compositor's initial transparency guard and fall back to the normal WebKit renderer. That fallback preserves the dashboard but can reduce video smoothness. After updating web assets, wait for the app server to be ready and restart the kiosk instead of navigating/reloading the running native UI. The guard/reload interaction remains under investigation; this release does not claim it is fixed. See the operational recovery note in the [runtime README](hardware-tools/linux/live-dashboard-v1/README.md).
+
+Aquarium's style selection, media routes and native lifecycle fixtures passed local checks. It has not received physical-mirror performance or appearance qualification in this prerelease; do not apply the other backgrounds' measurements to it.
+
+## Development and release contents
+
+```sh
+npm test
+```
+
+Tests use synthetic accounts, clocks and temporary stores; they do not authorize a real Google account. Hardware helper tests and exact-source checks have their own READMEs. The [release notes](RELEASE_NOTES.md), [source admission list](release-tools/admission.json), [package verification](release-tools/README.md) and generated release manifest explain what is included and what was deliberately excluded.
+
+Original code is [MIT licensed](LICENSE), copyright 2026 goldwerks. Existing third-party components retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md). This independent conversion project is not affiliated with or endorsed by lululemon, BOE, NXP or Google.

@@ -1,0 +1,85 @@
+{
+  "build_id": "b24ab3a4e0df82c8a89095d63627ce82cb8b4fa6",
+  "downloads": [
+    {
+      "section": ".symtab",
+      "url": "https://debuginfod.debian.net/buildid/b24ab3a4e0df82c8a89095d63627ce82cb8b4fa6/section/.symtab",
+      "bytes": 11632032,
+      "sha256": "e6b241977925b1fbdb3376d5cdefa713c497a0a3c2930f64c6bc5cee2dec812a",
+      "headers": {
+        "Date": "Fri, 11 Dec 2026 18:01:45 GMT",
+        "Server": "Apache/2.4.67 (Debian)",
+        "Strict-Transport-Security": "max-age=15768000",
+        "Content-Type": "application/octet-stream",
+        "X-DEBUGINFOD-SIZE": "11632032",
+        "X-DEBUGINFOD-ARCHIVE": "/srv/mirror/debian-debug/main/w/webkit2gtk/libwebkit2gtk-4.1-0-dbgsym_2.54.3-1~deb13u1_arm64.deb",
+        "X-DEBUGINFOD-FILE": "/usr/lib/debug/.build-id/b2/4ab3a4e0df82c8a89095d63627ce82cb8b4fa6.debug",
+        "Last-Modified": "Sun, 22 Nov 2026 10:03:49 GMT",
+        "Cache-Control": "public",
+        "Content-Length": "11632032",
+        "Connection": "close"
+      }
+    },
+    {
+      "section": ".strtab",
+      "url": "https://debuginfod.debian.net/buildid/b24ab3a4e0df82c8a89095d63627ce82cb8b4fa6/section/.strtab",
+      "bytes": 28556480,
+      "sha256": "b6f0ce4a3734336589a8560b0ec76fe7d5d5f80a8b54261d36786a39ea1d3412",
+      "headers": {
+        "Date": "Fri, 11 Dec 2026 18:01:50 GMT",
+        "Server": "Apache/2.4.67 (Debian)",
+        "Strict-Transport-Security": "max-age=15768000",
+        "Content-Type": "application/octet-stream",
+        "X-DEBUGINFOD-SIZE": "28556480",
+        "X-DEBUGINFOD-ARCHIVE": "/srv/mirror/debian-debug/main/w/webkit2gtk/libwebkit2gtk-4.1-0-dbgsym_2.54.3-1~deb13u1_arm64.deb",
+        "X-DEBUGINFOD-FILE": "/usr/lib/debug/.build-id/b2/4ab3a4e0df82c8a89095d63627ce82cb8b4fa6.debug",
+        "Last-Modified": "Sun, 22 Nov 2026 10:03:49 GMT",
+        "Cache-Control": "public",
+        "Content-Length": "28556480",
+        "Connection": "close"
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "name": "_ZN6WebKit26NonCompositedFrameRenderer32updateRenderingWithForcedRepaintEv",
+      "address": "0x146bd64",
+      "size": 268,
+      "section_index": 17,
+      "binding": 0,
+      "visibility": 0
+    },
+    {
+      "name": "_ZN6WebKit26NonCompositedFrameRenderer16resetFrameDamageEv",
+      "address": "0x146a8bc",
+      "size": 480,
+      "section_index": 17,
+      "binding": 0,
+      "visibility": 0
+    },
+    {
+      "name": "_ZN6WebKit18AcceleratedSurface14skiaClearColorERKN3WTF9OptionSetIN7WebCore17CompositionReasonELNS1_14ConcurrencyTagE0EEE",
+      "address": "0x1466b5c",
+      "size": 448,
+      "section_index": 17,
+      "binding": 0,
+      "visibility": 0
+    },
+    {
+      "name": "_ZN6WebKit26NonCompositedFrameRenderer15updateRenderingEv",
+      "address": "0x146b238",
+      "size": 2168,
+      "section_index": 17,
+      "binding": 0,
+      "visibility": 0
+    },
+    {
+      "name": "_ZN6WebKit18AcceleratedSurface5clearERKN3WTF9OptionSetIN7WebCore17CompositionReasonELNS1_14ConcurrencyTagE0EEE",
+      "address": "0x1466d1c",
+      "size": 632,
+      "section_index": 17,
+      "binding": 0,
+      "visibility": 0
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+/* Matching phone controls; no video requests or animated wallpaper. */
+body[data-style="cyberpunk-retro"] .phone-shell {
+  --blue: #8be4e7; --focus: #8be4e7; --muted: #aea7be;
+  --panel: #191425; --card: #20192f; --border: #8b6da13b;
+  color: #f3f0fa;
+}
+body[data-style="cyberpunk-retro"] .phone-shell :is(.pair-panel, .empty-list, .settings-card, .chore-card) {
+  background: #191425;
+  border-color: #8b6da13b;
+  border-top-color: #b290cc4a;
+  border-bottom-color: #080611;
+  box-shadow: inset 0 1px 0 #c8a0df08;
+}
+body[data-style="cyberpunk-retro"] .phone-shell :is(h1, h2, .chore-title) { color: #f3f0fa; }
+body[data-style="cyberpunk-retro"] .phone-shell .eyebrow { color: #d1a4d5; }
+body[data-style="cyberpunk-retro"] .phone-shell :is(.chore-due, .phone-footer) { color: #bcb2cb; }
+body[data-style="cyberpunk-retro"] .phone-shell .waiting .chore-due { color: #91dce2; }
+body[data-style="cyberpunk-retro"] .phone-shell .chore-due.overdue { color: #edacd2; }
+body[data-style="cyberpunk-retro"] .phone-shell .finished .chore-title { color: #91889f; }
+body[data-style="cyberpunk-retro"] .phone-shell :is(.filters, .page-tabs) { background: #0e0c18; border-color: #7054804d; }
+body[data-style="cyberpunk-retro"] .phone-shell :is(.filters, .page-tabs) button[aria-pressed="true"] {
+  color: #c6eff2; background: #29303f; border-color: #8be4e74d;
+}
+body[data-style="cyberpunk-retro"] .phone-shell .primary {
+  background: #9bdee4; color: #101722; border-color: #c1ecef;
+}
+body[data-style="cyberpunk-retro"] .phone-shell :is(input, select) { background-color: #100d1a; border-color: #5c466d; color: #f3f0fa; }
+body[data-style="cyberpunk-retro"] .phone-shell input::placeholder { color: #8e829e; }
+body[data-style="cyberpunk-retro"] .phone-shell .check-mark { background: #100d1a; color: #111722; border-color: #8d72a3; }
+body[data-style="cyberpunk-retro"] .phone-shell .completion-control input:checked + .check-mark { background: #91dce2; border-color: #b6e9ed; }
+body[data-style="cyberpunk-retro"] .phone-shell .connection-bar button { background: #271e37; color: #ceb7df; }
+body[data-style="cyberpunk-retro"] .phone-shell .connection-bar[data-online="false"] p { color: #edacd2; }
+body[data-style="cyberpunk-retro"] .phone-shell :is(button, input, select, summary):focus-visible { outline-color: #8be4e7; }
+body[data-style="cyberpunk-retro"] .toast { background: #252034; color: #f3f0fa; border-color: #9a78b257; }

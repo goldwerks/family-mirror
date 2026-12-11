@@ -1,0 +1,35 @@
+{
+  "id": "ocean-stylized",
+  "style": "ocean",
+  "name": "Ocean - Stylized",
+  "status": "experimental",
+  "saved": "2026-12-04",
+  "extends": "../ocean/manifest.json",
+  "source": "Turquoise, navy and sand gradients over the original continuous Ocean scene",
+  "media": {
+    "manifest": "../ocean/manifest.json",
+    "files": [
+      "../ocean/ocean.mp4",
+      "../ocean/ocean-poster.jpg",
+      "../ocean/SOURCE.md"
+    ]
+  },
+  "files": [
+    {
+      "path": "style.css",
+      "sha256": "2a6949167ad84226f91158f5a681175003e51dba703899d19486b6906a2ff8ae"
+    },
+    {
+      "path": "phone.css",
+      "sha256": "d443457b07dd03138fe276877d23fcd19f8c1c964cc8bb5064af9f9c7fbc6c49"
+    },
+    {
+      "path": "scene.js",
+      "sha256": "45bb11907c84f6fbbc0a31fb495ca733d51915e20f6c40bdd181a60c671b1cd0"
+    },
+    {
+      "path": "STYLE.md",
+      "sha256": "bf59ffe9bc31d52dabed14865e6f10bb14830ed4b5c82a189dd032b5bc6b39c2"
+    }
+  ]
+}

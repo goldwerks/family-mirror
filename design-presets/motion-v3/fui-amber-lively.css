@@ -1,0 +1,181 @@
+/* Molten Amber: a warmer, tactile rhythm over the unchanged GOLOVINOV pills. */
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display {
+  --fui-motion-color: #ffc46f;
+  --fui-motion-secondary: #fff1cc;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) {
+  background: radial-gradient(ellipse at 100% 0%, #75491b60, transparent 54%),
+    linear-gradient(135deg, #30261d, #1a1713 44%, #161412 74%, #302015);
+  border-top-color: #f0bc6d82;
+  border-right-color: #d79b4745;
+  border-bottom-color: #000a;
+  box-shadow: inset 0 1px 0 #ffe6b91a, inset 0 -1px 0 #0008;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display :is(.all-day-card, .event-info, .chore-row) {
+  background: linear-gradient(112deg, #372b20, #28221b 55%, #30251c);
+  border-top-color: #d5a66042;
+  border-right-color: #d5a66024;
+  box-shadow: inset 0 1px 0 #ffe3a90b;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .is-current .event-info {
+  background: linear-gradient(112deg, #523b20, #302519 55%, #34281d);
+  border-top-color: #eeb97070;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display :is(.clock, .calendar-area)::before,
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display :is(.clock, .calendar-area)::after {
+  display: none;
+}
+
+/* Warm light occupies the margins; the shared atmosphere layer keeps it behind text. */
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-atmosphere :is(.fui-wash-a, .fui-wash-b, .fui-ribbon, .fui-flutter) {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  animation-play-state: paused;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-wash-a {
+  width: 340px;
+  height: 260px;
+  right: -95px;
+  top: -112px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffc16b70, #cd792d24 42%, transparent 68%);
+  transform-origin: 70% 25%;
+  opacity: .7;
+  animation: fui-amber-lava-light 12s ease-in-out infinite alternate paused;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-wash-b {
+  width: 320px;
+  height: 260px;
+  left: -140px;
+  bottom: -145px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #e987354d, #b95b1926 40%, transparent 70%);
+  opacity: .68;
+  animation: fui-amber-lava-light 17s ease-in-out infinite alternate-reverse paused;
+  animation-delay: -7s;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-ribbon {
+  width: 148px;
+  height: 3px;
+  right: 34px;
+  top: 12px;
+  border-radius: 100%;
+  background: linear-gradient(90deg, transparent, #d28e3f 23%, #ffdf9c 62%, #b36b27 85%, transparent);
+  transform-origin: 84% 50%;
+  opacity: .68;
+  animation: fui-amber-ribbon-fold 7.2s ease-in-out infinite paused;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-flutter {
+  right: 9px;
+  width: 4px;
+  height: 24px;
+  border-radius: 100%;
+  background: linear-gradient(transparent, #f6ba5d 35%, #fff0ba 58%, #b46e2b 80%, transparent);
+  transform-origin: 50% 100%;
+  opacity: .62;
+  animation: fui-amber-ember-flutter 6.5s ease-in-out infinite paused;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-flutter-a { top: 23%; animation-delay: -.8s; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-flutter-b { top: 54%; height: 17px; animation-duration: 8s; animation-delay: -4.2s; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-flutter-c { bottom: 32px; height: 29px; animation-duration: 7.5s; animation-delay: -2.8s; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .weather .fui-ribbon { width: 90px; right: 30px; animation-delay: -3s; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .calendar-area .fui-ribbon { width: 210px; animation-duration: 9s; animation-delay: -5s; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .chore-area .fui-ribbon { animation-delay: -2s; }
+
+/* The amber dial rocks and springs back, rather than revolving like the cyan dial. */
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-dial-face { fill: #d28e43; opacity: .08; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-dial-arc { stroke: #ffd898; stroke-width: 2.3; opacity: .88; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-dial-arc-inner { stroke: #d6974d; stroke-width: 1.5; opacity: .65; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-dial-tick.is-current { stroke: #fff1cc; stroke-width: 3.2; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-dial-satellite { fill: #fff0c6; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-dial-orbit {
+  animation: fui-amber-dial-spring 6.8s cubic-bezier(.35,.05,.35,1) infinite paused;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-dial-orbit-inner {
+  animation-name: fui-amber-dial-counter;
+  animation-duration: 8.4s;
+  animation-delay: -2s;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-dial-orbit-satellite {
+  animation-name: fui-amber-dial-spring;
+  animation-duration: 5.1s;
+  animation-direction: reverse;
+  animation-delay: -1.4s;
+}
+
+/* Segmented packets travel in staggered, eased strides around the existing curves. */
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-rail { --fui-rail-head-color: #fff0c6; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-rail-track { stroke: #bd8842; opacity: .19; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-rail-trail {
+  stroke: #edac53;
+  stroke-width: 3;
+  stroke-dasharray: 24 12 7 17 12 928;
+  opacity: .85;
+  animation: fui-amber-packets 9s cubic-bezier(.4,0,.2,1) infinite paused;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-rail-head {
+  stroke: #ffe9b5;
+  stroke-width: 4;
+  stroke-dasharray: 5 995;
+  opacity: .96;
+  animation: fui-amber-packet-head 9s cubic-bezier(.4,0,.2,1) infinite paused;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-rail[data-panel="outer"] :is(.fui-rail-trail, .fui-rail-head) { animation-duration: 17s; animation-delay: -6s; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-rail[data-panel="weather"] :is(.fui-rail-trail, .fui-rail-head) { animation-duration: 7.5s; animation-delay: -4s; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-rail[data-panel="calendar"] :is(.fui-rail-trail, .fui-rail-head) { animation-duration: 13s; animation-delay: -8s; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .fui-rail[data-panel="chores"] :is(.fui-rail-trail, .fui-rail-head) { animation-duration: 11s; animation-delay: -2s; }
+
+body[data-style="fui-amber"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .mirror-display :is(.fui-wash-a, .fui-wash-b, .fui-ribbon, .fui-flutter, .fui-dial-orbit, .fui-rail-trail, .fui-rail-head) { animation-play-state: running; }
+
+@keyframes fui-amber-lava-light {
+  0% { transform: translate(-12px, -4px) scale(.88) rotate(-8deg); opacity: .42; }
+  55% { transform: translate(8px, 15px) scale(1.1) rotate(5deg); opacity: .78; }
+  100% { transform: translate(-2px, 4px) scale(1.02) rotate(12deg); opacity: .6; }
+}
+@keyframes fui-amber-ribbon-fold {
+  0%, 100% { transform: translateX(0) scaleX(.82) skewX(-12deg); opacity: .4; }
+  28% { transform: translateX(-18px) scaleX(1.12) skewX(18deg); opacity: .86; }
+  42% { transform: translateX(-9px) scaleX(.92) skewX(-20deg); opacity: .62; }
+  62% { transform: translateX(-25px) scaleX(1.04) skewX(10deg); opacity: .9; }
+  79% { transform: translateX(-12px) scaleX(.86) skewX(-8deg); opacity: .5; }
+}
+@keyframes fui-amber-ember-flutter {
+  0%, 100% { transform: translate(0, 8px) rotate(-9deg) scaleY(.7); opacity: .28; }
+  25% { transform: translate(-2px, -12px) rotate(12deg) scaleY(1.16); opacity: .88; }
+  42% { transform: translate(1px, -7px) rotate(-14deg) scaleY(.78); opacity: .52; }
+  65% { transform: translate(-1px, -26px) rotate(8deg) scaleY(1.04); opacity: .78; }
+  82% { transform: translate(0, -13px) rotate(-4deg) scaleY(.72); opacity: .4; }
+}
+@keyframes fui-amber-dial-spring {
+  0%, 100% { transform: rotate(-22deg); }
+  34% { transform: rotate(78deg); }
+  43% { transform: rotate(65deg); }
+  58% { transform: rotate(71deg); }
+  83% { transform: rotate(-32deg); }
+  92% { transform: rotate(-17deg); }
+}
+@keyframes fui-amber-dial-counter {
+  0%, 100% { transform: rotate(18deg); }
+  35% { transform: rotate(-96deg); }
+  46% { transform: rotate(-80deg); }
+  62% { transform: rotate(-88deg); }
+  86% { transform: rotate(27deg); }
+}
+@keyframes fui-amber-packets {
+  0% { stroke-dashoffset: 0; }
+  24%, 30% { stroke-dashoffset: -250; }
+  49%, 54% { stroke-dashoffset: -500; }
+  74%, 79% { stroke-dashoffset: -750; }
+  100% { stroke-dashoffset: -1000; }
+}
+@keyframes fui-amber-packet-head {
+  0% { stroke-dashoffset: -72; }
+  24%, 30% { stroke-dashoffset: -322; }
+  49%, 54% { stroke-dashoffset: -572; }
+  74%, 79% { stroke-dashoffset: -822; }
+  100% { stroke-dashoffset: -1072; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display :is(.fui-wash-a, .fui-wash-b, .fui-ribbon, .fui-flutter, .fui-dial-orbit, .fui-rail-trail, .fui-rail-head) { animation: none !important; }
+}

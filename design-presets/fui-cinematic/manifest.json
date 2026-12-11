@@ -1,0 +1,18 @@
+{
+  "id": "fui-cinematic",
+  "name": "FUI Cinematic",
+  "status": "experimental",
+  "saved": "2026-12-04",
+  "base": "../base-style-1/manifest.json",
+  "source": "public/styles/fui-cinematic.css",
+  "files": [
+    {
+      "path": "style.css",
+      "sha256": "8987370ef9804b8e7459818fe32ac708a05c9070ead053e858cf7342d63c6d36"
+    },
+    {
+      "path": "STYLE.md",
+      "sha256": "780ce24bc130fc6bb5bdd6df1ad7f8399e868393095523a744d2cfbcea238929"
+    }
+  ]
+}

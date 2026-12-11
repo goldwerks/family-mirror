@@ -1,0 +1,26 @@
+{
+  "release": "v0.1.0",
+  "feature_boundary": "three-day view and Aquarium; later Oura work excluded",
+  "canonical_sha256": {
+    "lib.mjs": "95e78d1d1a8b00b72aa621ccf0c0ddb541999ba10ea615db1467a91917dd20ba",
+    "server.mjs": "152df042146aa3607dfea449b9dd6b2c10aeed552a96006a108cc973ecd53484",
+    "phone-server.mjs": "0e2468c5bf7a2bad3d53530eb0334565207788841b14e1ffc5b7745d3aa2c6a7",
+    "public/index.html": "16a7e811c540b7ca876159cd8b08790e48ec70b1bb59fae90c1ead1b54f15cda",
+    "public/phone.html": "a3a82524f767c0f49e4310c36898fe287cd87d9080f2e8055b5b68653820a26e",
+    "public/styles/controls.js": "52a6def230807891070e268ad7d3e4d76685933d9834d96b5afd6b7b40288543",
+    "design-presets/styles.json": "0f952df0c9465f36fabd6753b96c86b027d0e25acf8db00d1eefc085176b0b11",
+    "hardware-tools/linux/live-dashboard-v1/live_common.py": "1351a077a5e0efcc052456bf98dd32ead82415f4f07109df73a1a415ad9bc37d",
+    "hardware-tools/linux/live-dashboard-v1/native-ui-bridge.js": "f57472d22a8770ae9b0013d26d2a51453e7ec996baadc3782154ba733c4a9307",
+    "hardware-tools/linux/live-dashboard-v1/native-ui.css": "88262133050e7a5b9d2c191f67c66102f86f9d4d0d5b899cab6e6d766c1792e8",
+    "hardware-tools/linux/live-dashboard-v1/kiosk-live.py": "56d6b36c8ce4047619dcc3e6f7101229d40e2d8de3dd24f20bea7ab079d04612",
+    "hardware-tools/linux/live-dashboard-v1/verify-player.py": "6599e263a57bc2f4a1ca81b781593fcde6f9e5859c53d19f7a836188aa70c103",
+    "hardware-tools/linux/live-dashboard-v1/verify-bridge.cjs": "31453224ea0e147360635083068bf73c4ed447b79184f171891c64bc2b4c0df6",
+    "hardware-tools/linux/live-dashboard-v1/tests/verify-supervisor-lifecycle.py": "135019cecb1ac1280a7d2f5bd322ec322e5ef4df8eb2a11d59777c4ef07dd69a",
+    "test/phone-control.test.mjs": "afe8edf47d0531fa19ae067fba2463cee4a7a87bc99b425755176c41a1bc5042",
+    "test/static-media.test.mjs": "63120f8104a4d6c7d166a5dadbbde3eda2311dbaac47275ab5e8e565978422c0",
+    "test/live-events.test.mjs": "fa6a7477e23508e2591b7aeb8f773492b90cab12803134418b8af629bc02107f",
+    "public/app.js": "c048a787a113d523722b8b41cc102a1a8107f273b3f5e0efecfa0f5c6de794a1",
+    "public/style.css": "8735282feca62cb7d0dbec4d6a775af33854876efd3071beb0f2a410cff2142c"
+  },
+  "aquarium_physical_qualification": false
+}

@@ -1,0 +1,136 @@
+/* Ocean: a continuous aerial shoreline beneath the GOLOVINOV pill layout. */
+body[data-style="ocean"] {
+  --bg: #03090d;
+  --surface: #173039;
+  --text: #eaf6f1;
+  --muted: #a9c3c1;
+  --soft: #7f9fa3;
+  --line: #314b51;
+  --focus: #a8dfd1;
+  --mirror-panel: #10262e;
+  --mirror-edge: #a1d7cb26;
+  --mirror-bevel: inset 0 1px 0 #d8eee711, inset 0 -1px 0 #0007;
+  --panel: #10262e;
+  --card: #1c353d;
+  --blue: #9fd8ce;
+  --border: #96c9c52c;
+  --fui-motion-color: #91cfc7;
+  --fui-motion-secondary: #dcc9a4;
+  background: #03090d;
+  color: var(--text);
+}
+body[data-style="ocean"] .mirror-frame { box-shadow: 0 0 0 1px #38525a; }
+body[data-style="ocean"] .mirror-display {
+  background: #06333e;
+  position: relative; isolation: isolate;
+}
+body[data-style="ocean"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) {
+  background: linear-gradient(155deg, #092830b8, #061d29a8);
+  border-top-color: #c4d4bc40;
+  border-right-color: #9bc9c522;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #dcefe70b, inset 0 -1px 0 #0007;
+}
+body[data-style="ocean"] .mirror-display :is(#clock-value, .weather-temperature) { color: #e6f5ee; }
+body[data-style="ocean"] .mirror-display :is(.eyebrow, .all-day-heading h2) { color: #a8c6c1; }
+body[data-style="ocean"] .mirror-display #clock-period { color: #c3bda7; }
+body[data-style="ocean"] .mirror-display #weather-symbol { color: #c9ddbd; }
+body[data-style="ocean"] .mirror-display :is(#weather-range, .weather #weather-location) { color: #98b5b7; }
+body[data-style="ocean"] .mirror-display :is(.all-day-card, .event-info, .chore-row) {
+  background: #08252ebd;
+  border-top-color: #bfdcd529;
+  border-right-color: #9bc9c51c;
+  border-bottom-color: #0007;
+  box-shadow: inset 0 1px 0 #d8ede508;
+}
+/* The calendar owns its left-edge colors; Ocean adjusts only the other edges. */
+body[data-style="ocean"] .mirror-display :is(.event-meta, .all-day-card p, .chore-meta) { color: #a6c1c1; }
+body[data-style="ocean"] .mirror-display .event-row.is-past .event-title { color: #9eafb0; }
+body[data-style="ocean"] .mirror-display .event-row.is-past .event-time { color: #7e999e; }
+body[data-style="ocean"] .mirror-display .is-current .event-time { color: #e0cfaa; }
+body[data-style="ocean"] .mirror-display .section-heading > span:not(:empty) {
+  color: #d7d3bb; background: #284047; box-shadow: inset 0 1px 0 #d8ede50d;
+}
+body[data-style="ocean"] .mirror-display .chore-row.waiting .chore-meta { color: #a5d7c9; }
+body[data-style="ocean"] .mirror-display :is(.chore-meta.overdue, .weather-error) { color: #dfc49e; }
+body[data-style="ocean"] .mirror-display :is(.all-day-heading > span, .pagination .auto-note, .show-finished, #chores-empty) { color: #97b2b4; }
+body[data-style="ocean"] .mirror-display .pagination button { background: #29424a; color: #d1e7df; }
+
+body[data-style="ocean"] :is(button, a, input, select):focus-visible { outline-color: #a8dfd1; }
+body[data-style="ocean"] button { border-color: #799c9c3d; }
+body[data-style="ocean"] button:hover { background-color: #29484f; color: #e3f3e9; }
+body[data-style="ocean"] :is(.view-switch button[aria-pressed="true"], .mirror-display .quiet-button) {
+  color: #d8e8df; background: linear-gradient(145deg, #335258, #243d46);
+  border-color: #c1d8cb40 #85ada729 #0007;
+  box-shadow: inset 0 1px 0 #d8ede512, 0 2px 5px #0003;
+}
+body[data-style="ocean"] :is(.toolbar button:hover, .toolbar button:focus-visible, .mirror-display .quiet-button:hover) {
+  background: #29474d; color: #e0d4b7; border-color: #c9d6bb66;
+}
+body[data-style="ocean"] :is(input:not([type="checkbox"]), select) { background-color: #0c1e26; border-color: #3b585e; }
+body[data-style="ocean"] input[type="checkbox"] { accent-color: #a6d8c9; }
+body[data-style="ocean"] dialog {
+  background: linear-gradient(145deg, #1a333b, #0d2029);
+  border-color: #a4cfc233; border-top-color: #d5debf52;
+  box-shadow: inset 0 1px 0 #e2f0de10, 0 24px 90px #0009;
+}
+body[data-style="ocean"] :is(.setup-box, .phone-code-box) { background: #142d35; border-color: #8cbdbb29; }
+body[data-style="ocean"] :is(a, .phone-address, .timer-note, #chore-timer-status) { color: #afd9cb; }
+body[data-style="ocean"] .icon-button { background: #29434b; color: #c6dfd7; }
+body[data-style="ocean"] .dialog-actions button[type="submit"] {
+  background: #c7dcca; color: #102b30; border-color: #e7eed7 #b4cbb9 #708f86;
+}
+body[data-style="ocean"] .danger-button { color: #e1b8a5; border-color: #9d7464; background: transparent; }
+body[data-style="ocean"] .page-footer { color: #718f96; }
+
+/* One ocean crosses the entire display. Transparent pills reveal the same
+   moving coastline at the same coordinates, without separate panel loops. */
+.ocean-scene { display: none; }
+body[data-style="ocean"] .mirror-display > .ocean-scene {
+  display: block; position: absolute; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none; user-select: none;
+  background: #075263 url('/media/ocean-poster.jpg') center / cover no-repeat;
+}
+body[data-style="ocean"] .ocean-scene video {
+  display: block; position: absolute; left: -4%; top: -4%; width: 108%; height: 108%;
+  object-fit: cover; object-position: center;
+  animation: ocean-aerial-pan 52s ease-in-out infinite alternate paused;
+}
+body[data-style="ocean"].style-motion-active:not([data-motion="off"]) .ocean-scene video { animation-play-state: running; }
+body[data-style="ocean"][data-motion-level="subtle"] .ocean-scene video { animation-duration: 78s; }
+body[data-style="ocean"] .ocean-scene::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, #02233033, #00182222 48%, #001b3066);
+  box-shadow: inset 0 0 180px #00131d55;
+}
+body[data-style="ocean"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) > .fui-atmosphere { display: none; }
+body[data-style="ocean"] .mirror-display :is(.event-title, .chore-name, .section-heading h1, .section-heading h2, #clock-value, .weather-temperature) {
+  text-shadow: 0 1px 4px #00151b66;
+}
+
+/* A small water-ring clock replaces segmented technical instrumentation. */
+body[data-style="ocean"][data-motion-level="lively"] .mirror-display .clock > .fui-clock-instrument {
+  display: block; position: absolute; right: 26px; top: 80px; width: 126px; height: 126px;
+  z-index: 2; color: #b6d9c9; pointer-events: none;
+}
+body[data-style="ocean"][data-motion="off"] .mirror-display .clock > .fui-clock-instrument { display: none; }
+body[data-style="ocean"] .mirror-display :is(.fui-dial-tick, .fui-dial-orbit-satellite) { display: none; }
+body[data-style="ocean"] .mirror-display .fui-dial-face { fill: #9bcdbb; opacity: .035; }
+body[data-style="ocean"] .mirror-display .fui-dial-track { stroke: #96c6c4; opacity: .25; }
+body[data-style="ocean"] .mirror-display .fui-dial-arc { stroke: #aacfc5; stroke-width: 1.1; stroke-dasharray: 106 42 106 42; opacity: .6; }
+body[data-style="ocean"] .mirror-display .fui-dial-arc-inner { stroke: #d0c39f; stroke-width: 1; stroke-dasharray: 77 42 77 42; opacity: .45; }
+body[data-style="ocean"] .mirror-display .fui-dial-unit { color: #c7c5ab; }
+body[data-style="ocean"] .mirror-display .fui-dial-orbit { animation: ocean-water-ring 38s linear infinite paused; }
+body[data-style="ocean"] .mirror-display .fui-dial-orbit-inner { animation-duration: 49s; animation-direction: reverse; }
+body[data-style="ocean"].style-motion-active:not([data-motion="off"]) .mirror-display .fui-dial-orbit { animation-play-state: running; }
+
+@keyframes ocean-water-ring { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes ocean-aerial-pan {
+  from { transform: translate(-1.6%, -1.2%); }
+  to { transform: translate(1.6%, 1.2%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="ocean"] .ocean-scene video { animation: none; }
+  body[data-style="ocean"] .mirror-display .fui-dial-orbit { animation: none !important; }
+  body[data-style="ocean"] .mirror-display .clock > .fui-clock-instrument { display: none; }
+}

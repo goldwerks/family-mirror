@@ -1,0 +1,304 @@
+/* Ocean: stylized turquoise currents over one continuous aerial shoreline. */
+body[data-style="ocean"] {
+  --bg: #03090d;
+  --surface: #173039;
+  --text: #eafff6;
+  --muted: #b2d4d4;
+  --soft: #7f9fa3;
+  --line: #314b51;
+  --focus: #a8dfd1;
+  --mirror-panel: #10262e;
+  --mirror-edge: #a1d7cb26;
+  --mirror-bevel: inset 0 1px 0 #d8eee711, inset 0 -1px 0 #0007;
+  --panel: #10262e;
+  --card: #1c353d;
+  --blue: #9fd8ce;
+  --border: #96c9c52c;
+  --fui-motion-color: #6ef1dc;
+  --fui-motion-secondary: #efd3a1;
+  background: #03090d;
+  color: var(--text);
+}
+body[data-style="ocean"] .mirror-frame { box-shadow: 0 0 0 1px #71cfca55, 0 18px 80px #007c9012; }
+body[data-style="ocean"] .mirror-display {
+  background: #06333e;
+  position: relative; isolation: isolate;
+}
+body[data-style="ocean"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) {
+  background: radial-gradient(ellipse at 0% 0%, #22d4b839, transparent 65%),
+    linear-gradient(145deg, #075b64c9, #063b57cf 48%, #112958d9);
+  border-top-color: #b5ffe05e;
+  border-right-color: #73cde444;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #daffe51c, inset 0 -1px 0 #0007, 0 8px 24px #00192926;
+}
+body[data-style="ocean"] .mirror-display .clock {
+  background: radial-gradient(ellipse at 5% 0%, #37e4c64d, transparent 70%),
+    linear-gradient(125deg, #08747dc9, #074467d9 60%, #112856e6);
+}
+body[data-style="ocean"] .mirror-display .weather {
+  background: radial-gradient(ellipse at 100% 0%, #edca9340, transparent 72%),
+    linear-gradient(145deg, #116f76d1, #123358e0);
+}
+body[data-style="ocean"] .mirror-display .chore-area {
+  background: radial-gradient(ellipse at 100% 100%, #d6b47729, transparent 72%),
+    linear-gradient(135deg, #08726cbe, #07465bce 50%, #113563d6);
+}
+body[data-style="ocean"] .mirror-display :is(#clock-value, .weather-temperature) {
+  color: #eafff6;
+  background: linear-gradient(160deg, #fff6db 8%, #d2fff1 50%, #8be6e5);
+  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+body[data-style="ocean"] .mirror-display :is(.eyebrow, .all-day-heading h2) { color: #b3e4d8; }
+body[data-style="ocean"] .mirror-display #clock-period { color: #e4d2ad; }
+body[data-style="ocean"] .mirror-display #weather-symbol { color: #f6dfad; }
+body[data-style="ocean"] .mirror-display :is(#weather-range, .weather #weather-location) { color: #b1cfda; }
+body[data-style="ocean"] .mirror-display :is(.all-day-card, .event-info, .chore-row) {
+  background: linear-gradient(115deg, #07545ebf, #07394bd9 50%, #122f54db);
+  border-top-color: #9ef7de3b;
+  border-right-color: #85cfeb30;
+  border-bottom-color: #0007;
+  box-shadow: inset 0 1px 0 #d8ede508;
+}
+/* The calendar owns its left-edge colors; Ocean adjusts only the other edges. */
+body[data-style="ocean"] .mirror-display :is(.event-meta, .all-day-card p, .chore-meta) { color: #b5d5d8; }
+body[data-style="ocean"] .mirror-display .event-row.is-past .event-title { color: #a9c6cf; }
+body[data-style="ocean"] .mirror-display .event-row.is-past .event-time { color: #97b8c4; }
+body[data-style="ocean"] .mirror-display .is-current .event-time { color: #f2d7a4; }
+body[data-style="ocean"] .mirror-display .section-heading > span:not(:empty) {
+  color: #f1e1bb; background: linear-gradient(110deg, #367e786b, #213f657a); box-shadow: inset 0 1px 0 #d8ede51c;
+}
+body[data-style="ocean"] .mirror-display .chore-row.waiting .chore-meta { color: #a5d7c9; }
+body[data-style="ocean"] .mirror-display :is(.chore-meta.overdue, .weather-error) { color: #dfc49e; }
+body[data-style="ocean"] .mirror-display :is(.all-day-heading > span, .pagination .auto-note, .show-finished, #chores-empty) { color: #a7cccd; }
+body[data-style="ocean"] .mirror-display .pagination button { background: #29424a; color: #d1e7df; }
+
+body[data-style="ocean"] :is(button, a, input, select):focus-visible { outline-color: #a8dfd1; }
+body[data-style="ocean"] button { border-color: #799c9c3d; }
+body[data-style="ocean"] button:hover { background-color: #29484f; color: #e3f3e9; }
+body[data-style="ocean"] :is(.view-switch button[aria-pressed="true"], .mirror-display .quiet-button) {
+  color: #dffff0; background: linear-gradient(135deg, #278f89b8, #195d7edb, #25436ee6);
+  border-color: #c1d8cb40 #85ada729 #0007;
+  box-shadow: inset 0 1px 0 #d8ede512, 0 2px 5px #0003;
+}
+body[data-style="ocean"] :is(.toolbar button:hover, .toolbar button:focus-visible, .mirror-display .quiet-button:hover) {
+  background: #29474d; color: #e0d4b7; border-color: #c9d6bb66;
+}
+body[data-style="ocean"] :is(input:not([type="checkbox"]), select) { background-color: #0c1e26; border-color: #3b585e; }
+body[data-style="ocean"] input[type="checkbox"] { accent-color: #a6d8c9; }
+body[data-style="ocean"] dialog {
+  background: radial-gradient(ellipse at 0 0, #126d7055, transparent 70%), linear-gradient(145deg, #113c4a, #101e38);
+  border-color: #a4cfc233; border-top-color: #d5debf52;
+  box-shadow: inset 0 1px 0 #e2f0de10, 0 24px 90px #0009;
+}
+body[data-style="ocean"] :is(.setup-box, .phone-code-box) { background: #142d35; border-color: #8cbdbb29; }
+body[data-style="ocean"] :is(a, .phone-address, .timer-note, #chore-timer-status) { color: #afd9cb; }
+body[data-style="ocean"] .icon-button { background: #29434b; color: #c6dfd7; }
+body[data-style="ocean"] .dialog-actions button[type="submit"] {
+  background: #c7dcca; color: #102b30; border-color: #e7eed7 #b4cbb9 #708f86;
+}
+body[data-style="ocean"] .danger-button { color: #e1b8a5; border-color: #9d7464; background: transparent; }
+body[data-style="ocean"] .page-footer { color: #718f96; }
+
+/* One ocean crosses the entire display. Transparent pills reveal the same
+   moving coastline at the same coordinates, without separate panel loops. */
+.ocean-scene { display: none; }
+body[data-style="ocean"] .mirror-display > .ocean-scene {
+  display: block; position: absolute; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none; user-select: none;
+  contain: paint;
+  background: #075263 url('/media/ocean-poster.jpg') center / cover no-repeat;
+}
+/* Once video is visible, its own poster/frame covers this fallback image. */
+body[data-style="ocean"] .mirror-display > .ocean-scene.has-video-frame {
+  background-image: none;
+}
+body[data-style="ocean"] .ocean-scene video {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  /* The footage supplies the motion. Refiltering and panning a second,
+     oversized frame forced expensive full-screen redraws on the mirror. */
+  animation: none;
+  filter: none;
+  transform: translateZ(0);
+}
+/* The named derivative already contains this tint; all UI paint stays native. */
+body[data-style="ocean"] .ocean-scene.has-video-frame.has-baked-tint::after { display: none; }
+body[data-style="ocean"] .ocean-scene::before {
+  display: none;
+}
+body[data-style="ocean"] .ocean-scene::after {
+  content: ""; position: absolute; inset: 0;
+  z-index: 2;
+  /* One static tint keeps the lagoon, deep-water and sand palette together
+     without a changing blend pass over every pixel of the live footage. */
+  background: radial-gradient(ellipse at 18% 22%, #18cdae38, transparent 48%),
+    radial-gradient(ellipse at 75% 64%, #2268bf42, transparent 49%),
+    radial-gradient(ellipse at 16% 90%, #e5c48d29, transparent 35%),
+    linear-gradient(145deg, #00556a30, transparent 38%, #163b732e 73%, #e3c99114);
+}
+body[data-style="ocean"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) > .fui-atmosphere { display: none; }
+body[data-style="ocean"] .mirror-display :is(.event-title, .chore-name, .section-heading h1, .section-heading h2, #clock-value, .weather-temperature) {
+  text-shadow: 0 1px 4px #00151b66;
+}
+body[data-style="ocean"] .mirror-display :is(#clock-value, .weather-temperature) { text-shadow: none; }
+
+/* A small water-ring clock replaces segmented technical instrumentation. */
+body[data-style="ocean"][data-motion-level="lively"] .mirror-display .clock > .fui-clock-instrument {
+  display: block; position: absolute; right: 26px; top: 80px; width: 126px; height: 126px;
+  z-index: 2; color: #b6d9c9; pointer-events: none;
+}
+body[data-style="ocean"][data-motion="off"] .mirror-display .clock > .fui-clock-instrument { display: none; }
+body[data-style="ocean"] .mirror-display :is(.fui-dial-tick, .fui-dial-orbit-satellite) { display: none; }
+body[data-style="ocean"] .mirror-display .fui-dial-face { fill: #9bcdbb; opacity: .035; }
+body[data-style="ocean"] .mirror-display .fui-dial-track { stroke: #88e4dc; opacity: .3; }
+body[data-style="ocean"] .mirror-display .fui-dial-arc { stroke: #8ef6db; stroke-width: 1.5; stroke-dasharray: 106 42 106 42; opacity: .8; }
+body[data-style="ocean"] .mirror-display .fui-dial-arc-inner { stroke: #f1d5a4; stroke-width: 1.2; stroke-dasharray: 77 42 77 42; opacity: .65; }
+body[data-style="ocean"] .mirror-display .fui-dial-unit { color: #c7c5ab; }
+body[data-style="ocean"] .mirror-display .fui-dial-orbit { animation: none; }
+
+/* Static tidal highlights keep the pill outlines legible. Moving a dash in
+   this full-display SVG repainted the entire page for each animation frame. */
+body[data-style="ocean"][data-motion-level="lively"] .fui-rails-layer { display: block; }
+body[data-style="ocean"] .fui-rail[data-panel="outer"],
+body[data-style="ocean"] .fui-rail-head,
+body[data-style="ocean"] .fui-rail-track { display: none; }
+body[data-style="ocean"] .fui-rail-trail {
+  stroke: #8ff4da; stroke-width: 1.8; stroke-dasharray: 185 815; opacity: .43;
+  animation: none;
+}
+body[data-style="ocean"] .fui-rail[data-panel="chores"] .fui-rail-trail { stroke: #e7d4a0; opacity: .35; }
+/* Keep static highlights in small SVG viewports instead of a display-sized
+   transparent layer. The full SVG remains the fallback for unsupported geometry. */
+.ocean-rail-strip {
+  display: none; position: absolute; inset: auto; margin: 0; padding: 0; border: 0;
+  overflow: hidden; pointer-events: none; user-select: none; z-index: 3;
+  color: var(--fui-motion-color, #9ce9ef);
+}
+.ocean-rail-strip .fui-rail-trail { animation: none; }
+body[data-style="ocean"] .fui-rails-layer[data-local-ocean-rails] { display: none; }
+body[data-style="ocean"][data-motion-level="lively"]:not([data-motion="off"]) .fui-rails-layer[data-local-ocean-rails] ~ .ocean-rail-strip { display: block; }
+body[data-style="ocean"][data-motion-level="lively"] .mirror-display .fui-clock-instrument::before,
+body[data-style="ocean"][data-motion-level="lively"] .mirror-display .fui-clock-instrument::after {
+  content: ""; position: absolute; inset: 21px; border-radius: 50%;
+  border: 1px solid #adffe4; opacity: 0;
+  animation: ocean-clock-ripple 8s ease-out infinite paused;
+}
+body[data-style="ocean"][data-motion-level="lively"] .mirror-display .fui-clock-instrument::after {
+  border-color: #f5deb2; animation-delay: -4s;
+}
+body[data-style="ocean"][data-motion-level="lively"] .mirror-display #weather-symbol {
+  transform-origin: 50% 60%; animation: ocean-weather-float 7s ease-in-out infinite paused;
+}
+body[data-style="ocean"][data-motion-level="lively"] .mirror-display .section-heading::after {
+  content: ""; position: absolute; bottom: 5px; left: 0; height: 2px; width: 110px;
+  border-radius: 50%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #68e5cc, #efdab0, transparent);
+  transform-origin: left center; opacity: .6;
+  animation: ocean-heading-current 9s ease-in-out infinite paused;
+}
+body[data-style="ocean"] .mirror-display .chore-area .section-heading::after { animation-delay: -4s; }
+body[data-style="ocean"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) #weather-symbol,
+body[data-style="ocean"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .fui-clock-instrument::before,
+body[data-style="ocean"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .fui-clock-instrument::after,
+body[data-style="ocean"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .section-heading::after {
+  animation-play-state: running;
+  will-change: transform, opacity;
+}
+body[data-style="ocean"][data-motion="off"] .fui-rails-layer { display: none; }
+
+@keyframes ocean-clock-ripple {
+  0% { opacity: 0; transform: scale(.72); }
+  20% { opacity: .4; }
+  90%, 100% { opacity: 0; transform: scale(1.48); }
+}
+@keyframes ocean-weather-float {
+  0%, 100% { transform: translateY(2px) rotate(-4deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+@keyframes ocean-heading-current {
+  0%, 100% { transform: translateX(0) scaleX(.75); opacity: .35; }
+  50% { transform: translateX(14px) scaleX(1.18); opacity: .75; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="ocean"] .ocean-scene video { animation: none; }
+  body[data-style="ocean"] .ocean-scene::before,
+  body[data-style="ocean"] .mirror-display #weather-symbol,
+  body[data-style="ocean"] .mirror-display .section-heading::after,
+  body[data-style="ocean"] .mirror-display .fui-clock-instrument::before,
+  body[data-style="ocean"] .mirror-display .fui-clock-instrument::after { animation: none !important; }
+  body[data-style="ocean"] .fui-rails-layer { display: none !important; }
+  body[data-style="ocean"] .ocean-rail-strip { display: none !important; }
+  body[data-style="ocean"] .mirror-display .fui-dial-orbit { animation: none !important; }
+  body[data-style="ocean"] .mirror-display .clock > .fui-clock-instrument { display: none; }
+}
+
+
+/* Retained Ocean simplification: translucent pills, unchanged geometry. */
+/* Single translucent reading surfaces retain the rounded geometry and edges.
+   Ocean remains visible through the pill interiors as well as the open gaps. */
+body[data-style="ocean"] .mirror-display .mirror-header {
+  background: rgba(8, 68, 83, .78) !important;
+}
+body[data-style="ocean"] .mirror-display :is(.calendar-area, .chore-area) {
+  background: rgba(7, 53, 71, .78) !important;
+}
+body[data-style="ocean"] .mirror-display .daily-quote {
+  background: rgba(0, 17, 26, .5) !important;
+}
+body[data-style="ocean"] .mirror-display :is(.all-day-card, .event-info, .chore-row) {
+  background: rgba(12, 50, 66, .76) !important;
+}
+body[data-style="ocean"] .mirror-display .section-heading > span:not(:empty) {
+  background: rgba(35, 69, 76, .48) !important;
+}
+body[data-style="ocean"] .mirror-display .quiet-button {
+  background: rgba(35, 81, 92, .68) !important;
+}
+body[data-style="ocean"] .mirror-display .quiet-button:is(:hover, :focus-visible) {
+  background: rgba(41, 71, 77, .76) !important;
+}
+
+/* Remove paint depth, keeping border widths, calendar accent colors, radii,
+   clipping, layout and the small functional meeting outline unchanged. */
+body[data-style="ocean"] .mirror-frame,
+body[data-style="ocean"] .mirror-display :is(
+  .mirror-header, .clock, .weather, .calendar-area, .chore-area,
+  .all-day-card, .event-info, .chore-row, .daily-quote,
+  .section-heading > span, .quiet-button, .pagination button
+) {
+  box-shadow: none !important;
+}
+body[data-style="ocean"] .mirror-display :is(
+  .event-title, .chore-name, .section-heading h1, .section-heading h2,
+  #clock-value, .weather-temperature, .daily-quote
+) {
+  text-shadow: none !important;
+}
+body[data-style="ocean"] .mirror-display :is(#clock-value, .weather-temperature) {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* These elements carry only decoration, not time, weather or calendar data.
+   The next-meeting .event-info::after pulse is intentionally not selected. */
+body[data-style="ocean"] .mirror-display :is(
+  .fui-atmosphere, .fui-rails-layer, .ocean-rail-strip,
+  .fui-clock-instrument, .fui-celebration
+) {
+  display: none !important;
+}
+body[data-style="ocean"] .mirror-display .section-heading::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+body[data-style="ocean"] .mirror-display #weather-symbol {
+  animation: none !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+

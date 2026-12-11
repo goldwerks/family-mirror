@@ -1,0 +1,34 @@
+/* Matching phone controls; no video requests or animated wallpaper. */
+body[data-style="aquarium"] .phone-shell {
+  --blue: #93d9b9; --focus: #93d9b9; --muted: #b4bfae;
+  --panel: #07151e; --card: #0b1b28; --border: #5f98aa3b;
+  color: #ecf5ef;
+}
+body[data-style="aquarium"] .phone-shell :is(.pair-panel, .empty-list, .settings-card, .chore-card) {
+  background: #07151e;
+  border-color: #5f98aa3b;
+  border-top-color: #89bacb4a;
+  border-bottom-color: #080611;
+  box-shadow: inset 0 1px 0 #d8c39808;
+}
+body[data-style="aquarium"] .phone-shell :is(h1, h2, .chore-title) { color: #ecf5ef; }
+body[data-style="aquarium"] .phone-shell .eyebrow { color: #d9c294; }
+body[data-style="aquarium"] .phone-shell :is(.chore-due, .phone-footer) { color: #bac8b4; }
+body[data-style="aquarium"] .phone-shell .waiting .chore-due { color: #9ad6b6; }
+body[data-style="aquarium"] .phone-shell .chore-due.overdue { color: #edacd2; }
+body[data-style="aquarium"] .phone-shell .finished .chore-title { color: #91889f; }
+body[data-style="aquarium"] .phone-shell :is(.filters, .page-tabs) { background: #041019; border-color: #7054804d; }
+body[data-style="aquarium"] .phone-shell :is(.filters, .page-tabs) button[aria-pressed="true"] {
+  color: #c6eff2; background: #29303f; border-color: #93d9b94d;
+}
+body[data-style="aquarium"] .phone-shell .primary {
+  background: #a1dabb; color: #101722; border-color: #c1ecef;
+}
+body[data-style="aquarium"] .phone-shell :is(input, select) { background-color: #06111b; border-color: #5c466d; color: #ecf5ef; }
+body[data-style="aquarium"] .phone-shell input::placeholder { color: #8e829e; }
+body[data-style="aquarium"] .phone-shell .check-mark { background: #06111b; color: #111722; border-color: #8d72a3; }
+body[data-style="aquarium"] .phone-shell .completion-control input:checked + .check-mark { background: #9ad6b6; border-color: #b6e9ed; }
+body[data-style="aquarium"] .phone-shell .connection-bar button { background: #102636; color: #ceb7df; }
+body[data-style="aquarium"] .phone-shell .connection-bar[data-online="false"] p { color: #edacd2; }
+body[data-style="aquarium"] .phone-shell :is(button, input, select, summary):focus-visible { outline-color: #93d9b9; }
+body[data-style="aquarium"] .toast { background: #10222e; color: #ecf5ef; border-color: #9a78b257; }

@@ -1,0 +1,36 @@
+{
+  "id": "fui-motion-v3",
+  "saved": "2026-12-04",
+  "styles": [
+    "fui-cyan",
+    "fui-cinematic",
+    "fui-amber"
+  ],
+  "extends": "../motion-v2/manifest.json",
+  "files": [
+    {
+      "path": "fui-cyan-lively.css",
+      "sha256": "f4d5fe7227ec9092fa25d665718bb72a3392f1295090c017b71153bee831a6b2"
+    },
+    {
+      "path": "fui-cinematic-lively.css",
+      "sha256": "2c37478a7af48994ccdabc5412156aea615fc561188f7903e29c4da33e240d48"
+    },
+    {
+      "path": "fui-amber-lively.css",
+      "sha256": "b8a234fb45bea1b34f56e38f99fd7e70c77bcb35fefa76acc93f87e4307672d4"
+    },
+    {
+      "path": "fui-motion.css",
+      "sha256": "0ff688b3ac01ac1ca6d10683b5cf1e1598d4bdb30ef02b3d0e48372a3cef0d66"
+    },
+    {
+      "path": "fui-motion.js",
+      "sha256": "9df9c8bb01c0d079135722b651754931abd394107c8d00c1e5559f95be5bfb1e"
+    },
+    {
+      "path": "controls.js",
+      "sha256": "d5b5e4b6a6c291b431757c8d747bdc324d85e28fa7ed46d566f98c10e0bec3f9"
+    }
+  ]
+}

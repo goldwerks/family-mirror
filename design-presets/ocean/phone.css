@@ -1,0 +1,122 @@
+/* Ocean phone controls: compact GOLOVINOV pills with quiet coastal color. */
+body[data-style="ocean"] .phone-shell {
+  --blue: #8dded5;
+  --focus: #8dded5;
+  --muted: #a5bbb9;
+  --panel: #14282c;
+  --card: #1a3337;
+  --border: #80bfb92b;
+  color: #eef5ee;
+}
+
+body[data-style="ocean"] .phone-shell :is(.pair-panel, .empty-list) {
+  background: linear-gradient(145deg, #1b3439, #12262b);
+  border-color: #7cbdb82b;
+  border-top-color: #b7e3d74a;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #dcf4e20a, inset 0 -1px 0 #0006;
+}
+
+body[data-style="ocean"] .phone-shell .chore-card {
+  background: linear-gradient(145deg, #20383b, #172c31);
+  border-color: #8acbc326;
+  border-top-color: #c2e9df3b;
+  border-bottom-color: #0007;
+  box-shadow: inset 0 1px 0 #e6f5e908;
+}
+body[data-style="ocean"] .phone-shell .chore-card.waiting { border-top-color: #8dded55c; }
+body[data-style="ocean"] .phone-shell :is(h1, h2, .chore-title) { color: #eef5ee; }
+body[data-style="ocean"] .phone-shell .eyebrow { color: #d3c6a8; }
+body[data-style="ocean"] .phone-shell .chore-due { color: #c3d8d2; }
+body[data-style="ocean"] .phone-shell .chore-due.overdue,
+body[data-style="ocean"] .phone-shell .connection-bar[data-online="false"] p { color: #e2c99d; }
+body[data-style="ocean"] .phone-shell .waiting .chore-due { color: #8dded5; }
+body[data-style="ocean"] .phone-shell .finished .chore-title {
+  color: #a6b8b3;
+  text-decoration-color: #748e89;
+}
+body[data-style="ocean"] .phone-shell .chore-edit .edit-mark { color: #829f9b; }
+
+body[data-style="ocean"] .phone-shell .filters {
+  background: #0c2026;
+  border-color: #8acbc320;
+  box-shadow: inset 0 1px 3px #0003;
+}
+body[data-style="ocean"] .phone-shell .filters button[aria-pressed="true"] {
+  background: linear-gradient(145deg, #315758, #224247);
+  color: #e5f3e9;
+  border-color: #a0d7cb3b;
+  border-top-color: #cbecde59;
+  border-bottom-color: #0007;
+  box-shadow: inset 0 1px 0 #e3f8ed0b;
+}
+body[data-style="ocean"] .phone-shell .primary {
+  background: linear-gradient(145deg, #a1e4d6, #75c8c1);
+  color: #102b30;
+  border-color: #d1f2e6 #79bdb6 #417e7b;
+  box-shadow: inset 0 1px 0 #f5fff961;
+}
+body[data-style="ocean"] .phone-shell .connection-bar button {
+  background: #244046;
+  border-color: #94cfc42b;
+  border-top-color: #c9e9d83d;
+  color: #d7e8df;
+}
+body[data-style="ocean"] .phone-shell .check-mark {
+  border-color: #759b98;
+  background: #0a1e24;
+  color: #102b30;
+}
+body[data-style="ocean"] .phone-shell .completion-control input:checked + .check-mark {
+  background: #8dded5;
+  border-color: #b9ebde;
+}
+body[data-style="ocean"] .phone-shell :is(input, select) {
+  background-color: #0d2228;
+  border-color: #92bdb64d;
+  color: #eef5ee;
+}
+body[data-style="ocean"] .phone-shell input::placeholder { color: #799793; }
+body[data-style="ocean"] .phone-shell :is(button, input, select, summary):focus-visible {
+  outline-color: #8dded5;
+}
+body[data-style="ocean"] .phone-shell .phone-footer { color: #a8bcb4; }
+body[data-style="ocean"] .phone-shell .text-button { color: #c4c4ad; }
+body[data-style="ocean"] .phone-shell .text-button[data-confirm="true"] { color: #ffd0c7; }
+body[data-style="ocean"] .phone-shell .phone-appearance { border-top-color: #8acbc327; }
+body[data-style="ocean"] .toast {
+  background: #234148;
+  color: #eef5ee;
+  border-color: #b2d8cb45;
+}
+
+/* A low shoreline stays inside the existing pairing panel's bottom padding. */
+body[data-style="ocean"] .phone-shell .pair-panel { position: relative; isolation: isolate; }
+body[data-style="ocean"] .phone-shell .pair-panel::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 8px;
+  height: 10px;
+  border-top: 1px solid #b0e6d68c;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #75c8c11f, transparent);
+  opacity: .35;
+  pointer-events: none;
+  animation: ocean-phone-shore 14s ease-in-out infinite;
+  animation-play-state: paused;
+}
+body[data-style="ocean"].style-motion-active:not([data-motion="off"]) .phone-shell .pair-panel::after {
+  animation-play-state: running;
+}
+@keyframes ocean-phone-shore {
+  0%, 100% { transform: translateX(-7px) scaleX(.94); opacity: .28; }
+  50% { transform: translateX(7px) scaleX(1.04); opacity: .48; }
+}
+@media (hover: hover) {
+  body[data-style="ocean"] .phone-shell .chore-edit:not(:disabled):hover { color: #a3e7dc; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="ocean"] .phone-shell .pair-panel::after { animation: none; }
+}

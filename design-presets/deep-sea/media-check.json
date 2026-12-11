@@ -1,0 +1,40 @@
+{
+  "video": "deep-sea-loop.mp4",
+  "source_sha256": "f8d76f31496416e195de7930e8a4b7a05092f2a072075e5014eba568053cd7b2",
+  "source_bytes": 2260285,
+  "source_unchanged": true,
+  "full_decode_passed": true,
+  "decoded_geometry": [
+    540,
+    960
+  ],
+  "fps": 24,
+  "frames": 480,
+  "duration_seconds": 20.0,
+  "sps": {
+    "profile_idc": 100,
+    "level_idc": 40,
+    "chroma_format_idc": 1,
+    "bit_depth_luma_minus8": 0,
+    "bit_depth_chroma_minus8": 0,
+    "colour_primaries": 1,
+    "transfer_characteristics": 1,
+    "matrix_coefficients": 1,
+    "video_full_range_flag": 0
+  },
+  "frame_hash_timestamps_contiguous": true,
+  "boundary_sample_geometry": [
+    135,
+    240
+  ],
+  "boundary_luma_MAE_8bit": 0.5165432095527649,
+  "ordinary_luma_MAE_mean": 0.2999792695045471,
+  "ordinary_luma_MAE_median": 0.3416975438594818,
+  "ordinary_luma_MAE_p95": 0.5680493712425232,
+  "ffmpeg_sha256": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec",
+  "limitations": [
+    "Decode/header checks establish compatibility with the previously tested stream contract; actual mirror decoder/pacing is a separate deployment check.",
+    "Boundary differences support image continuity but do not prove gapless native-player scheduling or source mathematical periodicity.",
+    "Contact sheet order: top first three selected frames; bottom last three. Actual join is bottom-right to top-left."
+  ]
+}

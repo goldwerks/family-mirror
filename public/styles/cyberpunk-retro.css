@@ -1,0 +1,108 @@
+/* Cyberpunk Retro: one baked cyberspace scene beneath GOLOVINOV reading pills.
+   No live full-screen gradients, blur, filters, canvas or animated SVG layers. */
+body[data-style="cyberpunk-retro"] {
+  --bg: #000000;
+  --surface: #191326;
+  --text: #f3f0fa;
+  --muted: #b9b3cc;
+  --soft: #89839d;
+  --line: #39304c;
+  --focus: #77e7ec;
+  --blue: #85e3e8;
+  --border: #8e71b333;
+  --panel: #181426;
+  --card: #211a33;
+  --mirror-panel: rgba(14, 12, 28, .55);
+  --mirror-edge: #a983c93d;
+  --mirror-bevel: none;
+  --fui-motion-color: #77e7ec;
+  --fui-motion-secondary: #eb8cda;
+  background: #000000;
+  color: var(--text);
+}
+body[data-style="cyberpunk-retro"] .mirror-frame { box-shadow: 0 0 0 1px #9580ac40; }
+body[data-style="cyberpunk-retro"] .mirror-display {
+  position: relative;
+  isolation: isolate;
+  background: #000000;
+}
+body[data-style="cyberpunk-retro"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area) {
+  background: rgba(14, 12, 28, .55);
+  border-color: #9270b12e;
+  border-top-color: #9c88b950;
+  border-bottom-color: #0a071b7a;
+  box-shadow: none;
+}
+body[data-style="cyberpunk-retro"] .mirror-display .mirror-header {
+  border-top-color: #6dbdc255;
+  background: rgba(11, 16, 31, .56);
+}
+body[data-style="cyberpunk-retro"] .mirror-display .chore-area { border-top-color: #c778bd55; }
+body[data-style="cyberpunk-retro"] .mirror-display :is(.all-day-card, .event-info, .chore-row) {
+  background: rgba(24, 18, 40, .50);
+  border-top-color: #ae91ce2b;
+  border-right-color: #9873b31f;
+  border-bottom-color: #06061270;
+  box-shadow: none;
+}
+/* Calendar identities retain their existing left-edge colours. */
+body[data-style="cyberpunk-retro"] .mirror-display :is(.event-title, .chore-name, .day-heading, h1, h2) {
+  color: #f3f0fa;
+  text-shadow: none;
+}
+body[data-style="cyberpunk-retro"] .mirror-display :is(.event-meta, .all-day-card p, .chore-meta) { color: #bcb4cc; }
+body[data-style="cyberpunk-retro"] .mirror-display :is(.event-time, #clock-value, .weather-temperature) { color: #d9f6f6; }
+body[data-style="cyberpunk-retro"] .mirror-display .is-current .event-time { color: #80e9e8; }
+body[data-style="cyberpunk-retro"] .mirror-display .event-row.is-past :is(.event-time, .event-title) { color: #8d86a0; }
+body[data-style="cyberpunk-retro"] .mirror-display :is(.eyebrow, #clock-period, .all-day-heading h2) { color: #bea9d4; }
+body[data-style="cyberpunk-retro"] .mirror-display #clock-seconds { color: #92cfd9; }
+body[data-style="cyberpunk-retro"] .mirror-display #weather-symbol { color: #dda9e8; }
+body[data-style="cyberpunk-retro"] .mirror-display :is(#weather-range, .day-heading span, .pagination .auto-note, .show-finished) { color: #ada8c2; }
+body[data-style="cyberpunk-retro"] .mirror-display :is(.chore-meta.overdue, .weather-error) { color: #f0b4d7; }
+body[data-style="cyberpunk-retro"] .mirror-display .chore-row.waiting .chore-meta { color: #8ccbd3; }
+body[data-style="cyberpunk-retro"] .mirror-display .daily-quote {
+  background: rgba(10, 8, 23, .46);
+  color: #c6bed8;
+  text-shadow: none;
+}
+body[data-style="cyberpunk-retro"] .mirror-display .daily-quote cite { color: #9d91b6; }
+body[data-style="cyberpunk-retro"] .mirror-display :is(.quiet-button, .pagination button, .section-heading > span:not(:empty)) {
+  background: rgba(39, 29, 58, .65);
+  color: #d4c6e8;
+  border-color: #aa80c53d;
+  box-shadow: none;
+}
+body[data-style="cyberpunk-retro"] .mirror-display .quiet-button:hover { color: #b9f3f4; background: #253040; }
+body[data-style="cyberpunk-retro"] :is(button, a, input, select):focus-visible { outline-color: #77e7ec; }
+body[data-style="cyberpunk-retro"] button { border-color: #85699c50; }
+body[data-style="cyberpunk-retro"] button:hover { background-color: #292139; }
+body[data-style="cyberpunk-retro"] .view-switch button[aria-pressed="true"] {
+  background: #a7e7eb; color: #101521; border-color: #cff5f4;
+}
+body[data-style="cyberpunk-retro"] :is(input:not([type="checkbox"]), select) { background-color: #141020; border-color: #53415e; }
+body[data-style="cyberpunk-retro"] input[type="checkbox"] { accent-color: #8be4e7; }
+body[data-style="cyberpunk-retro"] dialog { background: #15121f; border-color: #695078; border-top-color: #a889b8; }
+body[data-style="cyberpunk-retro"] :is(.setup-box, .phone-code-box) { background: #1e182d; border-color: #67517d55; }
+body[data-style="cyberpunk-retro"] :is(a, .phone-address, .timer-note, #chore-timer-status) { color: #99dfe5; }
+body[data-style="cyberpunk-retro"] .dialog-actions button[type="submit"] { background: #9bdee4; color: #111722; }
+body[data-style="cyberpunk-retro"] .danger-button { color: #eaa3c7; background: transparent; }
+
+.cyberpunk-scene { display: none; }
+body[data-style="cyberpunk-retro"] .mirror-display > .cyberpunk-scene {
+  display: block; position: absolute; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none; user-select: none;
+  background: #000000 url('/media/cyberpunk-retro-poster.jpg') center / cover no-repeat;
+}
+body[data-style="cyberpunk-retro"] .cyberpunk-scene.has-video-frame { background-image: none; }
+body[data-style="cyberpunk-retro"] .cyberpunk-scene video {
+  display: block; width: 100%; height: 100%; position: absolute; inset: 0;
+  object-fit: cover; object-position: center; filter: none; animation: none;
+}
+/* Native video already owns the moving background. Never paint a second copy. */
+body[data-native-video="1"][data-style="cyberpunk-retro"] .mirror-display { background: transparent !important; }
+body[data-native-video="1"][data-style="cyberpunk-retro"] .cyberpunk-scene { display: none !important; }
+
+/* All decorative full-screen motion lives in the pre-baked media. Existing
+   functional next-meeting outline remains small, intact and data-driven. */
+body[data-style="cyberpunk-retro"] .mirror-display :is(.fui-atmosphere, .fui-rails-layer, .ocean-rail-strip, .cinematic-rail-runners, .fui-clock-instrument) { display: none !important; }
+body[data-style="cyberpunk-retro"] .mirror-display .section-heading::after { content: none; }

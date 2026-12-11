@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mirror · Chores</title>
+  <link rel="stylesheet" href="/phone.css">
+  <script src="/phone.js" defer></script>
+</head>
+<body>
+  <main class="phone-shell">
+    <header class="page-heading">
+      <div><p class="eyebrow">Mirror at home</p><h1>Chores</h1></div>
+      <button id="add-chore" type="button" class="primary" hidden>+ Add chore</button>
+    </header>
+    <div class="connection-bar"><p id="connection-status" role="status">Connecting to your mirror…</p><button id="retry-connection" type="button" hidden>Retry</button></div>
+    <section id="pair-panel" class="pair-panel" aria-labelledby="pair-title" hidden>
+      <h2 id="pair-title">Connect this phone</h2>
+      <p>On your computer, open Mirror settings, then Phone controls. Enter the pairing code shown there.</p>
+      <form id="pair-form">
+        <label for="pair-code">Pairing code</label>
+        <input id="pair-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required aria-describedby="pair-help">
+        <p id="pair-help" class="field-help">Keep both devices on your home Wi-Fi.</p>
+        <p id="pair-error" class="error-message" role="alert" hidden></p>
+        <button id="pair-submit" class="primary full-width" type="submit">Connect phone</button>
+      </form>
+    </section>
+    <section id="chores-panel" aria-label="Household chores" hidden>
+      <nav class="filters" aria-label="Filter chores">
+        <button type="button" data-filter="ready" aria-pressed="true">To do <span id="count-ready">0</span></button>
+        <button type="button" data-filter="timers" aria-pressed="false">Timers <span id="count-timers">0</span></button>
+        <button type="button" data-filter="finished" aria-pressed="false">Finished <span id="count-finished">0</span></button>
+      </nav>
+      <p id="list-notice" class="list-notice" hidden></p>
+      <ul id="phone-chores" class="chore-grid"></ul>
+      <div id="empty-list" class="empty-list" hidden><h2 id="empty-title">No chores yet</h2><p id="empty-description">Add the first one to get started.</p></div>
+      <footer class="phone-footer"><p>Shared with your mirror.</p><button id="forget-phone" class="text-button" type="button">Disconnect this phone</button></footer>
+    </section>
+    <noscript><p class="error-message">Enable JavaScript in this browser to manage chores.</p></noscript>
+  </main>
+  <dialog id="chore-editor" aria-labelledby="editor-title">
+    <div class="dialog-heading"><h2 id="editor-title">Add a chore</h2><button id="close-editor" type="button" class="icon-button" aria-label="Close chore editor">×</button></div>
+    <form id="chore-form">
+      <fieldset id="editor-fields">
+        <label for="chore-name">Chore</label><input id="chore-name" name="title" type="text" placeholder="Water the plants" maxlength="150" required autocomplete="off">
+        <label for="chore-assignee">Assigned to <span class="muted">(optional)</span></label><input id="chore-assignee" name="assignee" type="text" placeholder="Anyone" maxlength="60" list="assignee-list" autocomplete="off"><datalist id="assignee-list"></datalist>
+        <label for="chore-type">Type</label><select id="chore-type" name="repeat"><option value="none">One-off</option><option value="interval">Repeating</option></select>
+        <div id="repeat-fields" class="field-grid" hidden>
+          <div><label for="chore-every">Repeat every</label><input id="chore-every" type="number" inputmode="numeric" min="1" max="365" step="1" value="1"></div>
+          <div><label for="chore-unit">Unit</label><select id="chore-unit"><option value="days">Days</option><option value="weeks">Weeks</option></select></div>
+        </div>
+        <label for="chore-due"><span id="due-caption">Due date</span> <span class="muted">(optional)</span></label><input id="chore-due" name="due" type="date">
+        <p id="repeat-help" class="field-help">One-off chores stay finished when checked off.</p>
+        <p id="timer-note" class="timer-note" hidden></p>
+      </fieldset>
+      <p id="editor-error" class="error-message" role="alert" hidden></p>
+      <div class="dialog-actions"><button id="delete-chore" class="danger-button" type="button" hidden>Delete</button><button id="save-chore" class="primary" type="submit">Add chore</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

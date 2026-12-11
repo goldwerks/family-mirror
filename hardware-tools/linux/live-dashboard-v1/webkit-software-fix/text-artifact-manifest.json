@@ -1,0 +1,81 @@
+{
+  "schema": "mirror-webkit-software-fix-text-v1",
+  "scope": "Text-only exact-build source/reproduction evidence; no ELF, raw captures, household data or deployment changes.",
+  "files": [
+    {
+      "path": "evidence/caller-calls.json",
+      "bytes": 12242,
+      "sha256": "facbb5deb8a600be05807d201ae8ff98439789bb94e203aecfde2bb0fec7efad"
+    },
+    {
+      "path": "evidence/clear.disasm",
+      "bytes": 8911,
+      "sha256": "5c1ffbc63ee5d8e2b4cbd286d8299921d1247a9093190b0326a1356c1d3a8acc"
+    },
+    {
+      "path": "evidence/matched-symbols.json",
+      "bytes": 3207,
+      "sha256": "6f34dcce8cb7e8fd38e82753bf01b6b290cf9d9ba0007e14e79df5bedddb159c"
+    },
+    {
+      "path": "evidence/supporting-symbols.json",
+      "bytes": 2067,
+      "sha256": "234e608d4ac5ced50b7b0b013eef201f295b7c1162482080dc7262a3b60ea919"
+    },
+    {
+      "path": "evidence/update-rendering.disasm",
+      "bytes": 29685,
+      "sha256": "e61205f36a9fc890f14e7ccea883bb2bbe8a6be49a966e1bfea45cb010c1d6d4"
+    },
+    {
+      "path": "patch-private-webkit.py",
+      "bytes": 3283,
+      "sha256": "60d85f1be0ea5a8d5b6218d7d957331dcf614c499844b36925184917e9b04db5"
+    },
+    {
+      "path": "patch-receipt.json",
+      "bytes": 686,
+      "sha256": "fcaff38bdd2f9ebb98fb9637a156d1f2a9735d0a4f0c3352f2ff410f1a0e033b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5440,
+      "sha256": "551dabd1c1cbc76d6dbfa6d93f74d95ebd31f50ec15979588753c56814ed1bfe"
+    },
+    {
+      "path": "retain-undamaged-software-pixels.patch",
+      "bytes": 598,
+      "sha256": "b9cb11677d26af3aa09e2a6dc77984bb0506ad0acae755fbd181e5f4275e36c0"
+    },
+    {
+      "path": "review/historical-independent-clear-review.md",
+      "bytes": 3101,
+      "sha256": "718134c8bdf79e239dc73af5c6e2584df894a45ebeff05689b72934089b1c661"
+    },
+    {
+      "path": "review/historical-source-analysis.md",
+      "bytes": 6449,
+      "sha256": "7a066b70d22bc6f35cbcce01f8d32e4b5589538f826b3482f17efa2f1bcd2a3e"
+    },
+    {
+      "path": "upstream/AcceleratedSurface.cpp",
+      "bytes": 44210,
+      "sha256": "fce07dae5243115848df30fae005bef00fa9e148bca68bed48c0d70eb9a01b26"
+    },
+    {
+      "path": "upstream/NonCompositedFrameRenderer.cpp",
+      "bytes": 14070,
+      "sha256": "b06182613a6933448278e64d26421e5d3004dae3d8fd69ef01a5a1b47f7c10b2"
+    },
+    {
+      "path": "upstream/source-download.json",
+      "bytes": 637,
+      "sha256": "68fd362d54b3eaf9fea8800c519f813ff4978cb7c948360827679610ce9f1936"
+    },
+    {
+      "path": "verify-source.py",
+      "bytes": 2616,
+      "sha256": "3b9a54721387d48facf4bfd2a2f81820bdb44e20c17c41fb988ed1846fd640e0"
+    }
+  ]
+}

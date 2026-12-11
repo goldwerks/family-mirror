@@ -1,0 +1,22 @@
+{
+  "build-private-cage.sh": "66b98947b517ebb6cf1e7ae7563a8f718c68b83b6b439dc5fc91cd2cbfabce36",
+  "cage-source/cached-overlay.c": "78d3697c83ddcf7f1083dc7e470bd556f656fa64f85b3a45f4f4a718155f61d7",
+  "cage-source/cached-overlay.h": "6ab78068bae178c79dd30206577ea98d0ab3a2f1960cafaf208470f63a99e323",
+  "cage-source/cage.c": "f250193de5e32d84ec916837f0d03c9d499d693c37ad58da8ad83321ba4a2ae7",
+  "cage-source/idle_inhibit_v1.c": "b30203c986d0932296e7a4db4cc833e5f1ab7a480d992e9e35804786b43e2c5c",
+  "cage-source/idle_inhibit_v1.h": "19558abdeaebc17a6a31abcedd3e102cc14037be637ba436ece9d679deb2ac13",
+  "cage-source/live-ui.c": "683b3f69315941f183cf776fd669690acf07d1bc833c2d2ac0ec3abcc1019ae6",
+  "cage-source/live-ui.h": "416e7b06f7eb00da8f4b7b0fbfd8f567c52aa36dd1fcad5cb502df5ad9301c11",
+  "cage-source/output.c": "bc3ca8c0df0599b382901c29cf5c041bddd8c7ac4834cdfe3525776d0951d26a",
+  "cage-source/output.h": "71bf0fb796c1bfd1a9b7e904e83a81f3495fa81acdfe7d4fc6aa4d63fc47d84f",
+  "cage-source/seat.c": "d3859bfcb9f704d8e1bdd5b30b24af84a8edeeeff81e6b14f49a751a98fb0e35",
+  "cage-source/seat.h": "50390245707b7c87af42ccabd7af64875820422510bb69c77fbef9c48889aa98",
+  "cage-source/server.h": "d549eb8b7e004c7e71e69a46cc2744b238586ae735f06a359e21abb90cf8e92e",
+  "cage-source/view.c": "aa8e4979e73457c200ac603abcdfb0ec5198b18ffea8e4dce36a85f93c1f3419",
+  "cage-source/view.h": "2ecf77a76289e0c552294484f60d7d58326f0de71ab2bf751caeda68f20f4259",
+  "cage-source/xdg_shell.c": "fb8df2869f155fc8e7f02f31665798fdd7d7202276c95a9e4b9c713d3d09ae37",
+  "cage-source/xdg_shell.h": "3c78f12f2d4f688fc6ec6e7252d036297835301074bceca79ad5fb1817a4b7cb",
+  "cage-source/xwayland.c": "f42427187ff969557af636c579946f77a7d52464c654a688a300c23c4e378b0f",
+  "cage-source/xwayland.h": "465cabb8280abeeb2acb217825a4453296d24052f632d36dcb691efd086411ed",
+  "cage-source/ui-diff.h": "c0e2147c285175e41603a17e512cbd5cd1a449e2c751463941b6aaee545a4d3f"
+}

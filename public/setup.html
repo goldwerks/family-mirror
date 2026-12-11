@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Connect your calendars · Mirror</title>
+  <style>
+    :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101112;color:#f3f4f6;font-size:16px;line-height:1.65}
+    *{box-sizing:border-box}body{margin:0}main{width:min(100% - 40px,800px);margin:0 auto;padding:36px 0 70px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:28px;border-bottom:1px solid #303238}nav span{font-size:18px}a{color:#c4d6ff;text-underline-offset:4px}a:hover{color:#fff}
+    a:focus-visible{outline:2px solid #c4d6ff;outline-offset:5px}h1{font-size:clamp(30px,5vw,42px);line-height:1.2;letter-spacing:-.03em;font-weight:450;margin:34px 0 14px}h2{font-size:22px;line-height:1.35;font-weight:500;margin:0 0 10px}p{margin:10px 0;color:#c4c8d0}.intro{font-size:18px;max-width:680px}.note{border-left:2px solid #75859c;padding:2px 0 2px 18px;margin:24px 0}.note p{margin:6px 0}
+    ol{padding-left:28px;margin:34px 0}li{padding-left:8px;margin-bottom:30px}li::marker{color:#b8c4d6;font-size:18px;font-variant-numeric:tabular-nums}strong{color:#f3f4f6;font-weight:600}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;overflow-wrap:anywhere;color:#e4e9f1}.scopes{background:#070809;border:1px solid #303238;border-radius:6px;padding:14px 16px;margin:14px 0}.scopes code{display:block;margin:4px 0}section{border-top:1px solid #303238;padding-top:26px;margin-top:28px}footer{border-top:1px solid #303238;margin-top:34px;padding-top:20px;font-size:14px;color:#a9adb6}.back{display:inline-block;text-decoration:none;color:#f3f4f6;border:1px solid #42464f;border-radius:6px;padding:8px 13px}
+    @media(max-width:480px){main{width:calc(100% - 28px);padding-top:20px}nav{gap:10px}.intro{font-size:17px}li{padding-left:3px}.scopes{padding:10px}h2{font-size:20px}}
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Page navigation"><span>Mirror <span style="color:#a9adb6">setup</span></span><a class="back" href="/">Back to mirror</a></nav>
+    <h1>Connect your calendars</h1>
+    <p class="intro">Create a Google connection for your local mirror, then sign in to each account you want to display. You only need one Cloud project for your household.</p>
+    <div class="note"><p><strong>You complete Google sign-in and consent.</strong> Read and accept any Google terms yourself. Your Google password is entered on Google’s page, never in the mirror.</p></div>
+    <ol>
+      <li>
+        <h2>Create a project and enable Calendar</h2>
+        <p>Open the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> in your regular browser. Choose or create a project, for example <strong>Household Mirror</strong>.</p>
+        <p>In that project, <a href="https://console.cloud.google.com/flows/enableapi?apiid=calendar-json.googleapis.com" target="_blank" rel="noopener noreferrer">enable the Google Calendar API</a>.</p>
+      </li>
+      <li>
+        <h2>Set up the consent screen</h2>
+        <p>Open <a href="https://console.developers.google.com/auth/branding" target="_blank" rel="noopener noreferrer">Google Auth Platform → Branding</a>. If prompted, choose <strong>Get started</strong>. Enter the app name and your support and contact email.</p>
+        <p>Choose <strong>External</strong> for the audience so your Google accounts can authorize the same app. Review Google’s policy and complete the consent-screen setup yourself.</p>
+      </li>
+      <li>
+        <h2>Add your household as test users</h2>
+        <p>Open <a href="https://console.developers.google.com/auth/audience" target="_blank" rel="noopener noreferrer">Audience</a>. While the app is in <strong>Testing</strong>, add your Google email and each additional account’s email under <strong>Test users</strong>.</p>
+        <p>Under <a href="https://console.developers.google.com/auth/scopes" target="_blank" rel="noopener noreferrer">Data Access → Add or remove scopes</a>, select these permissions:</p>
+        <div class="scopes" aria-label="Required Google permission scopes">
+          <code>https://www.googleapis.com/auth/calendar.calendarlist.readonly</code>
+          <code>https://www.googleapis.com/auth/calendar.events.readonly</code>
+          <code>openid</code>
+          <code>https://www.googleapis.com/auth/userinfo.email</code>
+        </div>
+        <p>The first two let the mirror list your calendars and read events. The identity permissions label the connected accounts. The mirror does not request permission to change Google Calendar events.</p>
+      </li>
+      <li>
+        <h2>Create a Desktop app client</h2>
+        <p>Open <a href="https://console.developers.google.com/auth/clients" target="_blank" rel="noopener noreferrer">Clients → Create client</a>. Choose <strong>Desktop app</strong> and name it <strong>Mirror on this computer</strong>.</p>
+        <p>Create the client and choose <strong>Download JSON</strong>. This is an ordinary calendar display; leave an optional AI-agent setting off. A Desktop app client does not need a website domain or manually registered redirect address.</p>
+      </li>
+      <li>
+        <h2>Import the downloaded file</h2>
+        <p>Return to the <a href="/">mirror</a>, open its settings, and import the downloaded Google OAuth JSON file. Use the local file picker; you do not need to paste credentials into chat.</p>
+      </li>
+      <li>
+        <h2>Connect and select calendars</h2>
+        <p>Choose the mirror’s Google connection option. Complete sign-in and the requested read access in your regular browser <strong>on this computer</strong>. Google returns to the local mirror when you finish.</p>
+        <p>Repeat for another household account if needed, then select the calendars to include in your combined agenda. A shared calendar only needs to be selected once. Continue adding and editing events in Google Calendar as usual.</p>
+      </li>
+    </ol>
+    <section aria-labelledby="testing-title">
+      <h2 id="testing-title">During the test</h2>
+      <p>Google’s <strong>External + Testing</strong> mode expires Calendar refresh credentials after <strong>7 days</strong>, so you will need to reconnect. Google may also show an unverified-app notice for your private test project. Check that it is the project you created before authorizing it.</p>
+      <p>For the finished mirror, we can choose the appropriate longer-term Google app configuration. The local app will show when an account needs reconnecting.</p>
+    </section>
+    <section aria-labelledby="sharing-title">
+      <h2 id="sharing-title">You can also connect just one account</h2>
+      <p>If another person <a href="https://support.google.com/calendar/answer/37082" target="_blank" rel="noopener noreferrer">shares a calendar with your Google account</a> using <strong>See event details</strong>, your connection can read it. The same applies to a shared household calendar. This avoids a second sign-in.</p>
+      <p>Google also offers optional <a href="https://support.google.com/cloud/answer/15544987?hl=en" target="_blank" rel="noopener noreferrer">Personal mode</a> for a project used only by its creator. It avoids the Testing-mode seven-day expiry, but other people cannot authorize that same client separately. Personal mode cannot later be changed to External. Keep the External setup above if you want both accounts to sign in.</p>
+    </section>
+    <footer>Official references: <a href="https://developers.google.com/workspace/calendar/api/quickstart/python" target="_blank" rel="noopener noreferrer">Calendar setup</a> · <a href="https://developers.google.com/identity/protocols/oauth2/native-app" target="_blank" rel="noopener noreferrer">Desktop authorization</a> · <a href="https://developers.google.com/workspace/calendar/api/auth" target="_blank" rel="noopener noreferrer">Read permissions</a> · <a href="https://developers.google.com/identity/protocols/oauth2#expiration" target="_blank" rel="noopener noreferrer">Credential expiry</a></footer>
+  </main>
+</body>
+</html>

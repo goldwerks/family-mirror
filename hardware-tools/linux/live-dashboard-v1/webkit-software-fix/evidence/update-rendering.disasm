@@ -1,0 +1,549 @@
+
+/usr/lib/aarch64-linux-gnu/libwebkit2gtk-4.1.so.0.24.6:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000146b238 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f5f54>:
+ 146b238:	d503233f 	paciasp
+ 146b23c:	6db923e9 	stp	d9, d8, [sp, #-112]!
+ 146b240:	a9017bfd 	stp	x29, x30, [sp, #16]
+ 146b244:	a9026ffc 	stp	x28, x27, [sp, #32]
+ 146b248:	a90367fa 	stp	x26, x25, [sp, #48]
+ 146b24c:	a9045ff8 	stp	x24, x23, [sp, #64]
+ 146b250:	a90557f6 	stp	x22, x21, [sp, #80]
+ 146b254:	a9064ff4 	stp	x20, x19, [sp, #96]
+ 146b258:	910043fd 	add	x29, sp, #0x10
+ 146b25c:	d115c3ff 	sub	sp, sp, #0x570
+ 146b260:	f90003ff 	str	xzr, [sp]
+ 146b264:	90024528 	adrp	x8, 5d0f000 <webkit_user_message_send_reply@@Base+0x42f6394>
+ 146b268:	aa0003f3 	mov	x19, x0
+ 146b26c:	f9447508 	ldr	x8, [x8, #2280]
+ 146b270:	f9400108 	ldr	x8, [x8]
+ 146b274:	f81e03a8 	stur	x8, [x29, #-32]
+ 146b278:	9400302f 	bl	1477334 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x202050>
+ 146b27c:	39404268 	ldrb	w8, [x19, #16]
+ 146b280:	37002d28 	tbnz	w8, #0, 146b824 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6540>
+ 146b284:	39404668 	ldrb	w8, [x19, #17]
+ 146b288:	37002ce8 	tbnz	w8, #0, 146b824 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6540>
+ 146b28c:	d002479c 	adrp	x28, 5d5d000 <webkit_user_message_send_reply@@Base+0x4344394>
+ 146b290:	39404a79 	ldrb	w25, [x19, #18]
+ 146b294:	52800028 	mov	w8, #0x1                   	// #1
+ 146b298:	f942b380 	ldr	x0, [x28, #1376]
+ 146b29c:	39004a68 	strb	w8, [x19, #18]
+ 146b2a0:	b4000100 	cbz	x0, 146b2c0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f5fdc>
+ 146b2a4:	d001b742 	adrp	x2, 4b55000 <webkit_user_message_send_reply@@Base+0x313c394>
+ 146b2a8:	913cbc42 	add	x2, x2, #0xf2f
+ 146b2ac:	d001cb24 	adrp	x4, 4dd1000 <webkit_user_message_send_reply@@Base+0x33b8394>
+ 146b2b0:	9128c884 	add	x4, x4, #0xa32
+ 146b2b4:	aa1303e1 	mov	x1, x19
+ 146b2b8:	528003a3 	mov	w3, #0x1d                  	// #29
+ 146b2bc:	97e2eb1b 	bl	d25f28 <*ABS*+0x70@plt+0xc0ee8>
+ 146b2c0:	f9401268 	ldr	x8, [x19, #32]
+ 146b2c4:	f9400517 	ldr	x23, [x8, #8]
+ 146b2c8:	b4003cd7 	cbz	x23, 146ba60 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f677c>
+ 146b2cc:	d10042f4 	sub	x20, x23, #0x10
+ 146b2d0:	aa1403e0 	mov	x0, x20
+ 146b2d4:	97fdd4d3 	bl	13e0620 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x16b33c>
+ 146b2d8:	aa1403e0 	mov	x0, x20
+ 146b2dc:	97fe35c1 	bl	13f89e0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1836fc>
+ 146b2e0:	aa1403e0 	mov	x0, x20
+ 146b2e4:	aa1f03e1 	mov	x1, xzr
+ 146b2e8:	97fe3632 	bl	13f8bb0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1838cc>
+ 146b2ec:	aa1403e0 	mov	x0, x20
+ 146b2f0:	97fe1e76 	bl	13f2cc8 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x17d9e4>
+ 146b2f4:	3942a268 	ldrb	w8, [x19, #168]
+ 146b2f8:	7100051f 	cmp	w8, #0x1
+ 146b2fc:	54000401 	b.ne	146b37c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6098>  // b.any
+ 146b300:	b9404e68 	ldr	w8, [x19, #76]
+ 146b304:	7100051f 	cmp	w8, #0x1
+ 146b308:	5400036b 	b.lt	146b374 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6090>  // b.tstop
+ 146b30c:	b9405268 	ldr	w8, [x19, #80]
+ 146b310:	7100051f 	cmp	w8, #0x1
+ 146b314:	5400030b 	b.lt	146b374 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6090>  // b.tstop
+ 146b318:	38440268 	ldurb	w8, [x19, #64]
+ 146b31c:	7100091f 	cmp	w8, #0x2
+ 146b320:	540002e0 	b.eq	146b37c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6098>  // b.none
+ 146b324:	7100051f 	cmp	w8, #0x1
+ 146b328:	54000100 	b.eq	146b348 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6064>  // b.none
+ 146b32c:	35003c08 	cbnz	w8, 146baac <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f67c8>
+ 146b330:	aa1303e0 	mov	x0, x19
+ 146b334:	f8488c08 	ldr	x8, [x0, #136]!
+ 146b338:	b7f80168 	tbnz	x8, #63, 146b364 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6080>
+ 146b33c:	97dfa269 	bl	c53ce0 <_ZNK3WTF9BitVector11isEmptySlowEv@plt>
+ 146b340:	37000160 	tbnz	w0, #0, 146b36c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6088>
+ 146b344:	1400000e 	b	146b37c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6098>
+ 146b348:	b9405e68 	ldr	w8, [x19, #92]
+ 146b34c:	7100051f 	cmp	w8, #0x1
+ 146b350:	5400012b 	b.lt	146b374 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6090>  // b.tstop
+ 146b354:	b9406268 	ldr	w8, [x19, #96]
+ 146b358:	7100051f 	cmp	w8, #0x1
+ 146b35c:	5400010a 	b.ge	146b37c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6098>  // b.tcont
+ 146b360:	14000005 	b	146b374 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6090>
+ 146b364:	f240f91f 	tst	x8, #0x7fffffffffffffff
+ 146b368:	540000a1 	b.ne	146b37c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6098>  // b.any
+ 146b36c:	b9407668 	ldr	w8, [x19, #116]
+ 146b370:	35000068 	cbnz	w8, 146b37c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6098>
+ 146b374:	f9400e68 	ldr	x8, [x19, #24]
+ 146b378:	b4000d88 	cbz	x8, 146b528 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6244>
+ 146b37c:	2d4626e8 	ldp	s8, s9, [x23, #48]
+ 146b380:	aa1403e0 	mov	x0, x20
+ 146b384:	97fe0fd3 	bl	13ef2d0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x179fec>
+ 146b388:	5e21d901 	scvtf	s1, s8
+ 146b38c:	5e21d922 	scvtf	s2, s9
+ 146b390:	f9401ef5 	ldr	x21, [x23, #56]
+ 146b394:	1e210801 	fmul	s1, s0, s1
+ 146b398:	1e220800 	fmul	s0, s0, s2
+ 146b39c:	1e380028 	fcvtzs	w8, s1
+ 146b3a0:	1e380009 	fcvtzs	w9, s0
+ 146b3a4:	290827e8 	stp	w8, w9, [sp, #64]
+ 146b3a8:	b4000115 	cbz	x21, 146b3c8 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f60e4>
+ 146b3ac:	b94012a8 	ldr	w8, [x21, #16]
+ 146b3b0:	f94002a9 	ldr	x9, [x21]
+ 146b3b4:	aa1503e0 	mov	x0, x21
+ 146b3b8:	11000508 	add	w8, w8, #0x1
+ 146b3bc:	b90012a8 	str	w8, [x21, #16]
+ 146b3c0:	f9407d28 	ldr	x8, [x9, #248]
+ 146b3c4:	d63f0100 	blr	x8
+ 146b3c8:	f9401a60 	ldr	x0, [x19, #48]
+ 146b3cc:	b4000040 	cbz	x0, 146b3d4 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f60f0>
+ 146b3d0:	943c43e7 	bl	237c36c <webkit_user_message_send_reply@@Base+0x963700>
+ 146b3d4:	f9401660 	ldr	x0, [x19, #40]
+ 146b3d8:	910103e1 	add	x1, sp, #0x40
+ 146b3dc:	97ffed72 	bl	14669a4 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f16c0>
+ 146b3e0:	f9401660 	ldr	x0, [x19, #40]
+ 146b3e4:	97ffed66 	bl	146697c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f1698>
+ 146b3e8:	b4001ac0 	cbz	x0, 146b740 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f645c>
+ 146b3ec:	f9401a68 	ldr	x8, [x19, #48]
+ 146b3f0:	aa0003f6 	mov	x22, x0
+ 146b3f4:	b4000088 	cbz	x8, 146b404 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6120>
+ 146b3f8:	943c0072 	bl	236b5c0 <webkit_user_message_send_reply@@Base+0x952954>
+ 146b3fc:	943f58ed 	bl	24417b0 <webkit_user_message_send_reply@@Base+0xa28b44>
+ 146b400:	943c43db 	bl	237c36c <webkit_user_message_send_reply@@Base+0x963700>
+ 146b404:	f9401660 	ldr	x0, [x19, #40]
+ 146b408:	9103c3e1 	add	x1, sp, #0xf0
+ 146b40c:	b900f3ff 	str	wzr, [sp, #240]
+ 146b410:	97ffee43 	bl	1466d1c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f1a38>
+ 146b414:	aa1603e0 	mov	x0, x22
+ 146b418:	94c0f3cc 	bl	44a8348 <webkit_user_message_send_reply@@Base+0x2a8f6dc>
+ 146b41c:	f9401a68 	ldr	x8, [x19, #48]
+ 146b420:	9103c3e0 	add	x0, sp, #0xf0
+ 146b424:	9101c3e4 	add	x4, sp, #0x70
+ 146b428:	aa1603e1 	mov	x1, x22
+ 146b42c:	52800043 	mov	w3, #0x2                   	// #2
+ 146b430:	f9003bff 	str	xzr, [sp, #112]
+ 146b434:	f100011f 	cmp	x8, #0x0
+ 146b438:	1a9f07e2 	cset	w2, ne	// ne = any
+ 146b43c:	943f3284 	bl	2437e4c <webkit_user_message_send_reply@@Base+0xa1f1e0>
+ 146b440:	f9403be0 	ldr	x0, [sp, #112]
+ 146b444:	b4000080 	cbz	x0, 146b454 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6170>
+ 146b448:	f9400008 	ldr	x8, [x0]
+ 146b44c:	f9400508 	ldr	x8, [x8, #8]
+ 146b450:	d63f0100 	blr	x8
+ 146b454:	aa1403e0 	mov	x0, x20
+ 146b458:	97fe0f9e 	bl	13ef2d0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x179fec>
+ 146b45c:	f9407be8 	ldr	x8, [sp, #240]
+ 146b460:	9103c3e0 	add	x0, sp, #0xf0
+ 146b464:	9101c3e1 	add	x1, sp, #0x70
+ 146b468:	2d0e03e0 	stp	s0, s0, [sp, #112]
+ 146b46c:	f9413d08 	ldr	x8, [x8, #632]
+ 146b470:	d63f0100 	blr	x8
+ 146b474:	f9401660 	ldr	x0, [x19, #40]
+ 146b478:	97ffdb65 	bl	146220c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1ecf28>
+ 146b47c:	36000340 	tbz	w0, #0, 146b4e4 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6200>
+ 146b480:	f94002c8 	ldr	x8, [x22]
+ 146b484:	aa1603e0 	mov	x0, x22
+ 146b488:	f9400d08 	ldr	x8, [x8, #24]
+ 146b48c:	d63f0100 	blr	x8
+ 146b490:	b50002a0 	cbnz	x0, 146b4e4 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6200>
+ 146b494:	d001cde8 	adrp	x8, 4e29000 <webkit_user_message_send_reply@@Base+0x3410394>
+ 146b498:	bd4036e0 	ldr	s0, [x23, #52]
+ 146b49c:	2f00e402 	movi	d2, #0x0
+ 146b4a0:	3dc1d101 	ldr	q1, [x8, #1856]
+ 146b4a4:	d2a7f008 	mov	x8, #0x3f800000            	// #1065353216
+ 146b4a8:	5e21d803 	scvtf	s3, s0
+ 146b4ac:	1e2e1000 	fmov	s0, #1.000000000000000000e+00
+ 146b4b0:	f2c00208 	movk	x8, #0x10, lsl #32
+ 146b4b4:	ad0607e1 	stp	q1, q1, [sp, #192]
+ 146b4b8:	1e3e1001 	fmov	s1, #-1.000000000000000000e+00
+ 146b4bc:	f90073e8 	str	x8, [sp, #224]
+ 146b4c0:	9101c3e8 	add	x8, sp, #0x70
+ 146b4c4:	94c18d22 	bl	44ce94c <webkit_user_message_send_reply@@Base+0x2ab5ce0>
+ 146b4c8:	ad4387e0 	ldp	q0, q1, [sp, #112]
+ 146b4cc:	910303e1 	add	x1, sp, #0xc0
+ 146b4d0:	f9404be8 	ldr	x8, [sp, #144]
+ 146b4d4:	aa1603e0 	mov	x0, x22
+ 146b4d8:	ad0607e0 	stp	q0, q1, [sp, #192]
+ 146b4dc:	f90073e8 	str	x8, [sp, #224]
+ 146b4e0:	94c10273 	bl	44abeac <webkit_user_message_send_reply@@Base+0x2a93240>
+ 146b4e4:	3942a268 	ldrb	w8, [x19, #168]
+ 146b4e8:	7100051f 	cmp	w8, #0x1
+ 146b4ec:	540005e1 	b.ne	146b5a8 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f62c4>  // b.any
+ 146b4f0:	39430269 	ldrb	w9, [x19, #192]
+ 146b4f4:	7100053f 	cmp	w9, #0x1
+ 146b4f8:	54000481 	b.ne	146b588 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f62a4>  // b.any
+ 146b4fc:	9101c3e8 	add	x8, sp, #0x70
+ 146b500:	91010260 	add	x0, x19, #0x40
+ 146b504:	9400016b 	bl	146bab0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f67cc>
+ 146b508:	29572269 	ldp	w9, w8, [x19, #184]
+ 146b50c:	12007929 	and	w9, w9, #0x7fffffff
+ 146b510:	6b09011f 	cmp	w8, w9
+ 146b514:	54000241 	b.ne	146b55c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6278>  // b.any
+ 146b518:	9102c260 	add	x0, x19, #0xb0
+ 146b51c:	9101c3e1 	add	x1, sp, #0x70
+ 146b520:	94000534 	bl	146c9f0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f770c>
+ 146b524:	14000016 	b	146b57c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6298>
+ 146b528:	aa1403e0 	mov	x0, x20
+ 146b52c:	aa1f03e1 	mov	x1, xzr
+ 146b530:	97fe3546 	bl	13f8a48 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x183764>
+ 146b534:	f942b380 	ldr	x0, [x28, #1376]
+ 146b538:	b4001700 	cbz	x0, 146b818 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6534>
+ 146b53c:	d001b742 	adrp	x2, 4b55000 <webkit_user_message_send_reply@@Base+0x313c394>
+ 146b540:	913cbc42 	add	x2, x2, #0xf2f
+ 146b544:	d001cb24 	adrp	x4, 4dd1000 <webkit_user_message_send_reply@@Base+0x33b8394>
+ 146b548:	9128c884 	add	x4, x4, #0xa32
+ 146b54c:	aa1303e1 	mov	x1, x19
+ 146b550:	528003a3 	mov	w3, #0x1d                  	// #29
+ 146b554:	97e3b5ee 	bl	d58d0c <*ABS*+0x70@plt+0xf3ccc>
+ 146b558:	140000b0 	b	146b818 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6534>
+ 146b55c:	52800309 	mov	w9, #0x18                  	// #24
+ 146b560:	f9405a6a 	ldr	x10, [x19, #176]
+ 146b564:	9101c3e1 	add	x1, sp, #0x70
+ 146b568:	9ba92900 	umaddl	x0, w8, w9, x10
+ 146b56c:	943b00d1 	bl	232b8b0 <webkit_user_message_send_reply@@Base+0x912c44>
+ 146b570:	b940be68 	ldr	w8, [x19, #188]
+ 146b574:	11000508 	add	w8, w8, #0x1
+ 146b578:	b900be68 	str	w8, [x19, #188]
+ 146b57c:	9101c3e0 	add	x0, sp, #0x70
+ 146b580:	943b00d2 	bl	232b8c8 <webkit_user_message_send_reply@@Base+0x912c5c>
+ 146b584:	3942a268 	ldrb	w8, [x19, #168]
+ 146b588:	360026e8 	tbz	w8, #0, 146ba64 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6780>
+ 146b58c:	f9401668 	ldr	x8, [x19, #40]
+ 146b590:	91010261 	add	x1, x19, #0x40
+ 146b594:	52800022 	mov	w2, #0x1                   	// #1
+ 146b598:	9105c100 	add	x0, x8, #0x170
+ 146b59c:	97ffe75c 	bl	146530c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f0028>
+ 146b5a0:	aa1303e0 	mov	x0, x19
+ 146b5a4:	97fffcc6 	bl	146a8bc <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f55d8>
+ 146b5a8:	f9401660 	ldr	x0, [x19, #40]
+ 146b5ac:	97ffef85 	bl	14673c0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f20dc>
+ 146b5b0:	3941a008 	ldrb	w8, [x0, #104]
+ 146b5b4:	7100051f 	cmp	w8, #0x1
+ 146b5b8:	54000421 	b.ne	146b63c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6358>  // b.any
+ 146b5bc:	aa0003f8 	mov	x24, x0
+ 146b5c0:	9101c3e0 	add	x0, sp, #0x70
+ 146b5c4:	b9001ff9 	str	w25, [sp, #28]
+ 146b5c8:	94c1d851 	bl	44e170c <webkit_user_message_send_reply@@Base+0x2ac8aa0>
+ 146b5cc:	f9401660 	ldr	x0, [x19, #40]
+ 146b5d0:	910303e1 	add	x1, sp, #0xc0
+ 146b5d4:	b900c3ff 	str	wzr, [sp, #192]
+ 146b5d8:	97ffed61 	bl	1466b5c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f1878>
+ 146b5dc:	aa0003f7 	mov	x23, x0
+ 146b5e0:	b60000e0 	tbz	x0, #32, 146b5fc <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6318>
+ 146b5e4:	9101c3e0 	add	x0, sp, #0x70
+ 146b5e8:	2a1703e1 	mov	w1, w23
+ 146b5ec:	94c1db0d 	bl	44e2220 <webkit_user_message_send_reply@@Base+0x2ac95b4>
+ 146b5f0:	9101c3e0 	add	x0, sp, #0x70
+ 146b5f4:	52800021 	mov	w1, #0x1                   	// #1
+ 146b5f8:	94c1db4b 	bl	44e2324 <webkit_user_message_send_reply@@Base+0x2ac96b8>
+ 146b5fc:	3941a308 	ldrb	w8, [x24, #104]
+ 146b600:	36002428 	tbz	w8, #0, 146ba84 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f67a0>
+ 146b604:	910303e8 	add	x8, sp, #0xc0
+ 146b608:	aa1803e0 	mov	x0, x24
+ 146b60c:	97fff052 	bl	1467754 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f2470>
+ 146b610:	910123e8 	add	x8, sp, #0x48
+ 146b614:	aa1803e0 	mov	x0, x24
+ 146b618:	97fff092 	bl	1467860 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f257c>
+ 146b61c:	f94073e8 	ldr	x8, [sp, #224]
+ 146b620:	f94037e9 	ldr	x9, [sp, #104]
+ 146b624:	eb09011f 	cmp	x8, x9
+ 146b628:	540011e1 	b.ne	146b864 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6580>  // b.any
+ 146b62c:	9101c3e0 	add	x0, sp, #0x70
+ 146b630:	94c1d8e8 	bl	44e19d0 <webkit_user_message_send_reply@@Base+0x2ac8d64>
+ 146b634:	b9401ff9 	ldr	w25, [sp, #28]
+ 146b638:	14000031 	b	146b6fc <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6418>
+ 146b63c:	f9401660 	ldr	x0, [x19, #40]
+ 146b640:	9101c3e1 	add	x1, sp, #0x70
+ 146b644:	b90073ff 	str	wzr, [sp, #112]
+ 146b648:	97ffed45 	bl	1466b5c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f1878>
+ 146b64c:	b6000100 	tbz	x0, #32, 146b66c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6388>
+ 146b650:	94c11ec0 	bl	44b3150 <webkit_user_message_send_reply@@Base+0x2a9a4e4>
+ 146b654:	9101c3e1 	add	x1, sp, #0x70
+ 146b658:	aa1603e0 	mov	x0, x22
+ 146b65c:	52800022 	mov	w2, #0x1                   	// #1
+ 146b660:	2d0e07e0 	stp	s0, s1, [sp, #112]
+ 146b664:	2d0f0fe2 	stp	s2, s3, [sp, #120]
+ 146b668:	94c11791 	bl	44b14ac <webkit_user_message_send_reply@@Base+0x2a98840>
+ 146b66c:	f9401ae8 	ldr	x8, [x23, #48]
+ 146b670:	f942b380 	ldr	x0, [x28, #1376]
+ 146b674:	a90723ff 	stp	xzr, x8, [sp, #112]
+ 146b678:	b4000280 	cbz	x0, 146b6c8 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f63e4>
+ 146b67c:	f9401a69 	ldr	x9, [x19, #48]
+ 146b680:	d360fd0a 	lsr	x10, x8, #32
+ 146b684:	d001c7eb 	adrp	x11, 4d69000 <webkit_user_message_send_reply@@Base+0x3350394>
+ 146b688:	913f896b 	add	x11, x11, #0xfe2
+ 146b68c:	2a1f03e6 	mov	w6, wzr
+ 146b690:	2a1f03e7 	mov	w7, wzr
+ 146b694:	f100013f 	cmp	x9, #0x0
+ 146b698:	f001b749 	adrp	x9, 4b56000 <webkit_user_message_send_reply@@Base+0x313d394>
+ 146b69c:	9100ad29 	add	x9, x9, #0x2b
+ 146b6a0:	9a8b0125 	csel	x5, x9, x11, eq	// eq = none
+ 146b6a4:	d001bd22 	adrp	x2, 4c11000 <webkit_user_message_send_reply@@Base+0x31f8394>
+ 146b6a8:	91129042 	add	x2, x2, #0x4a4
+ 146b6ac:	f001b744 	adrp	x4, 4b56000 <webkit_user_message_send_reply@@Base+0x313d394>
+ 146b6b0:	91002484 	add	x4, x4, #0x9
+ 146b6b4:	aa1603e1 	mov	x1, x22
+ 146b6b8:	52800123 	mov	w3, #0x9                   	// #9
+ 146b6bc:	b9000bea 	str	w10, [sp, #8]
+ 146b6c0:	b90003e8 	str	w8, [sp]
+ 146b6c4:	97e2ea19 	bl	d25f28 <*ABS*+0x70@plt+0xc0ee8>
+ 146b6c8:	9103c3e1 	add	x1, sp, #0xf0
+ 146b6cc:	9101c3e2 	add	x2, sp, #0x70
+ 146b6d0:	aa1403e0 	mov	x0, x20
+ 146b6d4:	97fe0be6 	bl	13ee66c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x179388>
+ 146b6d8:	f942b380 	ldr	x0, [x28, #1376]
+ 146b6dc:	b4000100 	cbz	x0, 146b6fc <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6418>
+ 146b6e0:	d001bd22 	adrp	x2, 4c11000 <webkit_user_message_send_reply@@Base+0x31f8394>
+ 146b6e4:	91129042 	add	x2, x2, #0x4a4
+ 146b6e8:	d001cb24 	adrp	x4, 4dd1000 <webkit_user_message_send_reply@@Base+0x33b8394>
+ 146b6ec:	9128c884 	add	x4, x4, #0xa32
+ 146b6f0:	aa1603e1 	mov	x1, x22
+ 146b6f4:	52800123 	mov	w3, #0x9                   	// #9
+ 146b6f8:	97e3b585 	bl	d58d0c <*ABS*+0x70@plt+0xf3ccc>
+ 146b6fc:	aa1603e0 	mov	x0, x22
+ 146b700:	94c0f31b 	bl	44a836c <webkit_user_message_send_reply@@Base+0x2a8f700>
+ 146b704:	f9401a68 	ldr	x8, [x19, #48]
+ 146b708:	b4000188 	cbz	x8, 146b738 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6454>
+ 146b70c:	aa1603e0 	mov	x0, x22
+ 146b710:	94c0f2ff 	bl	44a830c <webkit_user_message_send_reply@@Base+0x2a8f6a0>
+ 146b714:	b40000e0 	cbz	x0, 146b730 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f644c>
+ 146b718:	aa0003f6 	mov	x22, x0
+ 146b71c:	943bffa9 	bl	236b5c0 <webkit_user_message_send_reply@@Base+0x952954>
+ 146b720:	943f5a99 	bl	2442184 <webkit_user_message_send_reply@@Base+0xa29518>
+ 146b724:	aa1603e1 	mov	x1, x22
+ 146b728:	2a1f03e2 	mov	w2, wzr
+ 146b72c:	94c30dbe 	bl	452ee24 <webkit_user_message_send_reply@@Base+0x2b161b8>
+ 146b730:	f9401a60 	ldr	x0, [x19, #48]
+ 146b734:	943c430e 	bl	237c36c <webkit_user_message_send_reply@@Base+0x963700>
+ 146b738:	9103c3e0 	add	x0, sp, #0xf0
+ 146b73c:	943f322a 	bl	2437fe4 <webkit_user_message_send_reply@@Base+0xa1f378>
+ 146b740:	f9401660 	ldr	x0, [x19, #40]
+ 146b744:	52800021 	mov	w1, #0x1                   	// #1
+ 146b748:	97ffee13 	bl	1466f94 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f1cb0>
+ 146b74c:	aa1403e0 	mov	x0, x20
+ 146b750:	52800061 	mov	w1, #0x3                   	// #3
+ 146b754:	97fe34bd 	bl	13f8a48 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x183764>
+ 146b758:	b4000135 	cbz	x21, 146b77c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6498>
+ 146b75c:	f94002a8 	ldr	x8, [x21]
+ 146b760:	aa1503e0 	mov	x0, x21
+ 146b764:	f9408108 	ldr	x8, [x8, #256]
+ 146b768:	d63f0100 	blr	x8
+ 146b76c:	f94002a8 	ldr	x8, [x21]
+ 146b770:	aa1503e0 	mov	x0, x21
+ 146b774:	f940b108 	ldr	x8, [x8, #352]
+ 146b778:	d63f0100 	blr	x8
+ 146b77c:	f942b380 	ldr	x0, [x28, #1376]
+ 146b780:	b4000100 	cbz	x0, 146b7a0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f64bc>
+ 146b784:	d001b742 	adrp	x2, 4b55000 <webkit_user_message_send_reply@@Base+0x313c394>
+ 146b788:	913cbc42 	add	x2, x2, #0xf2f
+ 146b78c:	d001cb24 	adrp	x4, 4dd1000 <webkit_user_message_send_reply@@Base+0x33b8394>
+ 146b790:	9128c884 	add	x4, x4, #0xa32
+ 146b794:	aa1303e1 	mov	x1, x19
+ 146b798:	528003a3 	mov	w3, #0x1d                  	// #29
+ 146b79c:	97e3b55c 	bl	d58d0c <*ABS*+0x70@plt+0xf3ccc>
+ 146b7a0:	3940e668 	ldrb	w8, [x19, #57]
+ 146b7a4:	7100051f 	cmp	w8, #0x1
+ 146b7a8:	54000061 	b.ne	146b7b4 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f64d0>  // b.any
+ 146b7ac:	3900e268 	strb	w8, [x19, #56]
+ 146b7b0:	14000010 	b	146b7f0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f650c>
+ 146b7b4:	f9401660 	ldr	x0, [x19, #40]
+ 146b7b8:	52800028 	mov	w8, #0x1                   	// #1
+ 146b7bc:	3900e668 	strb	w8, [x19, #57]
+ 146b7c0:	97ffee93 	bl	146720c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f1f28>
+ 146b7c4:	f9400e76 	ldr	x22, [x19, #24]
+ 146b7c8:	b4000156 	cbz	x22, 146b7f0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f650c>
+ 146b7cc:	f9000e7f 	str	xzr, [x19, #24]
+ 146b7d0:	aa1603e0 	mov	x0, x22
+ 146b7d4:	f94002c8 	ldr	x8, [x22]
+ 146b7d8:	f9400908 	ldr	x8, [x8, #16]
+ 146b7dc:	d63f0100 	blr	x8
+ 146b7e0:	f94002c8 	ldr	x8, [x22]
+ 146b7e4:	aa1603e0 	mov	x0, x22
+ 146b7e8:	f9400508 	ldr	x8, [x8, #8]
+ 146b7ec:	d63f0100 	blr	x8
+ 146b7f0:	b4000155 	cbz	x21, 146b818 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6534>
+ 146b7f4:	b94012a8 	ldr	w8, [x21, #16]
+ 146b7f8:	71000508 	subs	w8, w8, #0x1
+ 146b7fc:	54000060 	b.eq	146b808 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6524>  // b.none
+ 146b800:	b90012a8 	str	w8, [x21, #16]
+ 146b804:	14000005 	b	146b818 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6534>
+ 146b808:	f94002a8 	ldr	x8, [x21]
+ 146b80c:	aa1503e0 	mov	x0, x21
+ 146b810:	f9400d08 	ldr	x8, [x8, #24]
+ 146b814:	d63f0100 	blr	x8
+ 146b818:	aa1403e0 	mov	x0, x20
+ 146b81c:	97fdd395 	bl	13e0670 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x16b38c>
+ 146b820:	39004a79 	strb	w25, [x19, #18]
+ 146b824:	90024528 	adrp	x8, 5d0f000 <webkit_user_message_send_reply@@Base+0x42f6394>
+ 146b828:	f9447508 	ldr	x8, [x8, #2280]
+ 146b82c:	f85e03a9 	ldur	x9, [x29, #-32]
+ 146b830:	f9400108 	ldr	x8, [x8]
+ 146b834:	eb09011f 	cmp	x8, x9
+ 146b838:	54001361 	b.ne	146baa4 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f67c0>  // b.any
+ 146b83c:	9115c3ff 	add	sp, sp, #0x570
+ 146b840:	a9464ff4 	ldp	x20, x19, [sp, #96]
+ 146b844:	a94557f6 	ldp	x22, x21, [sp, #80]
+ 146b848:	a9445ff8 	ldp	x24, x23, [sp, #64]
+ 146b84c:	a94367fa 	ldp	x26, x25, [sp, #48]
+ 146b850:	a9426ffc 	ldp	x28, x27, [sp, #32]
+ 146b854:	a9417bfd 	ldp	x29, x30, [sp, #16]
+ 146b858:	6cc723e9 	ldp	d9, d8, [sp], #112
+ 146b85c:	d50323bf 	autiasp
+ 146b860:	d65f03c0 	ret
+ 146b864:	1e2e1008 	fmov	s8, #1.000000000000000000e+00
+ 146b868:	d001bd38 	adrp	x24, 4c11000 <webkit_user_message_send_reply@@Base+0x31f8394>
+ 146b86c:	91129318 	add	x24, x24, #0x4a4
+ 146b870:	d001c7fb 	adrp	x27, 4d69000 <webkit_user_message_send_reply@@Base+0x3350394>
+ 146b874:	913f8b7b 	add	x27, x27, #0xfe2
+ 146b878:	f001b759 	adrp	x25, 4b56000 <webkit_user_message_send_reply@@Base+0x313d394>
+ 146b87c:	9100af39 	add	x25, x25, #0x2b
+ 146b880:	f001b75a 	adrp	x26, 4b56000 <webkit_user_message_send_reply@@Base+0x313d394>
+ 146b884:	9100275a 	add	x26, x26, #0x9
+ 146b888:	14000007 	b	146b8a4 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f65c0>
+ 146b88c:	f94073e8 	ldr	x8, [sp, #224]
+ 146b890:	91000508 	add	x8, x8, #0x1
+ 146b894:	f94037e9 	ldr	x9, [sp, #104]
+ 146b898:	f90073e8 	str	x8, [sp, #224]
+ 146b89c:	eb09011f 	cmp	x8, x9
+ 146b8a0:	54ffec60 	b.eq	146b62c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6348>  // b.none
+ 146b8a4:	f94063e9 	ldr	x9, [sp, #192]
+ 146b8a8:	3940012a 	ldrb	w10, [x9]
+ 146b8ac:	7100095f 	cmp	w10, #0x2
+ 146b8b0:	54000180 	b.eq	146b8e0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f65fc>  // b.none
+ 146b8b4:	7100055f 	cmp	w10, #0x1
+ 146b8b8:	54000100 	b.eq	146b8d8 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f65f4>  // b.none
+ 146b8bc:	35000f6a 	cbnz	w10, 146baa8 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f67c4>
+ 146b8c0:	b940352a 	ldr	w10, [x9, #52]
+ 146b8c4:	eb0a011f 	cmp	x8, x10
+ 146b8c8:	54000ca2 	b.cs	146ba5c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6778>  // b.hs, b.nlast
+ 146b8cc:	f9401529 	ldr	x9, [x9, #40]
+ 146b8d0:	8b081128 	add	x8, x9, x8, lsl #4
+ 146b8d4:	14000004 	b	146b8e4 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6600>
+ 146b8d8:	91005128 	add	x8, x9, #0x14
+ 146b8dc:	14000002 	b	146b8e4 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6600>
+ 146b8e0:	91001128 	add	x8, x9, #0x4
+ 146b8e4:	3dc00100 	ldr	q0, [x8]
+ 146b8e8:	aa1403e0 	mov	x0, x20
+ 146b8ec:	3d800fe0 	str	q0, [sp, #48]
+ 146b8f0:	97fe0e78 	bl	13ef2d0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x179fec>
+ 146b8f4:	1e201900 	fdiv	s0, s8, s0
+ 146b8f8:	9100c3e0 	add	x0, sp, #0x30
+ 146b8fc:	943a3f75 	bl	22fb6d0 <webkit_user_message_send_reply@@Base+0x8e2a64>
+ 146b900:	b6000157 	tbz	x23, #32, 146b928 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6644>
+ 146b904:	6d4307e0 	ldp	d0, d1, [sp, #48]
+ 146b908:	910083e1 	add	x1, sp, #0x20
+ 146b90c:	9101c3e2 	add	x2, sp, #0x70
+ 146b910:	aa1603e0 	mov	x0, x22
+ 146b914:	0e21d800 	scvtf	v0.2s, v0.2s
+ 146b918:	0e21d821 	scvtf	v1.2s, v1.2s
+ 146b91c:	0e21d401 	fadd	v1.2s, v0.2s, v1.2s
+ 146b920:	6d0207e0 	stp	d0, d1, [sp, #32]
+ 146b924:	94c10794 	bl	44ad774 <webkit_user_message_send_reply@@Base+0x2a94b08>
+ 146b928:	f942b380 	ldr	x0, [x28, #1376]
+ 146b92c:	b40001a0 	cbz	x0, 146b960 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f667c>
+ 146b930:	f9401a68 	ldr	x8, [x19, #48]
+ 146b934:	aa1603e1 	mov	x1, x22
+ 146b938:	aa1803e2 	mov	x2, x24
+ 146b93c:	29461fe6 	ldp	w6, w7, [sp, #48]
+ 146b940:	f100011f 	cmp	x8, #0x0
+ 146b944:	52800123 	mov	w3, #0x9                   	// #9
+ 146b948:	aa1a03e4 	mov	x4, x26
+ 146b94c:	294727e8 	ldp	w8, w9, [sp, #56]
+ 146b950:	9a9b0325 	csel	x5, x25, x27, eq	// eq = none
+ 146b954:	b9000be9 	str	w9, [sp, #8]
+ 146b958:	b90003e8 	str	w8, [sp]
+ 146b95c:	97e2e973 	bl	d25f28 <*ABS*+0x70@plt+0xc0ee8>
+ 146b960:	9103c3e1 	add	x1, sp, #0xf0
+ 146b964:	9100c3e2 	add	x2, sp, #0x30
+ 146b968:	aa1403e0 	mov	x0, x20
+ 146b96c:	97fe0b40 	bl	13ee66c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x179388>
+ 146b970:	f942b380 	ldr	x0, [x28, #1376]
+ 146b974:	b40000e0 	cbz	x0, 146b990 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f66ac>
+ 146b978:	aa1603e1 	mov	x1, x22
+ 146b97c:	aa1803e2 	mov	x2, x24
+ 146b980:	52800123 	mov	w3, #0x9                   	// #9
+ 146b984:	d001cb24 	adrp	x4, 4dd1000 <webkit_user_message_send_reply@@Base+0x33b8394>
+ 146b988:	9128c884 	add	x4, x4, #0xa32
+ 146b98c:	97e3b4e0 	bl	d58d0c <*ABS*+0x70@plt+0xf3ccc>
+ 146b990:	394363e8 	ldrb	w8, [sp, #216]
+ 146b994:	7100051f 	cmp	w8, #0x1
+ 146b998:	54fff7a1 	b.ne	146b88c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f65a8>  // b.any
+ 146b99c:	a94ca7e8 	ldp	x8, x9, [sp, #200]
+ 146b9a0:	f9400108 	ldr	x8, [x8]
+ 146b9a4:	9100052c 	add	x12, x9, #0x1
+ 146b9a8:	b7f803e8 	tbnz	x8, #63, 146ba24 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6740>
+ 146b9ac:	d37ff90b 	lsl	x11, x8, #1
+ 146b9b0:	d346fd89 	lsr	x9, x12, #6
+ 146b9b4:	aa0b03ed 	mov	x13, x11
+ 146b9b8:	f84085a8 	ldr	x8, [x13], #8
+ 146b9bc:	9100fd0a 	add	x10, x8, #0x3f
+ 146b9c0:	d346fd4a 	lsr	x10, x10, #6
+ 146b9c4:	eb0a013f 	cmp	x9, x10
+ 146b9c8:	540002a2 	b.cs	146ba1c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6738>  // b.hs, b.nlast
+ 146b9cc:	f86979ad 	ldr	x13, [x13, x9, lsl #3]
+ 146b9d0:	b400010d 	cbz	x13, 146b9f0 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f670c>
+ 146b9d4:	9240158c 	and	x12, x12, #0x3f
+ 146b9d8:	9acc25ad 	lsr	x13, x13, x12
+ 146b9dc:	dac001ad 	rbit	x13, x13
+ 146b9e0:	dac011ad 	clz	x13, x13
+ 146b9e4:	8b0c01ac 	add	x12, x13, x12
+ 146b9e8:	f101019f 	cmp	x12, #0x40
+ 146b9ec:	54000323 	b.cc	146ba50 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f676c>  // b.lo, b.ul, b.last
+ 146b9f0:	9100052c 	add	x12, x9, #0x1
+ 146b9f4:	eb0a019f 	cmp	x12, x10
+ 146b9f8:	54000120 	b.eq	146ba1c <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6738>  // b.none
+ 146b9fc:	8b090d6b 	add	x11, x11, x9, lsl #3
+ 146ba00:	aa0c03e9 	mov	x9, x12
+ 146ba04:	9100416b 	add	x11, x11, #0x10
+ 146ba08:	f840856c 	ldr	x12, [x11], #8
+ 146ba0c:	b50001ec 	cbnz	x12, 146ba48 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6764>
+ 146ba10:	91000529 	add	x9, x9, #0x1
+ 146ba14:	eb09015f 	cmp	x10, x9
+ 146ba18:	54ffff81 	b.ne	146ba08 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f6724>  // b.any
+ 146ba1c:	f9006be8 	str	x8, [sp, #208]
+ 146ba20:	17ffff9d 	b	146b894 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f65b0>
+ 146ba24:	9acc2508 	lsr	x8, x8, x12
+ 146ba28:	528007e9 	mov	w9, #0x3f                  	// #63
+ 146ba2c:	dac00108 	rbit	x8, x8
+ 146ba30:	dac01108 	clz	x8, x8
+ 146ba34:	8b0c0108 	add	x8, x8, x12
+ 146ba38:	f100fd1f 	cmp	x8, #0x3f
+ 146ba3c:	9a893108 	csel	x8, x8, x9, cc	// cc = lo, ul, last
+ 146ba40:	f9006be8 	str	x8, [sp, #208]
+ 146ba44:	17ffff94 	b	146b894 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f65b0>
+ 146ba48:	dac00188 	rbit	x8, x12
+ 146ba4c:	dac0110c 	clz	x12, x8
+ 146ba50:	aa091988 	orr	x8, x12, x9, lsl #6
+ 146ba54:	f9006be8 	str	x8, [sp, #208]
+ 146ba58:	17ffff8f 	b	146b894 <webkit_dom_xpath_result_get_snapshot_length@@Base+0x1f65b0>
+ 146ba5c:	97e02e87 	bl	c77478 <*ABS*+0x70@plt+0x12438>
+ 146ba60:	97dfd880 	bl	c61c60 <abort@plt>
+ 146ba64:	d001b100 	adrp	x0, 4a8d000 <webkit_user_message_send_reply@@Base+0x3074394>
+ 146ba68:	911a2400 	add	x0, x0, #0x689
+ 146ba6c:	d001b742 	adrp	x2, 4b55000 <webkit_user_message_send_reply@@Base+0x313c394>
+ 146ba70:	9129ac42 	add	x2, x2, #0xa6b
+ 146ba74:	d001b103 	adrp	x3, 4a8d000 <webkit_user_message_send_reply@@Base+0x3074394>
+ 146ba78:	911b3c63 	add	x3, x3, #0x6cf
+ 146ba7c:	52803b61 	mov	w1, #0x1db                 	// #475
+ 146ba80:	97dfa090 	bl	c53cc0 <_ZSt21__glibcxx_assert_failPKciS0_S0_@plt>
+ 146ba84:	d001b100 	adrp	x0, 4a8d000 <webkit_user_message_send_reply@@Base+0x3074394>
+ 146ba88:	911a2400 	add	x0, x0, #0x689
+ 146ba8c:	d001b742 	adrp	x2, 4b55000 <webkit_user_message_send_reply@@Base+0x313c394>
+ 146ba90:	913d6842 	add	x2, x2, #0xf5a
+ 146ba94:	d001b103 	adrp	x3, 4a8d000 <webkit_user_message_send_reply@@Base+0x3074394>
+ 146ba98:	911b3c63 	add	x3, x3, #0x6cf
+ 146ba9c:	52803c41 	mov	w1, #0x1e2                 	// #482
+ 146baa0:	97dfa088 	bl	c53cc0 <_ZSt21__glibcxx_assert_failPKciS0_S0_@plt>
+ 146baa4:	97dfe2c3 	bl	c645b0 <__stack_chk_fail@plt>
+ 146baa8:	97dfd86e 	bl	c61c60 <abort@plt>
+ 146baac:	97dfd86d 	bl	c61c60 <abort@plt>

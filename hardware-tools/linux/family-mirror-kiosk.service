@@ -1,0 +1,52 @@
+# Consolidated verified startup baseline, 2026-12-10. See README.md.
+# Includes the persistent GTK runtime drop-in after the existing Mesa/video setup.
+[Unit]
+Description=Family Mirror GPU kiosk
+After=systemd-user-sessions.service dbus.socket systemd-logind.service family-mirror.service
+Wants=dbus.socket systemd-logind.service
+ConditionPathExists=/dev/tty0
+ConditionPathExists=/usr/local/lib/family-mirror/kiosk.py
+
+[Service]
+Type=exec
+User=mirror
+PAMName=login
+Environment=LIBSEAT_BACKEND=logind
+Environment=XDG_SESSION_TYPE=wayland
+Environment=LC_ALL=C
+Environment=GDK_BACKEND=wayland
+Environment=GDK_GL=gles
+
+# Preserve the current diagnostic settings; these are not acceleration switches.
+Environment=GST_DEBUG=2
+Environment=GST_DEBUG_NO_COLOR=1
+Environment=GST_DEBUG_DUMP_DOT_DIR=/run/family-mirror-kiosk
+Environment=GST_DEBUG_FILE=/run/family-mirror-kiosk/gst.log
+
+# Retain the visually confirmed GLMemory route and private decoder selection.
+# LD_PRELOAD retains its deployed service-wide scope, including Cage.
+Environment=WEBKIT_GST_DMABUF_SINK_DISABLED=1
+Environment=LD_PRELOAD=/usr/local/lib/family-mirror/libmirror-meta-probe-v1.so
+Environment=GST_PLUGIN_PATH_1_0=
+Environment=GST_PLUGIN_SYSTEM_PATH_1_0=/usr/local/lib/family-mirror/gst-h264-flush-v1
+
+RuntimeDirectory=family-mirror-kiosk
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=no
+UMask=0077
+TTYPath=/dev/tty7
+TTYReset=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+# Private Mesa applies to GTK/WebKit after Cage, preserving the deployed boundary.
+Environment=MIRROR_GTK_OPAQUE_RUNTIME_MODE=enabled
+ExecStart=/usr/bin/cage -s -- /usr/local/lib/family-mirror/with-mesa-26.1.6.sh /usr/local/lib/family-mirror/with-gtk-runtime-v1.py /usr/bin/python3 -B /usr/local/lib/family-mirror/kiosk.py
+ExecStartPost=+/usr/bin/chvt 7
+TimeoutStopSec=15
+Restart=always
+RestartSec=5
+
+# Preserve the deployed install target. This source file does not enable a unit.
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,81 @@
+{
+  "duration_seconds": 330,
+  "fps": 24,
+  "frames": 7920,
+  "ui_size": [
+    1080,
+    1920
+  ],
+  "background_size": [
+    540,
+    960
+  ],
+  "source_playback_speed": 0.8,
+  "source_trim_start": 1.0,
+  "source_trim_end": 57.0,
+  "normalized_shot_duration_seconds": 70,
+  "crossfade_seconds": 4,
+  "grade": "curves=master='0/0 0.12/0.025 0.30/0.12 0.65/0.42 1/0.72',eq=saturation=1.10",
+  "shots": [
+    {
+      "id": 16010599,
+      "file": "pexels-16010599.mp4",
+      "crop": "1188:2112:1326:24",
+      "sha256": "c603b9c8965227c4d3171ffa830737d0448ab59cc9f87d5d74660b3cf138ceb2",
+      "author": "Engin Akyurt",
+      "title": "Tropical Fish Swimming in an Aquarium",
+      "page": "https://www.pexels.com/video/tropical-fish-swimming-in-an-aquarium-16010599/",
+      "download": "https://www.pexels.com/download/video/16010599/",
+      "resolved": "https://videos.pexels.com/video-files/16010599/16010599-uhd_3840_2160_30fps.mp4",
+      "source_bytes": 189744001
+    },
+    {
+      "id": 16011848,
+      "file": "pexels-16011848.mp4",
+      "crop": "1188:2112:1420:24",
+      "sha256": "c54eb674b33c3cf509577afb9695a85bc0c8d31bef3dd23c6095c0bf9d35f9d9",
+      "author": "Engin Akyurt",
+      "title": "Tropical fish in aquarium",
+      "page": "https://www.pexels.com/video/tropical-fish-in-aquarium-16011848/",
+      "download": "https://www.pexels.com/download/video/16011848/",
+      "resolved": "https://videos.pexels.com/video-files/16011848/16011848-uhd_3840_2160_30fps.mp4",
+      "source_bytes": 183323136
+    },
+    {
+      "id": 16013910,
+      "file": "pexels-16013910.mp4",
+      "crop": "1188:2112:1700:24",
+      "sha256": "0b58aaa6636f92d79e5b8d237e3644ce150ca110df8614f2d3a490f64e3e5c64",
+      "author": "Engin Akyurt",
+      "title": "Tropical fish in aquarium",
+      "page": "https://www.pexels.com/video/tropical-fish-in-aquarium-16013910/",
+      "download": "https://www.pexels.com/download/video/16013910/",
+      "resolved": "https://videos.pexels.com/video-files/16013910/16013910-uhd_3840_2160_30fps.mp4",
+      "source_bytes": 183811846
+    },
+    {
+      "id": 16014629,
+      "file": "pexels-16014629.mp4",
+      "crop": null,
+      "sha256": "57cea8312469d4673c4f3cadd73b2f8c5f8270b826101f89e68872e72e2a377e",
+      "author": "Engin Akyurt",
+      "title": "Tropical fish in aquarium",
+      "page": "https://www.pexels.com/video/tropical-fish-in-aquarium-16014629/",
+      "download": "https://www.pexels.com/download/video/16014629/",
+      "resolved": "https://videos.pexels.com/video-files/16014629/16014629-uhd_2160_3840_30fps.mp4",
+      "source_bytes": 181598259
+    },
+    {
+      "id": 16011847,
+      "file": "pexels-16011847.mp4",
+      "crop": "1188:2112:1200:0",
+      "sha256": "fb44ac6ef87d2f51492d4c1e30e828d2f6c1b8e5d3f1bd21c92842cb5a984b24",
+      "author": "Engin Akyurt",
+      "title": "Colorful Tropical Fish Swimming in an Aquarium",
+      "page": "https://www.pexels.com/video/colorful-tropical-fish-swimming-in-an-aquarium-16011847/",
+      "download": "https://www.pexels.com/download/video/16011847/",
+      "resolved": "https://videos.pexels.com/video-files/16011847/16011847-uhd_3840_2160_30fps.mp4",
+      "source_bytes": 183375596
+    }
+  ]
+}

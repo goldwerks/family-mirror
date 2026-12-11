@@ -1,0 +1,108 @@
+/* Digital Rise: one baked upward particle scene beneath GOLOVINOV reading pills.
+   No live full-screen gradients, blur, filters, canvas or animated SVG layers. */
+body[data-style="digital-rise"] {
+  --bg: #05090e;
+  --surface: #0f1a2a;
+  --text: #f0f8fa;
+  --muted: #acc9d3;
+  --soft: #6fa1b1;
+  --line: #2b3d51;
+  --focus: #7fcce4;
+  --blue: #87cfe6;
+  --border: #71a3b333;
+  --panel: #0f1a2b;
+  --card: #1a2633;
+  --mirror-panel: rgba(4, 15, 31, .52);
+  --mirror-edge: #83b8c93d;
+  --mirror-bevel: none;
+  --fui-motion-color: #7fcce4;
+  --fui-motion-secondary: #90d2e7;
+  background: #05090e;
+  color: var(--text);
+}
+body[data-style="digital-rise"] .mirror-frame { box-shadow: 0 0 0 1px #77a6b540; }
+body[data-style="digital-rise"] .mirror-display {
+  position: relative;
+  isolation: isolate;
+  background: #05090e;
+}
+body[data-style="digital-rise"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area) {
+  background: rgba(4, 15, 31, .52);
+  border-color: #6fa2b22e;
+  border-top-color: #84afbd50;
+  border-bottom-color: #070f1b7a;
+  box-shadow: none;
+}
+body[data-style="digital-rise"] .mirror-display .mirror-header {
+  border-top-color: #6daec255;
+  background: rgba(4, 16, 32, .54);
+}
+body[data-style="digital-rise"] .mirror-display .chore-area { border-top-color: #78b4c755; }
+body[data-style="digital-rise"] .mirror-display :is(.all-day-card, .event-info, .chore-row) {
+  background: rgba(7, 22, 40, .48);
+  border-top-color: #91bfce2b;
+  border-right-color: #73a4b31f;
+  border-bottom-color: #060b1270;
+  box-shadow: none;
+}
+/* Calendar identities retain their existing left-edge colours. */
+body[data-style="digital-rise"] .mirror-display :is(.event-title, .chore-name, .day-heading, h1, h2) {
+  color: #f0f8fa;
+  text-shadow: none;
+}
+body[data-style="digital-rise"] .mirror-display :is(.event-meta, .all-day-card p, .chore-meta) { color: #adcad3; }
+body[data-style="digital-rise"] .mirror-display :is(.event-time, #clock-value, .weather-temperature) { color: #dceff3; }
+body[data-style="digital-rise"] .mirror-display .is-current .event-time { color: #84cee5; }
+body[data-style="digital-rise"] .mirror-display .event-row.is-past :is(.event-time, .event-title) { color: #73a4b3; }
+body[data-style="digital-rise"] .mirror-display :is(.eyebrow, #clock-period, .all-day-heading h2) { color: #a9cad4; }
+body[data-style="digital-rise"] .mirror-display #clock-seconds { color: #92c8d9; }
+body[data-style="digital-rise"] .mirror-display #weather-symbol { color: #a9d9e8; }
+body[data-style="digital-rise"] .mirror-display :is(#weather-range, .day-heading span, .pagination .auto-note, .show-finished) { color: #9fc1cb; }
+body[data-style="digital-rise"] .mirror-display :is(.chore-meta.overdue, .weather-error) { color: #b5e1ef; }
+body[data-style="digital-rise"] .mirror-display .chore-row.waiting .chore-meta { color: #8cc2d3; }
+body[data-style="digital-rise"] .mirror-display .daily-quote {
+  background: rgba(3, 12, 26, .44);
+  color: #bbd3db;
+  text-shadow: none;
+}
+body[data-style="digital-rise"] .mirror-display .daily-quote cite { color: #88b2bf; }
+body[data-style="digital-rise"] .mirror-display :is(.quiet-button, .pagination button, .section-heading > span:not(:empty)) {
+  background: rgba(12, 35, 53, .65);
+  color: #c6e2e8;
+  border-color: #80b4c53d;
+  box-shadow: none;
+}
+body[data-style="digital-rise"] .mirror-display .quiet-button:hover { color: #c3e3ea; background: #233142; }
+body[data-style="digital-rise"] :is(button, a, input, select):focus-visible { outline-color: #7fcce4; }
+body[data-style="digital-rise"] button { border-color: #5d96a850; }
+body[data-style="digital-rise"] button:hover { background-color: #202c3b; }
+body[data-style="digital-rise"] .view-switch button[aria-pressed="true"] {
+  background: #a7dbeb; color: #0d1624; border-color: #d4ebf0;
+}
+body[data-style="digital-rise"] :is(input:not([type="checkbox"]), select) { background-color: #0c1624; border-color: #384e67; }
+body[data-style="digital-rise"] input[type="checkbox"] { accent-color: #8bd1e6; }
+body[data-style="digital-rise"] dialog { background: #0d1624; border-color: #467482; border-top-color: #84afbd; }
+body[data-style="digital-rise"] :is(.setup-box, .phone-code-box) { background: #121f33; border-color: #48778655; }
+body[data-style="digital-rise"] :is(a, .phone-address, .timer-note, #chore-timer-status) { color: #99d3e5; }
+body[data-style="digital-rise"] .dialog-actions button[type="submit"] { background: #9bd2e4; color: #0d1726; }
+body[data-style="digital-rise"] .danger-button { color: #a3d9ea; background: transparent; }
+
+.digital-rise-scene { display: none; }
+body[data-style="digital-rise"] .mirror-display > .digital-rise-scene {
+  display: block; position: absolute; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none; user-select: none;
+  background: #05090e url('/media/digital-rise-poster.jpg') center / cover no-repeat;
+}
+body[data-style="digital-rise"] .digital-rise-scene.has-video-frame { background-image: none; }
+body[data-style="digital-rise"] .digital-rise-scene video {
+  display: block; width: 100%; height: 100%; position: absolute; inset: 0;
+  object-fit: cover; object-position: center; filter: none; animation: none;
+}
+/* Native video already owns the moving background. Never paint a second copy. */
+body[data-native-video="1"][data-style="digital-rise"] .mirror-display { background: transparent !important; }
+body[data-native-video="1"][data-style="digital-rise"] .digital-rise-scene { display: none !important; }
+
+/* All decorative full-screen motion lives in the pre-baked media. Existing
+   functional next-meeting outline remains small, intact and data-driven. */
+body[data-style="digital-rise"] .mirror-display :is(.fui-atmosphere, .fui-rails-layer, .ocean-rail-strip, .cinematic-rail-runners, .fui-clock-instrument) { display: none !important; }
+body[data-style="digital-rise"] .mirror-display .section-heading::after { content: none; }

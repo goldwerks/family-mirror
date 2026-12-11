@@ -1,0 +1,79 @@
+/* Lively FUI traces follow the existing pill borders. No host positioning changes. */
+.fui-rails-layer {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+  color: var(--fui-motion-color, #9ce9ef);
+}
+.fui-rails-layer * { pointer-events: none; }
+
+body[data-style^="fui-"][data-motion-level="lively"] .fui-rails-layer { display: block; }
+
+.fui-rail {
+  --fui-rail-period: 14s;
+  --fui-rail-delay: 0s;
+  --fui-rail-head-color: #efffff;
+}
+.fui-rail[data-panel="outer"] { --fui-rail-period: 18s; --fui-rail-delay: -6s; }
+.fui-rail[data-panel="clock"] { --fui-rail-period: 9s; --fui-rail-delay: -1s; }
+.fui-rail[data-panel="weather"] { --fui-rail-period: 8s; --fui-rail-delay: -5s; }
+.fui-rail[data-panel="calendar"] { --fui-rail-period: 14s; --fui-rail-delay: -6s; }
+.fui-rail[data-panel="chores"] { --fui-rail-period: 12s; --fui-rail-delay: -9s; }
+
+.fui-rail-track {
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: .12;
+}
+.fui-rail-trail,
+.fui-rail-head {
+  stroke-linecap: round;
+  animation: fui-rails-orbit var(--fui-rail-period) linear infinite;
+  animation-delay: var(--fui-rail-delay);
+  animation-play-state: paused;
+}
+.fui-rail-trail {
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-dasharray: 60 940;
+  opacity: .78;
+}
+.fui-rail-head {
+  animation-name: fui-rails-head-orbit;
+  stroke: var(--fui-rail-head-color);
+  stroke-width: 3.2;
+  stroke-dasharray: 4 996;
+  opacity: .92;
+}
+.fui-rail[data-panel="outer"] .fui-rail-trail { stroke-width: 2.5; opacity: .85; }
+.fui-rail[data-panel="outer"] .fui-rail-track { opacity: .18; }
+
+/* Each variant shares the same border language with its own rhythm. */
+body[data-style="fui-cyan"] .fui-rail { --fui-rail-head-color: #e6fdff; }
+body[data-style="fui-cyan"] .fui-rail[data-panel="calendar"] { --fui-rail-period: 13s; }
+body[data-style="fui-cinematic"] .fui-rail { --fui-rail-head-color: #fff2dc; }
+body[data-style="fui-cinematic"] .fui-rail[data-panel="outer"] { --fui-rail-period: 14s; }
+body[data-style="fui-cinematic"] .fui-rail[data-panel="calendar"] { --fui-rail-period: 11s; }
+body[data-style="fui-cinematic"] .fui-rail[data-panel="chores"] { --fui-rail-period: 10s; }
+body[data-style="fui-amber"] .fui-rail { --fui-rail-head-color: #fff0cf; }
+body[data-style="fui-amber"] .fui-rail[data-panel="outer"] { --fui-rail-period: 21s; }
+body[data-style="fui-amber"] .fui-rail[data-panel="calendar"] { --fui-rail-period: 16s; }
+body[data-style="fui-amber"] .fui-rail[data-panel="chores"] { --fui-rail-period: 14s; }
+
+body[data-style^="fui-"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .fui-rail-trail,
+body[data-style^="fui-"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .fui-rail-head { animation-play-state: running; }
+
+@keyframes fui-rails-orbit {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -1000; }
+}
+@keyframes fui-rails-head-orbit { from { stroke-dashoffset: -60; } to { stroke-dashoffset: -1060; } }
+@media (prefers-reduced-motion: reduce) {
+  .fui-rail-trail, .fui-rail-head { animation: none !important; opacity: .3; }
+}

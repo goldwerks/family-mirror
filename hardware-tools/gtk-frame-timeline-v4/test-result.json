@@ -1,0 +1,31 @@
+{
+  "stdout": "registration/removal forwarding, errno, query bounds and tag reuse passed",
+  "events": 145,
+  "removal_queries": 10,
+  "removal_rows": 13,
+  "registration_queries": 9,
+  "registration_rows": 13,
+  "registration_names": 8,
+  "batches": [
+    {
+      "pid": 7747,
+      "count": 145,
+      "dropped": 0,
+      "flushed_ns": 9764742628301
+    }
+  ],
+  "checks": [
+    "exact forwarding and errno",
+    "named-source filter",
+    "null tag skips query",
+    "count-first max8",
+    "first and second ioctl failure",
+    "zero and oversized counts",
+    "detail count growth rejected",
+    "active names preserved across signal race",
+    "exact non-NUL32byte name retained",
+    "registration query after ADD exit",
+    "v3 removal timing unchanged",
+    "tag reuse"
+  ]
+}

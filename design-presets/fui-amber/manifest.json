@@ -1,0 +1,18 @@
+{
+  "id": "fui-amber",
+  "name": "FUI Amber",
+  "status": "experimental",
+  "saved": "2026-12-04",
+  "base": "../base-style-1/manifest.json",
+  "source": "public/styles/fui-amber.css",
+  "files": [
+    {
+      "path": "style.css",
+      "sha256": "acdd220d44b1fee49420571da4e8419f982b2365b41dcf7faeadfb234276d7a3"
+    },
+    {
+      "path": "STYLE.md",
+      "sha256": "4f8c98aac18fae97cb63ba6dc26770bba724bd6b25ab45858ccbbf4657aedbef"
+    }
+  ]
+}

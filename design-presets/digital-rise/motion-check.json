@@ -1,0 +1,9 @@
+{
+  "particles": 1720,
+  "upward_transitions": 658727,
+  "offscreen_wraps": 1753,
+  "seconds": 16,
+  "fps": 24,
+  "no_visible_downward_motion": true,
+  "no_runtime_canvas": true
+}

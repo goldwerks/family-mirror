@@ -1,0 +1,76 @@
+/* Lively mirror instruments. No geometry or text changes to the reading layout. */
+.mirror-display .fui-clock-instrument { display: none; pointer-events: none; }
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display .clock { position: relative; }
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display .clock > .fui-clock-instrument {
+  position: absolute; display: block; right: 26px; top: 80px; width: 126px; height: 126px;
+  color: var(--fui-motion-color, #8fe4ef); z-index: 2; pointer-events: none;
+}
+.fui-clock-instrument svg { display: block; width: 126px; height: 126px; overflow: visible; }
+body[data-style^="fui-"][data-motion="off"] .mirror-display .clock > .fui-clock-instrument { display: none; }
+.fui-dial-face { fill: currentColor; opacity: .035; }
+.fui-dial-tick { stroke: currentColor; stroke-width: 1.4; opacity: .16; }
+.fui-dial-tick.is-elapsed { opacity: .62; }
+.fui-dial-tick.is-current { opacity: 1; stroke-width: 2.8; }
+.fui-dial-track { fill: none; stroke: currentColor; stroke-width: .65; opacity: .13; }
+.fui-dial-arc { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; opacity: .7; }
+.fui-dial-arc-inner { stroke-width: 1; opacity: .38; }
+.fui-dial-satellite { fill: currentColor; }
+.fui-dial-orbit {
+  transform-box: view-box; transform-origin: 63px 63px;
+  animation: fui-instrument-orbit 18s linear infinite; animation-play-state: paused;
+}
+.fui-dial-orbit-inner { animation-duration: 13s; animation-direction: reverse; }
+.fui-dial-orbit-satellite { animation-duration: 9s; }
+.fui-dial-readout {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; font-variant-numeric: tabular-nums; font-weight: 400; line-height: 1;
+}
+.fui-dial-seconds { font-size: 30px; letter-spacing: -.045em; }
+.fui-dial-unit { font-size: 8px; font-weight: 600; letter-spacing: .2em; margin-top: 6px; opacity: .55; }
+
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol {
+  position: relative; pointer-events: none; transform-origin: 17px 50%;
+  color: var(--fui-motion-color, #8fe4ef); animation-play-state: paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="sun"] {
+  animation: fui-instrument-orbit 24s linear infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="cloud"] {
+  animation: fui-weather-cloud 5s ease-in-out infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="rain"] {
+  animation: fui-weather-rain 3.6s ease-in-out infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="rain"]::after {
+  content: ""; position: absolute; left: 7px; bottom: -8px; width: 22px; height: 7px;
+  background: linear-gradient(currentColor, currentColor) 1px 0 / 1px 4px no-repeat,
+    linear-gradient(currentColor, currentColor) 10px 2px / 1px 5px no-repeat,
+    linear-gradient(currentColor, currentColor) 19px 0 / 1px 4px no-repeat;
+  pointer-events: none; opacity: .4; animation: fui-weather-drops 1.8s ease-in-out infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="snow"] {
+  animation: fui-instrument-orbit 20s linear infinite reverse paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="fog"] {
+  animation: fui-weather-fog 5s ease-in-out infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="storm"] {
+  animation: fui-weather-storm 4s ease-in-out infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .fui-dial-orbit,
+body[data-style^="fui-"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .mirror-display #weather-symbol,
+body[data-style^="fui-"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .mirror-display #weather-symbol::after {
+  animation-play-state: running;
+}
+@keyframes fui-instrument-orbit { to { transform: rotate(360deg); } }
+@keyframes fui-weather-cloud { 0%, 100% { transform: translate(0, 1px); } 50% { transform: translate(4px, -3px); } }
+@keyframes fui-weather-rain { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes fui-weather-drops { 0%, 100% { transform: translateY(-1px); opacity: .2; } 60% { transform: translateY(4px); opacity: .65; } }
+@keyframes fui-weather-fog { 0%, 100% { transform: translateX(-2px); opacity: .6; } 50% { transform: translateX(4px); opacity: .95; } }
+@keyframes fui-weather-storm { 0%, 100% { transform: rotate(-3deg) scale(.98); opacity: .65; } 50% { transform: rotate(3deg) scale(1.06); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .fui-dial-orbit,
+  body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol,
+  body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol::after { animation: none !important; }
+  body[data-style^="fui-"][data-motion-level="lively"] .mirror-display .clock > .fui-clock-instrument { display: none; }
+}

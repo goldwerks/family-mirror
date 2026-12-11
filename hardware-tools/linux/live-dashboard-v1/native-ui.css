@@ -1,0 +1,30 @@
+html, body {
+  width: 1920px !important; height: 1080px !important;
+  min-width: 1920px !important; min-height: 1080px !important;
+  max-width: 1920px !important; max-height: 1080px !important;
+  overflow: hidden !important; margin: 0 !important;
+  background: transparent !important;
+}
+body[data-native-video="1"] .mirror-stage {
+  position: absolute !important; left: 0 !important; top: 0 !important;
+  width: 1080px !important; height: 1920px !important;
+  min-width: 1080px !important; min-height: 1920px !important;
+  max-width: 1080px !important; max-height: 1920px !important;
+  padding: 0 !important; margin: 0 !important;
+  transform-origin: 0 0 !important;
+  transform: translateY(1080px) rotate(-90deg) !important;
+  background: transparent !important;
+}
+body[data-native-video="1"] .mirror-frame {
+  width: 1080px !important; height: 1920px !important;
+  --mirror-scale: 1 !important; background: transparent !important;
+}
+body[data-native-video="1"] .mirror-display {
+  width: 1080px !important; height: 1920px !important;
+  background-color: transparent !important; background-image: none !important;
+}
+body[data-native-video="1"] .ocean-scene { display: none !important; }
+body[data-native-video="1"] .cyberpunk-scene { display: none !important; }
+body[data-native-video="1"] .digital-rise-scene { display: none !important; }
+body[data-native-video="1"] .deep-sea-scene { display: none !important; }
+body[data-native-video="1"] .aquarium-scene { display: none !important; }

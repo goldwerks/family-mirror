@@ -1,0 +1,21 @@
+{
+  "purpose": "330-second varied Aquarium asset; no repeated short clip",
+  "sources_unchanged": true,
+  "duration_seconds": 330,
+  "frames": 7920,
+  "fps": 24,
+  "ffmpeg_sha256": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec",
+  "files": [
+    {
+      "path": "aquarium-loop.mp4",
+      "bytes": 81209020,
+      "sha256": "8e943e7633664cb15ff8ac292f2b29a3f835762b183a1e23d7b2dfe63e80f697"
+    },
+    {
+      "path": "aquarium-poster.jpg",
+      "bytes": 73861,
+      "sha256": "62f571ac5459737b251c7f6778b8cba9a5bd8147d3ac08f38f3ba9bed2827eb2"
+    }
+  ],
+  "source_plan": "grade-plan.json"
+}

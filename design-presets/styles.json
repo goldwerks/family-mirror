@@ -1,0 +1,70 @@
+{
+  "saved": "2026-12-04",
+  "defaultStyle": "base-style-1",
+  "presets": [
+    {
+      "id": "base-style-1",
+      "name": "Base Style 1",
+      "status": "approved",
+      "manifest": "base-style-1/manifest.json",
+      "preview": "http://127.0.0.1:8792/?style=base-style-1"
+    },
+    {
+      "id": "fui-cyan",
+      "name": "FUI Cyan",
+      "status": "experimental",
+      "manifest": "fui-cyan/manifest.json",
+      "preview": "http://127.0.0.1:8792/?style=fui-cyan"
+    },
+    {
+      "id": "fui-cinematic",
+      "name": "FUI Cinematic",
+      "status": "experimental",
+      "manifest": "fui-cinematic/manifest.json",
+      "preview": "http://127.0.0.1:8792/?style=fui-cinematic"
+    },
+    {
+      "id": "fui-amber",
+      "name": "FUI Amber",
+      "status": "experimental",
+      "manifest": "fui-amber/manifest.json",
+      "preview": "http://127.0.0.1:8792/?style=fui-amber"
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "status": "experimental",
+      "manifest": "ocean/manifest.json",
+      "currentRevision": "ocean-stylized/manifest.json",
+      "preview": "http://127.0.0.1:8792/?style=ocean"
+    },
+    {
+      "id": "cyberpunk-retro",
+      "name": "Cyberpunk Retro",
+      "status": "experimental",
+      "manifest": "cyberpunk-retro/manifest.json",
+      "preview": "http://127.0.0.1:8792/?style=cyberpunk-retro"
+    },
+    {
+      "id": "digital-rise",
+      "name": "Digital Rise",
+      "status": "experimental",
+      "manifest": "digital-rise/manifest.json",
+      "preview": "http://127.0.0.1:8792/?style=digital-rise"
+    },
+    {
+      "id": "deep-sea",
+      "name": "Deep Sea",
+      "status": "experimental",
+      "manifest": "deep-sea/manifest.json",
+      "preview": "http://127.0.0.1:8792/?style=deep-sea"
+    },
+    {
+      "id": "aquarium",
+      "name": "Aquarium",
+      "status": "experimental",
+      "manifest": "aquarium/manifest.json",
+      "preview": "http://127.0.0.1:8792/?style=aquarium"
+    }
+  ]
+}

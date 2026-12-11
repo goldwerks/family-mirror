@@ -1,0 +1,98 @@
+/* FUI Amber: warm instrument details inside the GOLOVINOV pill system. */
+body[data-style="fui-amber"] {
+  --fui-amber-accent: #ffbd69;
+  --fui-amber-soft: #d5a663;
+  --fui-amber-edge: #c7954236;
+  --fui-amber-panel: #191816;
+  --fui-amber-card: #25231f;
+  --focus: #ffbd69;
+  --blue: #ffbd69;
+  --panel: #191816;
+  --card: #25231f;
+  --muted: #b6b0a7;
+  --mirror-panel: #191816;
+  --mirror-edge: #c7954224;
+  color: #f5f1eb;
+  background: #050505;
+}
+
+body[data-style="fui-amber"] .mirror-frame {
+  box-shadow: 0 0 0 1px #a67c3e42, 0 0 32px #a66d1608;
+}
+
+body[data-style="fui-amber"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area),
+body[data-style="fui-amber"] :is(.pair-panel, .empty-list) {
+  background: linear-gradient(145deg, #1d1c19, #171715);
+  border-color: #b58b4b26;
+  border-top-color: #dfb77542;
+  border-bottom-color: #0009;
+  box-shadow: inset 0 1px 0 #ffe1ad08, inset 0 -1px 0 #0007;
+}
+
+body[data-style="fui-amber"] .mirror-display :is(.clock, .calendar-area),
+body[data-style="fui-amber"] .filters {
+  position: relative;
+  isolation: isolate;
+}
+
+body[data-style="fui-amber"] .mirror-display :is(.all-day-card, .event-info) {
+  background: #25231f;
+  border-top-color: #d8ad642b;
+  border-right-color: #c795421b;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #fff0ce05;
+}
+
+body[data-style="fui-amber"] .mirror-display .chore-row,
+body[data-style="fui-amber"] .phone-shell .chore-card {
+  background: #25231f;
+  border-color: #c7954224;
+  border-top-color: #dbb47535;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #ffe6b808;
+}
+
+body[data-style="fui-amber"] .mirror-display :is(#clock-value, .weather-temperature),
+body[data-style="fui-amber"] .phone-shell :is(h1, h2, .chore-title) { color: #f5f1eb; }
+body[data-style="fui-amber"] .mirror-display :is(.eyebrow, .weather-symbol),
+body[data-style="fui-amber"] .phone-shell .eyebrow { color: #c8ac83; }
+body[data-style="fui-amber"] .mirror-display :is(.event-meta, .all-day-card p, .chore-meta) { color: #b6b0a7; }
+body[data-style="fui-amber"] .mirror-display :is(.is-current .event-time, .chore-row.waiting .chore-meta),
+body[data-style="fui-amber"] :is(.timer-note, #chore-timer-status, .phone-address),
+body[data-style="fui-amber"] .phone-shell .waiting .chore-due { color: var(--fui-amber-accent); }
+body[data-style="fui-amber"] .mirror-display .chore-row.completed .chore-name { color: #96928b; }
+body[data-style="fui-amber"] .mirror-display .section-heading > span:not(:empty) { background: #2b2822; color: #c8b797; }
+
+body[data-style="fui-amber"] :is(button, a, input, select):focus-visible { outline-color: var(--fui-amber-accent); }
+body[data-style="fui-amber"] input[type="checkbox"] { accent-color: var(--fui-amber-accent); }
+body[data-style="fui-amber"] :is(input, select) { background-color: #151411; border-color: #6b563d88; color: #f5f1eb; }
+body[data-style="fui-amber"] .toolbar button:hover,
+body[data-style="fui-amber"] .toolbar button:focus-visible,
+body[data-style="fui-amber"] .mirror-display .quiet-button:hover {
+  background: #30271b;
+  border-color: #edb76665;
+  color: #ffd49a;
+}
+body[data-style="fui-amber"] .view-switch button[aria-pressed="true"],
+body[data-style="fui-amber"] .phone-shell .filters button[aria-pressed="true"],
+body[data-style="fui-amber"] .mirror-display .quiet-button {
+  background: linear-gradient(145deg, #3c3529, #29251e);
+  color: #f5e8d5;
+  border-color: #d0a66b38;
+  border-top-color: #f0cb8d50;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #ffe6bb0a;
+}
+body[data-style="fui-amber"] .phone-shell .primary,
+body[data-style="fui-amber"] #chore-editor .primary {
+  background: #e7b16a;
+  color: #211a12;
+  border-color: #f1ca93 #c29150 #775527;
+  box-shadow: inset 0 1px 0 #fff0d85c;
+}
+body[data-style="fui-amber"] .phone-shell .filters { background: #171614; border-color: #bd975222; }
+body[data-style="fui-amber"] .phone-shell .chore-edit:hover { color: #ffd49a; }
+body[data-style="fui-amber"] .phone-shell .check-mark { border-color: #a48b68; background: #100e0b; }
+body[data-style="fui-amber"] .phone-shell .completion-control input:checked + .check-mark { background: #e7b16a; border-color: #f1ca93; color: #211a12; }
+body[data-style="fui-amber"] dialog { background: linear-gradient(145deg, #211f1b, #151412); border-color: #bc95533d; border-top-color: #dfb77557; }
+body[data-style="fui-amber"] :is(.phone-code-box, .setup-box) { background: #25231f; border-color: #c7954230; }

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mirror · Home controls</title>
+  <link rel="stylesheet" href="/phone.css">
+  <link rel="stylesheet" href="/styles/controls.css">
+  <link rel="stylesheet" href="/styles/fui-cyan.css">
+  <link rel="stylesheet" href="/styles/fui-cinematic.css">
+  <link rel="stylesheet" href="/styles/fui-amber.css">
+  <link rel="stylesheet" href="/styles/ocean.css">
+  <link rel="stylesheet" href="/styles/ocean-phone.css">
+  <link rel="stylesheet" href="/styles/cyberpunk-retro.css">
+  <link rel="stylesheet" href="/styles/digital-rise.css">
+  <link rel="stylesheet" href="/styles/deep-sea.css">
+  <link rel="stylesheet" href="/styles/aquarium.css">
+  <link rel="stylesheet" href="/styles/cyberpunk-retro-phone.css">
+  <link rel="stylesheet" href="/styles/digital-rise-phone.css">
+  <link rel="stylesheet" href="/styles/deep-sea-phone.css">
+  <link rel="stylesheet" href="/styles/aquarium-phone.css">
+  <script src="/styles/controls.js" defer></script>
+  <script src="/phone.js" defer></script>
+</head>
+<body>
+  <main class="phone-shell">
+    <header class="page-heading">
+      <div><p class="eyebrow">Mirror at home</p><h1 id="page-title">Chores</h1></div>
+      <button id="add-chore" type="button" class="primary" hidden>+ Add chore</button>
+    </header>
+    <div class="connection-bar"><p id="connection-status" role="status">Connecting to your mirror…</p><button id="retry-connection" type="button" hidden>Retry</button></div>
+    <nav id="phone-tabs" class="page-tabs" aria-label="Home controls" hidden>
+      <button type="button" data-page="chores" aria-pressed="true">Chores</button>
+      <button type="button" data-page="settings" aria-pressed="false">Mirror settings</button>
+    </nav>
+    <section id="pair-panel" class="pair-panel" aria-labelledby="pair-title" hidden>
+      <h2 id="pair-title">Connect this phone</h2>
+      <p>Open Mirror settings on your connected computer, then Phone controls. Enter the pairing code shown there.</p>
+      <form id="pair-form">
+        <label for="pair-code">Pairing code</label>
+        <input id="pair-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required aria-describedby="pair-help">
+        <p id="pair-help" class="field-help">Keep both devices on your home Wi-Fi.</p>
+        <p id="pair-error" class="error-message" role="alert" hidden></p>
+        <button id="pair-submit" class="primary full-width" type="submit">Connect phone</button>
+      </form>
+    </section>
+    <section id="chores-panel" aria-label="Household chores" hidden>
+      <nav class="filters" aria-label="Filter chores">
+        <button type="button" data-filter="ready" aria-pressed="true">To do <span id="count-ready">0</span></button>
+        <button type="button" data-filter="timers" aria-pressed="false">Timers <span id="count-timers">0</span></button>
+        <button type="button" data-filter="finished" aria-pressed="false">Finished <span id="count-finished">0</span></button>
+      </nav>
+      <p id="list-notice" class="list-notice" hidden></p>
+      <ul id="phone-chores" class="chore-grid"></ul>
+      <div id="empty-list" class="empty-list" hidden><h2 id="empty-title">No chores yet</h2><p id="empty-description">Add the first one to get started.</p></div>
+      <footer class="phone-footer"><p>Shared with your mirror.</p><button id="forget-phone" class="text-button" type="button">Disconnect this phone</button></footer>
+    </section>
+    <section id="mirror-settings-panel" aria-labelledby="mirror-settings-title" hidden>
+      <h2 id="mirror-settings-title" class="settings-title">On the mirror</h2>
+      <p class="field-help">Saved changes appear on your mirror right away while connected.</p>
+      <fieldset id="mirror-settings-fields" class="mirror-settings-grid">
+        <div class="settings-card">
+          <label for="mirror-style">Style</label>
+          <select id="mirror-style"><option value="base-style-1">Base Style 1</option><option value="fui-cyan">FUI Cyan</option><option value="fui-cinematic">FUI Cinematic</option><option value="fui-amber">FUI Amber</option><option value="ocean">Ocean</option><option value="cyberpunk-retro">Cyberpunk Retro</option><option value="digital-rise">Digital Rise</option><option value="deep-sea">Deep Sea</option><option value="aquarium">Aquarium</option></select>
+          <label for="mirror-calendar-view">Calendar</label>
+          <select id="mirror-calendar-view"><option value="today">Today</option><option value="today-tomorrow">Today + Tomorrow</option><option value="three-days">3 days</option><option value="upcoming">Week</option></select>
+          <label class="motion-control"><input id="mirror-motion" type="checkbox"> Animated details</label>
+          <label for="mirror-motion-level">Motion</label>
+          <select id="mirror-motion-level"><option value="subtle">Subtle</option><option value="lively">Lively</option></select>
+        </div>
+        <div class="settings-card">
+          <div class="brightness-heading"><label for="mirror-brightness">Backlight</label><output id="mirror-brightness-value" for="mirror-brightness">1%</output></div>
+          <input id="mirror-brightness" type="range" min="1" max="100" step="1" value="1">
+          <button id="mirror-power" type="button">Turn screen off</button>
+          <p class="field-help">1% is the dimmest lit setting. Screen off keeps the mirror connected.</p>
+        </div>
+        <div class="settings-card settings-card-wide">
+          <label class="motion-control"><input id="mirror-wake" type="checkbox"> Wake when the camera sees movement</label>
+          <label for="mirror-sleep-minutes">Turn the screen off after no movement</label>
+          <div class="minutes-control"><input id="mirror-sleep-minutes" type="number" min="1" max="60" step="1" inputmode="numeric" value="5"><span>minutes</span></div>
+          <p class="field-help">The camera checks movement locally. Turning the screen off manually keeps it off until you turn it back on.</p>
+        </div>
+      </fieldset>
+      <p id="mirror-settings-status" class="field-help" role="status"></p>
+      <p id="mirror-settings-error" class="error-message" role="alert" hidden></p>
+    </section>
+    <details class="phone-appearance"><summary>Appearance</summary><div class="appearance-options">
+      <label>Phone style<select data-style-select><option value="base-style-1">Base Style 1</option><option value="fui-cyan">FUI Cyan</option><option value="fui-cinematic">FUI Cinematic</option><option value="fui-amber">FUI Amber</option><option value="ocean">Ocean</option><option value="cyberpunk-retro">Cyberpunk Retro</option><option value="digital-rise">Digital Rise</option><option value="deep-sea">Deep Sea</option><option value="aquarium">Aquarium</option></select></label>
+      <p class="style-description" data-style-description></p>
+      <label class="motion-control"><input type="checkbox" data-style-motion checked> Animated details</label>
+      <p class="field-help" data-motion-note></p>
+    </div></details>
+    <noscript><p class="error-message">Enable JavaScript in this browser to manage chores.</p></noscript>
+  </main>
+  <dialog id="chore-editor" aria-labelledby="editor-title">
+    <div class="dialog-heading"><h2 id="editor-title">Add a chore</h2><button id="close-editor" type="button" class="icon-button" aria-label="Close chore editor">×</button></div>
+    <form id="chore-form">
+      <fieldset id="editor-fields">
+        <label for="chore-name">Chore</label><input id="chore-name" name="title" type="text" placeholder="Water the plants" maxlength="150" required autocomplete="off">
+        <label for="chore-assignee">Assigned to <span class="muted">(optional)</span></label><input id="chore-assignee" name="assignee" type="text" placeholder="Anyone" maxlength="60" list="assignee-list" autocomplete="off"><datalist id="assignee-list"></datalist>
+        <label for="chore-type">Type</label><select id="chore-type" name="repeat"><option value="none">One-off</option><option value="interval">Repeating</option></select>
+        <div id="repeat-fields" class="field-grid" hidden>
+          <div><label for="chore-every">Repeat every</label><input id="chore-every" type="number" inputmode="numeric" min="1" max="365" step="1" value="1"></div>
+          <div><label for="chore-unit">Unit</label><select id="chore-unit"><option value="days">Days</option><option value="weeks">Weeks</option></select></div>
+        </div>
+        <label for="chore-due"><span id="due-caption">Due date</span> <span class="muted">(optional)</span></label><input id="chore-due" name="due" type="date">
+        <p id="repeat-help" class="field-help">One-off chores stay finished when checked off.</p>
+        <p id="timer-note" class="timer-note" hidden></p>
+      </fieldset>
+      <p id="editor-error" class="error-message" role="alert" hidden></p>
+      <div class="dialog-actions"><button id="delete-chore" class="danger-button" type="button" hidden>Delete</button><button id="save-chore" class="primary" type="submit">Add chore</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

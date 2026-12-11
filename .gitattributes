@@ -1,0 +1,3 @@
+# Preserve exact bytes for pinned source, patch and provenance hashes on every OS.
+# Shell/build sources are already LF; do not let checkout autocrlf change them.
+* -text

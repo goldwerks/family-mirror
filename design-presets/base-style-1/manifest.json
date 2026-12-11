@@ -1,0 +1,24 @@
+{
+  "name": "Base Style 1",
+  "id": "base-style-1",
+  "approved": "2026-12-04",
+  "source": "Family Mirror approved GOLOVINOV pill style",
+  "files": [
+    {
+      "path": "style.css",
+      "sha256": "022c9ddb059767cefe370dc7ec1e243f5065667773d7327fc5dcfb96019614c8"
+    },
+    {
+      "path": "phone.css",
+      "sha256": "e5538c0bc57f5b5e0af096016e7b783b43fd9a94e637891aae0ee0eb2dc06d74"
+    },
+    {
+      "path": "index.html",
+      "sha256": "be54f833edd34ca19909c346a81685f1738d53d400c68a70c94c71f76d22ee67"
+    },
+    {
+      "path": "phone.html",
+      "sha256": "0dc628de40e52b8d1929a17507a6d6c7cd75d1718f3cd32448891234c934d309"
+    }
+  ]
+}

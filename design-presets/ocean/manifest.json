@@ -1,0 +1,37 @@
+{
+  "id": "ocean",
+  "name": "Ocean",
+  "status": "experimental",
+  "saved": "2026-12-04",
+  "source": "Continuous aerial ocean beneath GOLOVINOV pills",
+  "files": [
+    {
+      "path": "style.css",
+      "sha256": "c96cec56fb6023e7acc8cb891d141515c295264bf1267640a7c0d24d47069d6c"
+    },
+    {
+      "path": "phone.css",
+      "sha256": "6c8198ba9b65243b234c3d1924cf168c2ea5e0c7f89dc7ab61e55a2927b9d7fa"
+    },
+    {
+      "path": "scene.js",
+      "sha256": "a5a0d2fa30de53063310d27bfc1818e2a65ac438a6b07d70d2bfd1bb6f8594ce"
+    },
+    {
+      "path": "ocean.mp4",
+      "sha256": "8dc6251a0e47f3bc87358b44ab2f25d7acd939d105b9307c26d2d153b0fb41c5"
+    },
+    {
+      "path": "ocean-poster.jpg",
+      "sha256": "53bb8869279bfbc2d8c57593ddb32926c3e334f46735fbf5efdac2d9574bc2d0"
+    },
+    {
+      "path": "SOURCE.md",
+      "sha256": "0770b2e878f3815ee28a26bc7ca4d138392fab5f9b49b5bd369e1295c5321970"
+    },
+    {
+      "path": "STYLE.md",
+      "sha256": "9a79d2cf78a6e0164d29cb51f283e8f6c087945ec555ae81cb09a846b84c97f3"
+    }
+  ]
+}

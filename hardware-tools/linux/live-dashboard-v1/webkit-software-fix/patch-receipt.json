@@ -1,0 +1,14 @@
+{
+  "original_path": "/usr/lib/aarch64-linux-gnu/libwebkit2gtk-4.1.so.0.24.6",
+  "original_sha256": "683b51f8a5edae2a8e0d27c1584e4e161826c49f3c76fffd06a480dda4b9e5e4",
+  "patched_sha256": "d3375b29e994a20a4b240c9480c8b706f7d0bdf4b4fc6e0e8cc0167d03041b06",
+  "original_build_id": "b24ab3a4e0df82c8a89095d63627ce82cb8b4fa6",
+  "build_id_note_retained": true,
+  "private_copy_only": true,
+  "callsite_vaddr": "0x146b410",
+  "file_offset": "0x146b410",
+  "old_bytes": "43eeff97",
+  "new_bytes": "1f2003d5",
+  "source_equivalent": "Remove early m_surface->clear({}) from NonCompositedFrameRenderer::updateRendering; retain damage-local clears",
+  "status": "unverified private diagnostic"
+}

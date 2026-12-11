@@ -1,0 +1,170 @@
+{
+  "schema": "family-mirror-public-release-audit-v1",
+  "passed": true,
+  "file_count": 391,
+  "total_bytes": 2998168,
+  "source_files": 365,
+  "release_transformations": [
+    {
+      "path": "design-presets/base-style-1/index.html",
+      "changes": [
+        "Neutral location placeholder"
+      ]
+    },
+    {
+      "path": "design-presets/cyberpunk-retro/render.mjs",
+      "changes": [
+        "Explicit caller-provided tool paths; personal defaults removed"
+      ]
+    },
+    {
+      "path": "design-presets/digital-rise/render.mjs",
+      "changes": [
+        "Explicit caller-provided tool paths; personal defaults removed"
+      ]
+    },
+    {
+      "path": "hardware-tools/linux/video-compat/SOURCE-SHA256SUMS",
+      "changes": [
+        "Release source hashes include LGPL notice; historical device hashes unchanged"
+      ]
+    },
+    {
+      "path": "hardware-tools/linux/video-compat/h264-flush-v1/gstv4l2codech264dec.c",
+      "changes": [
+        "Dated LGPL modification notice; backport code and original notices unchanged"
+      ]
+    },
+    {
+      "path": "hardware-tools/linux/video-compat/h264-flush-v1/h264-flushing.patch",
+      "changes": [
+        "Source patch also emits the dated LGPL modification notice"
+      ]
+    },
+    {
+      "path": "hardware-tools/linux/video-compat/manifest.json",
+      "changes": [
+        "Release source hashes include LGPL notice; historical device hashes unchanged"
+      ]
+    },
+    {
+      "path": "package-lock.json",
+      "changes": [
+        "Public source-preview version 0.1.0 and authorized MIT metadata"
+      ]
+    },
+    {
+      "path": "package.json",
+      "changes": [
+        "Public source-preview version 0.1.0 and authorized MIT metadata"
+      ]
+    },
+    {
+      "path": "public/app.js",
+      "changes": [
+        "Neutral location placeholder"
+      ]
+    },
+    {
+      "path": "public/index.html",
+      "changes": [
+        "Neutral location placeholder"
+      ]
+    },
+    {
+      "path": "public/setup.html",
+      "changes": [
+        "Household-neutral setup wording"
+      ]
+    },
+    {
+      "path": "server.mjs",
+      "changes": [
+        "Neutral example location, Celsius and Europe/London defaults"
+      ]
+    },
+    {
+      "path": "test/live-events.test.mjs",
+      "changes": [
+        "Settings-change fixture uses nondefault units in the release"
+      ]
+    },
+    {
+      "path": "test/weather-cache.test.mjs",
+      "changes": [
+        "Cache fixture aligned with neutral release defaults"
+      ]
+    }
+  ],
+  "issues": [],
+  "reviewed_address_classes": [
+    {
+      "path": "hardware-tools/etnaviv-submit-trace-v1/headers/drm.h",
+      "kind": "retained-public-attribution",
+      "count": 2
+    },
+    {
+      "path": "hardware-tools/etnaviv-submit-trace-v1/headers/drm_mode.h",
+      "kind": "retained-public-attribution",
+      "count": 2
+    },
+    {
+      "path": "hardware-tools/etnaviv-submit-trace-v2/headers/drm.h",
+      "kind": "retained-public-attribution",
+      "count": 2
+    },
+    {
+      "path": "hardware-tools/etnaviv-submit-trace-v2/headers/drm_mode.h",
+      "kind": "retained-public-attribution",
+      "count": 2
+    },
+    {
+      "path": "hardware-tools/etnaviv-submit-trace-v2/reference/cmdstream.xml.h",
+      "kind": "retained-public-attribution",
+      "count": 4
+    },
+    {
+      "path": "hardware-tools/etnaviv-submit-trace-v2/reference/state_3d.xml.h",
+      "kind": "retained-public-attribution",
+      "count": 4
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/cage-source/cage.1.scd",
+      "kind": "retained-public-attribution",
+      "count": 1
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/cage-source/README.md",
+      "kind": "retained-public-attribution",
+      "count": 1
+    },
+    {
+      "path": "hardware-tools/linux/mesa-26.1.6/manifest.json",
+      "kind": "retained-public-attribution",
+      "count": 1
+    },
+    {
+      "path": "hardware-tools/linux/video-compat/h264-flush-v1/gstv4l2codech264dec.c",
+      "kind": "retained-public-attribution",
+      "count": 1
+    },
+    {
+      "path": "hardware-tools/linux/video-compat/h264-flush-v1/h264-flushing.patch",
+      "kind": "retained-public-attribution",
+      "count": 1
+    },
+    {
+      "path": "test/backend.test.mjs",
+      "kind": "synthetic-test-addresses",
+      "count": 3
+    },
+    {
+      "path": "test/clock-sync.test.mjs",
+      "kind": "synthetic-test-addresses",
+      "count": 2
+    }
+  ],
+  "missing_local_markdown_targets": [],
+  "media_policy": "Only the reviewed synthetic dashboard PNG is included; no stock clips, generated video, posters or real UI capture.",
+  "scan_limit": "Pattern/admission checks plus manual source review; not a proof of absence of every possible secret."
+}

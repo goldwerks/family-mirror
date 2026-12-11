@@ -1,0 +1,34 @@
+/* Matching phone controls; no video requests or animated wallpaper. */
+body[data-style="digital-rise"] .phone-shell {
+  --blue: #8bd1e6; --focus: #8bd1e6; --muted: #9cbec9;
+  --panel: #0f1a2a; --card: #19232f; --border: #639aab3b;
+  color: #f0f8fa;
+}
+body[data-style="digital-rise"] .phone-shell :is(.pair-panel, .empty-list, .settings-card, .chore-card) {
+  background: #0f1a2a;
+  border-color: #639aab3b;
+  border-top-color: #90becc4a;
+  border-bottom-color: #060a11;
+  box-shadow: inset 0 1px 0 #a0d0df08;
+}
+body[data-style="digital-rise"] .phone-shell :is(h1, h2, .chore-title) { color: #f0f8fa; }
+body[data-style="digital-rise"] .phone-shell .eyebrow { color: #a4c9d5; }
+body[data-style="digital-rise"] .phone-shell :is(.chore-due, .phone-footer) { color: #abc9d2; }
+body[data-style="digital-rise"] .phone-shell .waiting .chore-due { color: #91cfe2; }
+body[data-style="digital-rise"] .phone-shell .chore-due.overdue { color: #acdded; }
+body[data-style="digital-rise"] .phone-shell .finished .chore-title { color: #73a4b4; }
+body[data-style="digital-rise"] .phone-shell :is(.filters, .page-tabs) { background: #09101b; border-color: #4a7b8a4d; }
+body[data-style="digital-rise"] .phone-shell :is(.filters, .page-tabs) button[aria-pressed="true"] {
+  color: #cbe7ed; background: #243344; border-color: #8bd1e64d;
+}
+body[data-style="digital-rise"] .phone-shell .primary {
+  background: #9bd2e4; color: #0d1725; border-color: #c5e4eb;
+}
+body[data-style="digital-rise"] .phone-shell :is(input, select) { background-color: #0a121d; border-color: #3f5774; color: #f0f8fa; }
+body[data-style="digital-rise"] .phone-shell input::placeholder { color: #6fa1b1; }
+body[data-style="digital-rise"] .phone-shell .check-mark { background: #0a121d; color: #0d1726; border-color: #689dad; }
+body[data-style="digital-rise"] .phone-shell .completion-control input:checked + .check-mark { background: #91cfe2; border-color: #b6e0ed; }
+body[data-style="digital-rise"] .phone-shell .connection-bar button { background: #1e2937; color: #b7d5df; }
+body[data-style="digital-rise"] .phone-shell .connection-bar[data-online="false"] p { color: #acdded; }
+body[data-style="digital-rise"] .phone-shell :is(button, input, select, summary):focus-visible { outline-color: #8bd1e6; }
+body[data-style="digital-rise"] .toast { background: #1d2937; color: #f0f8fa; border-color: #75a6b557; }

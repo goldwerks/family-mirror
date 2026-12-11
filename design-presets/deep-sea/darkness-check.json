@@ -1,0 +1,13 @@
+{
+  "sample_frames": 20,
+  "sample_fps": 1,
+  "geometry": [
+    135,
+    240
+  ],
+  "luma_mean_8bit": 5.281818338888889,
+  "luma_median_8bit": 1.353,
+  "fraction_luma_under32": 0.9616373456790124,
+  "fraction_luma_over128": 0.00043827160493827163,
+  "limitations": "Downsampled decoded pixel statistics, not physical mirror luminance or user visual acceptance."
+}

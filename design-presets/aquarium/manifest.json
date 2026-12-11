@@ -1,0 +1,87 @@
+{
+  "id": "aquarium",
+  "name": "Aquarium",
+  "status": "experimental",
+  "nativeUiSize": [
+    1080,
+    1920
+  ],
+  "backgroundSize": [
+    540,
+    960
+  ],
+  "backgroundFps": 24,
+  "backgroundDurationSeconds": 330,
+  "files": [
+    {
+      "path": "aquarium-loop.mp4",
+      "bytes": 81209020,
+      "sha256": "8e943e7633664cb15ff8ac292f2b29a3f835762b183a1e23d7b2dfe63e80f697"
+    },
+    {
+      "path": "aquarium-phone.css",
+      "bytes": 2317,
+      "sha256": "cb319d9fe65b30fc23a359c7a82ebe89a7f71531034c4ea340497b8b7dbd9c93"
+    },
+    {
+      "path": "aquarium-poster.jpg",
+      "bytes": 73861,
+      "sha256": "62f571ac5459737b251c7f6778b8cba9a5bd8147d3ac08f38f3ba9bed2827eb2"
+    },
+    {
+      "path": "aquarium-scene.js",
+      "bytes": 7048,
+      "sha256": "2d2daadbc2638575a98da0729eaf63c222faa5f866c078aa637f479a20ba7254"
+    },
+    {
+      "path": "aquarium.css",
+      "bytes": 5837,
+      "sha256": "81fb66f8d1e56abf948ab9751b3a0de64020de64ff64c0e050c36f54fef65f88"
+    },
+    {
+      "path": "browser-check.json",
+      "bytes": 8360,
+      "sha256": "ea3286f247b06e1548e9614de59ea4c010b41769a0d94c3f99d0b08b1adffaa7"
+    },
+    {
+      "path": "build-media.py",
+      "bytes": 3689,
+      "sha256": "7998c2690d4336e7a420d4e34fb799a63e500eb77bc91127304e9ab1a340b745"
+    },
+    {
+      "path": "grade-plan.json",
+      "bytes": 3294,
+      "sha256": "9a21604985de8b5e93c5f224e8534228b5d2cc39f9b89bdaf262d0effc6c887a"
+    },
+    {
+      "path": "media-check.json",
+      "bytes": 1755,
+      "sha256": "20f5dc7e97dd379e3a4eac6e19dba8d3a36567fe349d5513b3ebca609fc4daa7"
+    },
+    {
+      "path": "preview-dashboard.png",
+      "bytes": 1401784,
+      "sha256": "e04f783df492a150008f63bf4c1deded7a5261ff64d6cd42c7620bc26840f331"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "bytes": 2804,
+      "sha256": "e520d7c7b9c6ac54e0179c8e4945fc261163d3db3dd44ee044021767bf63872b"
+    },
+    {
+      "path": "render-receipt.json",
+      "bytes": 635,
+      "sha256": "1da34e8ce18e4a82565d01bb652685a063bb83bc2d2aedcfc20790433c3d6100"
+    },
+    {
+      "path": "SOURCE.md",
+      "bytes": 2106,
+      "sha256": "b5afc7dd44ebcd12378544351997d6d2b51604fb885d83721c0a4bb4d6723b4a"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 2350,
+      "sha256": "d7235155e5bad756c7f50b08da14b2b9b090bcd19a0e649e64ded2d7852ce1b0"
+    }
+  ]
+}

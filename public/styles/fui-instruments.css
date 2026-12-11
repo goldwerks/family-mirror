@@ -1,0 +1,53 @@
+/* Inline seconds share the complete time's font, color and text gradient. */
+.mirror-display #clock-value { display: inline-block; white-space: nowrap; }
+.mirror-display #clock-seconds {
+  font-family: inherit; font-weight: inherit; font-style: inherit;
+  font-size: .68em; line-height: 1; letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol {
+  position: relative; pointer-events: none; transform-origin: 17px 50%;
+  color: var(--fui-motion-color, #8fe4ef); animation-play-state: paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="sun"] {
+  animation: fui-instrument-orbit 24s linear infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="cloud"] {
+  animation: fui-weather-cloud 5s ease-in-out infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="rain"] {
+  animation: fui-weather-rain 3.6s ease-in-out infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="rain"]::after {
+  content: ""; position: absolute; left: 7px; bottom: -8px; width: 22px; height: 7px;
+  background: linear-gradient(currentColor, currentColor) 1px 0 / 1px 4px no-repeat,
+    linear-gradient(currentColor, currentColor) 10px 2px / 1px 5px no-repeat,
+    linear-gradient(currentColor, currentColor) 19px 0 / 1px 4px no-repeat;
+  pointer-events: none; opacity: .4; animation: fui-weather-drops 1.8s ease-in-out infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="snow"] {
+  animation: fui-instrument-counter-orbit 20s linear infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="fog"] {
+  animation: fui-weather-fog 5s ease-in-out infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol[data-fui-weather="storm"] {
+  animation: fui-weather-storm 4s ease-in-out infinite paused;
+}
+body[data-style^="fui-"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .mirror-display #weather-symbol,
+body[data-style^="fui-"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .mirror-display #weather-symbol::after {
+  animation-play-state: running;
+}
+@keyframes fui-instrument-orbit { to { transform: rotate(360deg); } }
+/* Explicit counter-rotation stays composited on the Mirror's WebKit build. */
+@keyframes fui-instrument-counter-orbit { to { transform: rotate(-360deg); } }
+@keyframes fui-weather-cloud { 0%, 100% { transform: translate(0, 1px); } 50% { transform: translate(4px, -3px); } }
+@keyframes fui-weather-rain { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes fui-weather-drops { 0%, 100% { transform: translateY(-1px); opacity: .2; } 60% { transform: translateY(4px); opacity: .65; } }
+@keyframes fui-weather-fog { 0%, 100% { transform: translateX(-2px); opacity: .6; } 50% { transform: translateX(4px); opacity: .95; } }
+@keyframes fui-weather-storm { 0%, 100% { transform: rotate(-3deg) scale(.98); opacity: .65; } 50% { transform: rotate(3deg) scale(1.06); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol,
+  body[data-style^="fui-"][data-motion-level="lively"] .mirror-display #weather-symbol::after { animation: none !important; }
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": 3,
+  "baseline_date": "2026-12-10",
+  "scope": "Original lululemon Mirror V1.1 Linux kiosk; permanent GTK runtime retained, GLMemory video route restored with owner-confirmed visible playback. Not a complete boot image.",
+  "canonical_files": [
+    {
+      "source": "kiosk.py",
+      "installed_path": "/usr/local/lib/family-mirror/kiosk.py",
+      "sha256": "198c2e5abe68a90db8c3164e53ca217b91eeed48ce3960c85c03e69e5202672b",
+      "equivalence": "Byte-identical to deployed launcher; exact GTK runtime preload removed before GI imports so children retain only normal preloads."
+    },
+    {
+      "source": "family-mirror-kiosk.service",
+      "installed_path": "/etc/systemd/system/family-mirror-kiosk.service",
+      "sha256": "8fb8732c1483019ad8502e7079ca859e18dda340c037658d44ce3b550bd4cc4e",
+      "equivalence": "Consolidates existing unit and Mesa/video drop-ins with permanent GTK runtime and restored GLMemory video route."
+    },
+    {
+      "source": "mesa-26.1.6/with-mesa-26.1.6.sh",
+      "installed_path": "/usr/local/lib/family-mirror/with-mesa-26.1.6.sh",
+      "sha256": "0943cfdf79d9751136bf7bdc387f0254ff91113a191906d7b4794e92e57f92eb",
+      "equivalence": "Byte-identical to captured deployed wrapper."
+    },
+    {
+      "source": "with-gtk-runtime-v1.py",
+      "installed_path": "/usr/local/lib/family-mirror/with-gtk-runtime-v1.py",
+      "sha256": "1e2f97ef916c00b0d22b278e15b91f4bbf36662a81be214a1ae6aa1fddce33aa",
+      "equivalence": "Byte-identical to deployed wrapper; library/GDK pins and original-command fallback."
+    },
+    {
+      "source": "zz-gtk-opaque-runtime-v1.conf",
+      "installed_path": "/etc/systemd/system/family-mirror-kiosk.service.d/zz-gtk-opaque-runtime-v1.conf",
+      "sha256": "8f069f8bee2a6222692b6b7e45f66931011ff1b8e4584c012f6b1f1735cd194e",
+      "equivalence": "Byte-identical to persistent drop-in; no runtime override remains."
+    },
+    {
+      "source": "gtk-opaque-runtime-v1.json",
+      "installed_path": "/usr/local/lib/family-mirror/gtk-opaque-runtime-v1.json",
+      "sha256": "2f387162221496e09b48d8f5fc99674bb0e8db67af4ef01fb17dbc957adf5a5b",
+      "equivalence": "JSON values match captured installed manifest; rebuild requires actual library hash and supported embedded GDK pin."
+    },
+    {
+      "source": "zz-video-direct-buffer-v1.conf",
+      "installed_path": "/etc/systemd/system/family-mirror-kiosk.service.d/zz-video-direct-buffer-v1.conf",
+      "sha256": "d1546c174eaab262619745d4b2ad498846c8146ba80c5fee94ecbe25b1f55bcb",
+      "equivalence": "Historical filename retained; byte-identical deployed drop-in now sets flag1 after owner confirmed visible video restored."
+    }
+  ],
+  "captured_source_sha256": {
+    "kiosk.py": "dc746efb920174f1a787ed957cbd07f72b1e5052d6d58c3679345d20adb2baef",
+    "with-mesa-26.1.6.sh": "0943cfdf79d9751136bf7bdc387f0254ff91113a191906d7b4794e92e57f92eb",
+    "family-mirror-kiosk.service": "37ac929075b409ade391be612d456cb6ec0aac1eaa244deb5124bbffd2deb4f8",
+    "drop-ins/mesa-test.conf": "f6b9949ba497e3949729ec67a6e53cc0a776961b152d1915bf864f0829ce5057",
+    "drop-ins/video-debug.conf": "3a957c73f90af01ec00442ce663307a8c39b2c06b6c01d706d5658a4e85bab8c",
+    "kiosk-service-effective.txt": "af482f21e5075a8217c9ae4a4b54920ba4252973606f75fd62d0ee084e8ddbe5"
+  },
+  "captured_runtime_library_sha256": {
+    "/usr/local/lib/family-mirror/libmirror-meta-probe-v1.so": "28003752eda31809d7f718aad744994163430f1be9caa33a6da06d2e06e86a15",
+    "/usr/local/lib/family-mirror/gst-h264-flush-v1/libgstv4l2codecs.so": "392eaac3fb3b5b215c6f0abe3a8c4a114398e1a4895c3ac16468b133521ad05f",
+    "/usr/local/lib/family-mirror/libmirror-gtk-opaque-page-runtime-v1.so": "a92c1753fa286cc5e015371fc4f4048994f20c7892911a4705d821694fca100b"
+  },
+  "effective_exec_start": "/usr/bin/cage -s -- /usr/local/lib/family-mirror/with-mesa-26.1.6.sh /usr/local/lib/family-mirror/with-gtk-runtime-v1.py /usr/bin/python3 -B /usr/local/lib/family-mirror/kiosk.py",
+  "effective_service_environment": {
+    "LIBSEAT_BACKEND": "logind",
+    "XDG_SESSION_TYPE": "wayland",
+    "LC_ALL": "C",
+    "GDK_BACKEND": "wayland",
+    "GDK_GL": "gles",
+    "GST_DEBUG": "2",
+    "GST_DEBUG_NO_COLOR": "1",
+    "GST_DEBUG_DUMP_DOT_DIR": "/run/family-mirror-kiosk",
+    "GST_DEBUG_FILE": "/run/family-mirror-kiosk/gst.log",
+    "WEBKIT_GST_DMABUF_SINK_DISABLED": "1",
+    "LD_PRELOAD": "/usr/local/lib/family-mirror/libmirror-meta-probe-v1.so",
+    "GST_PLUGIN_PATH_1_0": "",
+    "GST_PLUGIN_SYSTEM_PATH_1_0": "/usr/local/lib/family-mirror/gst-h264-flush-v1",
+    "MIRROR_GTK_OPAQUE_RUNTIME_MODE": "enabled"
+  },
+  "diagnostic_environment": [
+    "GST_DEBUG",
+    "GST_DEBUG_NO_COLOR",
+    "GST_DEBUG_DUMP_DOT_DIR",
+    "GST_DEBUG_FILE"
+  ],
+  "boundaries": {
+    "private_mesa": "Applies after Cage to Python/GTK/WebKit and descendants; Cage retains system Mesa.",
+    "videometa_preload": "Service-wide, including Cage, matching captured deployment.",
+    "private_pluginset": "Complete pluginset with patched v4l2 decoder and symlinks to remaining system plugins; standard scanner retained.",
+    "verification": "On-device forwarding/tracker/runtime fixtures, observe/enabled work comparison, >185-second actual-counter checks, style/application sleep/wake/reloads, normal permanent service restart, native display and unchanged app/settings/media hashes. No board reboot or physical FPS claim.",
+    "gtk_runtime": "Persistent Python GTK process only. Actual loaded GDK hash/inode, native opaque-page provenance, exact callsite and geometry gates; unknown paths use original drawing.",
+    "direct_video": "Direct NV12 appsink route withdrawn after missing-picture report; flag1 restores GLMemory input with hardware decoding and decoder/page DMA-BUF retained."
+  },
+  "gtk_runtime_acceptance": {
+    "display": [
+      1080,
+      1920
+    ],
+    "video_source": [
+      540,
+      960
+    ],
+    "video_source_unchanged": true,
+    "transparent_pills_preserved": true,
+    "permanent_restart_seconds": 185.10067051499936,
+    "gtk_updates_per_second": 13.381973344320572,
+    "gtk_ms_per_update": 74.72739440363695,
+    "not_physical_fps": true,
+    "all_four_services_active": true,
+    "rollback_timer_inactive": true,
+    "library_manifest": {
+      "schema": "mirror-gtk-opaque-runtime-v1",
+      "library_path": "/usr/local/lib/family-mirror/libmirror-gtk-opaque-page-runtime-v1.so",
+      "library_sha256": "a92c1753fa286cc5e015371fc4f4048994f20c7892911a4705d821694fca100b",
+      "gdk_path": "/usr/lib/aarch64-linux-gnu/libgdk-3.so.0.2417.32",
+      "gdk_sha256": "4e6c156bd76bf00ad727cdf5f9760e75da00b4c7f6798aeac97330f171c31be0"
+    },
+    "all_four_services_enabled": true
+  },
+  "direct_buffer_acceptance": {
+    "date_local": "2026-12-10",
+    "display": [
+      1080,
+      1920
+    ],
+    "video_source": [
+      540,
+      960
+    ],
+    "video_source_unchanged": true,
+    "transparent_pills_preserved": true,
+    "normal_kiosk_restart_verified": true,
+    "board_reboot_tested": false,
+    "warmup_minimum_seconds": 120,
+    "window_updates_per_second": [
+      15.768629897140803,
+      15.769317035864981
+    ],
+    "mean_gtk_updates_per_second": 15.768973466502892,
+    "not_physical_fps": true,
+    "all_four_services_active_and_enabled": true,
+    "audit_unloaded": true,
+    "previous_16_protected_files_unchanged": true,
+    "status": "withdrawn_after_missing_picture_report",
+    "accepted_as_usable_optimization": false,
+    "visible_video_verified_during_promotion": false
+  },
+  "video_route_restoration": {
+    "date_local": "2026-12-10",
+    "flag": "1",
+    "owner_confirmed_visible_video": true,
+    "gtk_fix_retained": true,
+    "ocean_lifecycle_fix_retained": true,
+    "direct_path_failure_cause_identified": false
+  }
+}

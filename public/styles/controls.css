@@ -1,0 +1,16 @@
+.style-quick-label { display: inline-flex; align-items: center; margin: 0; }
+.style-quick-label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.toolbar .style-quick-label select { width: 158px; min-height: 40px; padding: 8px 32px 8px 12px; font-size: 13px; border-radius: 14px; }
+.appearance-options { margin-top: 14px; display: grid; gap: 12px; }
+.appearance-options label { margin: 0; }
+.appearance-options select { margin-top: 6px; }
+.motion-control { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted, #b9b9c2); cursor: pointer; }
+.motion-control input { width: 20px; height: 20px; min-height: 20px; flex: none; margin: 0; padding: 0; accent-color: var(--focus, #8abfff); }
+.style-description { color: var(--muted, #b9b9c2); font-size: 14px; line-height: 1.5; }
+.phone-appearance { margin: 18px 4px 0; border-top: 1px solid #ffffff13; padding-top: 10px; }
+.phone-appearance summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--muted, #a9a9b2); font-size: 14px; list-style: none; }
+.phone-appearance summary::after { content: '+'; margin-left: auto; font-size: 20px; }
+.phone-appearance[open] summary::after { content: '−'; }
+.phone-appearance .appearance-options { margin: 8px 0 16px; }
+.phone-appearance .motion-control { min-height: 44px; }
+@media (max-width: 760px) { .toolbar { flex-wrap: wrap; } .toolbar .style-quick-label select { width: 142px; } .toolbar-actions { flex-wrap: wrap; } }

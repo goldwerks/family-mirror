@@ -1,0 +1,132 @@
+/* Soft Amber: static warm pill fills, small interior waves, no edge runners.
+   This sheet supplies both Subtle and Lively; geometry stays in style.css. */
+body[data-style="fui-amber"] .mirror-display {
+  --fui-motion-color: #e8bd80;
+  --fui-motion-secondary: #f2d7ad;
+}
+body[data-style="fui-amber"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(145deg, #252018, #1b1915 58%, #201b16);
+  border-top-color: #d9b17a45;
+  border-right-color: #c1935428;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #ffe6b908, inset 0 -1px 0 #0006;
+}
+body[data-style="fui-amber"] .mirror-display :is(.all-day-card, .event-info, .chore-row) {
+  background: linear-gradient(125deg, #2c251d, #252119 68%, #29221b);
+  border-top-color: #d3ac7530;
+  border-right-color: #c3975b1f;
+  box-shadow: inset 0 1px 0 #ffe3a905;
+}
+/* Preserve the existing current-event fill and calendar-owned left edge. */
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display .is-current .event-info {
+  background: linear-gradient(112deg, #49351f, #302519 55%, #34281d);
+  border-top-color: #d4a36266;
+}
+
+/* No decorative outline travels around the outer frame or pill edges.
+   Remove the full SVG and previous HTML flutters rather than animating a
+   transparent display-sized backing. The functional event-info::after is
+   deliberately not selected: its next-meeting indication remains unchanged. */
+body[data-style="fui-amber"] .mirror-display :is(
+  .fui-rails-layer, .cinematic-rail-runners, .ocean-rail-strip,
+  .fui-atmosphere, .fui-ribbon, .fui-flutter, .fui-clock-instrument
+) {
+  display: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+body[data-style="fui-amber"] .mirror-display :is(.fui-rail-trail, .fui-rail-head, .fui-dial-orbit) {
+  animation: none !important;
+  will-change: auto !important;
+}
+body[data-style="fui-amber"] .mirror-display :is(.clock, .weather)::before,
+body[data-style="fui-amber"] .mirror-display :is(.clock, .weather)::after,
+body[data-style="fui-amber"] .phone-shell .filters::before {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+body[data-style="fui-amber"] .mirror-display #weather-symbol,
+body[data-style="fui-amber"] .mirror-display #weather-symbol::after {
+  animation: none !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+
+/* Six small cached gradient patches, never a moving full-pill background.
+   Negative stacking inside isolated pills puts light behind all reading and
+   interaction content; the existing rounded overflow clips the soft edges. */
+body[data-style="fui-amber"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area)::before,
+body[data-style="fui-amber"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: auto;
+  width: 256px;
+  height: 144px;
+  max-width: 42%;
+  border: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: none;
+  opacity: .38;
+  transform-origin: center;
+  animation: amber-pill-wave-a 30s ease-in-out infinite paused;
+  will-change: auto;
+}
+body[data-style="fui-amber"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area)::before {
+  top: 14px;
+  left: 28px;
+  background: radial-gradient(ellipse, #eab87826 0%, #ce8c4813 38%, #c7853905 58%, transparent 72%);
+}
+body[data-style="fui-amber"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area)::after {
+  right: 32px;
+  bottom: 18px;
+  background: radial-gradient(ellipse, #d79a6724 0%, #bb793c12 40%, #ad6a3004 58%, transparent 72%);
+  animation-name: amber-pill-wave-b;
+  animation-duration: 34s;
+  animation-delay: -11s;
+}
+body[data-style="fui-amber"] .mirror-display .mirror-header::before,
+body[data-style="fui-amber"] .mirror-display .mirror-header::after {
+  width: 192px;
+  height: 80px;
+  top: 12px;
+  bottom: auto;
+}
+body[data-style="fui-amber"] .mirror-display .mirror-header::before { animation-delay: -7s; }
+body[data-style="fui-amber"] .mirror-display .mirror-header::after { animation-delay: -19s; }
+body[data-style="fui-amber"] .mirror-display .chore-area::before { animation-delay: -15s; }
+body[data-style="fui-amber"] .mirror-display .chore-area::after { animation-delay: -23s; }
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area)::before {
+  animation-duration: 22s;
+  opacity: .5;
+}
+body[data-style="fui-amber"][data-motion-level="lively"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area)::after {
+  animation-duration: 26s;
+  opacity: .5;
+}
+body[data-style="fui-amber"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .mirror-display :is(.mirror-header, .calendar-area, .chore-area)::before,
+body[data-style="fui-amber"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .mirror-display :is(.mirror-header, .calendar-area, .chore-area)::after {
+  animation-play-state: running;
+  will-change: transform;
+}
+@keyframes amber-pill-wave-a {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  50% { transform: translate(18px, 7px) rotate(3deg); }
+}
+@keyframes amber-pill-wave-b {
+  0%, 100% { transform: translate(0, 0) rotate(3deg); }
+  50% { transform: translate(-16px, -6px) rotate(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="fui-amber"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area)::before,
+  body[data-style="fui-amber"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area)::after {
+    animation: none !important;
+    will-change: auto !important;
+  }
+}

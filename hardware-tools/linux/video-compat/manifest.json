@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "recorded": "2026-12-09",
+  "platform": {
+    "os": "Debian 13 ARM64",
+    "gstreamer": "1.26.2",
+    "webkitgtk": "2.54.3",
+    "device": "NXP i.MX8MM / BOE mirror"
+  },
+  "upstream_fix": "https://github.com/GStreamer/gstreamer/commit/ac07f625c320a5b3ab38b0bdd098ed69104247dc",
+  "source_files": {
+    "meta-probe-v1/meta_probe_v1.c": "1db16fde1c924034170da73ca0d45eeb621d915ab51f85f4c38ddc3c8811a3cf",
+    "meta-probe-v1/test_meta_probe_v1.c": "bf86725d164d7773715ebed0e1297d9b9cb318f18b8672ee4c0bd703b7707a7f",
+    "h264-flush-v1/gstv4l2codech264dec.c": "6fbf37661ed1dbb9c1b7bb7507cd960f7a3b60aca0bec1501a43199de1b246c0",
+    "h264-flush-v1/h264-flushing.patch": "c41aa9b5d716ea81cf7399757550c5b579c912bf82a8565723b8794cb97eef9d",
+    "h264-flush-v1/test_flow.py": "8d4589478d429e7efb703e435dcfef7e2ee79bb22a14d08f5fc29c10029d4512"
+  },
+  "device_artifacts": {
+    "libmirror-meta-probe-v1.so": "28003752eda31809d7f718aad744994163430f1be9caa33a6da06d2e06e86a15",
+    "libgstv4l2codecs.so": "392eaac3fb3b5b215c6f0abe3a8c4a114398e1a4895c3ac16468b133521ad05f",
+    "original-system-libgstv4l2codecs.so": "607ea40f4692eb25a6fee0ccdd815957b4fac4728562b478ba4efbed4103ced4"
+  },
+  "downloads": {
+    "gst-plugins-bad1.0_1.26.2.orig.tar.xz": {
+      "url": "https://deb.debian.org/debian/pool/main/g/gst-plugins-bad1.0/gst-plugins-bad1.0_1.26.2.orig.tar.xz",
+      "sha256": "cb116bfc3722c2de53838899006cafdb3c7c0bc69cd769b33c992a8421a9d844"
+    },
+    "gst-plugins-bad1.0_1.26.2-3+deb13u3.debian.tar.xz": {
+      "url": "https://deb.debian.org/debian/pool/main/g/gst-plugins-bad1.0/gst-plugins-bad1.0_1.26.2-3+deb13u3.debian.tar.xz",
+      "sha256": "41ab743a36cba54ee6d9688f482c35397e5ac431752a1481d6a33afb6ab1cbf8"
+    },
+    "gst-plugins-bad1.0_1.26.2-3+deb13u3.dsc": {
+      "url": "https://deb.debian.org/debian/pool/main/g/gst-plugins-bad1.0/gst-plugins-bad1.0_1.26.2-3+deb13u3.dsc",
+      "sha256": "9d93a25449b3af78af512d58632882281f3d88497b0515c63434cc7acd6bc720"
+    },
+    "libgstreamer-plugins-bad1.0-dev_1.26.2-3+deb13u3_arm64.deb": {
+      "url": "https://deb.debian.org/debian/pool/main/g/gst-plugins-bad1.0/libgstreamer-plugins-bad1.0-dev_1.26.2-3+deb13u3_arm64.deb",
+      "sha256": "7b7848e9655481d56b8021dad44159058e2bbcf297505ae90c56ec264680fe35"
+    },
+    "libgstreamer-plugins-base1.0-dev_1.26.2-1+deb13u2_arm64.deb": {
+      "url": "https://deb.debian.org/debian/pool/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-dev_1.26.2-1+deb13u2_arm64.deb",
+      "sha256": "f833a80427fd21688676a63f5ae0e8628ad85bb4efcea79c1167fe028007c8f3"
+    },
+    "libgstreamer1.0-dev_1.26.2-2_arm64.deb": {
+      "url": "https://deb.debian.org/debian/pool/main/g/gstreamer1.0/libgstreamer1.0-dev_1.26.2-2_arm64.deb",
+      "sha256": "e890c136ee723461aca05c839d78c4ac3fd0256fe3107102ab1b5c7b3245db0c"
+    },
+    "libgudev-1.0-dev_238-6_arm64.deb": {
+      "url": "https://deb.debian.org/debian/pool/main/libg/libgudev/libgudev-1.0-dev_238-6_arm64.deb",
+      "sha256": "81dc12aad020f069886b4d37b15e799395d0fdd05797f736b4b7d4e8d5f48006"
+    },
+    "libudev-dev_257.13-1~deb13u1_arm64.deb": {
+      "url": "https://deb.debian.org/debian/pool/main/s/systemd/libudev-dev_257.13-1~deb13u1_arm64.deb",
+      "sha256": "4f63c79e9eec01eadf4a450d8ef12e327b82cf49f5106abc9ac39a3353f04314"
+    },
+    "patch_2.8-2+deb13u1_arm64.deb": {
+      "url": "https://deb.debian.org/debian/pool/main/p/patch/patch_2.8-2+deb13u1_arm64.deb",
+      "sha256": "ee524dcd15b062ff762cdc1db1724d7850358d97b94b1db38ed7fdcce8e8adaa"
+    }
+  },
+  "components": {
+    "meta-probe-v1": {
+      "downloads": [
+        "libgstreamer-plugins-base1.0-dev_1.26.2-1+deb13u2_arm64.deb",
+        "libgstreamer1.0-dev_1.26.2-2_arm64.deb"
+      ]
+    },
+    "h264-flush-v1": {
+      "downloads": [
+        "gst-plugins-bad1.0_1.26.2.orig.tar.xz",
+        "gst-plugins-bad1.0_1.26.2-3+deb13u3.debian.tar.xz",
+        "gst-plugins-bad1.0_1.26.2-3+deb13u3.dsc",
+        "libgstreamer-plugins-bad1.0-dev_1.26.2-3+deb13u3_arm64.deb",
+        "libgstreamer-plugins-base1.0-dev_1.26.2-1+deb13u2_arm64.deb",
+        "libgstreamer1.0-dev_1.26.2-2_arm64.deb",
+        "libgudev-1.0-dev_238-6_arm64.deb",
+        "libudev-dev_257.13-1~deb13u1_arm64.deb",
+        "patch_2.8-2+deb13u1_arm64.deb"
+      ]
+    }
+  }
+}

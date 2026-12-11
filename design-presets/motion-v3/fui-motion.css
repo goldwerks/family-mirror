@@ -1,0 +1,23 @@
+/* Shared Lively accents. Original theme sheets remain the Subtle treatment. */
+body[data-style="fui-cyan"] { --fui-motion-color: #8fe4ef; --fui-motion-secondary: #d9f8ff; }
+body[data-style="fui-cinematic"] { --fui-motion-color: #b5e8f0; --fui-motion-secondary: #e9bd7e; }
+body[data-style="fui-amber"] { --fui-motion-color: #ffbd69; --fui-motion-secondary: #ffe5b9; }
+body[data-style^="fui-"] .mirror-display .chore-area { position: relative; }
+.fui-atmosphere, .fui-atmosphere > span { display: none; pointer-events: none; }
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) { position: relative; isolation: isolate; }
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) > .fui-atmosphere { display: block; position: absolute; inset: 0; border-radius: inherit; overflow: hidden; z-index: 0; user-select: none; }
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display .fui-atmosphere > span { position: absolute; pointer-events: none; }
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) > :not(.fui-atmosphere, .fui-clock-instrument, .fui-celebration) { position: relative; z-index: 1; }
+.fui-celebration { display: none; position: absolute; right: 80px; top: 45px; width: 1px; height: 1px; pointer-events: none; color: var(--fui-motion-color); z-index: 5; }
+body[data-style^="fui-"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .fui-celebration { display: block; }
+.fui-celebration-ring { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border: 2px solid currentColor; border-radius: 50%; animation: fui-completion-ring 1100ms ease-out both; }
+.fui-celebration-ring:nth-child(2) { animation-delay: 130ms; border-color: var(--fui-motion-secondary); }
+.fui-celebration-spark { position: absolute; width: 5px; height: 5px; left: -2px; top: -2px; border-radius: 2px; background: currentColor; animation: fui-completion-spark 1050ms cubic-bezier(.15,.65,.25,1) both; }
+.fui-celebration-spark:nth-child(3n) { color: var(--fui-motion-secondary); width: 3px; height: 9px; }
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display .is-current .event-time { position: relative; }
+body[data-style^="fui-"][data-motion-level="lively"] .mirror-display .is-current .event-time::after { content: ""; position: absolute; right: 12px; bottom: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--fui-motion-color); box-shadow: 0 0 0 4px color-mix(in srgb,var(--fui-motion-color) 12%,transparent); animation: fui-now-beacon 3s ease-in-out infinite; animation-play-state: paused; }
+body[data-style^="fui-"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .mirror-display .is-current .event-time::after { animation-play-state: running; }
+@keyframes fui-completion-ring { from { opacity: .8; transform: scale(.25); } to { opacity: 0; transform: scale(2.6); } }
+@keyframes fui-completion-spark { 0% { opacity: 0; transform: translate(0,0) scale(.5); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--spark-x),var(--spark-y)) rotate(var(--spark-turn)) scale(.35); } }
+@keyframes fui-now-beacon { 0%,100% { opacity: .45; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .fui-celebration { display: none !important; } body[data-style^="fui-"] .mirror-display .is-current .event-time::after { animation: none; } }

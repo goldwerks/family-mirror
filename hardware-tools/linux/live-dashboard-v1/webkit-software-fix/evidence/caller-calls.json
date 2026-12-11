@@ -1,0 +1,538 @@
+[
+  {
+    "callsite": "0x146b278",
+    "word": "9400302f",
+    "target": "0x1477334",
+    "names": [
+      "_ZN6WebKit13FrameRenderer40invalidateRenderingUpdateRunLoopObserverEv"
+    ]
+  },
+  {
+    "callsite": "0x146b2bc",
+    "word": "97e2eb1b",
+    "target": "0xd25f28",
+    "names": [
+      "_ZN3WTF16SysprofAnnotator9beginMarkEPKvSt4spanIKcLm18446744073709551615EEPS4_z"
+    ]
+  },
+  {
+    "callsite": "0x146b2d4",
+    "word": "97fdd4d3",
+    "target": "0x13e0620",
+    "names": [
+      "_ZNK6WebKit7WebPage3refEv"
+    ]
+  },
+  {
+    "callsite": "0x146b2dc",
+    "word": "97fe35c1",
+    "target": "0x13f89e0",
+    "names": [
+      "_ZN6WebKit7WebPage15updateRenderingEv"
+    ]
+  },
+  {
+    "callsite": "0x146b2e8",
+    "word": "97fe3632",
+    "target": "0x13f8bb0",
+    "names": [
+      "_ZN6WebKit7WebPage23finalizeRenderingUpdateEN3WTF9OptionSetIN7WebCore28FinalizeRenderingUpdateFlagsELNS1_14ConcurrencyTagE0EEE"
+    ]
+  },
+  {
+    "callsite": "0x146b2f0",
+    "word": "97fe1e76",
+    "target": "0x13f2cc8",
+    "names": [
+      "_ZN6WebKit7WebPage29flushPendingEditorStateUpdateEv"
+    ]
+  },
+  {
+    "callsite": "0x146b33c",
+    "word": "97dfa269",
+    "target": "0xc53ce0",
+    "names": []
+  },
+  {
+    "callsite": "0x146b384",
+    "word": "97fe0fd3",
+    "target": "0x13ef2d0",
+    "names": [
+      "_ZNK6WebKit7WebPage17deviceScaleFactorEv"
+    ]
+  },
+  {
+    "callsite": "0x146b3d0",
+    "word": "943c43e7",
+    "target": "0x237c36c",
+    "names": [
+      "_ZN7WebCore9GLContext18makeContextCurrentEv"
+    ]
+  },
+  {
+    "callsite": "0x146b3dc",
+    "word": "97ffed72",
+    "target": "0x14669a4",
+    "names": [
+      "_ZN6WebKit18AcceleratedSurface15willRenderFrameERKN7WebCore7IntSizeE"
+    ]
+  },
+  {
+    "callsite": "0x146b3e4",
+    "word": "97ffed66",
+    "target": "0x146697c",
+    "names": [
+      "_ZN6WebKit18AcceleratedSurface6canvasEv"
+    ]
+  },
+  {
+    "callsite": "0x146b3f8",
+    "word": "943c0072",
+    "target": "0x236b5c0",
+    "names": [
+      "_ZN7WebCore15PlatformDisplay13sharedDisplayEv"
+    ]
+  },
+  {
+    "callsite": "0x146b3fc",
+    "word": "943f58ed",
+    "target": "0x24417b0",
+    "names": [
+      "_ZN7WebCore15PlatformDisplay13skiaGLContextEv"
+    ]
+  },
+  {
+    "callsite": "0x146b400",
+    "word": "943c43db",
+    "target": "0x237c36c",
+    "names": [
+      "_ZN7WebCore9GLContext18makeContextCurrentEv"
+    ]
+  },
+  {
+    "callsite": "0x146b410",
+    "word": "97ffee43",
+    "target": "0x1466d1c",
+    "names": [
+      "_ZN6WebKit18AcceleratedSurface5clearERKN3WTF9OptionSetIN7WebCore17CompositionReasonELNS1_14ConcurrencyTagE0EEE"
+    ]
+  },
+  {
+    "callsite": "0x146b418",
+    "word": "94c0f3cc",
+    "target": "0x44a8348",
+    "names": [
+      "_ZN8SkCanvas4saveEv"
+    ]
+  },
+  {
+    "callsite": "0x146b43c",
+    "word": "943f3284",
+    "target": "0x2437e4c",
+    "names": [
+      "_ZN7WebCore19GraphicsContextSkiaC1ER8SkCanvasNS_13RenderingModeENS_16RenderingPurposeEON3WTF17CompletionHandlerIFvvEEE",
+      "_ZN7WebCore19GraphicsContextSkiaC2ER8SkCanvasNS_13RenderingModeENS_16RenderingPurposeEON3WTF17CompletionHandlerIFvvEEE"
+    ]
+  },
+  {
+    "callsite": "0x146b458",
+    "word": "97fe0f9e",
+    "target": "0x13ef2d0",
+    "names": [
+      "_ZNK6WebKit7WebPage17deviceScaleFactorEv"
+    ]
+  },
+  {
+    "callsite": "0x146b478",
+    "word": "97ffdb65",
+    "target": "0x146220c",
+    "names": [
+      "_ZNK6WebKit18AcceleratedSurface19shouldPaintMirroredEv"
+    ]
+  },
+  {
+    "callsite": "0x146b4c4",
+    "word": "94c18d22",
+    "target": "0x44ce94c",
+    "names": [
+      "_ZN8SkMatrix14ScaleTranslateEffff"
+    ]
+  },
+  {
+    "callsite": "0x146b4e0",
+    "word": "94c10273",
+    "target": "0x44abeac",
+    "names": [
+      "_ZN8SkCanvas6concatERK8SkMatrix"
+    ]
+  },
+  {
+    "callsite": "0x146b504",
+    "word": "9400016b",
+    "target": "0x146bab0",
+    "names": [
+      "_ZNK7WebCore6Damage16regionForTestingEv"
+    ]
+  },
+  {
+    "callsite": "0x146b520",
+    "word": "94000534",
+    "target": "0x146c9f0",
+    "names": [
+      "_ZN3WTF6VectorIN7WebCore6RegionELm0ENS_15CrashOnOverflowELm16ENS_10FastMallocEE14appendSlowCaseILNS_13FailureActionE0ES2_EEbOT0_"
+    ]
+  },
+  {
+    "callsite": "0x146b530",
+    "word": "97fe3546",
+    "target": "0x13f8a48",
+    "names": [
+      "_ZN6WebKit7WebPage18didUpdateRenderingEN3WTF9OptionSetINS0_23DidUpdateRenderingFlagsELNS1_14ConcurrencyTagE0EEE"
+    ]
+  },
+  {
+    "callsite": "0x146b554",
+    "word": "97e3b5ee",
+    "target": "0xd58d0c",
+    "names": [
+      "_ZN3WTF16SysprofAnnotator7endMarkEPKvSt4spanIKcLm18446744073709551615EEPS4_z"
+    ]
+  },
+  {
+    "callsite": "0x146b56c",
+    "word": "943b00d1",
+    "target": "0x232b8b0",
+    "names": [
+      "_ZN7WebCore6RegionC2EOS0_",
+      "_ZN7WebCore6RegionC1EOS0_"
+    ]
+  },
+  {
+    "callsite": "0x146b580",
+    "word": "943b00d2",
+    "target": "0x232b8c8",
+    "names": [
+      "_ZN7WebCore6RegionD1Ev",
+      "_ZN7WebCore6RegionD2Ev"
+    ]
+  },
+  {
+    "callsite": "0x146b59c",
+    "word": "97ffe75c",
+    "target": "0x146530c",
+    "names": [
+      "_ZN6WebKit18AcceleratedSurface22SwapChainDamageTracker17recordFrameDamageEON7WebCore6DamageENS1_23AccumulateIntoSwapChainE"
+    ]
+  },
+  {
+    "callsite": "0x146b5a4",
+    "word": "97fffcc6",
+    "target": "0x146a8bc",
+    "names": [
+      "_ZN6WebKit26NonCompositedFrameRenderer16resetFrameDamageEv"
+    ]
+  },
+  {
+    "callsite": "0x146b5ac",
+    "word": "97ffef85",
+    "target": "0x14673c0",
+    "names": [
+      "_ZN6WebKit18AcceleratedSurface18renderTargetDamageEv"
+    ]
+  },
+  {
+    "callsite": "0x146b5c8",
+    "word": "94c1d851",
+    "target": "0x44e170c",
+    "names": [
+      "_ZN7SkPaintC2Ev",
+      "_ZN7SkPaintC1Ev"
+    ]
+  },
+  {
+    "callsite": "0x146b5d8",
+    "word": "97ffed61",
+    "target": "0x1466b5c",
+    "names": [
+      "_ZN6WebKit18AcceleratedSurface14skiaClearColorERKN3WTF9OptionSetIN7WebCore17CompositionReasonELNS1_14ConcurrencyTagE0EEE"
+    ]
+  },
+  {
+    "callsite": "0x146b5ec",
+    "word": "94c1db0d",
+    "target": "0x44e2220",
+    "names": [
+      "_ZN7SkPaint8setColorEj"
+    ]
+  },
+  {
+    "callsite": "0x146b5f8",
+    "word": "94c1db4b",
+    "target": "0x44e2324",
+    "names": [
+      "_ZN7SkPaint12setBlendModeE11SkBlendMode"
+    ]
+  },
+  {
+    "callsite": "0x146b60c",
+    "word": "97fff052",
+    "target": "0x1467754",
+    "names": [
+      "_ZNK7WebCore6Damage5beginEv"
+    ]
+  },
+  {
+    "callsite": "0x146b618",
+    "word": "97fff092",
+    "target": "0x1467860",
+    "names": [
+      "_ZNK7WebCore6Damage3endEv"
+    ]
+  },
+  {
+    "callsite": "0x146b630",
+    "word": "94c1d8e8",
+    "target": "0x44e19d0",
+    "names": [
+      "_ZN7SkPaintD1Ev",
+      "_ZN7SkPaintD2Ev"
+    ]
+  },
+  {
+    "callsite": "0x146b648",
+    "word": "97ffed45",
+    "target": "0x1466b5c",
+    "names": [
+      "_ZN6WebKit18AcceleratedSurface14skiaClearColorERKN3WTF9OptionSetIN7WebCore17CompositionReasonELNS1_14ConcurrencyTagE0EEE"
+    ]
+  },
+  {
+    "callsite": "0x146b650",
+    "word": "94c11ec0",
+    "target": "0x44b3150",
+    "names": [
+      "_ZN8SkRGBA4fIL11SkAlphaType3EE9FromColorEj"
+    ]
+  },
+  {
+    "callsite": "0x146b668",
+    "word": "94c11791",
+    "target": "0x44b14ac",
+    "names": [
+      "_ZN8SkCanvas9drawColorERK8SkRGBA4fIL11SkAlphaType3EE11SkBlendMode"
+    ]
+  },
+  {
+    "callsite": "0x146b6c4",
+    "word": "97e2ea19",
+    "target": "0xd25f28",
+    "names": [
+      "_ZN3WTF16SysprofAnnotator9beginMarkEPKvSt4spanIKcLm18446744073709551615EEPS4_z"
+    ]
+  },
+  {
+    "callsite": "0x146b6d4",
+    "word": "97fe0be6",
+    "target": "0x13ee66c",
+    "names": [
+      "_ZN6WebKit7WebPage8drawRectERN7WebCore15GraphicsContextERKNS1_7IntRectE"
+    ]
+  },
+  {
+    "callsite": "0x146b6f8",
+    "word": "97e3b585",
+    "target": "0xd58d0c",
+    "names": [
+      "_ZN3WTF16SysprofAnnotator7endMarkEPKvSt4spanIKcLm18446744073709551615EEPS4_z"
+    ]
+  },
+  {
+    "callsite": "0x146b700",
+    "word": "94c0f31b",
+    "target": "0x44a836c",
+    "names": [
+      "_ZN8SkCanvas7restoreEv"
+    ]
+  },
+  {
+    "callsite": "0x146b710",
+    "word": "94c0f2ff",
+    "target": "0x44a830c",
+    "names": [
+      "_ZNK8SkCanvas10getSurfaceEv"
+    ]
+  },
+  {
+    "callsite": "0x146b71c",
+    "word": "943bffa9",
+    "target": "0x236b5c0",
+    "names": [
+      "_ZN7WebCore15PlatformDisplay13sharedDisplayEv"
+    ]
+  },
+  {
+    "callsite": "0x146b720",
+    "word": "943f5a99",
+    "target": "0x2442184",
+    "names": [
+      "_ZNK7WebCore15PlatformDisplay13skiaGrContextEv"
+    ]
+  },
+  {
+    "callsite": "0x146b72c",
+    "word": "94c30dbe",
+    "target": "0x452ee24",
+    "names": [
+      "_ZN15GrDirectContext14flushAndSubmitEP9SkSurface9GrSyncCpu"
+    ]
+  },
+  {
+    "callsite": "0x146b734",
+    "word": "943c430e",
+    "target": "0x237c36c",
+    "names": [
+      "_ZN7WebCore9GLContext18makeContextCurrentEv"
+    ]
+  },
+  {
+    "callsite": "0x146b73c",
+    "word": "943f322a",
+    "target": "0x2437fe4",
+    "names": [
+      "_ZN7WebCore19GraphicsContextSkiaD1Ev",
+      "_ZN7WebCore19GraphicsContextSkiaD2Ev"
+    ]
+  },
+  {
+    "callsite": "0x146b748",
+    "word": "97ffee13",
+    "target": "0x1466f94",
+    "names": [
+      "_ZN6WebKit18AcceleratedSurface14didRenderFrameENS_14TargetContentsE"
+    ]
+  },
+  {
+    "callsite": "0x146b754",
+    "word": "97fe34bd",
+    "target": "0x13f8a48",
+    "names": [
+      "_ZN6WebKit7WebPage18didUpdateRenderingEN3WTF9OptionSetINS0_23DidUpdateRenderingFlagsELNS1_14ConcurrencyTagE0EEE"
+    ]
+  },
+  {
+    "callsite": "0x146b79c",
+    "word": "97e3b55c",
+    "target": "0xd58d0c",
+    "names": [
+      "_ZN3WTF16SysprofAnnotator7endMarkEPKvSt4spanIKcLm18446744073709551615EEPS4_z"
+    ]
+  },
+  {
+    "callsite": "0x146b7c0",
+    "word": "97ffee93",
+    "target": "0x146720c",
+    "names": [
+      "_ZN6WebKit18AcceleratedSurface9sendFrameEv"
+    ]
+  },
+  {
+    "callsite": "0x146b81c",
+    "word": "97fdd395",
+    "target": "0x13e0670",
+    "names": [
+      "_ZNK6WebKit7WebPage5derefEv"
+    ]
+  },
+  {
+    "callsite": "0x146b8f0",
+    "word": "97fe0e78",
+    "target": "0x13ef2d0",
+    "names": [
+      "_ZNK6WebKit7WebPage17deviceScaleFactorEv"
+    ]
+  },
+  {
+    "callsite": "0x146b8fc",
+    "word": "943a3f75",
+    "target": "0x22fb6d0",
+    "names": [
+      "_ZN7WebCore7IntRect5scaleEf"
+    ]
+  },
+  {
+    "callsite": "0x146b924",
+    "word": "94c10794",
+    "target": "0x44ad774",
+    "names": [
+      "_ZN8SkCanvas8drawRectERK6SkRectRK7SkPaint"
+    ]
+  },
+  {
+    "callsite": "0x146b95c",
+    "word": "97e2e973",
+    "target": "0xd25f28",
+    "names": [
+      "_ZN3WTF16SysprofAnnotator9beginMarkEPKvSt4spanIKcLm18446744073709551615EEPS4_z"
+    ]
+  },
+  {
+    "callsite": "0x146b96c",
+    "word": "97fe0b40",
+    "target": "0x13ee66c",
+    "names": [
+      "_ZN6WebKit7WebPage8drawRectERN7WebCore15GraphicsContextERKNS1_7IntRectE"
+    ]
+  },
+  {
+    "callsite": "0x146b98c",
+    "word": "97e3b4e0",
+    "target": "0xd58d0c",
+    "names": [
+      "_ZN3WTF16SysprofAnnotator7endMarkEPKvSt4spanIKcLm18446744073709551615EEPS4_z"
+    ]
+  },
+  {
+    "callsite": "0x146ba5c",
+    "word": "97e02e87",
+    "target": "0xc77478",
+    "names": [
+      "_ZN3WTF15CrashOnOverflow10overflowedEv"
+    ]
+  },
+  {
+    "callsite": "0x146ba60",
+    "word": "97dfd880",
+    "target": "0xc61c60",
+    "names": []
+  },
+  {
+    "callsite": "0x146ba80",
+    "word": "97dfa090",
+    "target": "0xc53cc0",
+    "names": []
+  },
+  {
+    "callsite": "0x146baa0",
+    "word": "97dfa088",
+    "target": "0xc53cc0",
+    "names": []
+  },
+  {
+    "callsite": "0x146baa4",
+    "word": "97dfe2c3",
+    "target": "0xc645b0",
+    "names": []
+  },
+  {
+    "callsite": "0x146baa8",
+    "word": "97dfd86e",
+    "target": "0xc61c60",
+    "names": []
+  },
+  {
+    "callsite": "0x146baac",
+    "word": "97dfd86d",
+    "target": "0xc61c60",
+    "names": []
+  }
+]

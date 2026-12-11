@@ -1,0 +1,360 @@
+{
+  "syntheticData": true,
+  "stagedMediaOnly": true,
+  "poster": "aquarium-poster.jpg",
+  "video": "aquarium-loop.mp4",
+  "checks": {
+    "video": {
+      "first": {
+        "time": 0.068529,
+        "duration": 330,
+        "width": 540,
+        "height": 960,
+        "paused": false,
+        "error": null
+      },
+      "second": {
+        "time": 0.683567,
+        "duration": 330,
+        "width": 540,
+        "height": 960,
+        "paused": false,
+        "error": null
+      }
+    },
+    "layout": {
+      "display": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920,
+        "right": 1080,
+        "bottom": 1920
+      },
+      "document": {
+        "width": 1080,
+        "height": 1920
+      },
+      "panels": [
+        {
+          "class": "mirror-header",
+          "x": 48,
+          "y": 48,
+          "width": 984,
+          "height": 112,
+          "right": 1032,
+          "bottom": 160,
+          "background": "rgba(3, 11, 18, 0.48)",
+          "borderRadius": "30px",
+          "filter": "none",
+          "backdropFilter": "none"
+        },
+        {
+          "class": "calendar-area upcoming split-days has-all-day",
+          "x": 48,
+          "y": 176,
+          "width": 984,
+          "height": 1160,
+          "right": 1032,
+          "bottom": 1336,
+          "background": "rgba(3, 10, 17, 0.46)",
+          "borderRadius": "32px",
+          "filter": "none",
+          "backdropFilter": "none"
+        },
+        {
+          "class": "chore-area",
+          "x": 48,
+          "y": 1352,
+          "width": 984,
+          "height": 434,
+          "right": 1032,
+          "bottom": 1786,
+          "background": "rgba(3, 10, 17, 0.46)",
+          "borderRadius": "30px",
+          "filter": "none",
+          "backdropFilter": "none"
+        },
+        {
+          "class": "daily-quote",
+          "x": 48,
+          "y": 1802,
+          "width": 984,
+          "height": 70,
+          "right": 1032,
+          "bottom": 1872,
+          "background": "rgba(2, 7, 13, 0.46)",
+          "borderRadius": "20px",
+          "filter": "none",
+          "backdropFilter": "none"
+        }
+      ],
+      "items": [
+        {
+          "class": "all-day-card",
+          "x": 75,
+          "y": 225,
+          "width": 225,
+          "height": 48,
+          "right": 300,
+          "bottom": 273
+        },
+        {
+          "class": "all-day-card",
+          "x": 310,
+          "y": 225,
+          "width": 225,
+          "height": 48,
+          "right": 535,
+          "bottom": 273
+        },
+        {
+          "class": "all-day-card",
+          "x": 545,
+          "y": 225,
+          "width": 225,
+          "height": 48,
+          "right": 770,
+          "bottom": 273
+        },
+        {
+          "class": "all-day-card",
+          "x": 780,
+          "y": 225,
+          "width": 225,
+          "height": 48,
+          "right": 1005,
+          "bottom": 273
+        },
+        {
+          "class": "event-row is-past",
+          "x": 75,
+          "y": 331,
+          "width": 453,
+          "height": 24,
+          "right": 528,
+          "bottom": 355
+        },
+        {
+          "class": "event-row is-starting-soon",
+          "x": 75,
+          "y": 355,
+          "width": 453,
+          "height": 71.890625,
+          "right": 528,
+          "bottom": 426.890625
+        },
+        {
+          "class": "event-row",
+          "x": 75,
+          "y": 426.890625,
+          "width": 453,
+          "height": 71.890625,
+          "right": 528,
+          "bottom": 498.78125
+        },
+        {
+          "class": "event-row",
+          "x": 75,
+          "y": 498.78125,
+          "width": 453,
+          "height": 71.890625,
+          "right": 528,
+          "bottom": 570.671875
+        },
+        {
+          "class": "event-row",
+          "x": 75,
+          "y": 570.671875,
+          "width": 453,
+          "height": 71.890625,
+          "right": 528,
+          "bottom": 642.5625
+        },
+        {
+          "class": "event-row",
+          "x": 552,
+          "y": 331,
+          "width": 453,
+          "height": 55,
+          "right": 1005,
+          "bottom": 386
+        },
+        {
+          "class": "event-row",
+          "x": 552,
+          "y": 386,
+          "width": 453,
+          "height": 55,
+          "right": 1005,
+          "bottom": 441
+        },
+        {
+          "class": "event-row",
+          "x": 552,
+          "y": 441,
+          "width": 453,
+          "height": 55,
+          "right": 1005,
+          "bottom": 496
+        },
+        {
+          "class": "event-row",
+          "x": 552,
+          "y": 496,
+          "width": 453,
+          "height": 55,
+          "right": 1005,
+          "bottom": 551
+        },
+        {
+          "class": "event-row",
+          "x": 552,
+          "y": 551,
+          "width": 453,
+          "height": 55,
+          "right": 1005,
+          "bottom": 606
+        },
+        {
+          "class": "event-row",
+          "x": 552,
+          "y": 606,
+          "width": 453,
+          "height": 55,
+          "right": 1005,
+          "bottom": 661
+        },
+        {
+          "class": "chore-row",
+          "x": 65,
+          "y": 1409,
+          "width": 469,
+          "height": 76,
+          "right": 534,
+          "bottom": 1485
+        },
+        {
+          "class": "chore-row",
+          "x": 546,
+          "y": 1409,
+          "width": 469,
+          "height": 76,
+          "right": 1015,
+          "bottom": 1485
+        },
+        {
+          "class": "chore-row",
+          "x": 65,
+          "y": 1493,
+          "width": 469,
+          "height": 76,
+          "right": 534,
+          "bottom": 1569
+        },
+        {
+          "class": "chore-row",
+          "x": 546,
+          "y": 1493,
+          "width": 469,
+          "height": 76,
+          "right": 1015,
+          "bottom": 1569
+        },
+        {
+          "class": "chore-row",
+          "x": 65,
+          "y": 1577,
+          "width": 469,
+          "height": 76,
+          "right": 534,
+          "bottom": 1653
+        },
+        {
+          "class": "chore-row",
+          "x": 546,
+          "y": 1577,
+          "width": 469,
+          "height": 76,
+          "right": 1015,
+          "bottom": 1653
+        },
+        {
+          "class": "chore-row",
+          "x": 65,
+          "y": 1661,
+          "width": 469,
+          "height": 76,
+          "right": 534,
+          "bottom": 1737
+        },
+        {
+          "class": "chore-row",
+          "x": 546,
+          "y": 1661,
+          "width": 469,
+          "height": 76,
+          "right": 1015,
+          "bottom": 1737
+        }
+      ],
+      "videoCount": 1
+    },
+    "previews": [
+      {
+        "file": "dashboard-aquarium-5.png",
+        "time": 16.5,
+        "duration": 330,
+        "width": 540,
+        "height": 960,
+        "paused": true,
+        "error": null
+      },
+      {
+        "file": "dashboard-aquarium-45.png",
+        "time": 148.5,
+        "duration": 330,
+        "width": 540,
+        "height": 960,
+        "paused": true,
+        "error": null
+      },
+      {
+        "file": "dashboard-aquarium-85.png",
+        "time": 280.5,
+        "duration": 330,
+        "width": 540,
+        "height": 960,
+        "paused": true,
+        "error": null
+      }
+    ],
+    "motionOff": {
+      "paused": true,
+      "timeDrift": 0
+    },
+    "reducedMotion": {
+      "paused": true,
+      "timeDrift": 0
+    },
+    "dialogOpen": {
+      "paused": true,
+      "timeDrift": 0
+    },
+    "hidden": {
+      "paused": true,
+      "timeDrift": 0
+    },
+    "nativeGuard": {
+      "videos": 0,
+      "scenes": 0,
+      "background": "rgba(0, 0, 0, 0)"
+    }
+  },
+  "errors": [],
+  "limitations": [
+    "Desktop Chromium preview is not a physical mirror performance measurement.",
+    "Synthetic browser fixture injects the new style asset if shared registration is not ready; it does not validate global registration or physical hardware."
+  ],
+  "passed": true
+}

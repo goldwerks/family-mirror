@@ -1,0 +1,42 @@
+{
+  "scope": "Offline staged source/fixture checks only; no mirror access, no compiler, no dependency install",
+  "app_test_report": "test-report.json",
+  "helpers": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "hardware-tools/linux/live-dashboard-v1/webkit-software-fix/verify-source.py"
+      ],
+      "exit_code": 0,
+      "output": "{\"text_files_verified\": 15, \"source_patch_matches\": true, \"exact_build_references_consistent\": true, \"library_or_live_device_access\": false}"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "hardware-tools/linux/live-dashboard-v1/verify-player.py"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"passed\": 16,\n  \"checks\": [\n    \"ocean: fixed media, lively/subtle, position-preserving rate, EOS rate, same-pipeline pause/resume and seek failure guards\",\n    \"ocean: all lifecycle gates fail closed while permitting deliberate pause\",\n    \"cyberpunk-retro: fixed media, lively/subtle, position-preserving rate, EOS rate, same-pipeline pause/resume and seek failure guards\",\n    \"cyberpunk-retro: all lifecycle gates fail closed while permitting deliberate pause\",\n    \"digital-rise: fixed media, lively/subtle, position-preserving rate, EOS rate, same-pipeline pause/resume and seek failure guards\",\n    \"digital-rise: all lifecycle gates fail closed while permitting deliberate pause\",\n    \"deep-sea: fixed media, lively/subtle, position-preserving rate, EOS rate, same-pipeline pause/resume and seek failure guards\",\n    \"deep-sea: all lifecycle gates fail closed while permitting deliberate pause\",\n    \"aquarium: fixed media, lively/subtle, position-preserving rate, EOS rate, same-pipeline pause/resume and seek failure guards\",\n    \"aquarium: all lifecycle gates fail closed while permitting deliberate pause\",\n    \"all non-native styles require paused video\",\n    \"unknown, URI, path and pipeline-injection selectors rejected before parse\",\n    \"rate whitelist rejects bool and nonfinite data\",\n    \"owner and sequence gates\",\n    \"injection pattern is valid portless loopback; bridge retains exact-origin gate\",\n    \"private content filter blocks all five duplicate browser background decoders and original rails, exact local origin only\"\n  ]\n}"
+    },
+    {
+      "command": [
+        "node",
+        "hardware-tools/linux/live-dashboard-v1/verify-bridge.cjs"
+      ],
+      "exit_code": 0,
+      "output": "PASS: Ocean, Cyberpunk, Digital Rise, Deep Sea and Aquarium startup/deduplication, all native style transitions, rates, power/dialog/motion/visibility/reduced/page lifecycle, no media URI contract, and exact-origin/opt-in gates"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "hardware-tools/linux/live-dashboard-v1/tests/verify-supervisor-lifecycle.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS 75 supervisor lifecycle/cache checks (all process/signal/IO effects mocked)"
+    }
+  ],
+  "source_copy_receipt_sha256": "f744dc20bd37d2a86329ce91e86dc2c052259d79b7a78cadbc71f677ba9626b9"
+}

@@ -1,0 +1,104 @@
+/* CYAN / liquid light: blue-to-mint auroras, flowing comets, continuous orbital motion.
+   The pill geometry and matte calendar cards remain the GOLOVINOV foundation. */
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display {
+  --fui-motion-color: #68fce5;
+  --fui-motion-secondary: #7dbbff;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) {
+  background-image: linear-gradient(145deg, #103139 0%, #121d27 34%, #121a1e 64%);
+  border-top-color: #72f4e866;
+  box-shadow: inset 0 1px 0 #b8fff21c, inset 0 -1px 0 #0007;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display :is(.clock, .weather)::after { display: none; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-atmosphere > span {
+  position: absolute; pointer-events: none; animation-play-state: paused;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-wash-a {
+  display: block; width: 94%; height: 240px; left: -20%; top: -155px; border-radius: 50%;
+  background: radial-gradient(ellipse, #24efcfb3 0%, #12bdca80 28%, #127cf14d 48%, transparent 70%);
+  transform: rotate(-12deg); opacity: .9;
+  animation: fui-cyan-liquid-a 11s ease-in-out infinite alternate paused;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-wash-b {
+  display: block; width: 100%; height: 260px; right: -29%; bottom: -160px; border-radius: 50%;
+  background: radial-gradient(ellipse, #1477eead 0%, #239ee780 30%, #30e8d338 52%, transparent 71%);
+  opacity: .8; animation: fui-cyan-liquid-b 14s ease-in-out infinite alternate paused;
+  animation-delay: -6s;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .weather .fui-wash-a {
+  width: 150%; left: -36%; top: -160px; animation-delay: -5s;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .calendar-area .fui-wash-a {
+  width: 110%; height: 280px; top: -195px; animation-duration: 16s; animation-delay: -8s;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .chore-area .fui-wash-a {
+  left: 3%; animation-delay: -3s;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-ribbon {
+  display: block; width: 145%; height: 48px; left: -35%; bottom: -24px; border-radius: 50%;
+  background: linear-gradient(90deg, transparent 8%, #1479ed2b 26%, #30d5e08c 46%, #7bffe9bb 58%, #1c77f14d 78%, transparent 94%);
+  transform: rotate(-3deg); opacity: .65;
+  animation: fui-cyan-liquid-ribbon 9s ease-in-out infinite alternate paused;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .weather .fui-ribbon { animation-delay: -4s; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .calendar-area .fui-ribbon { animation-delay: -6s; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-flutter {
+  display: block; width: 3px; height: 22%; min-height: 38px; max-height: 140px; top: -25%;
+  border-radius: 999px; opacity: .7;
+  background: linear-gradient(180deg, transparent, #1c9eea88 36%, #76fff1 88%, transparent);
+  animation: fui-cyan-liquid-stream 8s linear infinite paused;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-flutter-a { left: 5px; animation-delay: -3s; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-flutter-b { right: 5px; animation-duration: 10s; animation-direction: reverse; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-flutter-c { right: 12px; width: 1px; animation-duration: 7s; animation-delay: -5s; }
+
+/* Long paired comets replace the short technical rail segments. Numeric offsets
+   keep the SVG pathLength interpolation continuous in Chromium. */
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-rail-track { stroke: #38d9cf; opacity: .24; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-rail-trail {
+  stroke: #31bace; stroke-width: 3.3; stroke-dasharray: 170 330 170 330; opacity: .88;
+  animation: fui-cyan-comet-tail 11s linear infinite paused;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-rail-head {
+  stroke: #b3fff0; stroke-width: 3.6; stroke-dasharray: 9 491 9 491; opacity: 1;
+  animation: fui-cyan-comet-head 11s linear infinite paused;
+}
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-rail[data-panel="outer"] :is(.fui-rail-trail, .fui-rail-head) { animation-duration: 19s; animation-delay: -5s; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-rail[data-panel="clock"] :is(.fui-rail-trail, .fui-rail-head) { animation-duration: 7s; animation-delay: -2s; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-rail[data-panel="weather"] :is(.fui-rail-trail, .fui-rail-head) { animation-duration: 6s; animation-delay: -4s; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-rail[data-panel="chores"] :is(.fui-rail-trail, .fui-rail-head) { animation-duration: 9s; animation-delay: -6s; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-dial-face { fill: #2ba5e6; opacity: .13; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-dial-track { stroke: #4f9fff; opacity: .35; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-dial-arc { stroke: #72ffe9; stroke-width: 2.5; opacity: .9; stroke-dasharray: 106 42 106 42; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-dial-arc-inner { stroke: #61adff; stroke-width: 2; opacity: .85; stroke-dasharray: 77 42 77 42; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-dial-orbit { animation: fui-cyan-fluid-orbit 10s linear infinite paused; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-dial-orbit-inner { animation-duration: 7s; animation-direction: reverse; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-dial-orbit-satellite { animation-duration: 5s; }
+body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display .fui-dial-satellite { fill: #e3fff6; }
+
+body[data-style="fui-cyan"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]) .mirror-display :is(.fui-atmosphere > span, .fui-rail-trail, .fui-rail-head, .fui-dial-orbit) { animation-play-state: running; }
+
+@keyframes fui-cyan-liquid-a {
+  0% { transform: translate(-4%, -3px) rotate(-12deg) scaleX(.9); opacity: .72; }
+  100% { transform: translate(29%, 22px) rotate(8deg) scaleX(1.15); opacity: 1; }
+}
+@keyframes fui-cyan-liquid-b {
+  0% { transform: translate(9%, 3px) rotate(9deg); opacity: .65; }
+  100% { transform: translate(-23%, -25px) rotate(-8deg); opacity: 1; }
+}
+@keyframes fui-cyan-liquid-ribbon {
+  0% { transform: translate(-4%, 4px) rotate(-3deg) scaleY(.7); opacity: .5; }
+  100% { transform: translate(18%, -12px) rotate(3deg) scaleY(1.2); opacity: .9; }
+}
+@keyframes fui-cyan-liquid-stream {
+  0% { transform: translateY(0) scaleY(.75); opacity: 0; }
+  15% { opacity: .85; }
+  80% { opacity: .85; }
+  100% { transform: translateY(750%) scaleY(1.15); opacity: 0; }
+}
+@keyframes fui-cyan-comet-tail { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1000; } }
+@keyframes fui-cyan-comet-head { from { stroke-dashoffset: -170; } to { stroke-dashoffset: -1170; } }
+@keyframes fui-cyan-fluid-orbit { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="fui-cyan"][data-motion-level="lively"] .mirror-display :is(.fui-atmosphere > span, .fui-rail-trail, .fui-rail-head, .fui-dial-orbit) { animation: none !important; }
+}

@@ -1,0 +1,12 @@
+**/headers/
+**/downloads/
+**/source/
+**/output/
+**/pluginset/
+**/*.so
+**/test_meta_probe_v1
+**/build/test_flow
+**/build/test_flow.generated.c
+**/build/*.bin
+**/core
+**/core.*

@@ -1,0 +1,12 @@
+{
+  "file": "dashboard-demo.png",
+  "source_kind": "isolated browser rendering with intercepted synthetic data",
+  "source_receipt": "three-day-view-v1/base-style-three-days-synthetic.png",
+  "width": 1080,
+  "height": 1920,
+  "contains_real_account_data": false,
+  "contains_stock_background": false,
+  "reviewed_for_publication": true,
+  "bytes": 188746,
+  "sha256": "32b16ae13c5f792abeb3712c0b29953e0b63b547a8bd1c4718f759a133b22347"
+}

@@ -1,0 +1,354 @@
+{
+  "status": "four_native_video_backgrounds_installed_and_verified",
+  "accepted_for_production": true,
+  "active_renderer": "native_for_ocean_cyberpunk_retro_digital_rise_deep_sea; normal_webkit_for_other_styles",
+  "activation_drop_in_active": true,
+  "withdrawal": {
+    "reason": "Physical mirror displayed only the clock; calendar and chores were missing from the actual incoming UI SHM and selected hardware overlay pixels despite a complete WebKit API snapshot.",
+    "normal_dashboard_restored": true,
+    "full_dashboard_24fps_established": false,
+    "host_clear_tests": "Moving the explicit clear to WebView and removing the host clear both failed to establish persistent complete UI pixels.",
+    "investigation": "Initial activation withdrawn; later exact-build WebKit early-clear correction independently verified in actual SHM/overlay pixels and retained after service restart. Historical missing-UI measurements remain video-only."
+  },
+  "date": "2026-12-11",
+  "installed_directory": "/usr/local/lib/family-mirror/live-dashboard-v1",
+  "activation_drop_in": "/etc/systemd/system/family-mirror-kiosk.service.d/zzzzzz-live-dashboard-v1.conf",
+  "board_reboot_tested": false,
+  "native_ui_size": [
+    1080,
+    1920
+  ],
+  "physical_scanout_size": [
+    1920,
+    1080
+  ],
+  "existing_source_video": {
+    "size": [
+      540,
+      960
+    ],
+    "fps": 24,
+    "changed_by_this_integration": false
+  },
+  "installed_sha256": {
+    "supervisor.py": "7ac1b5de6d77dabc4ec47e1638561062613b53190337489afaa286ce9bf9427b",
+    "launch-native.py": "3c2e3d8404056ed35cd6c2128452ddccf9cf1401397daf6e0c6d3c29f89e6d13",
+    "kiosk-live.py": "52e8dbd4328648c5432fbeae1121f65feb4e7ebba463d23b122ed965ee7a6f4e",
+    "native-player.py": "bce71ba3d509c1d3d4a87625ade77a8d67801e4c44b65c54386baf8b28a7fc4e",
+    "gst_api.py": "65bb7838c3f3238210baccf15969021769fd2060e5fc598e2bd5e05275bd7759",
+    "live_common.py": "1ccee66a43c14a03fc8db9e0941c734f4f5c2824c732d2859c4437805f90d378",
+    "native-ui.css": "45c1d6de0120bf16d242ccdc5e936f6df3fa707e29e72efd8b93f8fac9bdbb37",
+    "native-ui-bridge.js": "e0f90c54b9314424d5ff8b89c2926a6bc6e7ecba7a1a745c4f32f1a3abefa39c",
+    "ui/fui-rails.js": "df812869f019b2fd739a50c7e4daec73db4c08258cc06faa67fa34d2618855b8",
+    "capability-probe.py": "8f40194446e68a171c7d10df98712d5814064b189f9ba8a79a73c24ec418934c",
+    "build/cage-live-dashboard-v1": "21dd94b50ff6d4d601bdf66bb2d87dc6df54f80f7108d1e3f57e3abd40eb9228"
+  },
+  "hash_scope": "Initial installed candidate identities retained for reproduction; corrected WebKit library is pinned separately. Consult the actual corrected runtime manifest for any launcher-source changes.",
+  "render_source_sha256": {
+    "live-ui.c": "683b3f69315941f183cf776fd669690acf07d1bc833c2d2ac0ec3abcc1019ae6",
+    "ui-diff.h": "c0e2147c285175e41603a17e512cbd5cd1a449e2c751463941b6aaee545a4d3f",
+    "cached-overlay.c": "78d3697c83ddcf7f1083dc7e470bd556f656fa64f85b3a45f4f4a718155f61d7"
+  },
+  "stable_live_measurement": {
+    "qualification_scope": "Historical advancing-video presentation timing only; complete visible UI integrity subsequently failed.",
+    "full_dashboard_qualified": false,
+    "window_seconds": [
+      10,
+      110
+    ],
+    "unique_advancing_video_fps": 23.986318852167884,
+    "advancing_samples": 2398,
+    "excluded_ui_only_presentations": 100,
+    "skipped_input_generations": 0,
+    "mean_ms": 41.69043220692532,
+    "p95_ms": 50.365,
+    "p99_ms": 66.34608,
+    "max_ms": 83.326,
+    "ui_workload": "About one clock/UI update per second. DOM and snapshot checks did not prove persistent calendar/chores pixels; actual UI integrity subsequently failed. Continuous pulse was not raw-qualified."
+  },
+  "final_restart_progress": {
+    "event": "progress",
+    "mode": "overlay",
+    "elapsed_s": 60.120472,
+    "frame_callbacks": 2925,
+    "idle_callbacks": 1421,
+    "commits": 1504,
+    "accepted_commits": 1504,
+    "presented": 1504,
+    "not_presented": 0,
+    "interval_count": 1503,
+    "interval_mean_ms": 39.9967,
+    "interval_min_ms": 16.282,
+    "interval_max_ms": 50.677,
+    "interval_bins_ms_le_20_30_45_60_90_over90": [
+      43,
+      0,
+      816,
+      644,
+      0,
+      0
+    ],
+    "window_s": 60.120472,
+    "window_presented": 1504,
+    "window_presentations_per_s": 25.0164,
+    "post_5s_presented": 1377,
+    "post_5s_presentations_per_s": 24.9659,
+    "kms_verified": true,
+    "native_buffer_generations": 1444,
+    "advancing_buffer_presented": 1444,
+    "duplicate_buffer_presented": 60,
+    "skipped_buffer_generations": 0,
+    "post_5s_advancing_buffer_presented": 1323,
+    "post_5s_advancing_buffers_per_s": 23.9861,
+    "ui_only_commits": 60,
+    "ui_generation": 62
+  },
+  "final_restart_progress_scope": "Historical counters from the subsequently withdrawn activation; not a full-dashboard success receipt.",
+  "lifecycle_checks": {
+    "ok": true,
+    "scope": "Control/process/DOM checks only; complete native UI pixel correctness failed and production acceptance was withdrawn.",
+    "checks": [
+      "Shared brightness controls actual backlight and native pause/wake",
+      "fui-cyan retained normal renderer and geometry",
+      "fui-amber retained normal renderer and geometry",
+      "fui-cinematic retained normal renderer and geometry",
+      "Stopping native player automatically restored live WebKit dashboard",
+      "Style roundtrip retried native after fallback"
+    ],
+    "cleanup": "owned settings restored"
+  },
+  "scope": "Native Ocean and Cyberpunk backgrounds retained after actual UI-buffer, translucent-alpha and service-restart verification. Other styles use normal WebKit. Current public style changes are separately recorded; historical missing-UI results retain their original limitations. No board reboot or Windows OS changes.",
+  "software_repaint_correction": {
+    "status": "bounded_180s_completed_and_permanent_restart_verified_kept",
+    "permanent_activation_accepted": true,
+    "original_library_sha256": "683b51f8a5edae2a8e0d27c1584e4e161826c49f3c76fffd06a480dda4b9e5e4",
+    "private_corrected_library_sha256": "d3375b29e994a20a4b240c9480c8b706f7d0bdf4b4fc6e0e8cc0167d03041b06",
+    "build_id": "b24ab3a4e0df82c8a89095d63627ce82cb8b4fa6",
+    "modification": "Private-copy single AArch64 BL-to-NOP at virtual address 0x146b410, expected original word 97ffee43; removes redundant early transparent clear, preserves damage-local Src clears and full-paint fallback.",
+    "original_system_library_changed": false,
+    "actual_web_process_mapped_private_library": true,
+    "pixel_checks": [
+      "All time/calendar/chore sections in incoming SHM and selected plane 35 before/add/after-delete",
+      "Chore region after deletion exactly matched its baseline hash",
+      "Alpha coverage retained",
+      "Actual overlay image inspected with all sections visible",
+      "No page reload; temporary chore removed"
+    ],
+    "preliminary_progress": {
+      "elapsed_seconds": 60,
+      "advancing_video_presentations_per_second": 23.9858,
+      "skipped_generations": 0,
+      "runtime_failures": 0,
+      "scope": "Aggregate progress during corrected full-UI bounded trial; not a completed 180-second or restart acceptance receipt."
+    },
+    "remaining_limits": [
+      "No board reboot or long-term reliability test",
+      "No continuous-pulse raw cadence qualification",
+      "Corrected 180-second trial has aggregate progress but no captured raw-ring rows",
+      "Older missing-UI measurements remain unqualified for complete dashboard rendering",
+      "Exact-build private WebKit correction requires strict hash/build-ID matching"
+    ],
+    "bounded_completion": {
+      "completed": true,
+      "duration_seconds": 180,
+      "aggregate_progress_elapsed_seconds": 120,
+      "advancing_video_presentations_per_second": 23.9848,
+      "raw_ring_captured": false
+    },
+    "corrected_restart": {
+      "permanent_keep": true,
+      "actual_pixel_captures": 2,
+      "capture_spacing_seconds": 6,
+      "complete_ui_retained": true,
+      "private_web_process_ancestry_verified": true,
+      "clock_rollover_mismatches": 0,
+      "post_start_advancing_video_presentations_per_second": 23.975,
+      "user_confirmed_complete_ui": true,
+      "native_style": "ocean",
+      "selected_style_after_test": "fui-cinematic",
+      "board_reboot_tested": false
+    }
+  },
+  "current_installed_sha256": {
+    "supervisor.py": "477d6c30689bf6e25195f6590456d8c131be0366ffab7468833fb31e839431a8",
+    "launch-native.py": "ae718b0aa2bbe1ff2b28d5e61eeed0173e24e0b0e72bc4654914ab3e6cf3f319",
+    "kiosk-live.py": "e0c55a964d9407dc5b87d464b2405e25e359091b139498b9bf7b40693ccef01e",
+    "native-player.py": "778d06ef7289e337bd02b9905318dc30e96af5897757db2fe9c8653b56cc9d85",
+    "gst_api.py": "65bb7838c3f3238210baccf15969021769fd2060e5fc598e2bd5e05275bd7759",
+    "live_common.py": "4faf35f5c4f527f14b97e75a75b0bdb3dc6c29a98fa889cb75f78c7c459f3fbc",
+    "native-ui.css": "311b4324e19f8f2175daa4180b8fc094be6f0285685c5206be437779c9d5ecad",
+    "native-ui-bridge.js": "8213d42406ea2e0ccac57b655010db40d6c01caca30b7e1bc3b363943dbdabd3",
+    "ui/fui-rails.js": "df812869f019b2fd739a50c7e4daec73db4c08258cc06faa67fa34d2618855b8",
+    "capability-probe.py": "8f40194446e68a171c7d10df98712d5814064b189f9ba8a79a73c24ec418934c",
+    "build/cage-live-dashboard-v1": "21dd94b50ff6d4d601bdf66bb2d87dc6df54f80f7108d1e3f57e3abd40eb9228",
+    "private-webkit/libwebkit2gtk-4.1.so.0": "d3375b29e994a20a4b240c9480c8b706f7d0bdf4b4fc6e0e8cc0167d03041b06",
+    "private-webkit/patch-receipt.json": "fcaff38bdd2f9ebb98fb9637a156d1f2a9735d0a4f0c3352f2ff410f1a0e033b"
+  },
+  "native_background_promotion": {
+    "date": "2026-12-11",
+    "retained": true,
+    "backgrounds": [
+      "ocean",
+      "cyberpunk-retro"
+    ],
+    "selected_style_after_test": "fui-amber",
+    "native_ui_size": [
+      1080,
+      1920
+    ],
+    "video_asset_size": [
+      540,
+      960
+    ],
+    "video_asset_fps": 24,
+    "progress": {
+      "event": "progress",
+      "mode": "overlay",
+      "elapsed_s": 120.236405,
+      "frame_callbacks": 5847,
+      "idle_callbacks": 2840,
+      "commits": 3007,
+      "accepted_commits": 3007,
+      "presented": 3006,
+      "not_presented": 0,
+      "interval_count": 3005,
+      "interval_mean_ms": 39.9946,
+      "interval_min_ms": 16.282,
+      "interval_max_ms": 66.722,
+      "interval_bins_ms_le_20_30_45_60_90_over90": [
+        91,
+        0,
+        1624,
+        1288,
+        2,
+        0
+      ],
+      "window_s": 60.057086,
+      "window_presented": 1500,
+      "window_presentations_per_s": 24.9762,
+      "post_5s_presented": 2877,
+      "post_5s_presentations_per_s": 24.9725,
+      "kms_verified": true,
+      "native_buffer_generations": 2886,
+      "advancing_buffer_presented": 2885,
+      "duplicate_buffer_presented": 121,
+      "skipped_buffer_generations": 0,
+      "post_5s_advancing_buffer_presented": 2763,
+      "post_5s_advancing_buffers_per_s": 23.9826,
+      "ui_only_commits": 121,
+      "ui_generation": 123
+    },
+    "all_sections_present_in_two_actual_captures": true,
+    "transparent_pill_alpha_verified": true,
+    "same_private_webkit_descendant_verified": true,
+    "recovery_timer_cancelled": true,
+    "existing_fixed_runtime_unchanged": true,
+    "promotion_token": "16fedda8816d49d1b0bb1031afa372f1",
+    "applied_helper_sha256": "7c8b98981f0829afe192edffc5566da89f29f3de6886240adb5cdc94dc63c0ef",
+    "source_files_changed": [
+      "live_common.py",
+      "native-player.py",
+      "native-ui-bridge.js",
+      "native-ui.css",
+      "kiosk-live.py",
+      "supervisor.py"
+    ],
+    "board_reboot_tested": false,
+    "raw_presentation_measurement": {
+      "qualified": true,
+      "unique_advancing_video_fps": 23.97982999467841,
+      "skipped_input_generations_between_advancing_presentations": 0,
+      "intervals": {
+        "count": 2157,
+        "mean_ms": 41.70171349095967,
+        "median_ms": 33.712,
+        "p95_ms": 50.368,
+        "p99_ms": 66.47648000000002,
+        "min_ms": 16.658,
+        "max_ms": 67.042,
+        "standard_deviation_ms": 8.78309290182479,
+        "nearest_refresh_intervals_histogram": {
+          "2": 1089,
+          "3": 1041,
+          "4": 23,
+          "1": 4
+        },
+        "max_residual_from_nearest_refresh_interval_ms": 0.6809999999999974,
+        "intervals_over_twice_nominal_video_period": 0
+      },
+      "source_sha256": "0c3cd18ef97728a51a8538c1c4602acbeb06fca6aa06ab48c95b6365e9a05c4a",
+      "stable_window_seconds": [
+        10,
+        100
+      ],
+      "qualification_scope": "Complete translucent dashboard verified separately in actual SHM and plane35; advancing hardware video generations only, with UI-only presentations and intentional Amber restoration excluded."
+    }
+  },
+  "style_updates": {
+    "amber": {
+      "decorative_outlines_removed": true,
+      "soft_interior_waves": 6,
+      "physical_webkit_transforms_changed": 6
+    },
+    "cinematic": {
+      "moving_html_highlights": 12,
+      "physical_webkit_transforms_changed": 12
+    },
+    "cyberpunk_retro": {
+      "available_in_settings": true,
+      "native_route_retained": true
+    },
+    "ocean": {
+      "asset_unchanged": true,
+      "native_loop_joins_verified": 8
+    }
+  },
+  "selected_style_at_verification": "cyberpunk-retro",
+  "video_styles_v2": {
+    "verified_at": "2026-12-11",
+    "kept_after_service_restart": true,
+    "geometry": [
+      1080,
+      1920
+    ],
+    "source_video_geometry": [
+      540,
+      960
+    ],
+    "transparent_pills_preserved": true,
+    "no_duplicate_browser_video": true,
+    "measurements": [
+      {
+        "style": "digital-rise",
+        "fps": 23.981,
+        "elapsed_s": 120.275259,
+        "skips": 0,
+        "actual_ui_complete": true,
+        "native_ui_size": [
+          1080,
+          1920
+        ],
+        "protected_unchanged": true
+      },
+      {
+        "style": "deep-sea",
+        "fps": 23.9821,
+        "elapsed_s": 60.140211,
+        "skips": 0,
+        "actual_ui_complete": true,
+        "calendar_fractional_pixels": 1127710,
+        "chores_fractional_pixels": 422588
+      },
+      {
+        "style": "cyberpunk-retro",
+        "fps": 23.9857,
+        "elapsed_s": 60.177862,
+        "skips": 0,
+        "player_active": true,
+        "loops": 4
+      }
+    ],
+    "qualification": "Native advancing-buffer aggregate progress, complete actual overlay captures for Digital Rise and Deep Sea. Current Cyberpunk asset ran four loops with the same retained UI host. Not a new raw cadence or reboot qualification.",
+    "private_evidence_directory": ".verification/video-styles-v2/live-receipts"
+  }
+}

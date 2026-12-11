@@ -1,0 +1,16 @@
+{
+  "command": "node --test",
+  "dependency_version": "11.3.4",
+  "dependencies_installed_or_copied": false,
+  "source_under_test": "staged release",
+  "exit_code": 0,
+  "summary": {
+    "tests": 116,
+    "suites": 0,
+    "pass": 116,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}

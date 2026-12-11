@@ -1,0 +1,44 @@
+{
+  "id": "fui-motion-v2",
+  "saved": "2026-12-04",
+  "styles": [
+    "fui-cyan",
+    "fui-cinematic",
+    "fui-amber"
+  ],
+  "defaultMotion": "lively",
+  "files": [
+    {
+      "path": "fui-motion.css",
+      "sha256": "dd2288b76121dd10fc09a9a86380c52690a5f48ac81f380c59523701dd4d4bfc"
+    },
+    {
+      "path": "fui-motion.js",
+      "sha256": "38e79f1dca1104bcf82dde54218fba00d133fcb5dfaab2c23b1639b6f7f363b4"
+    },
+    {
+      "path": "fui-instruments.css",
+      "sha256": "58795450e1f22a9759cca7a72c2b8d75259b3fcbab7bc3b361bfa17f3875f7e1"
+    },
+    {
+      "path": "fui-instruments.js",
+      "sha256": "302f5464ab7c372e99a719ec0dff7206046b84da6c73a01675d8e3bf56ebd483"
+    },
+    {
+      "path": "fui-rails.css",
+      "sha256": "b3b5dca04eec2d2e4c71ccf02098712c2b337b308779e068a7e47764b4bcd1ab"
+    },
+    {
+      "path": "fui-rails.js",
+      "sha256": "5cbe64719742e1aadc8028e61b1d9ee4e72352df7297cdb5bf203ff34940e503"
+    },
+    {
+      "path": "controls.js",
+      "sha256": "54d51c1c161efa75c52bb3753b4ec7103075d9368148436720c9b4670e8f7c98"
+    },
+    {
+      "path": "controls.css",
+      "sha256": "3d7763a9560cbadbd79b4bac2f391d9b8a91238864a88192e210e9f0040c9425"
+    }
+  ]
+}

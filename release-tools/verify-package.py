@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Read-only admission/privacy checks, plus generated file manifest and summary."""
+from pathlib import Path
+import hashlib
+import json
+import re
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+GENERATED = {'RELEASE_MANIFEST.json', 'release-tools/audit-report.json', 'release-tools/FILE_LIST.md'}
+EXCLUDED = {'.git', 'node_modules', '__pycache__'}
+BINARY = {'.mp4', '.mov', '.mkv', '.jpg', '.jpeg', '.zip', '.gz', '.deb', '.dll', '.exe', '.so', '.a', '.o', '.bin', '.pyc', '.dat'}
+PATTERNS = {
+    'private-key': r'-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----',
+    'github-token': r'(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{30,})',
+    'google-token': r'(?:ya29\.[A-Za-z0-9_-]{15,}|AIza[0-9A-Za-z_-]{30,}|1//[0-9A-Za-z_-]{40,})',
+    'personal-windows-path': r'(?i)[a-z]:[\\/]+Users[\\/]+(?!Public(?:[\\/]|$)|example(?:[\\/]|$)|USER(?:[\\/]|$))[^\s\\/"\']+',
+}
+EMAIL = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+ATTRIBUTION_PATHS = {
+    'hardware-tools/linux/mesa-26.1.6/manifest.json',
+    'hardware-tools/linux/video-compat/h264-flush-v1/gstv4l2codech264dec.c',
+    'hardware-tools/linux/video-compat/h264-flush-v1/h264-flushing.patch',
+    'hardware-tools/linux/live-dashboard-v1/cage-source/cage.1.scd',
+    'hardware-tools/linux/live-dashboard-v1/cage-source/README.md',
+    'hardware-tools/etnaviv-submit-trace-v1/headers/drm.h',
+    'hardware-tools/etnaviv-submit-trace-v1/headers/drm_mode.h',
+    'hardware-tools/etnaviv-submit-trace-v2/headers/drm.h',
+    'hardware-tools/etnaviv-submit-trace-v2/headers/drm_mode.h',
+    'hardware-tools/etnaviv-submit-trace-v2/reference/cmdstream.xml.h',
+    'hardware-tools/etnaviv-submit-trace-v2/reference/state_3d.xml.h',
+}
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def main():
+    issues, reviewed, missing_links, rows = [], [], [], []
+    admission = json.loads((ROOT / 'release-tools/admission.json').read_text(encoding='utf-8'))
+    receipt = json.loads((ROOT / 'release-tools/source-copy-receipt.json').read_text(encoding='utf-8'))
+    owned = {row['path']: row for row in receipt['files']}
+    if set(admission['files']) != set(owned):
+        issues.append({'kind': 'admission-receipt-mismatch'})
+    for rel, item in owned.items():
+        path = ROOT / rel
+        if not path.is_file() or sha(path.read_bytes()) != item['release_sha256']:
+            issues.append({'path': rel, 'kind': 'source-copy-hash-mismatch'})
+    for path in sorted(ROOT.rglob('*')):
+        if not path.is_file() or any(part in EXCLUDED for part in path.relative_to(ROOT).parts):
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        if rel in GENERATED:
+            continue
+        if path.is_symlink():
+            issues.append({'path': rel, 'kind': 'symlink'})
+            continue
+        data = path.read_bytes()
+        rows.append({'path': rel, 'bytes': len(data), 'sha256': sha(data)})
+        if '.verification' in path.parts or path.name in {'MIRROR_DEVICE.md', 'GOOGLE_SETUP_STATUS.md', '.env', 'settings.json', 'weather.json'} or path.suffix.lower() in BINARY or '.so.' in path.name:
+            issues.append({'path': rel, 'kind': 'excluded-artifact'})
+        if rel == 'docs/images/dashboard-demo.png':
+            provenance = json.loads((path.parent / 'PROVENANCE.json').read_text(encoding='utf-8'))
+            assert data[:8] == b'\x89PNG\r\n\x1a\n'
+            if struct.unpack('>II', data[16:24]) != (1080, 1920) or sha(data) != provenance['sha256'] or provenance['contains_real_account_data']:
+                issues.append({'path': rel, 'kind': 'synthetic-image-provenance'})
+            continue
+        try:
+            text = data.decode('utf-8')
+        except UnicodeError:
+            issues.append({'path': rel, 'kind': 'unexpected-binary'})
+            continue
+        if '\x00' in text or '\ufffd' in text:
+            issues.append({'path': rel, 'kind': 'invalid-text'})
+        for kind, pattern in PATTERNS.items():
+            if re.search(pattern, text):
+                issues.append({'path': rel, 'kind': kind})
+        if rel.startswith('public/') and path.suffix == '.html':
+            for target in re.findall(r'(?:src|href)=["\'](/(?:styles/)?[^"\'?#]+)', text):
+                if target.endswith(('.js', '.css')) and not (ROOT / 'public' / target.lstrip('/')).is_file():
+                    issues.append({'path': rel, 'kind': 'missing-runtime-asset', 'target': target})
+        emails = set(EMAIL.findall(text))
+        if emails:
+            synthetic = all(email.endswith(('@example.test', '@example.com', '@example.org')) for email in emails)
+            if rel in ATTRIBUTION_PATHS or (rel.startswith('test/') and synthetic):
+                reviewed.append({'path': rel, 'kind': 'retained-public-attribution' if rel in ATTRIBUTION_PATHS else 'synthetic-test-addresses', 'count': len(emails)})
+            else:
+                issues.append({'path': rel, 'kind': 'unreviewed-email', 'count': len(emails)})
+        if path.suffix == '.md':
+            for link in re.findall(r'\]\(([^)]+)\)', text):
+                if '://' in link or link.startswith('#') or link.startswith('mailto:'):
+                    continue
+                target = link.split('#', 1)[0].split(' "', 1)[0]
+                if target and not (path.parent / target).exists():
+                    missing_links.append({'path': rel, 'target': target})
+    manifest = {'schema': 'family-mirror-public-release-manifest-v1', 'release': 'v0.1.0', 'files': rows, 'file_count': len(rows), 'total_bytes': sum(row['bytes'] for row in rows), 'excludes_self_and_derived_reports': sorted(GENERATED)}
+    (ROOT / 'RELEASE_MANIFEST.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    report = {'schema': 'family-mirror-public-release-audit-v1', 'passed': not issues, 'file_count': len(rows), 'total_bytes': manifest['total_bytes'], 'source_files': len(owned), 'release_transformations': [{'path': rel, 'changes': row['transformations']} for rel, row in owned.items() if row['transformations']], 'issues': issues, 'reviewed_address_classes': reviewed, 'missing_local_markdown_targets': missing_links, 'media_policy': 'Only the reviewed synthetic dashboard PNG is included; no stock clips, generated video, posters or real UI capture.', 'scan_limit': 'Pattern/admission checks plus manual source review; not a proof of absence of every possible secret.'}
+    (ROOT / 'release-tools/audit-report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    table = '# Release file list\n\nGenerated by `verify-package.py`. Hashes are in `RELEASE_MANIFEST.json`.\n\n| File | Bytes |\n| --- | ---: |\n' + ''.join(f"| `{row['path']}` | {row['bytes']:,} |\n" for row in rows)
+    (ROOT / 'release-tools/FILE_LIST.md').write_text(table, encoding='utf-8')
+    print(json.dumps({'passed': not issues, 'file_count': len(rows), 'total_bytes': manifest['total_bytes'], 'issues': issues, 'missing_local_markdown_targets': missing_links}))
+    return 0 if not issues else 1
+
+if __name__ == '__main__':
+    raise SystemExit(main())

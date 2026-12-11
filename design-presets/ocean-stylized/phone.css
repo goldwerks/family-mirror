@@ -1,0 +1,154 @@
+/* Ocean phone controls: compact GOLOVINOV pills, lagoon gradients and sandy light. */
+body[data-style="ocean"] .phone-shell {
+  --blue: #8dded5;
+  --focus: #8dded5;
+  --muted: #a5bbb9;
+  --panel: #14343f;
+  --card: #1a3948;
+  --border: #80bfb92b;
+  color: #eef5ee;
+}
+
+body[data-style="ocean"] .phone-shell :is(.pair-panel, .empty-list) {
+  background: radial-gradient(ellipse at 8% 0%, #8ddfc331, transparent 62%),
+    linear-gradient(130deg, #164c52, #103b4b 53%, #101e3b);
+  border-color: #7cbdb83b;
+  border-top-color: #d8e8c76b;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #e8f1cd14, inset 0 -1px 0 #0006;
+}
+
+body[data-style="ocean"] .phone-shell .chore-card {
+  background: radial-gradient(ellipse at 0% 0%, #84ddce16, transparent 65%),
+    linear-gradient(130deg, #1d474d, #173548 58%, #14243d);
+  border-color: #8acbc332;
+  border-top-color: #d0e6c54c;
+  border-bottom-color: #0007;
+  box-shadow: inset 0 1px 0 #e6f5e910;
+}
+body[data-style="ocean"] .phone-shell .chore-card.waiting { border-top-color: #8dded55c; }
+body[data-style="ocean"] .phone-shell :is(h1, h2, .chore-title) { color: #eef5ee; }
+body[data-style="ocean"] .phone-shell .eyebrow { color: #d3c6a8; }
+body[data-style="ocean"] .phone-shell .chore-due { color: #c3d8d2; }
+body[data-style="ocean"] .phone-shell .chore-due.overdue,
+body[data-style="ocean"] .phone-shell .connection-bar[data-online="false"] p { color: #e2c99d; }
+body[data-style="ocean"] .phone-shell .waiting .chore-due { color: #8dded5; }
+body[data-style="ocean"] .phone-shell .finished .chore-title {
+  color: #a6b8b3;
+  text-decoration-color: #748e89;
+}
+body[data-style="ocean"] .phone-shell .chore-edit .edit-mark { color: #829f9b; }
+
+body[data-style="ocean"] .phone-shell .filters {
+  background: linear-gradient(110deg, #10343d, #0d2037);
+  border-color: #8acbc32e;
+  box-shadow: inset 0 1px 3px #0003;
+}
+body[data-style="ocean"] .phone-shell .filters button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #3d7976, #245666 62%, #24405b);
+  color: #e5f3e9;
+  border-color: #a0d7cb3b;
+  border-top-color: #e4ebcb6b;
+  border-bottom-color: #0007;
+  box-shadow: inset 0 1px 0 #e3f8ed0b;
+}
+body[data-style="ocean"] .phone-shell .primary {
+  background: linear-gradient(115deg, #dceac6, #a8ecdd 22%, #70d8d0 66%, #68bdd0);
+  color: #092b39;
+  border-color: #edf1ce #9ad8ce #438a9a;
+  box-shadow: inset 0 1px 0 #ffffe975;
+}
+body[data-style="ocean"] .phone-shell .connection-bar button {
+  background: linear-gradient(135deg, #295f63, #1b354f);
+  border-color: #94cfc42b;
+  border-top-color: #c9e9d83d;
+  color: #d7e8df;
+}
+body[data-style="ocean"] .phone-shell .check-mark {
+  border-color: #759b98;
+  background: #0a1e24;
+  color: #102b30;
+}
+body[data-style="ocean"] .phone-shell .completion-control input:checked + .check-mark {
+  background: linear-gradient(135deg, #c3ead1, #8dded5 55%, #69bed1);
+  border-color: #b9ebde;
+}
+body[data-style="ocean"] .phone-shell :is(input, select) {
+  background-color: #0c2534;
+  border-color: #92bdb64d;
+  color: #eef5ee;
+}
+body[data-style="ocean"] .phone-shell input::placeholder { color: #799793; }
+body[data-style="ocean"] .phone-shell :is(button, input, select, summary):focus-visible {
+  outline-color: #8dded5;
+}
+body[data-style="ocean"] .phone-shell .phone-footer { color: #a8bcb4; }
+body[data-style="ocean"] .phone-shell .text-button { color: #c4c4ad; }
+body[data-style="ocean"] .phone-shell .text-button[data-confirm="true"] { color: #ffd0c7; }
+body[data-style="ocean"] .phone-shell .phone-appearance { border-top-color: #8acbc327; }
+body[data-style="ocean"] .toast {
+  background: linear-gradient(125deg, #275e64, #19324d);
+  color: #eef5ee;
+  border-color: #b2d8cb45;
+}
+
+/* A low shoreline stays inside the existing pairing panel's bottom padding. */
+body[data-style="ocean"] .phone-shell .pair-panel { position: relative; isolation: isolate; }
+body[data-style="ocean"] .phone-shell .pair-panel::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 8px;
+  height: 10px;
+  border-top: 1px solid #d6ecd0a6;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #a5e8d437, #60c6cf13 45%, transparent);
+  opacity: .35;
+  pointer-events: none;
+  animation: ocean-phone-shore 16s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+/* The shimmer is behind the label and clipped to the existing pairing button. */
+body[data-style="ocean"] .phone-shell .pair-panel .primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+body[data-style="ocean"] .phone-shell .pair-panel .primary::after {
+  content: "";
+  position: absolute;
+  top: -55%;
+  bottom: -55%;
+  left: -42%;
+  width: 38%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, #fffae578 48%, #c8fff34d 55%, transparent);
+  opacity: 0;
+  transform: skewX(-18deg);
+  animation: ocean-phone-pair-shimmer 15s ease-in-out infinite;
+  animation-play-state: paused;
+}
+body[data-style="ocean"].style-motion-active:not([data-motion="off"]) .phone-shell .pair-panel::after,
+body[data-style="ocean"].style-motion-active:not([data-motion="off"]) .phone-shell .pair-panel .primary::after {
+  animation-play-state: running;
+}
+@keyframes ocean-phone-shore {
+  0%, 100% { transform: translateX(-9px) scaleX(.92); opacity: .28; }
+  50% { transform: translateX(9px) scaleX(1.04); opacity: .56; }
+}
+@keyframes ocean-phone-pair-shimmer {
+  0%, 24% { transform: translateX(0) skewX(-18deg); opacity: 0; }
+  36% { opacity: .32; }
+  62% { opacity: .32; }
+  76%, 100% { transform: translateX(380%) skewX(-18deg); opacity: 0; }
+}
+@media (hover: hover) {
+  body[data-style="ocean"] .phone-shell .chore-edit:not(:disabled):hover { color: #a3e7dc; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="ocean"] .phone-shell .pair-panel::after,
+  body[data-style="ocean"] .phone-shell .pair-panel .primary::after { animation: none; }
+}

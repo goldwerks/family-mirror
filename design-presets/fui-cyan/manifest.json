@@ -1,0 +1,18 @@
+{
+  "id": "fui-cyan",
+  "name": "FUI Cyan",
+  "status": "experimental",
+  "saved": "2026-12-04",
+  "base": "../base-style-1/manifest.json",
+  "source": "public/styles/fui-cyan.css",
+  "files": [
+    {
+      "path": "style.css",
+      "sha256": "f700899cf32badb75b18e6243575a975c47949b33a9b287a8d24eaa247382192"
+    },
+    {
+      "path": "STYLE.md",
+      "sha256": "2ed38c49d329b3d70c53d0b21aa4603ba0f93ff203b7f15d3365507895704e5e"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Your local family mirror: calendars, weather, and chores.">
+  <title>Mirror · Your day at a glance</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/styles/controls.css">
+  <link rel="stylesheet" href="/styles/fui-cyan.css">
+  <link rel="stylesheet" href="/styles/fui-cinematic.css">
+  <link rel="stylesheet" href="/styles/fui-amber.css">
+  <link rel="stylesheet" href="/styles/fui-motion.css">
+  <link rel="stylesheet" href="/styles/fui-instruments.css">
+  <link rel="stylesheet" href="/styles/fui-rails.css">
+  <link rel="stylesheet" href="/styles/fui-cyan-lively.css">
+  <link rel="stylesheet" href="/styles/fui-cinematic-lively.css">
+  <link rel="stylesheet" href="/styles/fui-amber-lively.css">
+  <link rel="stylesheet" href="/styles/ocean.css">
+  <link rel="stylesheet" href="/styles/cyberpunk-retro.css">
+  <link rel="stylesheet" href="/styles/digital-rise.css">
+  <link rel="stylesheet" href="/styles/deep-sea.css">
+  <link rel="stylesheet" href="/styles/aquarium.css">
+  <script src="/styles/controls.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/styles/fui-motion.js" defer></script>
+  <script src="/styles/fui-instruments.js" defer></script>
+  <script src="/styles/fui-rails.js" defer></script>
+  <script src="/styles/ocean-scene.js" defer></script>
+  <script src="/styles/cyberpunk-scene.js" defer></script>
+  <script src="/styles/digital-rise-scene.js" defer></script>
+  <script src="/styles/deep-sea-scene.js" defer></script>
+  <script src="/styles/aquarium-scene.js" defer></script>
+</head>
+<body>
+  <header class="toolbar" aria-label="Mirror controls">
+    <a class="wordmark" href="/">Mirror <span>at home</span></a>
+    <nav class="view-switch" aria-label="Calendar view">
+      <button type="button" data-view="today" aria-pressed="true">Today</button>
+      <button type="button" data-view="today-tomorrow" aria-pressed="false">Today + Tomorrow</button>
+      <button type="button" data-view="three-days" aria-pressed="false">3 days</button>
+      <button type="button" data-view="upcoming" aria-pressed="false">Week</button>
+    </nav>
+    <div class="toolbar-actions">
+      <button type="button" id="refresh-button">Refresh</button>
+      <button type="button" id="fullscreen-button">Full screen</button>
+      <button type="button" id="mirror-mode-button" title="Hide controls. Press Escape to return.">Mirror mode</button>
+      <label class="style-quick-label"><span>Visual style</span><select data-style-select><option value="base-style-1">Base Style 1</option><option value="fui-cyan">FUI Cyan</option><option value="fui-cinematic">FUI Cinematic</option><option value="fui-amber">FUI Amber</option><option value="ocean">Ocean</option><option value="cyberpunk-retro">Cyberpunk Retro</option><option value="digital-rise">Digital Rise</option><option value="deep-sea">Deep Sea</option><option value="aquarium">Aquarium</option></select></label>
+      <button type="button" id="settings-button">Settings</button>
+    </div>
+  </header>
+
+  <div id="connection-alert" class="notice" role="status" hidden></div>
+
+  <main class="mirror-stage">
+    <div class="mirror-frame" aria-label="1080 by 1920 portrait mirror preview">
+    <article class="mirror-display" aria-label="Calendar and chores mirror">
+      <header class="mirror-header">
+        <div class="clock">
+          <p id="mirror-date" class="eyebrow">Your day at a glance</p>
+          <p class="mirror-time"><span id="clock-value"><span id="clock-hours-minutes">—</span><span id="clock-seconds">:--</span></span><span id="clock-period"></span></p>
+        </div>
+        <div class="weather" aria-label="Weather">
+          <span id="weather-symbol" class="weather-symbol" aria-hidden="true">☁</span>
+          <p id="weather-temperature" class="weather-temperature">—</p>
+          <p id="weather-condition">Loading weather</p>
+          <p id="weather-range"></p>
+          <p id="weather-location" hidden>London</p>
+          <p id="weather-error" class="weather-error" hidden></p>
+        </div>
+      </header>
+
+      <section class="calendar-area" aria-labelledby="agenda-title">
+        <div class="section-heading"><h1 id="agenda-title">Today</h1><span id="agenda-count" hidden></span></div>
+        <p id="calendar-notice" class="inline-notice" hidden></p>
+        <section id="all-day-strip" class="all-day-strip" aria-label="All-day events" hidden>
+          <div class="all-day-heading"><h2>All day</h2><span id="all-day-count"></span></div>
+          <ul id="all-day-list" class="all-day-list"></ul>
+          <div id="all-day-pagination" class="pagination"></div>
+        </section>
+        <div id="agenda-content"><p class="empty-state">Loading your calendar…</p></div>
+        <div id="agenda-pagination" class="pagination"></div>
+      </section>
+
+      <div class="reflection-space" aria-hidden="true"></div>
+
+      <section class="chore-area" aria-labelledby="chore-title">
+        <div class="section-heading"><h2 id="chore-title">Around the house</h2><span id="remaining-count" hidden></span></div>
+        <ul id="chore-list" class="chore-list"></ul>
+        <p id="chores-empty" class="empty-state" hidden>No chores yet. Add the first one below.</p>
+        <div id="chore-pagination" class="pagination"></div>
+        <div class="chore-controls controls-only">
+          <button type="button" id="add-chore-button" class="quiet-button">+ Add a chore</button>
+          <label class="show-finished"><input type="checkbox" id="show-completed"> Show finished</label>
+        </div>
+      </section>
+
+      <blockquote class="daily-quote" aria-label="Buddhist verse of the day">
+        <p id="daily-quote-text"></p>
+        <cite id="daily-quote-reference" title="Translated by F. Max Müller, 1881"></cite>
+      </blockquote>
+
+    </article>
+    </div>
+  </main>
+
+  <footer class="page-footer controls-only">
+    <span>1080 × 1920 portrait preview · Fits this window · Extra items turn automatically</span>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><div><p class="eyebrow">Make it yours</p><h2 id="settings-title">Mirror settings</h2></div><button type="button" data-close="settings-dialog" aria-label="Close settings" class="icon-button">×</button></div>
+    <section class="settings-section" aria-labelledby="appearance-heading">
+      <h3 id="appearance-heading">Appearance</h3>
+      <div class="appearance-options">
+        <label>Mirror style<select data-style-select><option value="base-style-1">Base Style 1</option><option value="fui-cyan">FUI Cyan</option><option value="fui-cinematic">FUI Cinematic</option><option value="fui-amber">FUI Amber</option><option value="ocean">Ocean</option><option value="cyberpunk-retro">Cyberpunk Retro</option><option value="digital-rise">Digital Rise</option><option value="deep-sea">Deep Sea</option><option value="aquarium">Aquarium</option></select></label>
+        <p class="style-description" data-style-description></p>
+        <label class="motion-control"><input type="checkbox" data-style-motion checked> Animated details</label>
+        <label>Motion style<select data-motion-level><option value="subtle">Subtle</option><option value="lively">Lively</option></select></label>
+        <button type="button" data-preview-celebration>Preview chore celebration</button>
+        <p class="small muted" data-motion-note></p>
+      </div>
+    </section>
+    <section class="settings-section" aria-labelledby="phone-heading">
+      <h3 id="phone-heading">Phone controls</h3>
+      <p class="muted">Add and check off chores from either phone. Connect to the same home Wi-Fi as this computer.</p>
+      <p id="phone-availability" class="small muted" role="status">Checking phone access…</p>
+      <div id="phone-connect" hidden>
+        <p class="small muted">Open this address on your phone:</p>
+        <a id="phone-address" class="phone-address" target="_blank" rel="noopener"></a>
+        <button type="button" id="phone-code-button">Pair a phone</button>
+        <div id="phone-code-box" class="phone-code-box" hidden>
+          <p class="small muted">Enter this code on your phone</p>
+          <output id="phone-pair-code" aria-label="Phone pairing code"></output>
+          <p id="phone-code-expiry" class="small muted" role="status"></p>
+        </div>
+        <div id="phone-devices" class="account-list"></div>
+        <p class="small muted">Pair each phone once. Keep this computer on and the mirror app running. You can add the phone page to your home screen.</p>
+      </div>
+      <p id="phone-control-error" class="inline-error" role="alert" hidden></p>
+    </section>
+    <section class="settings-section" aria-labelledby="google-heading">
+      <h3 id="google-heading">Google Calendar</h3>
+      <p class="small muted"><span id="calendar-status">Google Calendar · checking connection</span> <span id="sync-status"></span></p>
+      <p class="muted">Connect your accounts, then choose which calendars appear together. Events are edited in Google Calendar.</p>
+      <div id="google-setup" class="setup-box">
+        <h4>One-time Google setup</h4>
+        <p>Create a Google Cloud project, enable the Calendar API, and create a <strong>Desktop app</strong> OAuth client. For separate accounts, choose an External audience and add both of you as test users.</p>
+        <a href="/setup.html" target="_blank" rel="noopener">Open the step-by-step setup guide</a>
+        <label class="file-label" for="google-client-file">Import the downloaded client JSON</label>
+        <input type="file" id="google-client-file" accept="application/json,.json">
+        <p class="small muted">This file is sent only to the app running on this computer. Never enter your Google password here.</p>
+      </div>
+      <p id="google-configured" class="inline-success" hidden></p>
+      <p id="google-action-error" class="inline-error" role="alert" hidden></p>
+      <div id="account-list" class="account-list"></div>
+      <button type="button" id="connect-google-button" disabled>Connect a Google account</button>
+      <p class="small muted">You can connect one account with access to all your shared calendars, or connect both accounts separately.</p>
+      <form id="calendar-selection-form" hidden>
+        <div id="calendar-options"></div>
+        <button type="submit" id="save-calendars-button">Save calendar selection</button>
+        <p id="calendar-selection-status" class="small muted" role="status"></p>
+      </form>
+    </section>
+
+    <section class="settings-section" aria-labelledby="weather-heading">
+      <h3 id="weather-heading">Weather and clock</h3>
+      <p class="small muted"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather data by Open-Meteo</a></p>
+      <form id="weather-search-form" class="search-form"><label for="weather-city">Find a city</label><div class="input-with-button"><input type="search" id="weather-city" placeholder="London" required maxlength="100"><button type="submit">Search</button></div></form>
+      <div id="location-results" class="location-results"></div>
+      <form id="display-settings-form">
+        <p id="selected-location" class="small muted"></p>
+        <div class="form-grid"><label>Temperature<select id="temperature-unit"><option value="fahrenheit">Fahrenheit (°F)</option><option value="celsius">Celsius (°C)</option></select></label><label>Time zone<input id="time-zone" type="text" value="Europe/London" list="time-zones" required></label></div>
+        <datalist id="time-zones"><option value="America/Los_Angeles"><option value="America/Denver"><option value="America/Chicago"><option value="America/New_York"><option value="Europe/London"><option value="UTC"></datalist>
+        <button type="submit">Save display settings</button>
+        <p id="display-settings-status" class="small muted" role="status"></p>
+      </form>
+    </section>
+    <section class="settings-section local-note"><h3>Using the mirror</h3><p class="muted">Use this computer or your paired phones to manage chores. Mirror mode hides the controls; press Escape to bring them back.</p></section>
+  </dialog>
+
+  <dialog id="chore-dialog" class="chore-dialog" aria-labelledby="chore-dialog-title">
+    <div class="dialog-heading"><h2 id="chore-dialog-title">Add a chore</h2><button type="button" data-close="chore-dialog" aria-label="Close chore editor" class="icon-button">×</button></div>
+    <form id="chore-form">
+      <label>Chore<input type="text" id="chore-name" maxlength="120" placeholder="Empty the dishwasher" required autocomplete="off"></label>
+      <label>Assigned to <span class="muted">(optional)</span><input type="text" id="chore-assignee" maxlength="50" placeholder="Anyone" list="assignee-options" autocomplete="off"></label>
+      <datalist id="assignee-options"></datalist>
+      <div class="form-grid"><label><span id="chore-due-caption">First due</span> <span class="muted">(optional)</span><input type="date" id="chore-due"></label><label>Type<select id="chore-repeat"><option value="none">One-off</option><option value="interval">Repeating</option></select></label></div>
+      <div id="chore-repeat-fields" class="form-grid" hidden><label>Repeat every<input type="number" id="chore-every" value="1" min="1" max="365" step="1" inputmode="numeric"></label><label>Unit<select id="chore-repeat-unit"><option value="days">Days</option><option value="weeks">Weeks</option></select></label></div>
+      <p id="chore-repeat-help" class="small muted">One-off chores stay finished when you check them off.</p>
+      <p id="chore-timer-status" class="small muted" hidden></p>
+      <p id="chore-form-error" class="inline-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" id="delete-chore-button" class="danger-button" hidden>Delete chore</button><button type="submit" id="save-chore-button">Add chore</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

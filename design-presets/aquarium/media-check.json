@@ -1,0 +1,50 @@
+{
+  "video": "aquarium-loop.mp4",
+  "source_sha256": "8e943e7633664cb15ff8ac292f2b29a3f835762b183a1e23d7b2dfe63e80f697",
+  "source_bytes": 81209020,
+  "source_unchanged": true,
+  "full_decode_passed": true,
+  "decoded_geometry": [
+    540,
+    960
+  ],
+  "fps": 24,
+  "frames": 7920,
+  "duration_seconds": 330.0,
+  "sps": {
+    "profile_idc": 100,
+    "level_idc": 40,
+    "chroma_format_idc": 1,
+    "bit_depth_luma_minus8": 0,
+    "bit_depth_chroma_minus8": 0,
+    "colour_primaries": 1,
+    "transfer_characteristics": 1,
+    "matrix_coefficients": 1,
+    "video_full_range_flag": 0
+  },
+  "frame_hash_timestamps_contiguous": true,
+  "boundary_sample_geometry": [
+    135,
+    240
+  ],
+  "boundary_luma_MAE_8bit": 1.22,
+  "ordinary_luma_MAE_mean": 0.9541412433606313,
+  "ordinary_luma_MAE_median": 0.8472222222222222,
+  "ordinary_luma_MAE_p95": 2.208753086419753,
+  "sampled_darkness": {
+    "sampled_frames": 330,
+    "sample_rate_fps": 1,
+    "mean_luma_8bit": 28.604944350916572,
+    "fraction_below_32": 0.6897693602693603,
+    "fraction_above_128": 0.006475215114104003
+  },
+  "ffmpeg_sha256": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec",
+  "limitations": [
+    "Decode/header checks establish compatibility with the previously tested stream contract; actual mirror decoder/pacing is a separate deployment check.",
+    "Boundary differences support image continuity but do not prove gapless native-player scheduling or source mathematical periodicity.",
+    "Contact sheet order: top first three selected frames; bottom last three. Actual join is bottom-right to top-left."
+  ],
+  "unique_decoded_hashes": 7920,
+  "identical_adjacent_frames": 0,
+  "no_audio_stream": true
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "name": "_ZN8SkCanvas9drawColorERK8SkRGBA4fIL11SkAlphaType3EE11SkBlendMode",
+    "address": "0x44b14ac",
+    "size": 168
+  },
+  {
+    "name": "_ZN6WebKit18AcceleratedSurface15willRenderFrameERKN7WebCore7IntSizeE",
+    "address": "0x14669a4",
+    "size": 440
+  },
+  {
+    "name": "_ZN6WebKit18AcceleratedSurface12RenderTarget14didRenderFrameEv",
+    "address": "0x146761c",
+    "size": 4
+  },
+  {
+    "name": "_ZN6WebKit18AcceleratedSurface18renderTargetDamageEv",
+    "address": "0x14673c0",
+    "size": 152
+  },
+  {
+    "name": "_ZNK7WebCore16SkiaDamageRegion12restrictDrawIZNS_18drawRectRestrictedER8SkCanvasPKS0_RK6SkRectRK7SkPaintEUlS8_S8_E_EEvS3_S8_S8_RKT_",
+    "address": "0x2456c1c",
+    "size": 472
+  },
+  {
+    "name": "_ZN6WebKit18AcceleratedSurface6canvasEv",
+    "address": "0x146697c",
+    "size": 40
+  },
+  {
+    "name": "_ZN8SkCanvas4saveEv",
+    "address": "0x44a8348",
+    "size": 36
+  },
+  {
+    "name": "_ZN6WebKit18AcceleratedSurface12RenderTarget15willRenderFrameEv",
+    "address": "0x1467618",
+    "size": 4
+  },
+  {
+    "name": "_ZN8SkCanvas7restoreEv",
+    "address": "0x44a836c",
+    "size": 132
+  },
+  {
+    "name": "_ZN6WebKit18AcceleratedSurface20RenderTargetSHMImage14didRenderFrameEv",
+    "address": "0x14634ec",
+    "size": 424
+  },
+  {
+    "name": "_ZN8SkCanvas8drawRectERK6SkRectRK7SkPaint",
+    "address": "0x44ad774",
+    "size": 120
+  },
+  {
+    "name": "_ZN6WebKit18AcceleratedSurface14didRenderFrameENS_14TargetContentsE",
+    "address": "0x1466f94",
+    "size": 632
+  },
+  {
+    "name": "_ZN6WebKit18AcceleratedSurface27RenderTargetShareableBuffer15willRenderFrameEv",
+    "address": "0x1462644",
+    "size": 224
+  },
+  {
+    "name": "_ZN8SkCanvas9drawPaintERK7SkPaint",
+    "address": "0x44ad768",
+    "size": 12
+  },
+  {
+    "name": "_ZNK7WebCore16SkiaDamageRegion21forEachDamagedSubRectIZNS_18drawRectRestrictedER8SkCanvasPKS0_RK6SkRectRK7SkPaintEUlS8_S8_E_EEvS8_S8_S8_RK8SkMatrixRKT_",
+    "address": "0x2456f08",
+    "size": 376
+  }
+]

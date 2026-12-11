@@ -1,0 +1,35 @@
+{
+  "scope": "Exact text-only copies from the mirror during integration; not an assertion of current activation state.",
+  "files": [
+    {
+      "name": "manifest.json",
+      "source": "/home/mirror/family-mirror-browser-test/mesa-backport/manifest.json",
+      "sha256": "f9cedf0377f13be85167005151b82e826b0938f78ebe5fce9f02591f72d029f2"
+    },
+    {
+      "name": "with-mesa-26.1.6.sh",
+      "source": "/usr/local/lib/family-mirror/with-mesa-26.1.6.sh",
+      "sha256": "0943cfdf79d9751136bf7bdc387f0254ff91113a191906d7b4794e92e57f92eb"
+    },
+    {
+      "name": "egl-vendor.json",
+      "source": "/usr/local/lib/family-mirror/mesa-26.1.6/egl-vendor.json",
+      "sha256": "d94085da94259a9b5d00dccff30718a4aca9f0f67ffd9ee74eef707c12337db6"
+    },
+    {
+      "name": "isolated-apt.conf",
+      "source": "/home/mirror/family-mirror-browser-test/mesa-backport/apt/isolated.conf",
+      "sha256": "ebfa2133edd939a31b70fc246b4a6eaa43491cb2580868cbce52fa2e0b00d715"
+    },
+    {
+      "name": "sources.list",
+      "source": "/home/mirror/family-mirror-browser-test/mesa-backport/apt/sources.list",
+      "sha256": "ff908c2376c76cf6c8aa21f3727814591c594ac20cd64588c831f1f5b5891f6c"
+    },
+    {
+      "name": "inrelease-signature.txt",
+      "source": "/home/mirror/family-mirror-browser-test/mesa-backport/logs/inrelease-signature.txt",
+      "sha256": "98d0892b080c37026989bee51623a5a6b3c591d3195dfb62fd4cd06f9265fe93"
+    }
+  ]
+}

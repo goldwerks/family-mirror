@@ -1,0 +1,206 @@
+/* FUI Cyan: GOLOVINOV's rounded matte surfaces with cool, precise edge light.
+   Load after the base styles. Every selector is scoped to this named preset. */
+body[data-style="fui-cyan"] {
+  --bg: #040709;
+  --surface: #1b282e;
+  --text: #f0f7fa;
+  --muted: #a8bdc5;
+  --soft: #809ba6;
+  --line: #30444c;
+  --focus: #8fe4ef;
+  --mirror-panel: #121a1e;
+  --mirror-edge: #8fcbd321;
+  --mirror-bevel: inset 0 1px 0 #d2f8ff09, inset 0 -1px 0 #0007;
+  --panel: #121a1e;
+  --card: #1a282f;
+  --blue: #8fe4ef;
+  --border: #8fcbd321;
+  background-color: #040709;
+}
+
+body[data-style="fui-cyan"] .mirror-frame {
+  box-shadow: 0 0 0 1px #57758064;
+}
+body[data-style="fui-cyan"] .mirror-display {
+  background-color: #020506;
+  background-image: linear-gradient(#8fdde922, #8fdde922), linear-gradient(#8fdde922, #8fdde922);
+  background-size: 1px 54px, 54px 1px;
+  background-position: 24px 72px, 72px 24px;
+  background-repeat: no-repeat;
+}
+body[data-style="fui-cyan"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) {
+  background-color: #121a1e;
+  border-top-color: #b5e8ef2c;
+  border-right-color: #8fcbd31a;
+  border-bottom-color: #0008;
+  box-shadow: inset 0 1px 0 #d2f8ff09, inset 0 -1px 0 #0007;
+}
+body[data-style="fui-cyan"] .mirror-display :is(.clock, .weather),
+body[data-style="fui-cyan"] .phone-shell .filters {
+  position: relative;
+  isolation: isolate;
+}
+body[data-style="fui-cyan"] .mirror-display :is(.clock, .weather) > *,
+body[data-style="fui-cyan"] .phone-shell .filters > * {
+  position: relative;
+  z-index: 1;
+}
+body[data-style="fui-cyan"] .mirror-display .clock {
+  background-image: radial-gradient(ellipse at 100% 0, #3e788718, transparent 64%);
+}
+body[data-style="fui-cyan"] .mirror-display .weather {
+  background-image: radial-gradient(ellipse at 0 100%, #3e788712, transparent 66%);
+}
+body[data-style="fui-cyan"] .mirror-display :is(#clock-value, .weather-temperature) {
+  color: #e5f9ff;
+}
+body[data-style="fui-cyan"] .mirror-display :is(.eyebrow, #clock-period, .all-day-heading h2) {
+  color: #91b4c0;
+}
+body[data-style="fui-cyan"] .mirror-display :is(.all-day-card, .event-info, .chore-row) {
+  background-color: #1b272d;
+  border-top-color: #c1e7ee19;
+  border-right-color: #8fcbd315;
+  border-bottom-color: #0007;
+  box-shadow: inset 0 1px 0 #d2f8ff05;
+}
+/* Calendar-colored left edges retain their source identity. */
+body[data-style="fui-cyan"] .mirror-display :is(.event-meta, .all-day-card p, .chore-meta) {
+  color: #a3b7bf;
+}
+body[data-style="fui-cyan"] .mirror-display .section-heading > span:not(:empty) {
+  color: #c2e5ed;
+  background: #22343d;
+  box-shadow: inset 0 1px 0 #b5e8ef13;
+}
+body[data-style="fui-cyan"] .mirror-display .is-current .event-time,
+body[data-style="fui-cyan"] .mirror-display .chore-row.waiting .chore-meta,
+body[data-style="fui-cyan"] .phone-shell .waiting .chore-due,
+body[data-style="fui-cyan"] :is(.timer-note, #chore-timer-status) {
+  color: #8fe4ef;
+}
+body[data-style="fui-cyan"] :is(.chore-meta.overdue, .chore-due.overdue) {
+  color: #efc68f;
+}
+body[data-style="fui-cyan"] :is(.view-switch button[aria-pressed="true"], .phone-shell .filters button[aria-pressed="true"]) {
+  color: #d9f5fb;
+  background: linear-gradient(145deg, #29434e, #1a2d35);
+  border-color: #a6e6f04a #83b7c023 #0007;
+  box-shadow: inset 0 1px 0 #d2f8ff0e, 0 2px 5px #0003;
+}
+body[data-style="fui-cyan"] :is(.toolbar button:hover, .toolbar button:focus-visible, .mirror-display .quiet-button:hover) {
+  color: #c5f7ff;
+  background: #203741;
+  border-color: #9bdeed55;
+}
+body[data-style="fui-cyan"] :is(button, a, input, select):focus-visible {
+  outline-color: #8fe4ef;
+}
+body[data-style="fui-cyan"] input[type="checkbox"] {
+  accent-color: #8fe4ef;
+}
+body[data-style="fui-cyan"] :is(input:not([type="checkbox"]), select) {
+  background-color: #0c1418;
+  border-color: #3c555f;
+}
+body[data-style="fui-cyan"] dialog {
+  background: linear-gradient(145deg, #1b282e, #10171b);
+  border-top-color: #b5e8ef36;
+  border-right-color: #8fcbd325;
+}
+body[data-style="fui-cyan"] :is(.phone-code-box, .setup-box) {
+  background: #18262c;
+  border-color: #8fcbd323;
+}
+body[data-style="fui-cyan"] :is(.phone-address, .phone-shell a) {
+  color: #9ce7f0;
+}
+body[data-style="fui-cyan"] .phone-shell .filters {
+  background: #0e171c;
+  border-color: #8fcbd324;
+}
+body[data-style="fui-cyan"] .phone-shell :is(.chore-card, .pair-panel, .empty-list) {
+  background: #142027;
+  border-top-color: #b5e8ef2d;
+  border-right-color: #8fcbd31c;
+  box-shadow: inset 0 1px 0 #d2f8ff06;
+}
+body[data-style="fui-cyan"] .phone-shell .primary,
+body[data-style="fui-cyan"] #chore-editor .primary {
+  color: #082129;
+  background: #8cdce7;
+  border-color: #cbf8ff #8dcbd3 #436973;
+  box-shadow: inset 0 1px 0 #ffffff60;
+}
+body[data-style="fui-cyan"] .phone-shell .check-mark {
+  background: #071015;
+  border-color: #70929f;
+}
+body[data-style="fui-cyan"] .phone-shell .completion-control input:checked + .check-mark {
+  background: #8cdce7;
+  border-color: #a5edf5;
+}
+body[data-style="fui-cyan"] .phone-shell .chore-due {
+  color: #bed5de;
+}
+body[data-style="fui-cyan"] .phone-shell .waiting .chore-due { color: #8fe4ef; }
+body[data-style="fui-cyan"] .phone-shell .chore-due.overdue { color: #efc68f; }
+body[data-style="fui-cyan"] .phone-shell .chore-edit:hover { color: #aaf0f8; }
+
+/* Three restrained loops total: two short module edges and the phone filter edge.
+   Decorations sit in empty edge space below content, never over reading text. */
+body[data-style="fui-cyan"] .mirror-display .clock::after,
+body[data-style="fui-cyan"] .mirror-display .weather::after,
+body[data-style="fui-cyan"] .phone-shell .filters::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  height: 2px;
+  pointer-events: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #9ae6f0, transparent);
+  opacity: .25;
+  animation: fui-cyan-edge-glint 14s ease-in-out infinite;
+  animation-play-state: paused;
+}
+body[data-style="fui-cyan"] .mirror-display .clock::after {
+  width: 110px;
+  left: 40px;
+  bottom: 1px;
+}
+body[data-style="fui-cyan"] .mirror-display .weather::after {
+  width: 60px;
+  right: 38px;
+  top: 1px;
+  animation-duration: 18s;
+  animation-delay: -7s;
+}
+body[data-style="fui-cyan"] .phone-shell .filters::after {
+  width: 68px;
+  left: 28px;
+  bottom: 1px;
+  animation-duration: 16s;
+}
+body[data-style="fui-cyan"].style-motion-active:not([data-motion="off"]) .mirror-display .clock::after,
+body[data-style="fui-cyan"].style-motion-active:not([data-motion="off"]) .mirror-display .weather::after,
+body[data-style="fui-cyan"].style-motion-active:not([data-motion="off"]) .phone-shell .filters::after {
+  animation-play-state: running;
+}
+/* Subtle mode uses only two small edge textures, not a promoted panel. */
+body[data-style="fui-cyan"][data-motion-level="subtle"].style-motion-active:not([data-motion="off"]) .mirror-display .clock::after,
+body[data-style="fui-cyan"][data-motion-level="subtle"].style-motion-active:not([data-motion="off"]) .mirror-display .weather::after {
+  will-change: transform, opacity;
+}
+@keyframes fui-cyan-edge-glint {
+  0%, 100% { transform: translateX(0); opacity: .2; }
+  50% { transform: translateX(22px); opacity: .65; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="fui-cyan"] .mirror-display .clock::after,
+  body[data-style="fui-cyan"] .mirror-display .weather::after,
+  body[data-style="fui-cyan"] .phone-shell .filters::after {
+    animation: none;
+    opacity: .3;
+    will-change: auto;
+  }
+}

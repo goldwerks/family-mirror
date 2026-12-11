@@ -1,0 +1,280 @@
+/* Cinematic / Lively: indigo holographic depth and indexed mechanical motion. */
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display {
+  --cinema-sweep-distance: 1240px;
+  --fui-motion-color: #aedbff;
+  --fui-motion-secondary: #ffd18c;
+  background: radial-gradient(ellipse at 50% 4%, #131528 0, #070a13 48%, #03070c 100%);
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display::after,
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .weather::before { display: none; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display :is(.clock, .weather, .calendar-area, .chore-area) {
+  background: linear-gradient(135deg, #262943 0, #192538 42%, #111b2a 100%);
+  border-top-color: #c1dcff70;
+  border-right-color: #9ca5ea45;
+  border-left-color: #84d0eb4d;
+  border-bottom-color: #070c17;
+  box-shadow: inset 0 1px 0 #e9f3ff1c, inset 0 -1px 0 #0008, inset 0 0 0 5px #0a102a70;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display :is(.clock, .weather) { --cinema-sweep-distance: 440px; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .chore-area { --cinema-sweep-distance: 720px; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display :is(.all-day-card, .event-info, .chore-row) {
+  background: linear-gradient(135deg, #29374a 0, #202d3f 48%, #1b2636 100%);
+  border-top-color: #b4d0ec42;
+  border-right-color: #a3b3e135;
+  border-bottom-color: #040b1499;
+  box-shadow: inset 0 1px 0 #d9f6ff09, inset 0 -1px 0 #0006;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display #clock-value { color: #f4f3ff; text-shadow: 0 0 22px #9caeff18; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display :is(.eyebrow, #clock-period) { color: #c2cbe8; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .section-heading > span:not(:empty) {
+  color: #d3eaff;
+  background: linear-gradient(135deg, #35415f, #253b4e);
+  box-shadow: inset 0 1px 0 #d6e6ff29, inset 0 -1px 0 #0007;
+}
+
+/* The broad light sheets stay fixed behind content. Moving these textures
+   forces large repaints on the original Mirror; small edge accents stay live. */
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-wash-a {
+  display: block;
+  position: absolute;
+  top: -190px;
+  right: -80px;
+  width: 450px;
+  height: 410px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #7faaff80 0, #6269df45 33%, #4663b217 56%, transparent 72%);
+  opacity: .8;
+  transform-origin: 55% 55%;
+  animation: none;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-wash-b {
+  display: block;
+  position: absolute;
+  left: -160px;
+  bottom: -170px;
+  width: 570px;
+  height: 390px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #63cfea55 0, #438ab232 29%, #6567cd20 48%, transparent 72%);
+  opacity: .75;
+  animation: none;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-ribbon {
+  display: block;
+  position: absolute;
+  top: -150px;
+  left: -35%;
+  width: 170%;
+  height: 130px;
+  background: linear-gradient(180deg, transparent 0 27%, #b9c7ff07 31%, #a9dfff23 44%, #e9faff36 49%, #82aafa16 52%, transparent 69%);
+  opacity: .7;
+  transform: translateY(70px) rotate(-17deg);
+  animation: none;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .weather .fui-ribbon { animation-duration: 8s; animation-delay: -4s; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .clock .fui-ribbon { animation-duration: 9s; animation-delay: -2s; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .chore-area .fui-ribbon { animation-duration: 13s; animation-delay: -6s; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .calendar-area .fui-wash-a { top: -130px; right: -100px; animation-delay: -5s; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .clock .fui-wash-a { right: -130px; animation-delay: -4s; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .weather .fui-wash-b { width: 350px; left: -150px; animation-delay: -8s; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .chore-area .fui-wash-b { animation-delay: -6s; }
+
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-flutter {
+  display: block;
+  position: absolute;
+  border-radius: 999px;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-flutter-a {
+  top: 22%;
+  right: 10px;
+  width: 3px;
+  height: 68px;
+  background: linear-gradient(180deg, transparent, #c2eaff, #95a5ff88, transparent);
+  opacity: .8;
+  animation: cinema-lively-edge-index 4.8s cubic-bezier(.65, 0, .25, 1) infinite alternate paused;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-flutter-b {
+  left: 22px;
+  bottom: 10px;
+  width: 90px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffd197, #f5eddd, transparent);
+  opacity: .8;
+  animation: cinema-lively-edge-flutter 6s ease-in-out infinite alternate paused;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-flutter-c {
+  right: 34px;
+  top: 10px;
+  width: 64px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #c4bfffaa 0 7px, transparent 7px 13px);
+  opacity: .55;
+  animation: cinema-lively-register 7s ease-in-out infinite alternate paused;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .clock .fui-flutter-a { animation-delay: -2s; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .weather .fui-flutter-b { animation-delay: -3s; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .chore-area .fui-flutter-c { animation-delay: -4s; }
+
+/* Rings index through deliberate detents instead of the other styles' smooth orbit. */
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-clock-instrument { color: #bfdcff; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-dial-face { fill: #788dff; opacity: .13; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-dial-track { stroke: #a3b6e8; opacity: .38; stroke-width: 1; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-dial-tick { stroke: #e0e7ff; opacity: .25; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-dial-tick.is-elapsed { opacity: .78; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-dial-tick.is-current { stroke: #ffd195; opacity: 1; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-dial-arc { stroke: #beeaff; stroke-width: 3; stroke-dasharray: 36 12 7 30; opacity: .9; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-dial-arc-inner { stroke: #ffd195; stroke-width: 1.8; stroke-dasharray: 22 13 5 39; opacity: .8; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-dial-satellite { fill: #f4e9ff; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-dial-orbit { display: none; animation: none; }
+
+/* Keep the full-display SVG static. Small HTML runners replace its bright
+   traces once geometry is ready, so motion never animates that large backing. */
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-rail-track { stroke-dasharray: 2 6; opacity: .25; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-rail-trail {
+  stroke: #a9c8ff;
+  stroke-width: 2.7;
+  stroke-dasharray: 20 8 3 6 4 459;
+  opacity: .95;
+  animation: none;
+}
+
+.cinematic-rail-runners { display: none; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-rails-layer[data-local-cinematic-rails] :is(.fui-rail-trail, .fui-rail-head) { display: none; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-rails-layer[data-local-cinematic-rails] ~ .cinematic-rail-runners {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; user-select: none; overflow: hidden; z-index: 3;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .cinematic-rail-runner {
+  position: absolute; border-radius: 999px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #a9c8ff 22%, #a9c8ff 70%, #ffdfac 89%, #ffdfac);
+  animation: cinema-rail-horizontal 10s ease-in-out infinite paused;
+  animation-delay: var(--cinema-rail-delay, 0s);
+  opacity: .95;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .cinematic-rail-runner:is([data-edge="right"], [data-edge="left"]) {
+  background: linear-gradient(180deg, transparent, #a9c8ff 22%, #a9c8ff 70%, #ffdfac 89%, #ffdfac);
+  animation-name: cinema-rail-vertical;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .cinematic-rail-runner[data-edge="bottom"] { animation-name: cinema-rail-horizontal-back; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .cinematic-rail-runner[data-edge="left"] { animation-name: cinema-rail-vertical-back; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .cinematic-rail-runner:is([data-panel="clock"], [data-panel="weather"]) { animation-duration: 6s; }
+body[data-style="fui-cinematic"][data-motion-level="lively"] .cinematic-rail-runner[data-panel="outer"] { animation-duration: 14s; }
+body[data-style="fui-cinematic"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .cinematic-rail-runner {
+  animation-play-state: running; will-change: transform;
+}
+@keyframes cinema-rail-horizontal {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(var(--cinema-rail-distance)); }
+}
+@keyframes cinema-rail-horizontal-back {
+  0%, 100% { transform: translateX(var(--cinema-rail-distance)); }
+  50% { transform: translateX(0); }
+}
+@keyframes cinema-rail-vertical {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--cinema-rail-distance)); }
+}
+@keyframes cinema-rail-vertical-back {
+  0%, 100% { transform: translateY(var(--cinema-rail-distance)); }
+  50% { transform: translateY(0); }
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-rail-head {
+  stroke: #ffdfac;
+  stroke-width: 3.5;
+  stroke-dasharray: 3 497;
+  stroke-dashoffset: -41;
+  animation: none;
+}
+
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-clock-instrument::before,
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-clock-instrument::after {
+  content: ""; position: absolute; box-sizing: border-box;
+  border: 2px solid transparent; border-radius: 50%; pointer-events: none;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-clock-instrument::before {
+  inset: 15px; border-top-color: #beeaff; border-left-color: #beeaff;
+  animation: cinema-lively-detents 8s cubic-bezier(.6, 0, .25, 1) infinite paused;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-clock-instrument::after {
+  inset: 24px; border-top-color: #ffd195; border-bottom-color: #ffd195;
+  animation: cinema-lively-inner-counterdetents 12s cubic-bezier(.6, 0, .25, 1) infinite paused;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .mirror-display :is(.fui-flutter, #weather-symbol) {
+  animation-play-state: running; will-change: transform, opacity;
+}
+body[data-style="fui-cinematic"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .mirror-display .fui-clock-instrument::before,
+body[data-style="fui-cinematic"][data-motion-level="lively"].style-motion-active:not([data-motion="off"]):not(:has(dialog[open])) .mirror-display .fui-clock-instrument::after {
+  animation-play-state: running; will-change: transform;
+}
+
+@keyframes cinema-lively-halo {
+  from { transform: translate(-35px, 0) rotate(-10deg) scale(.9); opacity: .65; }
+  to { transform: translate(34px, 70px) rotate(20deg) scale(1.14); opacity: .9; }
+}
+@keyframes cinema-lively-counterhalo {
+  from { transform: translate(-20px, 35px) rotate(10deg); opacity: .58; }
+  to { transform: translate(120px, -40px) rotate(-16deg); opacity: .85; }
+}
+@keyframes cinema-lively-projection {
+  0% { transform: translateY(-100px) rotate(-17deg); opacity: 0; }
+  16% { opacity: .7; }
+  76% { opacity: .7; }
+  100% { transform: translateY(var(--cinema-sweep-distance)) rotate(-17deg); opacity: 0; }
+}
+@keyframes cinema-lively-edge-index {
+  0%, 15% { transform: translateY(-22px) scaleY(.65); }
+  45%, 60% { transform: translateY(32px) scaleY(1); }
+  85%, 100% { transform: translateY(66px) scaleY(.8); }
+}
+@keyframes cinema-lively-edge-flutter {
+  0%, 10% { transform: translateX(0) scaleX(.65); opacity: .55; }
+  45% { transform: translateX(46px) scaleX(1.2); opacity: .9; }
+  100% { transform: translateX(112px) scaleX(.7); opacity: .7; }
+}
+@keyframes cinema-lively-register {
+  0%, 15% { transform: translateX(0); opacity: .5; }
+  45%, 60% { transform: translateX(-38px); opacity: .9; }
+  85%, 100% { transform: translateX(-70px); opacity: .6; }
+}
+@keyframes cinema-lively-detents {
+  0%, 8% { transform: rotate(0deg); }
+  22%, 33% { transform: rotate(90deg); }
+  47%, 58% { transform: rotate(180deg); }
+  72%, 83% { transform: rotate(270deg); }
+  97%, 100% { transform: rotate(360deg); }
+}
+@keyframes cinema-lively-inner-detents {
+  0%, 12% { transform: rotate(0deg); }
+  28%, 45% { transform: rotate(120deg); }
+  61%, 78% { transform: rotate(240deg); }
+  94%, 100% { transform: rotate(360deg); }
+}
+/* Encode counter-rotation directly; reverse animation timing falls back to
+   software on this WebKit/GLES2 combination. */
+@keyframes cinema-lively-inner-counterdetents {
+  0%, 12% { transform: rotate(0deg); }
+  28%, 45% { transform: rotate(-120deg); }
+  61%, 78% { transform: rotate(-240deg); }
+  94%, 100% { transform: rotate(-360deg); }
+}
+@keyframes cinema-lively-rail-index {
+  0%, 7% { stroke-dashoffset: 0; }
+  23%, 32% { stroke-dashoffset: -250; }
+  48%, 57% { stroke-dashoffset: -500; }
+  73%, 82% { stroke-dashoffset: -750; }
+  98%, 100% { stroke-dashoffset: -1000; }
+}
+@keyframes cinema-lively-head-index {
+  0%, 7% { stroke-dashoffset: -41; }
+  23%, 32% { stroke-dashoffset: -291; }
+  48%, 57% { stroke-dashoffset: -541; }
+  73%, 82% { stroke-dashoffset: -791; }
+  98%, 100% { stroke-dashoffset: -1041; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="fui-cinematic"] .cinematic-rail-runner { animation: none !important; will-change: auto; }
+  body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display :is(.fui-wash-a, .fui-wash-b, .fui-ribbon, .fui-flutter, .fui-dial-orbit, .fui-rail-trail, .fui-rail-head) { animation: none !important; }
+  body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-ribbon { display: none; }
+  body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-clock-instrument::before,
+  body[data-style="fui-cinematic"][data-motion-level="lively"] .mirror-display .fui-clock-instrument::after { animation: none !important; }
+}

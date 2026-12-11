@@ -1,0 +1,86 @@
+{
+  "id": "deep-sea",
+  "name": "Deep Sea",
+  "status": "experimental",
+  "nativeUiSize": [
+    1080,
+    1920
+  ],
+  "backgroundSize": [
+    540,
+    960
+  ],
+  "backgroundFps": 24,
+  "files": [
+    {
+      "path": "build-media.py",
+      "bytes": 3273,
+      "sha256": "fcd6a18e30e1bd27d68cb15ff2f767fa207f652b877fcd652d1b4b4ef5c18d7b"
+    },
+    {
+      "path": "darkness-check.json",
+      "bytes": 377,
+      "sha256": "8fbbd7e76c6b3b19322c54c9f3ab35a79f14e601c41db919bafcf5979189cd08"
+    },
+    {
+      "path": "deep-sea-loop.mp4",
+      "bytes": 2260285,
+      "sha256": "f8d76f31496416e195de7930e8a4b7a05092f2a072075e5014eba568053cd7b2"
+    },
+    {
+      "path": "deep-sea-phone.css",
+      "bytes": 2317,
+      "sha256": "228d5d7e0f50d267af9a549b1966c503f4bb065964bc7485218e1b26f987d077"
+    },
+    {
+      "path": "deep-sea-poster.jpg",
+      "bytes": 23087,
+      "sha256": "1e72855dad39f42eba1b90ee72d1e214057bf3dc3ba82e518cc8628896e603dc"
+    },
+    {
+      "path": "deep-sea-scene.js",
+      "bytes": 7048,
+      "sha256": "c3d90867e935ca4f51dfe242ee363a158678934976503bd9606041edda7e2f03"
+    },
+    {
+      "path": "deep-sea.css",
+      "bytes": 5663,
+      "sha256": "f16ad045d2f1517eabf0eead06c1abeec83a3740d711f0c25b85501bd033293d"
+    },
+    {
+      "path": "grade-plan.json",
+      "bytes": 507,
+      "sha256": "2b03b020babf160d7084dc5964101c363258b86e7e2e4cba8de48f34cd396f2e"
+    },
+    {
+      "path": "media-check.json",
+      "bytes": 1447,
+      "sha256": "42d06fbe191e1c854cf9a29aab860758742e3c3e1442a4fedcbc9b84aac9bb82"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "bytes": 1464,
+      "sha256": "e30f41819c1d6092fc52e317ee8d3059da22cdca729441b56363a006a6548b54"
+    },
+    {
+      "path": "rebuild-check.json",
+      "bytes": 342,
+      "sha256": "91c990a933fd4158fb8a8d8d8314656082ad1d5972a36820c5244f5fcab74589"
+    },
+    {
+      "path": "render-receipt.json",
+      "bytes": 858,
+      "sha256": "9196e395776045284cc3616b799206b33359c642a749805454f1160afcbfc4bd"
+    },
+    {
+      "path": "SOURCE.md",
+      "bytes": 1865,
+      "sha256": "062045af5a8e91050d7b7d8b630b8cea3ebf41bb2a0ed39447a137fd1cec9b67"
+    },
+    {
+      "path": "STYLE.md",
+      "bytes": 2632,
+      "sha256": "5f0c5e282603785527ccd693ac14d4affbe3370e0b8b25e250b82915ec1af422"
+    }
+  ]
+}

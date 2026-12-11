@@ -1,0 +1,32 @@
+[
+  {
+    "name": "prepare.py",
+    "source": "/home/mirror/family-mirror-browser-test/mesa-25.1.7/prepare.py",
+    "sha256": "1d13326b90087dae1d9f29053e6983e1d528a0ec7df4fc2fa01534debb72e9d8"
+  },
+  {
+    "name": "manifest.json",
+    "source": "/home/mirror/family-mirror-browser-test/mesa-25.1.7/manifest.json",
+    "sha256": "c34f896ba0f64e6c57ac2009343a50a281f8b84383c4ff34024f29dd1498d700"
+  },
+  {
+    "name": "with-mesa-25.1.7.sh",
+    "source": "/home/mirror/family-mirror-browser-test/mesa-25.1.7/with-mesa-25.1.7.sh",
+    "sha256": "1672757ea59930ff34e79a7966a93fafa3afab758e4e592ce9d1168706dfb876"
+  },
+  {
+    "name": "egl-vendor.json",
+    "source": "/home/mirror/family-mirror-browser-test/mesa-25.1.7/egl-vendor.json",
+    "sha256": "c728e2bf8f70864a555d37b3894f5ecf5de042503278b9a522b71736135156c6"
+  },
+  {
+    "name": "dependency-checks.json",
+    "source": "/home/mirror/family-mirror-browser-test/mesa-25.1.7/dependency-checks.json",
+    "sha256": "874ec80f8986bb87eeb0be2d5d7df36ccc683ee9231df3f4de64c1b737bcbd0d"
+  },
+  {
+    "name": "inrelease-signature.txt",
+    "source": "/home/mirror/family-mirror-browser-test/mesa-25.1.7/logs/inrelease-signature.txt",
+    "sha256": "3dc359848ad9789fb19fe91e0fcfed6f9b0e132a1b407c325abf86882a923ab3"
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "purpose": "Isolated Mesa25.1.7 FDO compatibility candidate; not activated",
+  "source": "https://snapshot.debian.org/archive/debian/20250805T000000Z/",
+  "suite": "experimental",
+  "historicalSnapshotFreshness": "Intentional historical snapshot; cryptographic signature and SHA256 chain verified, current Release freshness not asserted",
+  "inReleaseSHA256": "c6106d8b9d472322a820b18d447a76386db0128ced4b7591e1165d7655fbe8dc",
+  "indexSHA256": "97c55660b65e123c12ee9c05a1d5f144216d0a9bec5455706e46bfeb26bfa2b2",
+  "signatureVerification": "1F89983E0081FDE018F3CC9673A4F27B8DD47936\nB8B80B5B623EAB6AD8775C45B7C5D7D6350947F8",
+  "packages": [
+    {
+      "package": "libdrm-amdgpu1",
+      "version": "2.4.125-1",
+      "architecture": "arm64",
+      "url": "https://snapshot.debian.org/archive/debian/20250805T000000Z/pool/main/libd/libdrm/libdrm-amdgpu1_2.4.125-1_arm64.deb",
+      "filename": "libdrm-amdgpu1_2.4.125-1_arm64.deb",
+      "size": 22364,
+      "sha256": "74a706d90741030ea1e949112063a094d459f0816d2f1fac01c3c5e375709dfa",
+      "installedSizeKiB": 101,
+      "depends": "libc6 (>= 2.38), libdrm2 (>= 2.4.108)"
+    },
+    {
+      "package": "libdrm-common",
+      "version": "2.4.125-1",
+      "architecture": "all",
+      "url": "https://snapshot.debian.org/archive/debian/20250805T000000Z/pool/main/libd/libdrm/libdrm-common_2.4.125-1_all.deb",
+      "filename": "libdrm-common_2.4.125-1_all.deb",
+      "size": 8548,
+      "sha256": "981ea6d69a99d0c181b9461bdfa38d074fcb657dbf1fe75d73ac03f9daa3f45a",
+      "installedSizeKiB": 49,
+      "depends": ""
+    },
+    {
+      "package": "libdrm2",
+      "version": "2.4.125-1",
+      "architecture": "arm64",
+      "url": "https://snapshot.debian.org/archive/debian/20250805T000000Z/pool/main/libd/libdrm/libdrm2_2.4.125-1_arm64.deb",
+      "filename": "libdrm2_2.4.125-1_arm64.deb",
+      "size": 38408,
+      "sha256": "620c8018e29f9e31d94a6c362522eb1ecb773898ecc60fd9035c124b67f274e8",
+      "installedSizeKiB": 168,
+      "depends": "libdrm-common (>= 2.4.125-1), libc6 (>= 2.38)"
+    },
+    {
+      "package": "libegl-mesa0",
+      "version": "25.1.7-1",
+      "architecture": "arm64",
+      "url": "https://snapshot.debian.org/archive/debian/20250805T000000Z/pool/main/m/mesa/libegl-mesa0_25.1.7-1_arm64.deb",
+      "filename": "libegl-mesa0_25.1.7-1_arm64.deb",
+      "size": 120508,
+      "sha256": "8111c9ff4ba1a1245e2654b5f01b1aac37a952840c4317a6d926f552e6811c79",
+      "installedSizeKiB": 438,
+      "depends": "libc6 (>= 2.38), libdrm2 (>= 2.4.125-1), libexpat1 (>= 2.0.1), libgbm1 (= 25.1.7-1), libwayland-client0 (>= 1.23.0), libwayland-server0 (>= 1.15.0), libx11-xcb1, libxcb-dri3-0 (>= 1.13), libxcb-present0, libxcb-randr0 (>= 1.3), libxcb-shm0, libxcb-xfixes0, libxcb1 (>= 1.6), mesa-libgallium (= 25.1.7-1)"
+    },
+    {
+      "package": "libgbm1",
+      "version": "25.1.7-1",
+      "architecture": "arm64",
+      "url": "https://snapshot.debian.org/archive/debian/20250805T000000Z/pool/main/m/mesa/libgbm1_25.1.7-1_arm64.deb",
+      "filename": "libgbm1_25.1.7-1_arm64.deb",
+      "size": 44152,
+      "sha256": "f7d42340d6b4707c134ad79f390bff8cdc2e425a16ee46d11e09f1ad7dbf66e9",
+      "installedSizeKiB": 184,
+      "depends": "libc6 (>= 2.38), libdrm2 (>= 2.4.125-1), libexpat1 (>= 2.0.1), libwayland-server0 (>= 1.15.0), mesa-libgallium (= 25.1.7-1)"
+    },
+    {
+      "package": "libgl1-mesa-dri",
+      "version": "25.1.7-1",
+      "architecture": "arm64",
+      "url": "https://snapshot.debian.org/archive/debian/20250805T000000Z/pool/main/m/mesa/libgl1-mesa-dri_25.1.7-1_arm64.deb",
+      "filename": "libgl1-mesa-dri_25.1.7-1_arm64.deb",
+      "size": 45152,
+      "sha256": "08e851a970609f8b7b9a188d9fd0af657e46c689f032bebabe59004d6709ced0",
+      "installedSizeKiB": 300,
+      "depends": "libgbm1 (= 25.1.7-1), libvulkan1, libc6 (>= 2.34)"
+    },
+    {
+      "package": "libllvm20",
+      "version": "1:20.1.6-1~exp1",
+      "architecture": "arm64",
+      "url": "https://snapshot.debian.org/archive/debian/20250805T000000Z/pool/main/l/llvm-toolchain-20/libllvm20_20.1.6-1~exp1_arm64.deb",
+      "filename": "libllvm20_20.1.6-1~exp1_arm64.deb",
+      "size": 24947112,
+      "sha256": "478468ffd8bb2b71b158699c837573dd521e900255c0aaaeb73eb1a34fec7d39",
+      "installedSizeKiB": 134485,
+      "depends": "libc6 (>= 2.38), libedit2 (>= 2.11-20080614-0), libffi8 (>= 3.4), libgcc-s1 (>= 4.2), libstdc++6 (>= 12), libxml2 (>= 2.7.4), libz3-4 (>= 4.13.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0)"
+    },
+    {
+      "package": "mesa-libgallium",
+      "version": "25.1.7-1",
+      "architecture": "arm64",
+      "url": "https://snapshot.debian.org/archive/debian/20250805T000000Z/pool/main/m/mesa/mesa-libgallium_25.1.7-1_arm64.deb",
+      "filename": "mesa-libgallium_25.1.7-1_arm64.deb",
+      "size": 8409284,
+      "sha256": "c946342353439e31cf64d72a3f56fe0dfc5306d2425e7ebb2a88e5045860d69a",
+      "installedSizeKiB": 36045,
+      "depends": "libc6 (>= 2.38), libdrm-amdgpu1 (>= 2.4.125-1), libdrm2 (>= 2.4.125-1), libelf1t64 (>= 0.142), libexpat1 (>= 2.0.1), libgcc-s1 (>= 3.0), libllvm20, libsensors5 (>= 1:3.5.0), libstdc++6 (>= 11), libx11-xcb1, libxcb-dri3-0 (>= 1.13), libxcb-present0, libxcb-randr0, libxcb-sync1, libxcb-xfixes0, libxcb1 (>= 1.9.2), libxshmfence1, libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.3.3)"
+    }
+  ],
+  "downloadBytes": 33635528,
+  "installedSizeKiB": 171770,
+  "dependencyExpressionsSatisfied": 54,
+  "ldd": {
+    "libEGL_mesa.so.0": "all dependencies resolved",
+    "libgbm.so.1": "all dependencies resolved",
+    "libgallium-25.1.7-1.so": "all dependencies resolved",
+    "libLLVM.so.20.1": "all dependencies resolved",
+    "libdrm.so.2": "all dependencies resolved",
+    "libdrm_amdgpu.so.1": "all dependencies resolved"
+  },
+  "installedPackageInventoryUnchanged": true,
+  "privateRuntimePrefix": "/usr/local/lib/family-mirror/mesa-25.1.7",
+  "activation": "not activated; helper only prepared"
+}

@@ -1,0 +1,10 @@
+{
+  "upstream_url": "https://raw.githubusercontent.com/GStreamer/gstreamer/1.26.2/subprojects/gst-plugins-bad/sys/v4l2codecs/gstv4l2codech264dec.c",
+  "upstream_sha256": "6607595034bdd4a336db064a3c64d8e0397b98b1514691206ebea810a1ea2236",
+  "forward_patch_matches": true,
+  "reverse_patch_matches": true,
+  "source_checksums_verified": 18,
+  "source_manifest_verified": true,
+  "notice_only_release_delta": true,
+  "device_binary_hashes_changed": false
+}

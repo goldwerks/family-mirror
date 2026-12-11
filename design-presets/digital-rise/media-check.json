@@ -1,0 +1,21 @@
+{
+  "decoded_frames": 384,
+  "decoder_errors": false,
+  "width": 540,
+  "height": 960,
+  "fps": 24,
+  "seconds": 16,
+  "h264_profile": "High",
+  "h264_level": "4.0",
+  "pixel_format": "yuv420p",
+  "color": "limited BT.709",
+  "ordinary_encoded_step": {
+    "mean_abs_channel_difference": 0.9612750771604939,
+    "max_abs_channel_difference": 187
+  },
+  "encoded_wrap": {
+    "mean_abs_channel_difference": 1.231264146090535,
+    "max_abs_channel_difference": 180
+  },
+  "evidence": "FFmpeg full decode + SPS trace; image continuity, not physical playback qualification"
+}
