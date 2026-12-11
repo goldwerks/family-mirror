@@ -1,0 +1,31 @@
+{
+  "base_release": "v0.1.0",
+  "base_commit": "b450ec222fede42a6061d4b7f897de7f868d7adf",
+  "original_source_freeze_preserved": true,
+  "scope": "Only native warning CSS plus documentation and append-only evidence; Oura code excluded",
+  "status": "permanent_css_keep_verified",
+  "files": [
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/README.md",
+      "previous_source_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
+      "previous_release_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
+      "current_source_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
+      "current_release_sha256": "9cd5b34604e265a92d864065e98d3538b15db79db5fca970462016481eab1f01"
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/deployment.json",
+      "previous_source_sha256": "cee72ce0d077f1914b6be73dd70e36b5c433738743a7b7b970461a77b8f244e6",
+      "previous_release_sha256": "cee72ce0d077f1914b6be73dd70e36b5c433738743a7b7b970461a77b8f244e6",
+      "current_source_sha256": "cee72ce0d077f1914b6be73dd70e36b5c433738743a7b7b970461a77b8f244e6",
+      "current_release_sha256": "8f8037eff79643b8040c041686d3a8b752581c2062c90a4356c34a956c28cdb8"
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/native-ui.css",
+      "previous_source_sha256": "88262133050e7a5b9d2c191f67c66102f86f9d4d0d5b899cab6e6d766c1792e8",
+      "previous_release_sha256": "88262133050e7a5b9d2c191f67c66102f86f9d4d0d5b899cab6e6d766c1792e8",
+      "current_source_sha256": "6bc46e9b297413a21d8a93b11bd99f8b51dd607d9d8f8140bbf392589e13257a",
+      "current_release_sha256": "6bc46e9b297413a21d8a93b11bd99f8b51dd607d9d8f8140bbf392589e13257a"
+    }
+  ],
+  "new_release_or_tag": false
+}

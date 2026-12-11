@@ -1,8 +1,8 @@
 {
   "schema": "family-mirror-public-release-audit-v1",
   "passed": true,
-  "file_count": 391,
-  "total_bytes": 2998168,
+  "file_count": 395,
+  "total_bytes": 3016914,
   "source_files": 365,
   "release_transformations": [
     {
@@ -21,6 +21,18 @@
       "path": "design-presets/digital-rise/render.mjs",
       "changes": [
         "Explicit caller-provided tool paths; personal defaults removed"
+      ]
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/README.md",
+      "changes": [
+        "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved"
+      ]
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/deployment.json",
+      "changes": [
+        "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved"
       ]
     },
     {

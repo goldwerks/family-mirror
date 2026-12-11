@@ -350,5 +350,107 @@
     ],
     "qualification": "Native advancing-buffer aggregate progress, complete actual overlay captures for Digital Rise and Deep Sea. Current Cyberpunk asset ran four loops with the same retained UI host. Not a new raw cadence or reboot qualification.",
     "private_evidence_directory": ".verification/video-styles-v2/live-receipts"
+  },
+  "post_v0_1_0_followup": {
+    "date": "2026-12-11",
+    "status": "native_warning_css_permanent_keep_verified",
+    "historical_records_unchanged": true,
+    "native_source_allowlist": [
+      "ocean",
+      "cyberpunk-retro",
+      "digital-rise",
+      "deep-sea",
+      "aquarium"
+    ],
+    "connection_warning": {
+      "trigger": "body-level connection-alert paints physical first row during application-server outage",
+      "native_css_sha256": "6bc46e9b297413a21d8a93b11bd99f8b51dd607d9d8f8140bbf392589e13257a",
+      "portrait_inset": [
+        48,
+        1820
+      ],
+      "synthetic_first_row_nontransparent_pixels_before": 1100,
+      "synthetic_first_row_nontransparent_pixels_after": 0,
+      "compositor_guard_changed": false,
+      "physical_notice_trial": {
+        "notice_source": "deliberately displayed synthetic connection notice",
+        "incoming_shm_first_row_nontransparent_pixels": 0,
+        "actual_overlay_first_row_nontransparent_pixels": 0,
+        "visible_warning_pixels": 57072,
+        "same_native_player_continued": true,
+        "application_server_stopped": false,
+        "actual_outage_recovery_tested": false
+      },
+      "permanent_promotion": {
+        "kept": true,
+        "kept_utc": "2026-12-11T21:45:46.429438+00:00",
+        "fresh_native_session": true,
+        "progress_elapsed_seconds": 120.213107,
+        "advancing_buffers_per_second": 24.0003,
+        "skipped_generations": 0,
+        "kms_verified": true,
+        "actual_ar24_ui_captures": 2,
+        "all_sections_present": true,
+        "fractional_calendar_and_chores_alpha": true,
+        "protected_runtime_hashes_unchanged": true,
+        "native_ui_size": [
+          1080,
+          1920
+        ],
+        "ui_capture_report_sha256": [
+          "be8652734e308c72bc863ba1957d28ef28fe9cc99da1652f7b1203ea5627d5197",
+          "4e7b20f5e292e11ec6eb6f6e365af2a2349f3a53b15a7ed5debcf809153a5e99a"
+        ],
+        "raw_cadence_claim": false,
+        "board_reboot_tested": false
+      },
+      "fresh_permanent_notice_check": {
+        "style": "deep-sea",
+        "trial_stylesheet_present": false,
+        "visible_transform": "matrix(0,-1,1,0,0,0)",
+        "position": "absolute",
+        "physical_bounds": {
+          "x": 1820,
+          "y": 48,
+          "width": 57.5,
+          "height": 984
+        },
+        "automatic_hide_seconds": 15,
+        "same_native_player_continued": true,
+        "native_failed": false,
+        "notice_hidden_after_test": true,
+        "progress_elapsed_seconds": 60.149984,
+        "advancing_buffers_per_second": 23.9859,
+        "skipped_generations": 0,
+        "calendar_columns": 3,
+        "outer_panel_backgrounds_transparent": 4,
+        "actual_server_outage_tested": false
+      }
+    },
+    "aquarium_initial_device_check": {
+      "window_seconds": 120,
+      "advancing_buffers_per_second": 24.0055,
+      "skipped_generations": 0,
+      "actual_complete_ui_captures": 2,
+      "protected_runtime_unchanged": true,
+      "first_330_second_loop_qualified": false,
+      "raw_cadence_claim": false,
+      "board_reboot_tested": false
+    },
+    "aquarium_first_full_loop": {
+      "session_started_utc": "2026-12-11T21:36:45Z",
+      "progress_elapsed_seconds": 360.422778,
+      "advancing_buffers_per_second": 23.9997,
+      "skipped_generations": 0,
+      "player_loop_count": 1,
+      "first_player_loop_elapsed_seconds": 335.1477865,
+      "asset_duration_seconds": 330,
+      "warning_css_mode": "temporary injection during this session",
+      "permanent_css_promotion_evidence": false,
+      "raw_cadence_claim": false,
+      "seam_interval_distribution_measured": false,
+      "owner_visual_approval_claim": false,
+      "board_reboot_tested": false
+    }
   }
 }

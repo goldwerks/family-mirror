@@ -1,0 +1,78 @@
+{
+  "syntheticOnly": true,
+  "liveMirrorAccess": false,
+  "screenshotsSaved": false,
+  "viewport": [
+    1920,
+    1080
+  ],
+  "baseStyleSha256": "8735282feca62cb7d0dbec4d6a775af33854876efd3071beb0f2a410cff2142c",
+  "beforeSha256": "88262133050e7a5b9d2c191f67c66102f86f9d4d0d5b899cab6e6d766c1792e8",
+  "afterSha256": "6bc46e9b297413a21d8a93b11bd99f8b51dd607d9d8f8140bbf392589e13257a",
+  "checks": [
+    {
+      "name": "before",
+      "alert": {
+        "x": 0,
+        "y": 0,
+        "width": 1100,
+        "height": 47,
+        "bottom": 47,
+        "right": 1100
+      },
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "bottom": 1080,
+        "right": 1920
+      },
+      "firstRowNonzeroAlpha": 1100,
+      "nonzero": 51700
+    },
+    {
+      "name": "after",
+      "alert": {
+        "x": 1820,
+        "y": 48,
+        "width": 57.5,
+        "height": 984,
+        "bottom": 1032,
+        "right": 1877.5
+      },
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "bottom": 1080,
+        "right": 1920
+      },
+      "firstRowNonzeroAlpha": 0,
+      "nonzero": 57072
+    },
+    {
+      "name": "after-hidden",
+      "alert": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "bottom": 0,
+        "right": 0
+      },
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "bottom": 1080,
+        "right": 1920
+      },
+      "firstRowNonzeroAlpha": 0,
+      "nonzero": 0
+    }
+  ],
+  "passed": true
+}

@@ -28,3 +28,12 @@ body[data-native-video="1"] .cyberpunk-scene { display: none !important; }
 body[data-native-video="1"] .digital-rise-scene { display: none !important; }
 body[data-native-video="1"] .deep-sea-scene { display: none !important; }
 body[data-native-video="1"] .aquarium-scene { display: none !important; }
+/* This body-level outage notice is outside the rotated stage. Keep it readable
+   at portrait (48, 1820), inside the transparent hardware-overlay edge. */
+body[data-native-video="1"] #connection-alert {
+  position: absolute !important; left: 1820px !important; top: 1032px !important;
+  width: 984px !important; max-width: 984px !important; max-height: 70px !important;
+  margin: 0 !important; box-sizing: border-box !important;
+  font-size: 21px !important; transform-origin: 0 0 !important;
+  transform: rotate(-90deg) !important; z-index: 50 !important;
+}

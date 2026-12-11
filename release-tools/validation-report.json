@@ -38,5 +38,16 @@
       "output": "PASS 75 supervisor lifecycle/cache checks (all process/signal/IO effects mocked)"
     }
   ],
-  "source_copy_receipt_sha256": "f744dc20bd37d2a86329ce91e86dc2c052259d79b7a78cadbc71f677ba9626b9"
+  "source_copy_receipt_sha256": "f206db5feb5c40cb24874f13fbbf3151ab30cd0016bdd2b7852eb9861ed9eef6",
+  "native_alert_browser_check": {
+    "command": "node release-tools/verify-native-alert.mjs --playwright <existing-module-entry>",
+    "receipt": "native-alert-check.json",
+    "passed": true,
+    "synthetic_only": true,
+    "screenshots_saved": false
+  },
+  "application_test_reuse": {
+    "reason": "Application source and application tests remain byte-identical to the v0.1.0 snapshot; the follow-up changes native-only injected CSS and documentation.",
+    "base_commit": "b450ec222fede42a6061d4b7f897de7f868d7adf"
+  }
 }

@@ -18,6 +18,11 @@
       "sha256": "410530c08c4e9d22788d301c5758837b17acfb0f92f82864b055decd785abd1c"
     },
     {
+      "path": "CHANGELOG.md",
+      "bytes": 2078,
+      "sha256": "a3ea20779e86643f13400d50a3f4b4a2e3095d7c3d0d06d45053a05e86d5ea28"
+    },
+    {
       "path": "design-presets/aquarium/aquarium-phone.css",
       "bytes": 2317,
       "sha256": "cb319d9fe65b30fc23a359c7a82ebe89a7f71531034c4ea340497b8b7dbd9c93"
@@ -1089,8 +1094,8 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/deployment.json",
-      "bytes": 15004,
-      "sha256": "cee72ce0d077f1914b6be73dd70e36b5c433738743a7b7b970461a77b8f244e6"
+      "bytes": 18860,
+      "sha256": "8f8037eff79643b8040c041686d3a8b752581c2062c90a4356c34a956c28cdb8"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/gst_api.py",
@@ -1124,13 +1129,13 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/native-ui.css",
-      "bytes": 1489,
-      "sha256": "88262133050e7a5b9d2c191f67c66102f86f9d4d0d5b899cab6e6d766c1792e8"
+      "bytes": 2049,
+      "sha256": "6bc46e9b297413a21d8a93b11bd99f8b51dd607d9d8f8140bbf392589e13257a"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/README.md",
-      "bytes": 26324,
-      "sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f"
+      "bytes": 28637,
+      "sha256": "9cd5b34604e265a92d864065e98d3538b15db79db5fca970462016481eab1f01"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/supervisor.py",
@@ -1799,8 +1804,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10339,
-      "sha256": "137dd7a222f0b5c60b700e76657f7c2dd5d01e7dd1a4663bb0cd4d117b33692c"
+      "bytes": 11116,
+      "sha256": "6894a0046504814ef75fa98a187954a74c0c68abdbce84fecc351eff6e49ede3"
     },
     {
       "path": "release-tools/admission.json",
@@ -1823,9 +1828,19 @@
       "sha256": "20183dcce3f28d371d0acffcad2097c8fd8566dab427beef1e941fd537abeab1"
     },
     {
+      "path": "release-tools/native-alert-check.json",
+      "bytes": 1600,
+      "sha256": "415228b2ff2aa8dfb172cd727e87b85d5b210ae1b50bfc4201544d599e10258e"
+    },
+    {
+      "path": "release-tools/post-release-updates.json",
+      "bytes": 1804,
+      "sha256": "d8abb4131fbed749dc7351dd511442319d167cd4370dfcd1708764f8cee33a22"
+    },
+    {
       "path": "release-tools/README.md",
-      "bytes": 1856,
-      "sha256": "e4168f687e6be2341b2799f908aa6fb0cd6d5061beb96a349528c78a15f6f9ea"
+      "bytes": 2666,
+      "sha256": "0b5b99c7ed27d169e7d07fe78438b3da10de89e891145b87b8862061914991db"
     },
     {
       "path": "release-tools/run-staged-tests.py",
@@ -1834,8 +1849,8 @@
     },
     {
       "path": "release-tools/source-copy-receipt.json",
-      "bytes": 116999,
-      "sha256": "f744dc20bd37d2a86329ce91e86dc2c052259d79b7a78cadbc71f677ba9626b9"
+      "bytes": 117241,
+      "sha256": "f206db5feb5c40cb24874f13fbbf3151ab30cd0016bdd2b7852eb9861ed9eef6"
     },
     {
       "path": "release-tools/source-freeze.json",
@@ -1854,8 +1869,13 @@
     },
     {
       "path": "release-tools/validation-report.json",
-      "bytes": 3129,
-      "sha256": "2eebff815eb087ba64dc1c0c5cc1240caa88e6536518fd7bac36d01221434770"
+      "bytes": 3665,
+      "sha256": "de71271a3d4ab011435578377cdde3acc2214dfde8358e475756ddc54f35df4a"
+    },
+    {
+      "path": "release-tools/verify-native-alert.mjs",
+      "bytes": 4170,
+      "sha256": "04f42f02980f124651b5c8ef2c3135ad3bcaf0bec80106e7db40ee5c933df0ae"
     },
     {
       "path": "release-tools/verify-package.py",
@@ -1958,8 +1978,8 @@
       "sha256": "419e00c85edfefe279fd612087fcdf7ef2ece467340c5502a1708c5a29a296dc"
     }
   ],
-  "file_count": 391,
-  "total_bytes": 2998168,
+  "file_count": 395,
+  "total_bytes": 3016914,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",

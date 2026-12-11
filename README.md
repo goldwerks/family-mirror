@@ -68,7 +68,7 @@ Phone controls use a separate listener, normally port 8793, with pairing, sessio
 | Cyberpunk Retro | Black terrain with cyan/violet/magenta wireframe mountains |
 | Digital Rise | Cyan squares and short trails rising through deep navy |
 | Deep Sea | Real jellyfish in dark water |
-| Aquarium | Five distinct dark aquarium takes in a 5½-minute sequence; local tests only in this release |
+| Aquarium | Five distinct dark aquarium takes in a 5½-minute sequence |
 
 Motion can be disabled and respects reduced-motion, hidden-page, dialog and display-power states. Video styles use one baked background; phone themes do not load the video.
 
@@ -96,9 +96,9 @@ Recent device counters were approximately 23.98 advancing video buffers/s, with 
 
 The native package assumes a particular working Linux installation, kernel/display setup, user and paths. It contains source and build records, not the kernel, bootloader, root filesystem, extracted development packages or prebuilt libraries. Do not apply exact-build offsets to a different WebKit binary. Installing Linux on a stock unit is outside this initial release.
 
-**Known prerelease limitation:** reloading the live UI can trip the native compositor's initial transparency guard and fall back to the normal WebKit renderer. That fallback preserves the dashboard but can reduce video smoothness. After updating web assets, wait for the app server to be ready and restart the kiosk instead of navigating/reloading the running native UI. The guard/reload interaction remains under investigation; this release does not claim it is fixed. See the operational recovery note in the [runtime README](hardware-tools/linux/live-dashboard-v1/README.md).
+**Native warning-banner correction:** an application-server outage exposed a specific trigger for the fallback described in v0.1.0: the body-level connection warning painted across the first physical row, outside the rotated dashboard. The native-only CSS now rotates and insets that warning inside the portrait layout while preserving the compositor's transparent-edge guard. Synthetic alpha checks passed, and a deliberately displayed test warning kept the edge transparent in real UI/display buffers while the same native player continued. The permanent CSS update then passed a fresh session and two complete translucent UI captures, with **24.0003 advancing buffers/s** and zero skipped generations through 120.2131 seconds. The warning test did not stop the application server; actual server-outage recovery is not claimed. After updating web assets, still wait for the app server to be ready and restart the kiosk rather than hot-navigating the running native UI. See the [runtime recovery note](hardware-tools/linux/live-dashboard-v1/README.md#updating-web-assets-in-native-mode) and [changelog](CHANGELOG.md).
 
-Aquarium's style selection, media routes and native lifecycle fixtures passed local checks. It has not received physical-mirror performance or appearance qualification in this prerelease; do not apply the other backgrounds' measurements to it.
+Aquarium's follow-up native session completed one full 330-second asset loop. At 360.4228 seconds, progress was **23.9997 advancing buffers/s** with zero skipped generations; the player recorded its first loop at 335.1478 seconds. That session used a temporary injected warning-banner CSS correction. This bounded progress/loop result does not qualify the later permanent promotion, raw frame-spacing or owner visual approval. The original v0.1.0 tag and release notes retain their earlier local-tests-only status.
 
 ## Development and release contents
 

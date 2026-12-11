@@ -11,3 +11,13 @@ The top-level README, setup/security/media notes, release notes, notices and thi
 Before publication, refresh admitted application files after the final source freeze, run the app tests and exact-source verifier, then run `python -B release-tools/verify-package.py`. Inspect its report and generated `RELEASE_MANIFEST.json` rather than assuming ignore rules are a privacy boundary. New source names require explicit admission review.
 
 The manifest identifies package bytes; historical device manifests identify the previously tested device builds. A release-side text change does not rewrite those historical results or prove a new hardware run.
+
+`source-freeze.json` retains the original v0.1.0 feature boundary. Later selective corrections are recorded in `post-release-updates.json`; they do not admit newer application features automatically. Preserve the original tag and its release notes when applying a follow-up.
+
+The native connection-warning check uses synthetic content at the physical 1920 × 1080 buffer size. Supply an existing Playwright module explicitly:
+
+```sh
+node release-tools/verify-native-alert.mjs --playwright /path/to/playwright/index.mjs
+```
+
+It checks the old edge failure, the visible inset warning and the hidden-warning state, without opening a server or saving images. Its `native-alert-check.json` receipt is browser evidence only; physical display-buffer checks are separately qualified in the runtime deployment record.
