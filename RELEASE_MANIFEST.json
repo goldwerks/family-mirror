@@ -19,8 +19,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2078,
-      "sha256": "a3ea20779e86643f13400d50a3f4b4a2e3095d7c3d0d06d45053a05e86d5ea28"
+      "bytes": 2064,
+      "sha256": "c2964621e469bf78dc762839ebe4de512dd03ceec75b63cd453ad672dd956483"
     },
     {
       "path": "design-presets/aquarium/aquarium-phone.css",
@@ -1979,7 +1979,7 @@
     }
   ],
   "file_count": 395,
-  "total_bytes": 3016914,
+  "total_bytes": 3016900,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",
