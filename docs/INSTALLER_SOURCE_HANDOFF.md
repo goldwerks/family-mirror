@@ -1,6 +1,6 @@
 # Recovering the original installation helpers
 
-This is a contributor handoff, not an installation command. The [stock-to-Linux guide](STOCK_TO_LINUX.md) records a successful conversion, but the original Windows/WSL helpers must be recovered and reviewed before that route can be offered as a reproducible installer. The [historical reconstruction](INSTALLATION_RECONSTRUCTION.md) is evidence of the sequence; it is not a substitute for executable source.
+**This handoff is complete.** The owner supplied the laptop source bundle on December 11, 2026. Its reviewed adaptation is in the [installer](../installer/README.md). The request below is retained as provenance, not as a remaining prerequisite or an installation command. The [historical reconstruction](INSTALLATION_RECONSTRUCTION.md) records the original successful sequence.
 
 ## Export from the original installation workspace
 

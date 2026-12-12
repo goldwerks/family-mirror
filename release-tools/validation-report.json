@@ -1,5 +1,5 @@
 {
-  "scope": "Prior validation records are preserved below; current publication checks are in reload_recovery_publication. Device measurements are recorded separately from packaging checks.",
+  "scope": "Historical validation records are retained; newest installer checks are in stock_installer_adaptation. Device evidence is separate from packaging and synthetic tests.",
   "app_test_report": "test-report.json",
   "helpers": [
     {
@@ -215,5 +215,61 @@
     "host_OS_or_drivers_changed": false,
     "new_tint_render_or_final_Ocean_encode": false,
     "new_install_or_reboot_test": false
+  },
+  "stock_installer_adaptation": {
+    "checked_utc": "2026-12-12T06:31:53.316326+00:00",
+    "scope": "Fixed BOE Mirror V1.1 / A08 / DV430FHM-NN6 profile",
+    "tests": [
+      {
+        "name": "build_contracts",
+        "passed": 8,
+        "failed": 0
+      },
+      {
+        "name": "image_preparation",
+        "passed": 30,
+        "failed": 0
+      },
+      {
+        "name": "runtime_report",
+        "passed": 10,
+        "failed": 0
+      },
+      {
+        "name": "ram_transport_guards",
+        "passed": 26,
+        "failed": 0
+      },
+      {
+        "name": "storage_guards",
+        "passed": 49,
+        "failed": 0
+      }
+    ],
+    "python_files_parsed": 16,
+    "shell_syntax_passed": true,
+    "external_pinned_boot_image": {
+      "sha256": "cfcb3476851c87da4ac895c9e3a72f1e6f3f95fa7bb28900be80c56fe3a7a1d2",
+      "modes_checked": [
+        "ordinary",
+        "usb-bootstrap"
+      ],
+      "kernel_and_dtb_unchanged": true,
+      "performed_by": "independent image-preparation reviewer"
+    },
+    "source_bundle_entries_verified": 107,
+    "source_bundle_files_including_manifest": 108,
+    "independent_reviews": [
+      "RAM/build contracts",
+      "Windows storage and preparation integration",
+      "native runtime report false-pass checks"
+    ],
+    "live_device_changed": false,
+    "host_OS_or_drivers_changed": false,
+    "fresh_stock_hardware_install_performed": false,
+    "linux_compilation": {
+      "status": "pending CI",
+      "workflow": "../.github/workflows/installer-validation.yml"
+    }
   }
 }

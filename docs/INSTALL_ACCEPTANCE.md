@@ -6,6 +6,20 @@ Keep your original storage backups and working recovery route until all relevant
 
 ## 1. Linux and the local app
 
+The included read-only checker reports the fixed reference profile, service health, time synchronization and optional native-video/device checks. From the repository on the mirror:
+
+```sh
+python3 installer/verify_runtime.py
+```
+
+After installing a video theme and optional camera/USB services, select **Lively**, keep the screen awake and wait for two progress reports (approximately two minutes), then use:
+
+```sh
+python3 installer/verify_runtime.py --video --camera --usb --output /tmp/mirror-validation.json
+```
+
+Omit flags for features you did not install. The report contains no account data or unique device identifiers, and an output file must not already exist. A nonzero exit means at least one requested automatic check failed. An automatic pass still lists the physical and connection checks required below; it cannot verify how the picture looks or whether a person triggers wake.
+
 Run these on the mirror through your authenticated SSH connection:
 
 ```sh

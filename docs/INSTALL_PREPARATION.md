@@ -1,12 +1,12 @@
 # Prepare the stock-mirror conversion inputs
 
-This completes the reproducible **preparation** stage for the [stock-to-Linux route](STOCK_TO_LINUX.md): obtain pinned source, verify the two reference files, extract their FIT components, and identify ROM recovery without loading a payload. It does not install Linux or make the missing Windows storage writers available. The [installation-laptop helper inventory](STOCK_TO_LINUX.md#missing-helper-inventory) remains a separate requirement before RAM boot, backup or installation.
+This is the detailed input reference for the [stock-to-Linux route](STOCK_TO_LINUX.md): pinned source, reference-file verification, FIT extraction and ROM identification without loading a payload. For the complete ordered workflow, start with the [installer](../installer/README.md), which now includes the adapted laptop builders and Windows storage tools. Do not run both workspace-creation recipes into the same directory.
 
 The reference hardware is the BOE `DV430FHM-NN6` / Mirror V1.1 EVT rev A08 with NXP i.MX8M Mini. Start with the hardware and PROG1 checks in the stock guide. A matching enclosure or wireless FCC ID alone is insufficient.
 
 ## Host and workspace
 
-Use a computer on which you permit development tools and workspace files. The original installation used Windows 11 for USB/storage and WSL 2 Ubuntu for Linux builds. **These preparation steps need Git, Python 3 and PowerShell, but do not install WSL, drivers or any operating-system components.** WSL/build provisioning belongs to the later, still-unpublished laptop helpers. Do not copy macOS `mise`/`DYLD_LIBRARY_PATH` commands into a Windows shell.
+Use a computer on which you permit development tools and workspace files. The original installation used Windows 11 for USB/storage and WSL 2 Ubuntu for Linux builds. **These preparation steps need Git, Python 3 and PowerShell, but do not install WSL, drivers or any operating-system components.** The [build guide](../installer/build/README.md) supports a separate Linux build machine. Do not copy macOS `mise`/`DYLD_LIBRARY_PATH` commands into a Windows shell.
 
 Run the following in PowerShell. `py -3` means an already installed Python 3; if your installation provides only `python`, use its verified executable instead.
 
@@ -137,7 +137,7 @@ Assert-FileIdentity $Uuu 1265664 `
     'f6b76a6246befabeadfebdc1cbfe58f35939596caf7b78717ceab599b0c85027'
 ```
 
-Only after the [hardware/PROG1 preparation](STOCK_TO_LINUX.md#2-prepare-prog1-and-the-host) is independently verified, connect the mirror in ROM recovery and list attached devices:
+Only after the [hardware/PROG1 preparation](STOCK_TO_LINUX.md#prepare-prog1) is independently verified, connect the mirror in ROM recovery and list attached devices:
 
 ```powershell
 & $Uuu -lsusb
@@ -152,4 +152,4 @@ A dark screen in ROM recovery is expected in the recorded workflow. An SDP entry
 
 The prepared result is three pinned source checkouts, two verified reference files, four verified extracted components and the pinned Windows UUU executable. Record the detected identity privately if you performed enumeration.
 
-**Do not proceed from these inputs directly to a generic disk writer.** The next required components are the Linux read-only UMS builders and verifier, guarded Windows RAM transport, three-region backup readers, own-layout image preparation, and guarded staged writers. They are identified in the [missing-helper inventory](STOCK_TO_LINUX.md#missing-helper-inventory). Their output checks and device guards must be preserved when the installation-laptop source is exported. A clean second-unit stock-to-dashboard run is still needed before this can be described as a fully reproduced installer.
+Continue with the [installer's ordered stages](../installer/README.md), which supply the reviewed builders, RAM transport, backup readers, preparation and staged writers. Do not substitute a generic disk writer for those checks. The [acceptance procedure](INSTALL_ACCEPTANCE.md) records the physical validation required on your matching unit.

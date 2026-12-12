@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased - matching-hardware stock installer
+
+- Adapted the installation laptop's source bundle into a fixed BOE Mirror V1.1 / A08 workflow. Preserved the original Linux builders and added pinned workspaces, four-variant manifests, reviewed RAM transport and per-owner identity binding.
+- Added verified UserArea/Boot0/Boot1 backups, offline GPT/FAT/environment preparation and bounded EnvTest, Rootfs, Boot and EnvFinal writes with stock-boot proof and reopened readback checks.
+- Added clean temporary USB bootstrapping, removing dependence on an earlier private diagnostic capture and correcting runtime-directory permissions.
+- Added synthetic failure tests, an automated Linux compile workflow and a read-only installed-system checker. Updated the installation order and helper inventory; account credentials, owner backups and vendor binaries remain excluded.
+- The adapted installer has not been used to reflash the working reference mirror or a second stock unit. Original device evidence and new automated checks remain separately identified.
+
 ## Unreleased - installation preparation and acceptance
 
 - Added pinned-source preparation, reference-file verification and tested offline FIT extraction commands, with enumeration-only recovery checks.

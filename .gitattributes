@@ -1,3 +1,6 @@
 # Preserve exact bytes for pinned source, patch and provenance hashes on every OS.
 # Shell/build sources are already LF; do not let checkout autocrlf change them.
 * -text
+
+# Preserve unified-diff context whitespace in the hash-pinned original patch.
+/installer/build/patches/*.patch -whitespace

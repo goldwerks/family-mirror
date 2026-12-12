@@ -1,0 +1,31 @@
+{
+  "schema": "family-mirror-original-build-sources-v1",
+  "source": "owner-supplied sanitized laptop source bundle, 2026-12-11",
+  "files": [
+    {
+      "path": "scripts/build-linux-backup.py",
+      "sha256": "a8311976066e0d38df6b1ca129f3b07567db0c0d88f5b44416013d35bd0e70be",
+      "bytes": 12979,
+      "adapted": false
+    },
+    {
+      "path": "scripts/build-linux-install-userarea.py",
+      "sha256": "344b0bfb1f8105d6a364a4b04284a93df609d42b7494b4fe0f9638d6ff8a116d",
+      "bytes": 13058,
+      "adapted": false
+    },
+    {
+      "path": "scripts/verify-linux-shim.py",
+      "sha256": "804ff918071b910b49995997919f9d44d7f2f6802e3d0783d68451d5568cb014",
+      "bytes": 2463,
+      "adapted": false
+    },
+    {
+      "path": "patches/uboot-backup-ums-readonly.patch",
+      "sha256": "f46f1bb4413273b5ff1751bc9e1ebf8e34b85fdc14fab2f741bd6d9b26044d47",
+      "bytes": 1090,
+      "adapted": false
+    }
+  ],
+  "license_note": "Local helpers retain project licensing; U-Boot patch context retains upstream licensing. No vendor firmware or shim source included."
+}

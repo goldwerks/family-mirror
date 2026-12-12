@@ -1,23 +1,30 @@
-# What remains outside the public package
+# Reproduction status and remaining qualification
 
-The current source now includes the two-account Oura integration, newer UI/data optimizations, complete camera-wake service chain, direct USB networking, full-resolution native media paths, and portable media preparation recipes. Credentials and household data are not part of this synchronization. The original `v0.1.0` tag remains unchanged.
+The public tree now includes the running-mirror application features and the [matching BOE Mirror V1.1 installer](../installer/README.md). The original `v0.1.0` tag remains historical; use current `main` for the installation source and fixes described here.
 
-The [input-preparation guide](INSTALL_PREPARATION.md) now supplies pinned checkouts, reference verification, tested offline FIT extraction and recovery enumeration. [Owner-confirmed PROG1 photographs](PROG1_REFERENCE.md) identify the pad pair used on the reference unit. The [Ocean recipe](../hardware-tools/media-fullres-v1/README.md#ocean) now includes the original-to-intermediate step and historical tint CSS. The runtime guide supplies missing dependency/header commands and handles the base image's deliberate screen-off service. These additions close specific gaps without claiming that the remaining installer source or a second-unit qualification exists.
+## Included
 
-## Remaining reproduction gaps
+- Fixed-profile RAM builds and transport, verified three-region backups, offline image preparation, staged Windows writers and temporary USB bootstrap, adapted from the installation laptop's source bundle.
+- Owner-confirmed PROG1 photographs, pinned boot references and Linux release, original installation reconstruction and a sequential stock-to-dashboard guide.
+- Oura, camera wake, direct USB management, current UI behavior, full-resolution native rendering and media preparation recipes.
+- Offline contract/failure tests, a Linux compilation workflow, and a read-only runtime checker with a physical acceptance checklist.
 
-- **Stock-to-Linux helper source from the installation laptop.** The [inventory](STOCK_TO_LINUX.md#missing-helper-inventory) identifies the missing pinned U-Boot builders, RAM loaders, own-unit backup tools, guarded image preparation/writers and recovery helpers. The [source handoff request](INSTALLER_SOURCE_HANDOFF.md) specifies source, dependencies, synthetic manifest schemas and tests to recover. The successful sequence is documented, but these executable pieces and some original outer commands are not yet here. Do not guess destructive flash commands.
-- **A clean, version-matched graphics-stack installation.** Exact WebKit, wlroots and GStreamer packages must be obtainable together and pass the documented ELF/hash gates. The guide gives dependency and header-extraction steps; it is not a complete self-contained binary distribution or a guarantee that a future Debian mirror will retain every version. Ocean's tint renderer has the same exact-WebKit prerequisite; a fresh tint render and final masked encode were not part of the recipe-recovery check.
-- **A clean installation on another mirror.** Source and service checks against the reference device are not an end-to-end stock-to-dashboard test on a second unit. Use the [acceptance checklist](INSTALL_ACCEPTANCE.md) to record actual reboot/cold-start, loop, phone, camera and USB results. Board variants, cold boot, full restore and long-duration reliability still need validation.
+## External inputs
 
-## External prerequisites
+Boot references, the pinned LemonadeMirror Linux images and a Linux cross-compiler are downloaded separately. They are not supplied under the project's MIT license. Each owner creates their own verified storage backups, private first-boot settings, SSH key, Google application and optional Oura application.
 
-The [native runtime](NATIVE_RUNTIME_SETUP.md) needs a compatible kernel/device tree and the documented versions of WebKit, GStreamer, wlroots, libdrm and private Mesa. [Camera wake](DEVICE_SERVICES.md) also needs the matching sensor and v4l2loopback support. These are source/setup packages, not a universal prebuilt firmware image. Fixed device assumptions need revalidation on another board or Linux stack.
+The [native runtime](NATIVE_RUNTIME_SETUP.md) requires the documented kernel/device tree, exact compatible WebKit, wlroots and GStreamer packages, and private Mesa build. The guide provides the commands and hash gates; the repository is not a self-contained binary distribution or a guarantee that every future Debian mirror retains those versions. Do not replace pinned libraries silently when a download or check fails.
 
-Each owner registers and authorizes their own [Google](APP_SETUP.md) and [Oura](OURA_SETUP.md) developer application. Their credentials are not dependencies that should be copied from the reference mirror.
+Licensed source footage and finished backgrounds are not bundled. The [media guide](MEDIA.md) covers permitted source downloads and procedural recipes. Base and FUI styles work without video.
+
+## Hardware qualification still required
+
+The original owner's BOE mirror runs the system. The new public installer adaptation has not been flashed onto that working unit or another stock unit. Its automated tests check source builds, parsing, guard behavior and synthetic write/readback behavior; they cannot establish a successful physical installation on a new unit.
+
+Run the [acceptance procedure](INSTALL_ACCEPTANCE.md) on your matching hardware. Record boot/SSH, the complete visible dashboard, video loop/presentation rate, phone changes and optional wake/USB results. Reboot, cold start, long-duration operation and Android restoration must not be inferred from compilation or one successful service restart. No generic whole-device restoration is supplied; retain your original verified backups and recovery access.
+
+Other boards, panels, stock bootloaders or partition layouts are outside the fixed installer profile. A mismatch is a request for separate validation, not permission to bypass a guard.
 
 ## Deliberate exclusions
 
-Account tokens, passwords, private settings, real calendar/health data, camera captures and device backups stay out of GitHub. Licensed stock footage, generated videos, extracted libraries and build intermediates are also excluded. Use the [media recipes](MEDIA.md) with permitted source downloads and your own installed tools; source hashes and provenance are provided.
-
-The largest remaining addition is the installation-laptop helper source. Until it is reviewed and packaged, this remains a documented conversion project rather than a complete stock-to-dashboard installer.
+Credentials, tokens, personal settings, real calendar/health data, camera captures, owner device identifiers, storage backups, proprietary boot blobs, licensed video and generated build outputs stay out of GitHub. Historical graphics experiments remain documented so others can avoid repeating them; only the current setup guides define the installation order.

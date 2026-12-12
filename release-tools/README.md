@@ -16,7 +16,7 @@ The manifest identifies package bytes; historical device manifests identify the 
 
 The overlay-address and final mask update is recorded in `display-wrap-update.json`, including exact source hashes, bounded device measurements and browser-check summaries. Historical source/build manifests describe their original tested builds; `RELEASE_MANIFEST.json` describes the current package bytes.
 
-The [installation reconstruction update](installation-reconstruction-update.json) records the owner-supplied evidence document's source hash, public redactions, corrections and remaining gaps. Its [public appendix](../docs/INSTALLATION_RECONSTRUCTION.md) is historical documentation, not newly admitted installer code or raw device evidence. The [helper inventory](../docs/STOCK_TO_LINUX.md#missing-helper-inventory) identifies source still needed from the installation laptop. Do not publish the referenced `work/` or `outputs/` directories wholesale.
+The [installation reconstruction update](installation-reconstruction-update.json) records the owner-supplied evidence document's source hash, public redactions, corrections and then-remaining gaps. Its [public appendix](../docs/INSTALLATION_RECONSTRUCTION.md) is historical documentation, not raw device evidence. The laptop source has since been reviewed and adapted into the [installer](../installer/README.md), with [separate source provenance](../installer/SOURCE_PROVENANCE.md). Do not publish the referenced `work/` or `outputs/` directories wholesale.
 
 The native connection-warning check uses synthetic content at the physical 1920 × 1080 buffer size. Supply an existing Playwright module explicitly:
 

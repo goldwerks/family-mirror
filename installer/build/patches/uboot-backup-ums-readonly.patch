@@ -1,0 +1,28 @@
+diff --git a/cmd/usb_mass_storage.c b/cmd/usb_mass_storage.c
+--- a/cmd/usb_mass_storage.c
++++ b/cmd/usb_mass_storage.c
+@@ -29,10 +29,8 @@ static int ums_read_sector(struct ums *ums_dev,
+ static int ums_write_sector(struct ums *ums_dev,
+ 			    ulong start, lbaint_t blkcnt, const void *buf)
+ {
+-	struct blk_desc *block_dev = &ums_dev->block_dev;
+-	lbaint_t blkstart = start + ums_dev->start_sector;
+-
+-	return blk_dwrite(block_dev, blkstart, blkcnt, buf);
++	/* Dedicated backup build: report zero blocks written, without disk I/O. */
++	return 0;
+ }
+ 
+ static struct ums *ums;
+diff --git a/drivers/usb/gadget/f_mass_storage.c b/drivers/usb/gadget/f_mass_storage.c
+--- a/drivers/usb/gadget/f_mass_storage.c
++++ b/drivers/usb/gadget/f_mass_storage.c
+@@ -2488,6 +2488,8 @@ static struct fsg_common *fsg_common_init(struct fsg_common *common,
+ 
+ 	for (i = 0; i < nluns; i++) {
+ 		common->luns[i].removable = 1;
++		/* fsg_lun_open copies this flag to ro; expose the SCSI WP bit. */
++		common->luns[i].initially_ro = 1;
+ 
+ 		rc = fsg_lun_open(&common->luns[i], ums[i].num_sectors, "");
+ 		if (rc)

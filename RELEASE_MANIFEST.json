@@ -4,8 +4,13 @@
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 171,
-      "sha256": "a883775ac9cd78ed141d17877894ca5798ebd34db5e932efec5f976092b6a4aa"
+      "bytes": 295,
+      "sha256": "5ada811a2a182186af01f79e2cd7524966168ac875062d4c5d7f4391dd5cc41d"
+    },
+    {
+      "path": ".github/workflows/installer-validation.yml",
+      "bytes": 2932,
+      "sha256": "414658506fa50b36ab54784e186008595363f62ed176f7dc71e2eced86ae93b7"
     },
     {
       "path": ".gitignore",
@@ -19,8 +24,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 9231,
-      "sha256": "0dd60035b3057188174d1b0f6d9788d4e570fff3e60dfa4fe4d1582c3d7f8a92"
+      "bytes": 10289,
+      "sha256": "76575d3d9836924b564fba1d76675f4491b1ff286e2995e4b328627c483db606"
     },
     {
       "path": "design-presets/aquarium/aquarium-phone.css",
@@ -514,23 +519,23 @@
     },
     {
       "path": "docs/INSTALL_ACCEPTANCE.md",
-      "bytes": 7085,
-      "sha256": "83d68958bbf0d847260400b4caf5c3555364fee7ca3d4adc20ccd9b8c632ea6e"
+      "bytes": 7979,
+      "sha256": "433d41482028e5957e19cd616d8476da492f264b036d8c7fbf7f3b2b7c24f280"
     },
     {
       "path": "docs/INSTALL_PREPARATION.md",
-      "bytes": 10725,
-      "sha256": "95f44056075d980658db4ebf4f90db085e705f81e375ac7789e74b83192270c3"
+      "bytes": 10412,
+      "sha256": "bc43f9e3b0cc13ce50f97761244eb800543467284655030003a6e92e3de99fad"
     },
     {
       "path": "docs/INSTALLATION_RECONSTRUCTION.md",
-      "bytes": 71856,
-      "sha256": "9def3532136ac9318847e707458d9c7180993ad45d0ece9222893efd4a58b091"
+      "bytes": 71846,
+      "sha256": "ac760247c56a791bd8f77f9cd61e73bbb5e1c5c996ccc82923ef0b891543c0f0"
     },
     {
       "path": "docs/INSTALLER_SOURCE_HANDOFF.md",
-      "bytes": 6859,
-      "sha256": "1facad77ea30337563691ee0392f63d822725603e11fdda182625b2f40fc1674"
+      "bytes": 6829,
+      "sha256": "1886629949409e322b921495331ff23b20ffc3c228d0809390700c2732c3f673"
     },
     {
       "path": "docs/MEDIA.md",
@@ -554,8 +559,8 @@
     },
     {
       "path": "docs/RELEASE_GAPS.md",
-      "bytes": 3786,
-      "sha256": "e321860635ddde1e192cc128a6328508386b6133ee1c070f785c4a09e85c11d4"
+      "bytes": 3296,
+      "sha256": "a8c657b082e74d85f049b89878571c86e36cae46966d2a84c0083fbbbc2dbfda"
     },
     {
       "path": "docs/RELOAD_RECOVERY_FIX.md",
@@ -564,13 +569,13 @@
     },
     {
       "path": "docs/START_HERE.md",
-      "bytes": 12449,
-      "sha256": "cc6787bd26db027b46d20114663cf84d4589b3f12f4b56b64bcdc448e4eb98db"
+      "bytes": 12162,
+      "sha256": "8550b2ac5004174a8b273d52e0eecd652eb7c2dbdfd7968282bd86c4c3e023e2"
     },
     {
       "path": "docs/STOCK_TO_LINUX.md",
-      "bytes": 24084,
-      "sha256": "04e79112d29acc1350ff4bd69a34537010dcf1dbcf46840aab0ce6b713949853"
+      "bytes": 7800,
+      "sha256": "2cff5b7dd6b147b14272b6e9c471949d8420355bcdb01d2c74304124124ff1ce"
     },
     {
       "path": "docs/UI_PERFORMANCE.md",
@@ -1853,6 +1858,181 @@
       "sha256": "f21f678b12938f4687ef33b51d7956e04032b8fb3653af05479b4eb50cd0e6d4"
     },
     {
+      "path": "installer/build/build_contract.py",
+      "bytes": 6136,
+      "sha256": "13a8d07e96faee2b947f7bff6310e6da942637559c9482c7409896d91fbf229d"
+    },
+    {
+      "path": "installer/build/make-ram-bundle.py",
+      "bytes": 3847,
+      "sha256": "f90c518871c9974db0421e5ff59263f2afc484dcb9e40b571a4357070dd9759a"
+    },
+    {
+      "path": "installer/build/make-ram-bundles.py",
+      "bytes": 2064,
+      "sha256": "a4065b9f4fb5963a1d14d5e29bf92bcc9945dadca2dff469ce9163d13ddfde2c"
+    },
+    {
+      "path": "installer/build/patches/uboot-backup-ums-readonly.patch",
+      "bytes": 1090,
+      "sha256": "f46f1bb4413273b5ff1751bc9e1ebf8e34b85fdc14fab2f741bd6d9b26044d47"
+    },
+    {
+      "path": "installer/build/prepare-workspace.py",
+      "bytes": 2810,
+      "sha256": "71d2ce7b9afbd1bb4923df0222cc02ec26cdc25a07b6ebf446e5f2b9ba11e509"
+    },
+    {
+      "path": "installer/build/README.md",
+      "bytes": 6801,
+      "sha256": "e722f56dcb73012e6d574cd07b7e273f5e7e44aead419a15ccbe2bb3eeacd60f"
+    },
+    {
+      "path": "installer/build/run-builds.py",
+      "bytes": 2850,
+      "sha256": "b4752342646c69b16aa73febe0235064607c5fc090eb03b4258440f3c4bc3667"
+    },
+    {
+      "path": "installer/build/scripts/build-linux-backup.py",
+      "bytes": 12979,
+      "sha256": "a8311976066e0d38df6b1ca129f3b07567db0c0d88f5b44416013d35bd0e70be"
+    },
+    {
+      "path": "installer/build/scripts/build-linux-install-userarea.py",
+      "bytes": 13058,
+      "sha256": "344b0bfb1f8105d6a364a4b04284a93df609d42b7494b4fe0f9638d6ff8a116d"
+    },
+    {
+      "path": "installer/build/scripts/verify-linux-shim.py",
+      "bytes": 2463,
+      "sha256": "804ff918071b910b49995997919f9d44d7f2f6802e3d0783d68451d5568cb014"
+    },
+    {
+      "path": "installer/build/source-provenance.json",
+      "bytes": 1075,
+      "sha256": "b7d15d14c65d4ac061e8e32edc078fcb592772437133940db0dfebbad71c768f"
+    },
+    {
+      "path": "installer/build/test_build_contract.py",
+      "bytes": 6004,
+      "sha256": "8e1234772cd98694a18ca775f477a4e084f99f8377a76ff4067b9a242992a3bb"
+    },
+    {
+      "path": "installer/network/README.md",
+      "bytes": 4566,
+      "sha256": "2f9d450ea92f71c0813a9f6c86db662165fc2dbb167be600c1bd0ea4be855718"
+    },
+    {
+      "path": "installer/network/restore_ordinary_boot.py",
+      "bytes": 4725,
+      "sha256": "e76f5cf2d004469ea01505d640ebe4706f95a4ece0663625e8900c984826b8c9"
+    },
+    {
+      "path": "installer/network/usb-bootstrap.sh",
+      "bytes": 6972,
+      "sha256": "c6f44c8c6477b36d8c84488951b63d4207b28b86275821b70b14c7bd5356bf09"
+    },
+    {
+      "path": "installer/prepare/check_pinned_boot.py",
+      "bytes": 1480,
+      "sha256": "ad6ffec981ab7170eb32e4aaaa7b67e4e53183bbe795051183b92f337b4d4ba7"
+    },
+    {
+      "path": "installer/prepare/mirror_profile.py",
+      "bytes": 14944,
+      "sha256": "a890d669beddb2679f4e5dc67d8b303ae24de5918f23b1b4015512a93bcbd92a"
+    },
+    {
+      "path": "installer/prepare/prepare_install.py",
+      "bytes": 20089,
+      "sha256": "9c13fba0a5ba89de902648e43457f828576f2ebc0bd57e7f49e8f8197fc1a5df"
+    },
+    {
+      "path": "installer/prepare/README.md",
+      "bytes": 6802,
+      "sha256": "2195f64c4d919536e21edf93dcb45e36efcb444c5ef667d0914794c25c2dbc77"
+    },
+    {
+      "path": "installer/prepare/test_prepare.py",
+      "bytes": 14256,
+      "sha256": "bd91860c5c005bccc75fa300cc32657295897f44528c51b0fd39cf1f8607b83a"
+    },
+    {
+      "path": "installer/README.md",
+      "bytes": 7760,
+      "sha256": "b1963b7cf38a455fa5672be5f82a5226844be7b9abe9134495d670756cd4c450"
+    },
+    {
+      "path": "installer/SOURCE_PROVENANCE.md",
+      "bytes": 2715,
+      "sha256": "d683f007ccf7f53aff7df8bedb8614269025624d88c73172d738a5d9f6d6d35e"
+    },
+    {
+      "path": "installer/tests/test_runtime.py",
+      "bytes": 5584,
+      "sha256": "bbfb906709d463c980654b866b4949ac8288e1a02296526cc65590583ca154ce"
+    },
+    {
+      "path": "installer/usb/Invoke-MirrorRamBoot.ps1",
+      "bytes": 7566,
+      "sha256": "0226f9047c8acaded36557353c4023812f57defb6aa904279fbaa25422990976"
+    },
+    {
+      "path": "installer/usb/RamCommon.psm1",
+      "bytes": 10147,
+      "sha256": "987fe35a342e4bc4c66f753fa825797005b1c94301459fa4a4c20715ea539d7d"
+    },
+    {
+      "path": "installer/usb/README.md",
+      "bytes": 5952,
+      "sha256": "21a0ec8d19c50d4e26506519cee6fa0e64a36d8bbbfcb2c6e1ca56245dd30f45"
+    },
+    {
+      "path": "installer/usb/Test-RamGuards.ps1",
+      "bytes": 3860,
+      "sha256": "1cf3f635979e22e16decdedde349e9385c5690972c0136b39c0ef2ec167e866e"
+    },
+    {
+      "path": "installer/verify_runtime.py",
+      "bytes": 13064,
+      "sha256": "6d640c87a1baf94d1e8b7923d0fe3b5995eb110a028ab124d5caa16cd2cdf0cc"
+    },
+    {
+      "path": "installer/windows/Confirm-MirrorStockBoot.ps1",
+      "bytes": 2153,
+      "sha256": "3ac71610ef63e0b12cc97720dad90cb58bf0f0281154488536447abf15507a83"
+    },
+    {
+      "path": "installer/windows/MirrorStorage.psm1",
+      "bytes": 27400,
+      "sha256": "74f723b219367892815f8b4953d8e5c65b8213d70847b9eef8d3fec0de849a17"
+    },
+    {
+      "path": "installer/windows/Read-MirrorBackup.ps1",
+      "bytes": 4994,
+      "sha256": "5082d0f9f05ada30f8c7acec19630bb04a07a98fcd771f19c44e82f76e9d0b6c"
+    },
+    {
+      "path": "installer/windows/README.md",
+      "bytes": 11571,
+      "sha256": "5c702f727d505744122a92364dcd20ed2a9de6aac4a9b369aa7c85460f887ee8"
+    },
+    {
+      "path": "installer/windows/Test-StorageGuards.ps1",
+      "bytes": 13311,
+      "sha256": "abfa72058cb34776bc079393e7d99e0143b706383959d253152ca8c1c8cd4597"
+    },
+    {
+      "path": "installer/windows/Test-StorageWorkflow.ps1",
+      "bytes": 5301,
+      "sha256": "5b0266f2ebb43db92b21836a3e471b653bc3fa1e853ddaf05f99f0843283f825"
+    },
+    {
+      "path": "installer/windows/Write-MirrorInstall.ps1",
+      "bytes": 10513,
+      "sha256": "20560919852a9be5972e33370885e0a00d38e9a01ed05d55bb64e4bc7f506a19"
+    },
+    {
       "path": "lib.mjs",
       "bytes": 11791,
       "sha256": "95e78d1d1a8b00b72aa621ccf0c0ddb541999ba10ea615db1467a91917dd20ba"
@@ -2094,8 +2274,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15058,
-      "sha256": "cefdb48149dd7aee9856ee3cce6ed27d412fb516d918f57beb2c8d61f3dfc222"
+      "bytes": 14735,
+      "sha256": "07ccf195084858656a26d09fb96d82a4c00b45a115ae0f3ec4b6984a1a7672b9"
     },
     {
       "path": "release-tools/admission.json",
@@ -2154,8 +2334,8 @@
     },
     {
       "path": "release-tools/README.md",
-      "bytes": 4953,
-      "sha256": "b73eedc510e760c63e2708b907ad4717bdbf6821a29af8c442e76b7a07e701fc"
+      "bytes": 4959,
+      "sha256": "42420c27438a947504c065e872421ba8f51a117f3a8a9e839a964db4ce06dd55"
     },
     {
       "path": "release-tools/reload-recovery-update.json",
@@ -2189,8 +2369,8 @@
     },
     {
       "path": "release-tools/validation-report.json",
-      "bytes": 16112,
-      "sha256": "8d022887085c1eb23833e982378dd05c3c75f97846672d4ebfeb6d3d5469bce5"
+      "bytes": 17648,
+      "sha256": "be32e525b181744fd70c6b6e8d37e01e732a05291bdd92c9eb761918e35045fe"
     },
     {
       "path": "release-tools/verify-native-alert.mjs",
@@ -2314,12 +2494,12 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 3033,
-      "sha256": "0c1e4ce9ae0252a48237a8bcc5ee8eb4fbb0140e79364a676645f6feea428453"
+      "bytes": 3451,
+      "sha256": "fae7fc6d2efdca152253cc68a49493db71a6d3eeb2bb6580bd3bd7d1c6deaf30"
     }
   ],
-  "file_count": 463,
-  "total_bytes": 5108332,
+  "file_count": 499,
+  "total_bytes": 5364465,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",
