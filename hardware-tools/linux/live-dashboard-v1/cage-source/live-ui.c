@@ -27,6 +27,7 @@
 #include <wlr/types/wlr_xdg_shell.h>
 #include "live-ui.h"
 #include "ui-diff.h"
+#include "ui-frame-guard.h"
 #include "output.h"
 #include "server.h"
 #include "view.h"
@@ -65,6 +66,7 @@ struct cg_live_ui {
  uint64_t considered_pixels, equal_pixels;
  uint64_t work_ns, work_max_ns, first_alpha_zero, first_alpha_fractional, first_alpha_opaque;
  bool ready;
+ struct ui_frame_guard frame_guard;
  size_t overlay_prefix_bytes;
  uint64_t last_commit_ns, awake_since_ns;
  bool awake;
@@ -185,8 +187,22 @@ static void on_ui_commit(struct wl_listener *listener,void *data) {
  void *pixels=NULL; uint32_t format=0; size_t stride=0;
  if (!wlr_buffer_begin_data_ptr_access(surface->current.buffer,WLR_BUFFER_DATA_PTR_ACCESS_READ,&pixels,&format,&stride)) { set_error(ui,"UI_SHM_read_access_failed"); return; }
  if (format!=DRM_FORMAT_ARGB8888 || stride<UI_STRIDE || stride>(SIZE_MAX/UI_H)) { wlr_buffer_end_data_ptr_access(surface->current.buffer); set_error(ui,"UI_SHM_read_format_invalid"); return; }
+ /* Validate before touching either cache or any scanout slot. Reloads can
+  * briefly paint a loading page against the edge: retain the approved frame
+  * for a bounded interval instead of terminating the native compositor. */
+ bool was_recovering=ui->frame_guard.deadline_ns!=0;
+ enum ui_frame_result candidate=ui_frame_guard_check(&ui->frame_guard,pixels,stride,UI_W,UI_H,begin,ui->ready);
+ if(candidate!=UI_FRAME_ACCEPT){
+  wlr_buffer_end_data_ptr_access(surface->current.buffer);
+  if(candidate==UI_FRAME_EXPIRED)set_error(ui,"UI_reload_did_not_restore_valid_alpha");
+  else if(!was_recovering && ui->frame_guard.deadline_ns)fprintf(stderr,UI_PREFIX "{\"event\":\"reload_frame_held\",\"grace_ms\":5000}\n");
+  return;
+ }
+ bool recovered=ui->frame_guard.deadline_ns!=0;
  pixman_region32_t damage; pixman_region32_init(&damage);
- if (!ui->ready) pixman_region32_union_rect(&damage,&damage,0,0,UI_W,UI_H);
+ /* A replacement's advertised damage refers to a rejected frame. Compare
+  * the complete replacement against our retained cache exactly once. */
+ if (!ui->ready || recovered) pixman_region32_union_rect(&damage,&damage,0,0,UI_W,UI_H);
  else pixman_region32_intersect_rect(&damage,&surface->buffer_damage,0,0,UI_W,UI_H);
  int row_min[UI_H],row_max[UI_H];
  for(int y=0;y<UI_H;y++){row_min[y]=UI_W;row_max[y]=0;}
@@ -215,6 +231,7 @@ static void on_ui_commit(struct wl_listener *listener,void *data) {
   fprintf(stderr,UI_PREFIX "{\"event\":\"alpha_UI_ready\",\"width\":1920,\"height\":1080,\"input\":\"ARGB8888_SHM_premultiplied\",\"output\":\"AR24_straight\",\"renderer_texture\":false,\"transparent\":%" PRIu64 ",\"fractional\":%" PRIu64 ",\"opaque\":%" PRIu64 "}\n",ui->first_alpha_zero,ui->first_alpha_fractional,ui->first_alpha_opaque);
  }
  for(int x=0;x<UI_W;x++)if(ui->canonical[(size_t)x*4+3]!=0){set_error(ui,"UI_first_physical_row_not_transparent");return;}
+ if(recovered){ui->frame_guard.deadline_ns=0;fprintf(stderr,UI_PREFIX "{\"event\":\"reload_frame_restored\"}\n");}
  if (changed) { ui->generation++; update_slot(ui); if (ui->output) wlr_output_schedule_frame(ui->output->wlr_output); }
  uint64_t elapsed=now_ns()-begin; ui->work_ns+=elapsed; if(elapsed>ui->work_max_ns)ui->work_max_ns=elapsed;
 }
@@ -282,6 +299,7 @@ static bool read_flag(struct cg_live_ui *ui,const char *name) {
 const char *cg_live_ui_error(struct cg_server *server){
  struct cg_live_ui *ui=server->live_ui;if(!ui)return "live_UI_state_missing";
  uint64_t stamp=now_ns();double now=stamp/1e9;
+ if(ui->frame_guard.deadline_ns && stamp>=ui->frame_guard.deadline_ns)set_error(ui,"UI_reload_did_not_restore_valid_alpha");
  if(now>=ui->next_health_check){
   ui->next_health_check=now+1;
   bool awake=read_flag(ui,"ui-awake");

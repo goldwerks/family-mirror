@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased - native reload recovery
+
+- Fixed two causes of persistent slow rendering after a dashboard reload: an intermediate loading frame could violate the native transparent-edge guard, then a same-theme failure latch prevented another native attempt.
+- Validate reload frames before changing retained pixels or damage history. Keep the last valid overlay for a fixed five-second recovery interval, fully compare the valid replacement once, and retain strict geometry, alpha, ownership and scanout checks.
+- Retry native rendering after genuine failures with 5-second, 15-second and then 300-second delays, resetting after 60 stable seconds or a theme change. Stop the old renderer family before replacement and retain a bounded private failure receipt.
+- Added a backwards-compatible full-resolution NV12 geometry contract for all five native video styles: accept 1080 × 1920 visible video with validated decoder padding/crop while retaining 540 × 960 support. Public media filenames and older half-resolution recipes remain unchanged; full-resolution assets are supplied separately.
+- Added frame-guard regression tests and expanded supervisor checks. Seven reloads and an application-server restart/reload retained the native process; an intentionally stopped UI recovered automatically. A full-resolution Aquarium device session measured 24.0075 advancing video buffers/s with zero skipped generations. No reboot, indefinite soak or uniform-cadence result is claimed.
+- Documented the [root cause, implementation, evidence and update procedure](docs/RELOAD_RECOVERY_FIX.md). The original `v0.1.0` notes remain historical; the qualification record does not add private media or health-card features to the public application.
+
 ## Unreleased - successful stock-to-Linux reconstruction
 
 - Added the owner's [sanitized installation evidence](docs/INSTALLATION_RECONSTRUCTION.md) and rewrote the [stock-to-Linux guide](docs/STOCK_TO_LINUX.md) around the actual Windows/WSL, PROG1 USB-only path. No UART/JTAG or persistent custom-U-Boot flash was used in that record.

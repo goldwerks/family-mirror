@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "device": "lululemon Mirror V1.1",
+  "background": "aquarium",
+  "ui_resolution": [1080, 1920],
+  "video_resolution": [1080, 1920],
+  "ordinary_reloads_retaining_native_process": 7,
+  "application_restart_then_reload_retaining_native_process": 1,
+  "forced_ui_process_exit_recovered_automatically": true,
+  "native_process_restart_delay_seconds": 5.2807,
+  "stable_observation_seconds": 65,
+  "failure_count_reset_after_stability": true,
+  "post_startup_advancing_video_buffers_per_second": 24.0075,
+  "skipped_video_buffer_generations": 0,
+  "kms_planes_verified": true,
+  "retained_runtime": "/usr/local/lib/family-mirror/reload-recovery-v1",
+  "permanent_override": "/etc/systemd/system/family-mirror-kiosk.service.d/zzzzzzzz-reload-recovery-v1.conf",
+  "native_binary_sha256": "c666ee2e60d0ebe14ad103bddeb13be313a97c7ff4a22d46af9324099dba21b1",
+  "validation": [
+    "10 existing CPU-only changed-pixel fixtures passed",
+    "New frame guard tests passed for retained caches, alpha, fixed timeout, stride and full replacement damage",
+    "84 mocked supervisor lifecycle, cache and failure-receipt checks passed",
+    "Both Oura cards, calendar, chores and clock present after live reloads and recovery",
+    "Two additional reloads observed beyond the complete five-second grace interval",
+    "Original renderer package retained and trial rollback timer disabled after permanent activation"
+  ],
+  "limits": [
+    "No board reboot or indefinite soak test",
+    "Longer repeated-failure backoffs validated with mocked time, not repeated live crashes",
+    "UI presence and resolution checked automatically; no new user visual approval claimed"
+  ]
+}

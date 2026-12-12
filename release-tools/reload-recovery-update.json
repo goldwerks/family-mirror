@@ -1,0 +1,104 @@
+{
+  "schema": "family-mirror-selective-update-v1",
+  "id": "2026-12-11-native-reload-recovery",
+  "base_commit": "6c5594e3667eeee1896adde39bd516f2c039b99b",
+  "base_release": "v0.1.0",
+  "new_release_or_tag": false,
+  "scope": "Native reload retention, automatic retry recovery and tested full-resolution NV12 geometry; original public application and media mappings retained",
+  "files": [
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/supervisor.py",
+      "previous_source_sha256": "27f40faae8a871b7ea7ed2f7323bcf235a5c96c6e24fd552ba69970d28dbfb03",
+      "previous_release_sha256": "27f40faae8a871b7ea7ed2f7323bcf235a5c96c6e24fd552ba69970d28dbfb03",
+      "current_source_sha256": "44eb930e7898da3a4b4e70371248f30a57c30b3a7bb76d0a6253d98194495985",
+      "current_release_sha256": "44eb930e7898da3a4b4e70371248f30a57c30b3a7bb76d0a6253d98194495985",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/cage-source/live-ui.c",
+      "previous_source_sha256": "b4deac08a6a89db54d1dc3c74b09759b6194ab658810185afb9b5165d7b19805",
+      "previous_release_sha256": "b4deac08a6a89db54d1dc3c74b09759b6194ab658810185afb9b5165d7b19805",
+      "current_source_sha256": "78ae97acc541ae6a09bae6cb79062b2749385b28dadded04ac315369886fb2d7",
+      "current_release_sha256": "78ae97acc541ae6a09bae6cb79062b2749385b28dadded04ac315369886fb2d7",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/cage-source/ui-frame-guard.h",
+      "previous_source_sha256": null,
+      "previous_release_sha256": null,
+      "current_source_sha256": "38e4a9ea7ecac7dae39cf6cd085758b426829cdcd627ed7018dc8db2ee8742e3",
+      "current_release_sha256": "38e4a9ea7ecac7dae39cf6cd085758b426829cdcd627ed7018dc8db2ee8742e3",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/cage-source/cached-overlay.c",
+      "previous_source_sha256": "78d3697c83ddcf7f1083dc7e470bd556f656fa64f85b3a45f4f4a718155f61d7",
+      "previous_release_sha256": "78d3697c83ddcf7f1083dc7e470bd556f656fa64f85b3a45f4f4a718155f61d7",
+      "current_source_sha256": "5042c85cab1745b5129b05b584aaf224a924ae35b1b49d52486d80fcedfb1ddc",
+      "current_release_sha256": "5042c85cab1745b5129b05b584aaf224a924ae35b1b49d52486d80fcedfb1ddc",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/tests/test-ui-frame-guard.c",
+      "previous_source_sha256": null,
+      "previous_release_sha256": null,
+      "current_source_sha256": "6de40c552baf78aaba320744e8bf9009f0aa94383b2b0fc022868643b1d2e3e5",
+      "current_release_sha256": "6de40c552baf78aaba320744e8bf9009f0aa94383b2b0fc022868643b1d2e3e5",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/tests/run-offline-tests.sh",
+      "previous_source_sha256": "0e489a64413fc1c571a56295be1fc46405d133aef80b07b613775f8ca444fba5",
+      "previous_release_sha256": "0e489a64413fc1c571a56295be1fc46405d133aef80b07b613775f8ca444fba5",
+      "current_source_sha256": "f22029a072becebc866f3d178bba44820d93655468641b4af65d3ef1d54c229a",
+      "current_release_sha256": "f22029a072becebc866f3d178bba44820d93655468641b4af65d3ef1d54c229a",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/tests/verify-supervisor-lifecycle.py",
+      "previous_source_sha256": "f961e6cf849dd5861a2a53a1dc17fb952546049ffb8edc90ef2385a660403e7a",
+      "previous_release_sha256": "f961e6cf849dd5861a2a53a1dc17fb952546049ffb8edc90ef2385a660403e7a",
+      "current_source_sha256": "1bd2442fb37ae562d52c40db7ff5dc70f796acfb06bdd36db415b84ddb70511a",
+      "current_release_sha256": "1bd2442fb37ae562d52c40db7ff5dc70f796acfb06bdd36db415b84ddb70511a",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/tests/verify-video-geometry.py",
+      "previous_source_sha256": null,
+      "previous_release_sha256": null,
+      "current_source_sha256": "d9d2840e535a484cf7bb7a7a2e3473d7e317e12083eca19aadc3c66e6b17f96f",
+      "current_release_sha256": "d9d2840e535a484cf7bb7a7a2e3473d7e317e12083eca19aadc3c66e6b17f96f",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/reload-recovery-qualification-v1.json",
+      "previous_source_sha256": null,
+      "previous_release_sha256": null,
+      "current_source_sha256": "5eeac171c8e1f08e607d0ce54004055046967786da7734f236aebba96f15cb04",
+      "current_release_sha256": "5eeac171c8e1f08e607d0ce54004055046967786da7734f236aebba96f15cb04",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/README.md",
+      "previous_source_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
+      "previous_release_sha256": "cc71c09707c6dc49157f5905979b8084089d1b431f4a58ffeaedba92043deb0a",
+      "current_source_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
+      "current_release_sha256": "7ac0da594dcafa014b33df91c03732d199bf566efd45bfc82742eb56e4df3456",
+      "transformations": [
+        "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved",
+        "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved",
+        "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained",
+        "Post-v0.1.0: current reload recovery and full-resolution support guidance; preserved historical activation evidence and public media mappings"
+      ]
+    }
+  ],
+  "documentation": "../docs/RELOAD_RECOVERY_FIX.md",
+  "device_evidence": "../hardware-tools/linux/live-dashboard-v1/reload-recovery-qualification-v1.json",
+  "evidence_limit": "Device measurements are prior retained live validation, not a new hardware run during publication. Public media mappings and app snapshot differ from the private device deployment.",
+  "package_tooling": [
+    "Permit only synthetic addresses in the specific hardware supervisor privacy fixture",
+    "Write generated UTF-8 text with LF endings on every OS; normalize updated admission and source receipt"
+  ],
+  "c_source_matches_tested_device_build": true,
+  "remaining_gaps": "../docs/RELEASE_GAPS.md"
+}

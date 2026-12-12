@@ -1,5 +1,5 @@
 {
-  "scope": "Current staged application tests and offline source/browser checks; separately recorded device evidence is historical to the retained update, not a new device run during packaging",
+  "scope": "Prior validation records are preserved below; current publication checks are in reload_recovery_publication. Device measurements are recorded separately from packaging checks.",
   "app_test_report": "test-report.json",
   "helpers": [
     {
@@ -84,5 +84,36 @@
     "installation_commands_executed": false,
     "fresh_second_board_install_tested": false,
     "limitations": "Static syntax, links and source review do not establish successful stock unlock or a fresh installation; missing external inputs are documented."
+  },
+  "reload_recovery_publication": {
+    "date": "2026-12-11",
+    "application_tests": {
+      "passed": 116,
+      "failed": 0,
+      "existing_dependency_version": "11.3.4",
+      "installed_dependencies": false
+    },
+    "supervisor_lifecycle_checks": 84,
+    "native_video_player_checks": 16,
+    "bridge_lifecycle_check_passed": true,
+    "webkit_source_files_verified": 15,
+    "webkit_source_patch_matches": true,
+    "c_tests": {
+      "host": "existing mirror build environment",
+      "services_or_display_changed": false,
+      "changed_pixel_fixtures": 10,
+      "reload_guard_fixtures_passed": true,
+      "native_video_geometry_checks": 80,
+      "inputs_byte_identical_to_public_source": true
+    },
+    "independent_review": "No native runtime dependency or correctness blocker found; public media paths and app snapshot intentionally retained",
+    "device_live_qualification": "../hardware-tools/linux/live-dashboard-v1/reload-recovery-qualification-v1.json",
+    "source_copy_receipt_sha256": "0ead2f24f8c8e458eaf47743b430d7af96cda78df20a8e02592a19812b49a7f6",
+    "new_reboot_or_live_reload_test_during_publication": false,
+    "documentation_review": {
+      "local_links_and_anchors_checked": 125,
+      "missing": 0,
+      "independent_review_passed": true
+    }
   }
 }

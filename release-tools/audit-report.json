@@ -1,9 +1,9 @@
 {
   "schema": "family-mirror-public-release-audit-v1",
   "passed": true,
-  "file_count": 405,
-  "total_bytes": 3206167,
-  "source_files": 366,
+  "file_count": 412,
+  "total_bytes": 3254276,
+  "source_files": 370,
   "release_transformations": [
     {
       "path": "design-presets/base-style-1/index.html",
@@ -40,7 +40,8 @@
       "changes": [
         "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved",
         "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved",
-        "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained"
+        "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained",
+        "Post-v0.1.0: current reload recovery and full-resolution support guidance; preserved historical activation evidence and public media mappings"
       ]
     },
     {
@@ -163,6 +164,11 @@
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/README.md",
       "kind": "retained-public-attribution",
+      "count": 1
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/tests/verify-supervisor-lifecycle.py",
+      "kind": "synthetic-test-addresses",
       "count": 1
     },
     {

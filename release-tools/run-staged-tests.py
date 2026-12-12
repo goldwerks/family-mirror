@@ -30,7 +30,7 @@ for field in ('tests', 'suites', 'pass', 'fail', 'cancelled', 'skipped', 'todo')
     if match:
         summary[field] = int(match.group(1))
 report = {'command': 'node --test', 'dependency_version': locked, 'dependencies_installed_or_copied': False, 'source_under_test': 'staged release', 'exit_code': result.returncode, 'summary': summary}
-(root / 'release-tools/test-report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+(root / 'release-tools/test-report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
 print(json.dumps(report))
 if result.returncode:
     # Only failed-test excerpts are printed; no environment or account store is read.

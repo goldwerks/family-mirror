@@ -19,8 +19,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 5095,
-      "sha256": "e2d796f7ff63d468ead872ad5ce8e4205c834338aa491916357c1b3890a9b53a"
+      "bytes": 6834,
+      "sha256": "bc35446674689f3ed3ec75f158d5da1473af671607becb9298f490e0f015db41"
     },
     {
       "path": "design-presets/aquarium/aquarium-phone.css",
@@ -499,18 +499,28 @@
     },
     {
       "path": "docs/MEDIA.md",
-      "bytes": 6192,
-      "sha256": "50b5200f03497960122ace2f4c0039d862aa4f3d6907fdf7d165b13d1fc03947"
+      "bytes": 6691,
+      "sha256": "e9d5b4f0db5b4874e744e7ed4f0d25e511cea2a9c682fc00d4ab1694c7758c12"
     },
     {
       "path": "docs/NATIVE_RUNTIME_SETUP.md",
-      "bytes": 23039,
-      "sha256": "995534968e33cd732a99e820fc0db528f93ff68d7ef4b28f212d743d749b0fa0"
+      "bytes": 23831,
+      "sha256": "3d4954d088d4c2bc8b68cca26bfeadd84720070f940427ca567130c78c20310d"
+    },
+    {
+      "path": "docs/RELEASE_GAPS.md",
+      "bytes": 3570,
+      "sha256": "149085c8fbe7c2d5ed16b5751f0ce555eea7e2c8420adbc3004a24e69311230c"
+    },
+    {
+      "path": "docs/RELOAD_RECOVERY_FIX.md",
+      "bytes": 8923,
+      "sha256": "bb402cfce882fd610d5ec53a699d273c6fbce51ae65f76ad64cec43cd60d065c"
     },
     {
       "path": "docs/START_HERE.md",
-      "bytes": 11305,
-      "sha256": "58728a1d46d5b7b7ef79a6070efb9c58df7514414e60d08b2d172620f615efe5"
+      "bytes": 11432,
+      "sha256": "35b13cb04f0027bee349c05b4b9b2263baa974448bb8e242f0c90e0b6c29399f"
     },
     {
       "path": "docs/STOCK_TO_LINUX.md",
@@ -989,8 +999,8 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/cached-overlay.c",
-      "bytes": 34685,
-      "sha256": "78d3697c83ddcf7f1083dc7e470bd556f656fa64f85b3a45f4f4a718155f61d7"
+      "bytes": 36541,
+      "sha256": "5042c85cab1745b5129b05b584aaf224a924ae35b1b49d52486d80fcedfb1ddc"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/cached-overlay.h",
@@ -1029,8 +1039,8 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/live-ui.c",
-      "bytes": 18726,
-      "sha256": "b4deac08a6a89db54d1dc3c74b09759b6194ab658810185afb9b5165d7b19805"
+      "bytes": 19964,
+      "sha256": "78ae97acc541ae6a09bae6cb79062b2749385b28dadded04ac315369886fb2d7"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/live-ui.h",
@@ -1081,6 +1091,11 @@
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/ui-diff.h",
       "bytes": 1924,
       "sha256": "c0e2147c285175e41603a17e512cbd5cd1a449e2c751463941b6aaee545a4d3f"
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/cage-source/ui-frame-guard.h",
+      "bytes": 2028,
+      "sha256": "38e4a9ea7ecac7dae39cf6cd085758b426829cdcd627ed7018dc8db2ee8742e3"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/view.c",
@@ -1164,18 +1179,23 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/README.md",
-      "bytes": 30995,
-      "sha256": "cc71c09707c6dc49157f5905979b8084089d1b431f4a58ffeaedba92043deb0a"
+      "bytes": 29718,
+      "sha256": "7ac0da594dcafa014b33df91c03732d199bf566efd45bfc82742eb56e4df3456"
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/reload-recovery-qualification-v1.json",
+      "bytes": 1683,
+      "sha256": "5eeac171c8e1f08e607d0ce54004055046967786da7734f236aebba96f15cb04"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/supervisor.py",
-      "bytes": 7896,
-      "sha256": "27f40faae8a871b7ea7ed2f7323bcf235a5c96c6e24fd552ba69970d28dbfb03"
+      "bytes": 11650,
+      "sha256": "44eb930e7898da3a4b4e70371248f30a57c30b3a7bb76d0a6253d98194495985"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/tests/run-offline-tests.sh",
-      "bytes": 174,
-      "sha256": "0e489a64413fc1c571a56295be1fc46405d133aef80b07b613775f8ca444fba5"
+      "bytes": 301,
+      "sha256": "f22029a072becebc866f3d178bba44820d93655468641b4af65d3ef1d54c229a"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/tests/test-ui-diff.c",
@@ -1183,9 +1203,19 @@
       "sha256": "30c76f1572ada4e153ab20e78b5ba37a03b76f5e5c6777c2df241e3301fda7c0"
     },
     {
+      "path": "hardware-tools/linux/live-dashboard-v1/tests/test-ui-frame-guard.c",
+      "bytes": 6531,
+      "sha256": "6de40c552baf78aaba320744e8bf9009f0aa94383b2b0fc022868643b1d2e3e5"
+    },
+    {
       "path": "hardware-tools/linux/live-dashboard-v1/tests/verify-supervisor-lifecycle.py",
-      "bytes": 10806,
-      "sha256": "f961e6cf849dd5861a2a53a1dc17fb952546049ffb8edc90ef2385a660403e7a"
+      "bytes": 15339,
+      "sha256": "1bd2442fb37ae562d52c40db7ff5dc70f796acfb06bdd36db415b84ddb70511a"
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/tests/verify-video-geometry.py",
+      "bytes": 5016,
+      "sha256": "d9d2840e535a484cf7bb7a7a2e3473d7e317e12083eca19aadc3c66e6b17f96f"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/ui/fui-rails.js",
@@ -1839,13 +1869,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 13460,
-      "sha256": "8851764905604cf1e7f9bfcd37bae8cbae5866977568af04d3ee28b21b8597dc"
+      "bytes": 13407,
+      "sha256": "a1668b026dbd1ed52d30e24645c389906d87325d3e4e0b55635779d10e8db3cf"
     },
     {
       "path": "release-tools/admission.json",
-      "bytes": 20904,
-      "sha256": "c6cc1270bed58e646caf2347a8b1b2b177b88c6a45d076a838c5cd3b0aa1c10c"
+      "bytes": 20841,
+      "sha256": "536c569699ce88828645292c716d1c64a466d0ad0d8061b5adbdc9b474d55de5"
     },
     {
       "path": "release-tools/bootstrap-staged.mjs",
@@ -1889,18 +1919,23 @@
     },
     {
       "path": "release-tools/README.md",
-      "bytes": 3528,
-      "sha256": "fa3229231dbb06703323bda2983e0ae913b27e46ed0348382afdc92e51899658"
+      "bytes": 3993,
+      "sha256": "00c1022ec418e7ee35815488efcc26d6432d1435c58a17df47954904b02f6ffc"
+    },
+    {
+      "path": "release-tools/reload-recovery-update.json",
+      "bytes": 6367,
+      "sha256": "0ade37bb6dcdb7b528cda75d58c1dece7d6932a5496a3e939fe508ba2b7cbd97"
     },
     {
       "path": "release-tools/run-staged-tests.py",
-      "bytes": 2130,
-      "sha256": "318901c2bb8f8231a35d2151c2b4000400ebfa35a3c5cf5b110b9cfa0dac521a"
+      "bytes": 2144,
+      "sha256": "d006b3c5a7d8a10b18476b3d37e87ec4eb1b9862f8e070ae687d5b6bf61866cd"
     },
     {
       "path": "release-tools/source-copy-receipt.json",
-      "bytes": 118211,
-      "sha256": "11ec5688167497ae46b090bc47be20555ba1a76175eba7331a566fae6e00f492"
+      "bytes": 117086,
+      "sha256": "0ead2f24f8c8e458eaf47743b430d7af96cda78df20a8e02592a19812b49a7f6"
     },
     {
       "path": "release-tools/source-freeze.json",
@@ -1909,18 +1944,18 @@
     },
     {
       "path": "release-tools/stage.py",
-      "bytes": 11520,
-      "sha256": "869a400648de9070749b7d275ca697417756e03b7e29fec2cdec6b8f97467eb1"
+      "bytes": 11534,
+      "sha256": "f92f0612a37eaa24aa0bf733ee17c08e5b3b7ac91c6395b0c2ce5a4ee1b44b48"
     },
     {
       "path": "release-tools/test-report.json",
-      "bytes": 324,
-      "sha256": "1d9e15974231411aaa36d3e88c64c6a7dbeedcf3bd29e3d4ed88e39725a023e5"
+      "bytes": 308,
+      "sha256": "11f49b0c29cacdad3023cbabeccc13ff53c5d604a0f53ba4782bdfac8241e54e"
     },
     {
       "path": "release-tools/validation-report.json",
-      "bytes": 5078,
-      "sha256": "11ceceb0154bd27ef0156b99de022f55de66e055ca3c021e75b8280aac7665dc"
+      "bytes": 6277,
+      "sha256": "c5eab6abad694e83344321fcacc610e1e9ad835c982774cdba251058a4379df9"
     },
     {
       "path": "release-tools/verify-native-alert.mjs",
@@ -1929,8 +1964,8 @@
     },
     {
       "path": "release-tools/verify-package.py",
-      "bytes": 7195,
-      "sha256": "2690bb34da4bb9788c7ceaf4df83cb5c10c5b040c77621d88664a8a376d00389"
+      "bytes": 7363,
+      "sha256": "17f781db2d6ba9c73f541e59b248c57858f221dec0113b27f60c80c9c9684ec2"
     },
     {
       "path": "RELEASE_NOTES.md",
@@ -2028,8 +2063,8 @@
       "sha256": "419e00c85edfefe279fd612087fcdf7ef2ece467340c5502a1708c5a29a296dc"
     }
   ],
-  "file_count": 405,
-  "total_bytes": 3206167,
+  "file_count": 412,
+  "total_bytes": 3254276,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",

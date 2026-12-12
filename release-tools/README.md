@@ -25,3 +25,5 @@ node release-tools/verify-native-alert.mjs --playwright /path/to/playwright/inde
 ```
 
 It checks the old edge failure, the visible inset warning and the hidden-warning state, without opening a server or saving images. Its `native-alert-check.json` receipt is browser evidence only; physical display-buffer checks are separately qualified in the runtime deployment record.
+
+The [reload recovery update](reload-recovery-update.json) records the explicitly admitted compositor, supervisor, tests and sanitized device evidence. It also includes the tested full-resolution NV12 geometry contract. Public application features, media paths and the original v0.1.0 tag remain unchanged. The [remaining gaps](../docs/RELEASE_GAPS.md) distinguish missing conversion helpers and newer private features from intentional media/credential exclusions.

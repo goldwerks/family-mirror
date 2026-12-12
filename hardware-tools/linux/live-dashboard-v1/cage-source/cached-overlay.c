@@ -72,6 +72,7 @@ struct cg_cached_overlay {
 	bool samples_dumped;
 	bool premultiplied;
 	bool waylandsink;
+	bool fullres_background;
 	uint64_t area_commits;
 	struct input_sample input_samples[32];
 	size_t input_sample_count;
@@ -134,6 +135,44 @@ input_attributes(struct wlr_surface *surface, struct wlr_dmabuf_attributes *attr
 	return surface && surface->buffer && wlr_buffer_get_dmabuf(&surface->buffer->base, attrs);
 }
 
+/* BEGIN tested NV12 geometry contract: dimensions refer to decoder storage. */
+static bool
+fullres_background_style(const char *style)
+{
+    return style && (strcmp(style, "ocean") == 0 || strcmp(style, "cyberpunk-retro") == 0 ||
+        strcmp(style, "digital-rise") == 0 || strcmp(style, "deep-sea") == 0 ||
+        strcmp(style, "aquarium") == 0);
+}
+
+static bool
+nv12_video_geometry(bool allow_fullres, int storage_width, int storage_height,
+    int *visible_width, int *visible_height)
+{
+    int width, height;
+    if ((storage_width == 540 || storage_width == 544) && storage_height == 960) {
+        width = 540; height = 960;
+    } else if (allow_fullres && (storage_width == 1080 || storage_width == 1088) && storage_height == 1920) {
+        width = 1080; height = 1920;
+    } else return false;
+    if (visible_width) *visible_width = width;
+    if (visible_height) *visible_height = height;
+    return true;
+}
+
+static bool
+nv12_viewport_matches(bool allow_fullres, int storage_width, int storage_height,
+    bool has_src, bool has_dst, double src_x, double src_y, double src_width,
+    double src_height, int dst_width, int dst_height)
+{
+    int visible_width, visible_height;
+    return nv12_video_geometry(allow_fullres, storage_width, storage_height,
+               &visible_width, &visible_height) &&
+        has_src && has_dst && src_x == 0 && src_y == 0 &&
+        src_width == visible_width && src_height == visible_height &&
+        dst_width == 1080 && dst_height == 1920;
+}
+/* END tested NV12 geometry contract. */
+
 static bool
 valid_video_buffer(struct cg_cached_overlay *test, struct wlr_surface *surface,
 	struct wlr_dmabuf_attributes *attrs)
@@ -141,8 +180,8 @@ valid_video_buffer(struct cg_cached_overlay *test, struct wlr_surface *surface,
 	if (!input_attributes(surface, attrs)) return false;
 	if (test->waylandsink) {
 		return attrs->format == DRM_FORMAT_NV12 && attrs->modifier == DRM_FORMAT_MOD_LINEAR &&
-			/* Visible caps remain540x960; the observed decoder pool pads rows to544. */
-			(attrs->width == 540 || attrs->width == 544) && attrs->height == 960 &&
+			/* Keep half-size assets valid; full-size storage requires an allowlisted video style. */
+			nv12_video_geometry(test->fullres_background, attrs->width, attrs->height, NULL, NULL) &&
 			attrs->n_planes == 2 && attrs->stride[0] >= (uint32_t)attrs->width && attrs->stride[1] >= (uint32_t)attrs->width &&
 			attrs->fd[0] >= 0 && attrs->fd[1] >= 0;
 	}
@@ -267,11 +306,13 @@ select_video_surface(struct cg_cached_overlay *test, struct surface_probe *probe
 {
 	if (probe->count < 1 || probe->count > 2) return "unexpected_visible_buffer_count";
 	struct probe_entry *video = NULL;
+	struct wlr_dmabuf_attributes video_attrs = {0};
 	for (int i = 0; i < probe->count; i++) {
 		struct wlr_dmabuf_attributes attrs;
 		if (valid_video_buffer(test, probe->entries[i].surface, &attrs)) {
 			if (video) return "multiple_video_DMA_BUF_candidates";
 			video = &probe->entries[i];
+			video_attrs = attrs;
 		}
 	}
 	if (!video) return "expected_video_DMA_BUF_not_visible";
@@ -292,11 +333,12 @@ select_video_surface(struct cg_cached_overlay *test, struct surface_probe *probe
 	if (!full_surface(root) || root->current.buffer_width != 1 || root->current.buffer_height != 1 ||
 	    !root->current.viewport.has_dst || root->current.viewport.dst_width != 1080 ||
 	    root->current.viewport.dst_height != 1920) return "area_is_not_scaled_1x1_fullscreen_background";
-	if (!surface->current.viewport.has_src || !surface->current.viewport.has_dst ||
-	    surface->current.viewport.src.x != 0 || surface->current.viewport.src.y != 0 ||
-	    surface->current.viewport.src.width != 540 || surface->current.viewport.src.height != 960 ||
-	    surface->current.viewport.dst_width != 1080 || surface->current.viewport.dst_height != 1920)
-		return "video_viewport_does_not_select_visible_540x960_inside_storage";
+	if (!nv12_viewport_matches(test->fullres_background, video_attrs.width, video_attrs.height,
+	    surface->current.viewport.has_src, surface->current.viewport.has_dst,
+	    surface->current.viewport.src.x, surface->current.viewport.src.y,
+	    surface->current.viewport.src.width, surface->current.viewport.src.height,
+	    surface->current.viewport.dst_width, surface->current.viewport.dst_height))
+		return "video_viewport_does_not_select_expected_visible_size_inside_storage";
 	struct tree_probe tree = {.area = root, .video = surface};
 	wlr_surface_for_each_surface(root, check_tree_surface, &tree);
 	if (tree.count != 2 || tree.unexpected) return "area_tree_has_unexpected_surfaces_or_positions";
@@ -620,6 +662,8 @@ cg_cached_overlay_init(struct cg_output *output)
 		fail(test, "explicit_expected_video_sink_required"); return;
 	}
 	test->waylandsink = strcmp(sink, "waylandsink") == 0;
+	const char *background_style = getenv("MIRROR_LIVE_BACKGROUND_STYLE");
+	test->fullres_background = fullres_background_style(background_style);
 	/* Keep startup backend/EGL diagnostics, but no per-frame debug logging. */
 	wlr_log_init(WLR_INFO, NULL);
 	const char *force = getenv("WLR_DRM_FORCE_LIBLIFTOFF");

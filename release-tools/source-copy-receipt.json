@@ -1282,12 +1282,13 @@
     {
       "path": "hardware-tools/linux/live-dashboard-v1/README.md",
       "source_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
-      "release_sha256": "cc71c09707c6dc49157f5905979b8084089d1b431f4a58ffeaedba92043deb0a",
-      "bytes": 30995,
+      "release_sha256": "7ac0da594dcafa014b33df91c03732d199bf566efd45bfc82742eb56e4df3456",
+      "bytes": 29718,
       "transformations": [
         "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved",
         "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved",
-        "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained"
+        "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained",
+        "Post-v0.1.0: current reload recovery and full-resolution support guidance; preserved historical activation evidence and public media mappings"
       ]
     },
     {
@@ -1341,9 +1342,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/cached-overlay.c",
-      "source_sha256": "78d3697c83ddcf7f1083dc7e470bd556f656fa64f85b3a45f4f4a718155f61d7",
-      "release_sha256": "78d3697c83ddcf7f1083dc7e470bd556f656fa64f85b3a45f4f4a718155f61d7",
-      "bytes": 34685,
+      "source_sha256": "5042c85cab1745b5129b05b584aaf224a924ae35b1b49d52486d80fcedfb1ddc",
+      "release_sha256": "5042c85cab1745b5129b05b584aaf224a924ae35b1b49d52486d80fcedfb1ddc",
+      "bytes": 36541,
       "transformations": []
     },
     {
@@ -1390,9 +1391,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/live-ui.c",
-      "source_sha256": "b4deac08a6a89db54d1dc3c74b09759b6194ab658810185afb9b5165d7b19805",
-      "release_sha256": "b4deac08a6a89db54d1dc3c74b09759b6194ab658810185afb9b5165d7b19805",
-      "bytes": 18726,
+      "source_sha256": "78ae97acc541ae6a09bae6cb79062b2749385b28dadded04ac315369886fb2d7",
+      "release_sha256": "78ae97acc541ae6a09bae6cb79062b2749385b28dadded04ac315369886fb2d7",
+      "bytes": 19964,
       "transformations": []
     },
     {
@@ -1456,6 +1457,13 @@
       "source_sha256": "c0e2147c285175e41603a17e512cbd5cd1a449e2c751463941b6aaee545a4d3f",
       "release_sha256": "c0e2147c285175e41603a17e512cbd5cd1a449e2c751463941b6aaee545a4d3f",
       "bytes": 1924,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/cage-source/ui-frame-guard.h",
+      "source_sha256": "38e4a9ea7ecac7dae39cf6cd085758b426829cdcd627ed7018dc8db2ee8742e3",
+      "release_sha256": "38e4a9ea7ecac7dae39cf6cd085758b426829cdcd627ed7018dc8db2ee8742e3",
+      "bytes": 2028,
       "transformations": []
     },
     {
@@ -1573,17 +1581,24 @@
       "transformations": []
     },
     {
+      "path": "hardware-tools/linux/live-dashboard-v1/reload-recovery-qualification-v1.json",
+      "source_sha256": "5eeac171c8e1f08e607d0ce54004055046967786da7734f236aebba96f15cb04",
+      "release_sha256": "5eeac171c8e1f08e607d0ce54004055046967786da7734f236aebba96f15cb04",
+      "bytes": 1683,
+      "transformations": []
+    },
+    {
       "path": "hardware-tools/linux/live-dashboard-v1/supervisor.py",
-      "source_sha256": "27f40faae8a871b7ea7ed2f7323bcf235a5c96c6e24fd552ba69970d28dbfb03",
-      "release_sha256": "27f40faae8a871b7ea7ed2f7323bcf235a5c96c6e24fd552ba69970d28dbfb03",
-      "bytes": 7896,
+      "source_sha256": "44eb930e7898da3a4b4e70371248f30a57c30b3a7bb76d0a6253d98194495985",
+      "release_sha256": "44eb930e7898da3a4b4e70371248f30a57c30b3a7bb76d0a6253d98194495985",
+      "bytes": 11650,
       "transformations": []
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/tests/run-offline-tests.sh",
-      "source_sha256": "0e489a64413fc1c571a56295be1fc46405d133aef80b07b613775f8ca444fba5",
-      "release_sha256": "0e489a64413fc1c571a56295be1fc46405d133aef80b07b613775f8ca444fba5",
-      "bytes": 174,
+      "source_sha256": "f22029a072becebc866f3d178bba44820d93655468641b4af65d3ef1d54c229a",
+      "release_sha256": "f22029a072becebc866f3d178bba44820d93655468641b4af65d3ef1d54c229a",
+      "bytes": 301,
       "transformations": []
     },
     {
@@ -1594,10 +1609,24 @@
       "transformations": []
     },
     {
+      "path": "hardware-tools/linux/live-dashboard-v1/tests/test-ui-frame-guard.c",
+      "source_sha256": "6de40c552baf78aaba320744e8bf9009f0aa94383b2b0fc022868643b1d2e3e5",
+      "release_sha256": "6de40c552baf78aaba320744e8bf9009f0aa94383b2b0fc022868643b1d2e3e5",
+      "bytes": 6531,
+      "transformations": []
+    },
+    {
       "path": "hardware-tools/linux/live-dashboard-v1/tests/verify-supervisor-lifecycle.py",
-      "source_sha256": "f961e6cf849dd5861a2a53a1dc17fb952546049ffb8edc90ef2385a660403e7a",
-      "release_sha256": "f961e6cf849dd5861a2a53a1dc17fb952546049ffb8edc90ef2385a660403e7a",
-      "bytes": 10806,
+      "source_sha256": "1bd2442fb37ae562d52c40db7ff5dc70f796acfb06bdd36db415b84ddb70511a",
+      "release_sha256": "1bd2442fb37ae562d52c40db7ff5dc70f796acfb06bdd36db415b84ddb70511a",
+      "bytes": 15339,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/tests/verify-video-geometry.py",
+      "source_sha256": "d9d2840e535a484cf7bb7a7a2e3473d7e317e12083eca19aadc3c66e6b17f96f",
+      "release_sha256": "d9d2840e535a484cf7bb7a7a2e3473d7e317e12083eca19aadc3c66e6b17f96f",
+      "bytes": 5016,
       "transformations": []
     },
     {

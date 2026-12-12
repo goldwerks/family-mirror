@@ -2,7 +2,7 @@
 
 This source release includes no background videos, stock footage, posters or old media archives. The default Base Style 1 and the FUI themes work without media. A video theme without its optional files cannot show its video; choose a nonvideo style until the assets are prepared.
 
-The interface stays 1080 × 1920. Tested native backgrounds are silent 540 × 960 H.264 High level 4.0, yuv420p, limited-range BT.709 at 24 FPS. Re-encoding with a different FFmpeg/x264 build can produce different bytes, so a historical output hash alone is not a universal rebuild requirement. Source hashes guard the stock inputs used by the supplied recipes.
+The interface stays 1080 × 1920. The supplied recipes produce silent 540 × 960 H.264 High level 4.0, yuv420p, limited-range BT.709 at 24 FPS. Current native source also accepts 1080 × 1920 video for all five allowlisted video styles, including the observed 1088-pixel decoder row padding. The latest Aquarium reload check used full-resolution video; see [its evidence](RELOAD_RECOVERY_FIX.md#validation-and-its-limits). The newer full-resolution and longer Jellyfish recipes are not yet in this package. Existing filenames and the browser mask remain unchanged; do not disable the mask without baking an equivalent edge into your own asset. Re-encoding with a different FFmpeg/x264 build can produce different bytes, so a historical output hash alone is not a universal rebuild requirement. Source hashes guard the stock inputs used by the supplied recipes.
 
 ## Original procedural backgrounds
 

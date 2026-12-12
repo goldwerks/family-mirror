@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select native Ocean or the established WebKit kiosk; fail back once."""
+"""Select the native video kiosk, with bounded fallback and recovery."""
 import json
 import os
 from pathlib import Path
@@ -14,6 +14,9 @@ from live_common import NATIVE_BACKGROUNDS
 HERE = Path(__file__).resolve().parent
 RUNTIME = Path('/run/family-mirror-kiosk')
 SETTINGS = Path('/home/mirror/.local/share/FamilyMirror/settings.json')
+DIAGNOSTICS = Path('/home/mirror/.local/state/FamilyMirror/kiosk')
+NATIVE_RETRY_DELAYS = (5, 15, 300)
+NATIVE_STABLE_SECONDS = 60
 MESA = '/usr/local/lib/family-mirror/with-mesa-26.1.6.sh'
 NORMAL = ['/usr/bin/cage', '-s', '--', MESA,
           '/usr/local/lib/family-mirror/with-gtk-runtime-v1.py',
@@ -25,6 +28,42 @@ def atomic_json(path, data):
     temporary.write_text(json.dumps(data, separators=(',', ':')) + '\n')
     os.chmod(temporary, 0o600)
     os.replace(temporary, path)
+
+
+def remember_failure(log_path, style, returncode, failures, retry_delay):
+    """Keep one small failure receipt across /run cleanup, without page data."""
+    reasons = []
+    try:
+        if log_path is not None:
+            # Compositor logs may include large timing arrays; inspect only a
+            # bounded tail and retain enum-like failure reasons, never raw lines.
+            try:
+                with log_path.open('rb') as source:
+                    source.seek(0, os.SEEK_END)
+                    source.seek(max(0, source.tell() - 1048576))
+                    lines = source.read(1048576).decode('utf-8', errors='replace').splitlines()
+            except OSError:
+                lines = []
+            for line in lines:
+                start = line.find('{')
+                if start < 0:
+                    continue
+                try:
+                    event = json.loads(line[start:])
+                except (ValueError, TypeError):
+                    continue
+                reason = event.get('reason') if isinstance(event, dict) else None
+                if isinstance(event, dict) and event.get('event') == 'failure' and isinstance(reason, str) and re.fullmatch(r'[A-Za-z0-9_:-]{1,160}', reason):
+                    if reason not in reasons:
+                        reasons.append(reason)
+        DIAGNOSTICS.mkdir(mode=0o700, parents=True, exist_ok=True)
+        atomic_json(DIAGNOSTICS / 'last-native-failure.json', {
+            'version': 1, 'failed_at': time.time(), 'style': style,
+            'returncode': returncode, 'consecutive_failures': failures,
+            'retry_in_seconds': retry_delay, 'reasons': reasons[-8:]})
+    except (OSError, ValueError, TypeError):
+        # A diagnostic write must never prevent display recovery.
+        print(json.dumps({'event': 'native_failure_receipt_unavailable'}), flush=True)
 
 
 def prune_runs(base, current):
@@ -79,6 +118,11 @@ def main():
     stream = None
     mode = None
     failed_ocean = False
+    failure_count = 0
+    retry_at = None
+    native_started = None
+    run_started_at = None
+    run = None
     last_style = None
     rendered_style = None
     result = 0
@@ -118,7 +162,7 @@ def main():
             stream = None
 
     def begin(requested):
-        nonlocal process, stream, mode, log_path, rendered_style
+        nonlocal process, stream, mode, log_path, rendered_style, native_started, run_started_at, run
         mode = requested
         rendered_style = style if requested == 'native-ocean' else None
         env = os.environ.copy()
@@ -147,27 +191,51 @@ def main():
             log_path = None
         process = subprocess.Popen(command, env=env, stdout=stream,
             stderr=subprocess.STDOUT if stream else None, process_group=0)
+        native_started = time.monotonic() if requested == 'native-ocean' else None
+        run_started_at = time.time()
+        write_status()
+
+    def write_status():
         atomic_json(base / 'status.json', {'mode': mode, 'pid': process.pid,
             'background_style': rendered_style,
-            'run': str(run) if run else None, 'native_failed': failed_ocean, 'started_at': time.time()})
+            'run': str(run) if run else None, 'native_failed': failed_ocean,
+            'native_failures': failure_count,
+            'native_retry_at': time.time() + max(0, retry_at - time.monotonic()) if retry_at is not None else None,
+            'started_at': run_started_at})
 
     try:
         while not stopping:
             style = settings.current_style()
             if last_style in NATIVE_BACKGROUNDS and style is not None and style != last_style:
                 failed_ocean = False
+                failure_count = 0
+                retry_at = None
+                if process is not None and mode == 'normal-webkit':
+                    write_status()
             last_style = style
+            now = time.monotonic()
+            if failed_ocean and style in NATIVE_BACKGROUNDS and retry_at is not None and now >= retry_at:
+                failed_ocean = False
+                retry_at = None
+                print(json.dumps({'event': 'native_retry', 'failures': failure_count}), flush=True)
             # Keep the historical transport mode name for diagnostic compatibility.
             desired = 'native-ocean' if style in NATIVE_BACKGROUNDS and not failed_ocean else 'normal-webkit'
             if process is not None and process.poll() is not None:
                 code = process.returncode
                 end_child()
+                now = time.monotonic()
                 if mode == 'native-ocean':
                     # A concurrent switch away from Ocean is an intentional
                     # teardown, not a failure that should block the next visit.
                     failed_ocean = style == rendered_style
+                    if failed_ocean:
+                        failure_count += 1
+                        retry_delay = NATIVE_RETRY_DELAYS[min(failure_count - 1, len(NATIVE_RETRY_DELAYS) - 1)]
+                        retry_at = now + retry_delay
+                        remember_failure(log_path, rendered_style, code, failure_count, retry_delay)
                     desired = 'normal-webkit'
-                    print(json.dumps({'event': 'native_fallback', 'returncode': code}), flush=True)
+                    print(json.dumps({'event': 'native_fallback', 'returncode': code,
+                        'failures': failure_count, 'retry_in_seconds': max(0, retry_at - now) if retry_at is not None else None}), flush=True)
                 else:
                     result = code or 1
                     break  # systemd owns normal-kiosk restart/backoff.
@@ -176,6 +244,10 @@ def main():
                 if stopping:
                     break
                 begin(desired)
+            if mode == 'native-ocean' and failure_count and native_started is not None and now - native_started >= NATIVE_STABLE_SECONDS:
+                failure_count = 0
+                write_status()
+                print(json.dumps({'event': 'native_recovered'}), flush=True)
             if log_path and log_path.stat().st_size > 4 * 1024 * 1024:
                 # Child inherits O_APPEND, so truncation cannot leave sparse
                 # holes or move it back to an obsolete file after rotation.

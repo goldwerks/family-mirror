@@ -56,7 +56,7 @@ Do not install every old test override in `hardware-tools`. Many folders preserv
 
 Follow [Media preparation](MEDIA.md). The source repository intentionally contains no stock footage or finished video files. Cyberpunk Retro and Digital Rise have procedural recipes; Deep Sea and Aquarium have source-verified stock recipes. Ocean's historical recipe has an unavailable prepared-intermediate dependency, so use one of the complete recipes for a new installation.
 
-Use the exact documented filenames in `public/media/`. For the tested native path, clips are **540 × 960 H.264 at 24 FPS** and the UI/display remains **1080 × 1920**. Generating the clip can be done on a separate computer, then the result copied to the mirror.
+Use the exact documented filenames in `public/media/`. The supplied recipes produce **540 × 960 H.264 at 24 FPS** and the UI/display remains **1080 × 1920**. Current native source also accepts compatible **1080 × 1920** assets; full-resolution recipes remain a [release gap](RELEASE_GAPS.md). Generating the clip can be done on a separate computer, then the result copied to the mirror.
 
 Finish the native-runtime prerequisites before selecting that path. In particular, private Mesa, the prepared GStreamer plugin set, matching wlroots headers/runtime, and the exact-build private WebKit correction are separate requirements. The [runtime guide](NATIVE_RUNTIME_SETUP.md) lists each one. If your library versions differ, do not bypass hash checks to make installation proceed.
 

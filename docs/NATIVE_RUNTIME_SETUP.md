@@ -254,7 +254,7 @@ Prepare at least one background using [Media preparation](MEDIA.md). Clips and p
 | Deep Sea | `deep-sea-loop.mp4` |
 | Aquarium | `aquarium-loop.mp4` |
 
-These are MP4/H.264 backgrounds prepared at 540 x 960 and 24 FPS. UI output stays 1080 x 1920. A missing or incompatible file causes fallback; selecting a style does not download its video. The same named styles in a desktop browser do not prove native hardware playback is active.
+The included MP4/H.264 recipes produce 540 x 960 at 24 FPS. The current compositor also supports compatible 1080 x 1920 video for these five styles, with validated visible crop and 1080/1088 storage widths. UI output stays 1080 x 1920. The filenames above remain the public defaults; full-resolution media recipes are not bundled. A missing or incompatible file causes fallback; selecting a style does not download its video. The same named styles in a desktop browser do not prove native hardware playback is active.
 
 ## 8. Activate only after the application and fallback work
 
@@ -299,6 +299,8 @@ The application service must also be enabled independently. This project has ser
 
 ## Recovery and maintenance
 
+Current source includes [bounded reload recovery](RELOAD_RECOVERY_FIX.md). Pulling the repository does not replace an already installed binary: rebuild and deploy the compositor plus supervisor as described in that guide. The exact WebKit hashes above remain unchanged; historical Cage build hashes are not hashes of this new build.
+
 To disable only this native integration and return to the working browser:
 
 ```sh
@@ -316,8 +318,8 @@ Do not remove the video compatibility libraries or normal-renderer environment a
 | Only clock persists | Exact private WebKit library and receipt, hash checks, actual child-process library mapping |
 | Video absent | Installed local filename, private GStreamer factory selection, Hantro support, NV12 capability gate |
 | Wrapped edge | Prefix slot records and tested driver version; do not compensate by moving CSS/video |
-| Native failure stays latched | Fix its cause, switch to Base and back, or restart the kiosk; repeated blind restarts do not repair a missing dependency |
-| Failure after HTML/CSS/JS update | Wait for the app server, then restart the kiosk; avoid hot-navigation inside a running native compositor |
+| Native failure remains in fallback | Current supervisor retries after 5, 15, then 300 seconds; inspect `native_retry_at` and the private failure receipt. Old installations still latch until restart/theme change. See [reload recovery](RELOAD_RECOVERY_FIX.md). |
+| Failure after HTML/CSS/JS update | Current compositor holds transient invalid frames during reload. Wait for app readiness, then check the native PID/status. Persistent invalid alpha still fails after five seconds. Older binaries require a kiosk restart. |
 
 After system library, kernel or display-driver updates, repeat the compatibility checks. Retain previous working binaries and hashes. Do not publish real calendar screenshots, OAuth stores or raw household diagnostics in support reports.
 

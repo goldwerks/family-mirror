@@ -3,7 +3,9 @@
 import contextlib
 import importlib.util
 import io
+import json
 import sys
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -22,11 +24,12 @@ class FakePath:
     def open(self, *args, **kwargs): return io.StringIO()
 
 
-def run_case(styles, fail_native_at=None, fail_normal_at=None, stop_step=None):
+def run_case(styles, fail_native_at=None, fail_normal_at=None, stop_step=None, native_failures=None):
     spec = importlib.util.spec_from_file_location('review_supervisor', SOURCE)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    state = SimpleNamespace(step=0, handlers={}, starts=[], events=[], writes=[], failed=False)
+    state = SimpleNamespace(step=0, handlers={}, starts=[], events=[], writes=[], failed=False, receipts=[], native_failure_index=0)
+    failures = list(native_failures if native_failures is not None else ([] if fail_native_at is None else [fail_native_at]))
     real_settings = mod.Settings
 
     class Settings:
@@ -39,11 +42,16 @@ def run_case(styles, fail_native_at=None, fail_normal_at=None, stop_step=None):
             self.native = any('cage-live-dashboard' in str(arg) for arg in command)
             state.starts.append((command, kwargs, self))
             state.events.append(('start', self.pid, self.native))
+            self.started_step = state.step
         def poll(self):
-            failure = fail_native_at if self.native else fail_normal_at
-            if failure is not None and state.step >= failure and not state.failed:
+            if self.returncode is not None:
+                return self.returncode
+            if self.native and state.native_failure_index < len(failures) and state.step >= failures[state.native_failure_index]:
+                state.native_failure_index += 1
+                self.returncode = 79
+            elif not self.native and fail_normal_at is not None and state.step >= fail_normal_at and not state.failed:
                 state.failed = True
-                self.returncode = 79 if self.native else 9
+                self.returncode = 9
             return self.returncode
         def wait(self, timeout):
             state.events.append(('wait', self.pid, timeout))
@@ -52,7 +60,7 @@ def run_case(styles, fail_native_at=None, fail_normal_at=None, stop_step=None):
 
     def sleep(seconds):
         state.step += 1
-        if state.step > 50: raise AssertionError('fixture exceeded bounded steps')
+        if state.step > max(len(styles), stop_step or 0) + 1: raise AssertionError('fixture exceeded bounded steps')
         if state.step >= (stop_step if stop_step is not None else len(styles)):
             state.handlers[15](15, None)
 
@@ -69,10 +77,11 @@ def run_case(styles, fail_native_at=None, fail_normal_at=None, stop_step=None):
     mod.signal = SimpleNamespace(SIGTERM=15, SIGKILL=9, SIGINT=2, SIGHUP=1,
         signal=lambda sig, handler:state.handlers.__setitem__(sig, handler))
     mod.subprocess = SimpleNamespace(Popen=Process, STDOUT=-2, TimeoutExpired=TimeoutError)
-    mod.time = SimpleNamespace(sleep=sleep, time=lambda:state.step*.5)
+    mod.time = SimpleNamespace(sleep=sleep, time=lambda:state.step*.5, monotonic=lambda:state.step*.5)
     mod.atomic_json = lambda path, data:state.writes.append(data)
     # Filesystem retention is reviewed separately; this fixture owns no files.
     if hasattr(mod, 'prune_runs'): mod.prune_runs = lambda *args: None
+    mod.remember_failure = lambda *args: state.receipts.append(args)
     with contextlib.redirect_stdout(io.StringIO()):
         code = mod.main()
     state.code = code
@@ -114,6 +123,41 @@ def main():
     count += 1
     s = run_case(['ocean']*5, fail_native_at=1)
     assert modes(s) == [True, False] and s.writes[-1]['native_failed'] is True
+    count += 1
+    # One failure does not permanently latch fallback: the normal renderer is
+    # visible during a five-second cooldown, then the same native style returns.
+    recovered = run_case(['ocean']*145, fail_native_at=1)
+    assert modes(recovered) == [True, False, True]
+    assert [item[2].started_step for item in recovered.starts] == [0, 1, 11]
+    assert recovered.writes[-2]['native_failed'] is False
+    assert recovered.writes[-2]['native_failures'] == 0
+    assert recovered.writes[1]['native_retry_at'] == 5.5
+    assert len(recovered.receipts) == 1 and recovered.receipts[0][-2:] == (1, 5)
+    count += 1
+    # Consecutive quick failures get one short second retry, then a five-minute
+    # cooldown. A still-broken native path stays at that long cadence.
+    repeated = run_case(['ocean']*1248, native_failures=[1, 12, 43, 644])
+    assert modes(repeated) == [True, False, True, False, True, False, True, False, True]
+    assert [item[2].started_step for item in repeated.starts] == [0, 1, 11, 12, 42, 43, 643, 644, 1244]
+    assert [receipt[-1] for receipt in repeated.receipts] == [5, 15, 300, 300]
+    count += 1
+    # Sixty seconds alive restores the short retry allowance on a later fault.
+    stable = run_case(['ocean']*146, native_failures=[1, 133])
+    assert [receipt[-1] for receipt in stable.receipts] == [5, 5]
+    assert [item[2].started_step for item in stable.starts] == [0, 1, 11, 133, 143]
+    count += 1
+    # Native recovery is interruptible, and normal fallback failures are still
+    # systemd's responsibility rather than an unbounded in-process loop.
+    stopped = run_case(['ocean']*30, fail_native_at=1, stop_step=5)
+    assert modes(stopped) == [True, False]
+    fallback_failed = run_case(['ocean']*30, fail_native_at=1, fail_normal_at=2)
+    assert modes(fallback_failed) == [True, False] and fallback_failed.code == 9
+    count += 1
+    # Every retry tears down the complete prior family before starting another.
+    for state in (recovered, repeated, stable):
+        for current, following in zip(state.starts, state.starts[1:]):
+            old, new = current[2], following[2]
+            assert state.events.index(('killpg', old.pid, 9)) < state.events.index(('start', new.pid, new.native))
     count += 1
     assert s.starts[0][1]['env']['MIRROR_LIVE_MXSFB_OVERLAY_PREFIX_BYTES'] == '64'
     assert 'MIRROR_LIVE_MXSFB_OVERLAY_PREFIX_BYTES' not in s.starts[1][1]['env']
@@ -208,6 +252,31 @@ def main():
         reads = file.reads
         assert settings.current_style() == native_style and file.reads == reads
         count += 1
+    # The actual diagnostic archive survives runtime-directory cleanup and
+    # retains only small, validated reason codes, not arbitrary page/log text.
+    spec = importlib.util.spec_from_file_location('receipt_supervisor', SOURCE)
+    archive_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(archive_mod)
+    with tempfile.TemporaryDirectory() as temporary:
+        folder = Path(temporary)
+        archive_mod.DIAGNOSTICS = folder / 'durable'
+        log = folder / 'compositor.log'
+        log.write_text('private calendar content\n' +
+            'MIRROR_LIVE_UI_V1 {"event":"failure","reason":"UI_first_physical_row_not_transparent"}\n' +
+            'MIRROR_LIVE_DASHBOARD_V1 {"event":"failure","reason":"UI_first_physical_row_not_transparent"}\n' +
+            '{"event":"failure","reason":"private@example.com and calendar title"}\n')
+        archive_mod.remember_failure(log, 'ocean', 79, 1, 5)
+        receipt = json.loads((archive_mod.DIAGNOSTICS / 'last-native-failure.json').read_text())
+        assert receipt['reasons'] == ['UI_first_physical_row_not_transparent']
+        assert receipt['returncode'] == 79 and receipt['retry_in_seconds'] == 5
+        assert 'private' not in json.dumps(receipt)
+        log.unlink()
+        assert (archive_mod.DIAGNOSTICS / 'last-native-failure.json').exists()
+        archive_mod.remember_failure(None, 'aquarium', 1, 3, 300)
+        receipt = json.loads((archive_mod.DIAGNOSTICS / 'last-native-failure.json').read_text())
+        assert receipt['style'] == 'aquarium' and receipt['reasons'] == []
+        assert len(list(archive_mod.DIAGNOSTICS.iterdir())) == 1
+    count += 1
     print(f'PASS {count} supervisor lifecycle/cache checks (all process/signal/IO effects mocked)')
 
 

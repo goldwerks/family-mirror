@@ -182,7 +182,7 @@ def main():
             os.fsync(stream.fileno())
         temporary.replace(destination)
     result = {'schema': 'family-mirror-release-source-copy-v1', 'source_root_recorded': False, 'files': [row for _, _, _, row in prepared]}
-    RECEIPT.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    RECEIPT.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({'copied_files': len(prepared), 'bytes': sum(row['bytes'] for row in result['files']), 'transformed_files': sum(bool(row['transformations']) for row in result['files'])}))
 
 if __name__ == '__main__':
