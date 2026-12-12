@@ -88,11 +88,14 @@ Live WebKit UI → transparent SHM buffer → ARGB hardware overlay
 Cage still converts and rotates video into the display's RGB primary plane. This is not direct NV12 scanout or a claim that every operation is zero-copy. The UI uses an exact-build WebKit repaint correction so partial updates retain the static calendar and chore pixels.
 
 - [Runtime architecture, dependencies and fallback](hardware-tools/linux/live-dashboard-v1/README.md)
+- [Top-to-bottom wrapping: the overlay address correction](docs/DISPLAY_WRAP_FIX.md)
 - [Source patch and evidence for the WebKit correction](hardware-tools/linux/live-dashboard-v1/webkit-software-fix/README.md)
 - [Graphics investigation: useful fixes, failures and measurement limits](docs/GRAPHICS_INVESTIGATION.md)
 - [Preservation index for source and private test evidence](docs/GRAPHICS_TEST_ARCHIVE.md)
 
 Recent device counters were approximately 23.98 advancing video buffers/s, with zero skipped generations in the recorded 60–120-second checks. Actual display-buffer checks retained the complete translucent UI. Earlier cached-UI, callback-only and withdrawn tests are labeled separately. No universal hardware compatibility, uniform frame spacing, reboot reliability or indefinite soak-test result is claimed.
+
+**Display alignment update:** the tested BOE board's native overlay now stores UI pixels behind a 64-byte backing prefix to compensate for the driver's overlay address adjustment. The owner confirmed that this resolved the apparent top-to-bottom wrapping. The video-edge mask uses a 12px black inset, 80px rounded corners and a 4px inward fade. Full-resolution UI, transparent panels and approximately 24 advancing video frames/s are retained. See the [cause, implementation and validation](docs/DISPLAY_WRAP_FIX.md) before applying this device-specific correction to another driver or board.
 
 The native package assumes a particular working Linux installation, kernel/display setup, user and paths. It contains source and build records, not the kernel, bootloader, root filesystem, extracted development packages or prebuilt libraries. Do not apply exact-build offsets to a different WebKit binary. Installing Linux on a stock unit is outside this initial release.
 

@@ -34,7 +34,7 @@ test('shared events deduplicate friendly labels while retaining original names, 
 
 class MemoryStore {
   constructor(){this.values={'google.dat':{client,accounts:structuredClone(accounts)}};this.writes=[];}
-  read(name,fallback){return structuredClone(this.values[name]??fallback);}
+  read(name,fallback){const value=structuredClone(this.values[name]??fallback);if(name==='settings.json')value.config.timezone='UTC';return value;}
   write(name,value){this.values[name]=structuredClone(value);this.writes.push(name);}
 }
 async function connect(store){
@@ -47,7 +47,7 @@ async function connect(store){
 
 test('aliases update cached timed/all-day events without Google calls and survive refresh/restart, while phone state stays private',async()=>{
   const request=OAuth2Client.prototype.request;let requests=0,app;
-  const now=Date.now(),today=dateInZone(now),start=new Date(now+3600000).toISOString(),end=new Date(now+7200000).toISOString();
+  const now=Date.now(),today=dateInZone(now,'UTC'),start=new Date(now+3600000).toISOString(),end=new Date(now+7200000).toISOString();
   OAuth2Client.prototype.request=async function(options){
     requests++;assert.equal(options.method,'GET');
     if(options.url.endsWith('/calendarList')){

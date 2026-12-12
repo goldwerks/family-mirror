@@ -14,6 +14,8 @@ The manifest identifies package bytes; historical device manifests identify the 
 
 `source-freeze.json` retains the original v0.1.0 feature boundary. Later selective corrections are recorded in `post-release-updates.json`; they do not admit newer application features automatically. Preserve the original tag and its release notes when applying a follow-up.
 
+The overlay-address and final mask update is recorded in `display-wrap-update.json`, including exact source hashes, bounded device measurements and browser-check summaries. Historical source/build manifests describe their original tested builds; `RELEASE_MANIFEST.json` describes the current package bytes.
+
 The native connection-warning check uses synthetic content at the physical 1920 × 1080 buffer size. Supply an existing Playwright module explicitly:
 
 ```sh

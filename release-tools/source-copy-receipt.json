@@ -634,9 +634,11 @@
     {
       "path": "docs/GRAPHICS_INVESTIGATION.md",
       "source_sha256": "3a0b070172df1060cbf2101f04a21e5b0e97fa8b9e81bb4a5fe644e2a0481922",
-      "release_sha256": "3a0b070172df1060cbf2101f04a21e5b0e97fa8b9e81bb4a5fe644e2a0481922",
-      "bytes": 118587,
-      "transformations": []
+      "release_sha256": "35bcd557bd86ecb1dad44f58380de4cebfdf2a1762bfa48c513407ea8552c4f1",
+      "bytes": 121213,
+      "transformations": [
+        "Post-v0.1.0: appended verified overlay-prefix and mask findings; original investigation evidence retained"
+      ]
     },
     {
       "path": "docs/GRAPHICS_TEST_ARCHIVE.md",
@@ -1278,10 +1280,11 @@
     {
       "path": "hardware-tools/linux/live-dashboard-v1/README.md",
       "source_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
-      "release_sha256": "9cd5b34604e265a92d864065e98d3538b15db79db5fca970462016481eab1f01",
-      "bytes": 28637,
+      "release_sha256": "cfb3f89c1eb08ae36575d2f8f6da76f1c43834c2474c7adf6c0de2182cf11e8d",
+      "bytes": 30727,
       "transformations": [
-        "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved"
+        "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved",
+        "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved"
       ]
     },
     {
@@ -1384,9 +1387,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/live-ui.c",
-      "source_sha256": "683b3f69315941f183cf776fd669690acf07d1bc833c2d2ac0ec3abcc1019ae6",
-      "release_sha256": "683b3f69315941f183cf776fd669690acf07d1bc833c2d2ac0ec3abcc1019ae6",
-      "bytes": 17761,
+      "source_sha256": "b4deac08a6a89db54d1dc3c74b09759b6194ab658810185afb9b5165d7b19805",
+      "release_sha256": "b4deac08a6a89db54d1dc3c74b09759b6194ab658810185afb9b5165d7b19805",
+      "bytes": 18726,
       "transformations": []
     },
     {
@@ -1568,9 +1571,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/supervisor.py",
-      "source_sha256": "477d6c30689bf6e25195f6590456d8c131be0366ffab7468833fb31e839431a8",
-      "release_sha256": "477d6c30689bf6e25195f6590456d8c131be0366ffab7468833fb31e839431a8",
-      "bytes": 7832,
+      "source_sha256": "27f40faae8a871b7ea7ed2f7323bcf235a5c96c6e24fd552ba69970d28dbfb03",
+      "release_sha256": "27f40faae8a871b7ea7ed2f7323bcf235a5c96c6e24fd552ba69970d28dbfb03",
+      "bytes": 7896,
       "transformations": []
     },
     {
@@ -1589,9 +1592,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/tests/verify-supervisor-lifecycle.py",
-      "source_sha256": "135019cecb1ac1280a7d2f5bd322ec322e5ef4df8eb2a11d59777c4ef07dd69a",
-      "release_sha256": "135019cecb1ac1280a7d2f5bd322ec322e5ef4df8eb2a11d59777c4ef07dd69a",
-      "bytes": 10136,
+      "source_sha256": "f961e6cf849dd5861a2a53a1dc17fb952546049ffb8edc90ef2385a660403e7a",
+      "release_sha256": "f961e6cf849dd5861a2a53a1dc17fb952546049ffb8edc90ef2385a660403e7a",
+      "bytes": 10806,
       "transformations": []
     },
     {
@@ -2234,10 +2237,11 @@
     {
       "path": "public/index.html",
       "source_sha256": "16a7e811c540b7ca876159cd8b08790e48ec70b1bb59fae90c1ead1b54f15cda",
-      "release_sha256": "d701602e8eac2763560564cb33239c680a5a11f16af25e7e372b12572b30a866",
-      "bytes": 14508,
+      "release_sha256": "53c36829f4c838e3df9e43d94d69b856a9d1a186b1ae4718eb5a6cb0be93df97",
+      "bytes": 14564,
       "transformations": [
-        "Neutral location placeholder"
+        "Neutral location placeholder",
+        "Post-v0.1.0: added only the video-edge stylesheet link; original application feature boundary retained"
       ]
     },
     {
@@ -2488,6 +2492,13 @@
       "transformations": []
     },
     {
+      "path": "public/styles/video-edge.css",
+      "source_sha256": "31f85e6c704362013a7d1ee8873b285c55c5642ccb53a1ea9bc2933bc61713c4",
+      "release_sha256": "31f85e6c704362013a7d1ee8873b285c55c5642ccb53a1ea9bc2933bc61713c4",
+      "bytes": 2349,
+      "transformations": []
+    },
+    {
       "path": "server.mjs",
       "source_sha256": "152df042146aa3607dfea449b9dd6b2c10aeed552a96006a108cc973ecd53484",
       "release_sha256": "22b0cfe64c6aafc4cf10c6b40358a1e0d50dcdeda9dfbc0a20dc1a9c9d9ec268",
@@ -2526,9 +2537,9 @@
     },
     {
       "path": "test/calendar-labels.test.mjs",
-      "source_sha256": "e4555277c73671911ae6cca94687be6fd12080e900f96c5598e1b6c49df24bc5",
-      "release_sha256": "e4555277c73671911ae6cca94687be6fd12080e900f96c5598e1b6c49df24bc5",
-      "bytes": 8083,
+      "source_sha256": "cea8563a97a141ec8d28aaa0661adf947fd2b21dfbe965fcaabf3cd610609678",
+      "release_sha256": "cea8563a97a141ec8d28aaa0661adf947fd2b21dfbe965fcaabf3cd610609678",
+      "bytes": 8161,
       "transformations": []
     },
     {

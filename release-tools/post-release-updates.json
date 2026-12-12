@@ -27,5 +27,13 @@
       "current_release_sha256": "6bc46e9b297413a21d8a93b11bd99f8b51dd607d9d8f8140bbf392589e13257a"
     }
   ],
-  "new_release_or_tag": false
+  "new_release_or_tag": false,
+  "later_updates": [
+    {
+      "id": "2026-12-11-overlay-prefix-and-inset-mask",
+      "record": "display-wrap-update.json",
+      "status": "owner_confirmed_and_permanently_installed",
+      "new_release_or_tag": false
+    }
+  ]
 }

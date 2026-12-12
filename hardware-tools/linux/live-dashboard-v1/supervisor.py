@@ -133,6 +133,7 @@ def main():
             env.update({'MIRROR_LIVE_DASHBOARD': '1', 'MIRROR_LIVE_PRODUCTION': '1',
                 'MIRROR_LIVE_BACKGROUND_STYLE': rendered_style,
                 'MIRROR_LIVE_MAX_SECONDS': '0', 'MIRROR_LIVE_RUN_DIR': str(run),
+                'MIRROR_LIVE_MXSFB_OVERLAY_PREFIX_BYTES': '64',
                 'MIRROR_OVERLAY_TEST': 'overlay', 'MIRROR_OVERLAY_ALPHA': 'straight',
                 'MIRROR_DIRECT_DECODER_SINK': 'waylandsink', 'WLR_DRM_FORCE_LIBLIFTOFF': '1'})
             command = [MESA, str(HERE / 'build/cage-live-dashboard-v1'), '-s', '--',

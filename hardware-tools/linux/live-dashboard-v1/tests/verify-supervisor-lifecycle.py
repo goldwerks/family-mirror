@@ -63,6 +63,7 @@ def run_case(styles, fail_native_at=None, fail_normal_at=None, stop_step=None):
         getuid=lambda:1000,
         environ={'RUNTIME_DIRECTORY':str(mod.RUNTIME), 'MIRROR_LIVE_BAD':'1',
                  'MIRROR_OVERLAY_BAD':'1', 'MIRROR_DIRECT_BAD':'1',
+                 'MIRROR_LIVE_MXSFB_OVERLAY_PREFIX_BYTES':'inherited-invalid',
                  'WLR_DRM_FORCE_LIBLIFTOFF':'1', 'SAFE_VALUE':'keep'},
         killpg=lambda pid, sig:state.events.append(('killpg', pid, sig)))
     mod.signal = SimpleNamespace(SIGTERM=15, SIGKILL=9, SIGINT=2, SIGHUP=1,
@@ -96,6 +97,10 @@ def main():
             assert not any(k.startswith(('MIRROR_LIVE_', 'MIRROR_OVERLAY_', 'MIRROR_DIRECT_')) for k in kw['env'])
             assert 'WLR_DRM_FORCE_LIBLIFTOFF' not in kw['env']
     count += 1
+    # The explicit native prefix must replace an inherited invalid value;
+    # switching back to the normal renderer must remove it entirely.
+    assert [kw['env'].get('MIRROR_LIVE_MXSFB_OVERLAY_PREFIX_BYTES') for _,kw,_ in s.starts] == [None,'64',None,'64']
+    count += 1
     for i, (_, _, process) in enumerate(s.starts):
         start = s.events.index(('start', process.pid, process.native))
         term = s.events.index(('killpg', process.pid, 15))
@@ -109,6 +114,9 @@ def main():
     count += 1
     s = run_case(['ocean']*5, fail_native_at=1)
     assert modes(s) == [True, False] and s.writes[-1]['native_failed'] is True
+    count += 1
+    assert s.starts[0][1]['env']['MIRROR_LIVE_MXSFB_OVERLAY_PREFIX_BYTES'] == '64'
+    assert 'MIRROR_LIVE_MXSFB_OVERLAY_PREFIX_BYTES' not in s.starts[1][1]['env']
     count += 1
     s = run_case(['ocean', 'ocean', 'ocean', 'base', 'ocean'], fail_native_at=1)
     assert modes(s) == [True, False, True] and s.writes[-1]['native_failed'] is False
@@ -142,6 +150,8 @@ def main():
     assert modes(s) == [True]*len(cycle) + [False]
     assert [kw['env'].get('MIRROR_LIVE_BACKGROUND_STYLE') for _,kw,_ in s.starts] == cycle + [None]
     assert [entry.get('background_style') for entry in s.writes[:-1]] == cycle + [None]
+    assert [kw['env'].get('MIRROR_LIVE_MXSFB_OVERLAY_PREFIX_BYTES') for _,kw,_ in s.starts] == ['64']*len(cycle) + [None]
+    count += 1
     for index, (_,_,process) in enumerate(s.starts[:-1]):
         next_process = s.starts[index+1][2]
         assert s.events.index(('killpg',process.pid,9)) < s.events.index(('start',next_process.pid,next_process.native))

@@ -1,5 +1,5 @@
 {
-  "scope": "Offline staged source/fixture checks only; no mirror access, no compiler, no dependency install",
+  "scope": "Current staged application tests and offline source/browser checks; separately recorded device evidence is historical to the retained update, not a new device run during packaging",
   "app_test_report": "test-report.json",
   "helpers": [
     {
@@ -35,10 +35,10 @@
         "hardware-tools/linux/live-dashboard-v1/tests/verify-supervisor-lifecycle.py"
       ],
       "exit_code": 0,
-      "output": "PASS 75 supervisor lifecycle/cache checks (all process/signal/IO effects mocked)"
+      "output": "PASS 78 supervisor lifecycle/cache checks (all process/signal/IO effects mocked)"
     }
   ],
-  "source_copy_receipt_sha256": "f206db5feb5c40cb24874f13fbbf3151ab30cd0016bdd2b7852eb9861ed9eef6",
+  "source_copy_receipt_sha256": "e32b2203e596090de855687d33be877c5d6bff6e063593d48271efac05af6bc0",
   "native_alert_browser_check": {
     "command": "node release-tools/verify-native-alert.mjs --playwright <existing-module-entry>",
     "receipt": "native-alert-check.json",
@@ -46,8 +46,26 @@
     "synthetic_only": true,
     "screenshots_saved": false
   },
-  "application_test_reuse": {
-    "reason": "Application source and application tests remain byte-identical to the v0.1.0 snapshot; the follow-up changes native-only injected CSS and documentation.",
-    "base_commit": "b450ec222fede42a6061d4b7f897de7f868d7adf"
-  }
+  "application_test_run": {
+    "tests": 116,
+    "passed": 116,
+    "failed": 0,
+    "fixture_correction": "Calendar-label all-day dates and settings share UTC, retaining complete default settings; no production calendar change."
+  },
+  "video_mask_browser_check": {
+    "synthetic_only": true,
+    "release_css_sha256": "31f85e6c704362013a7d1ee8873b285c55c5642ccb53a1ea9bc2933bc61713c4",
+    "chromium_cases": 14,
+    "webkit_cases": 14,
+    "passed": true,
+    "inset_px": 12,
+    "corner_radius_px": 80,
+    "inward_fade_px": 4,
+    "native_first_row_alpha_zero": true,
+    "ui_video_geometry_unchanged": true,
+    "extra_chromium_drawing_layers": false,
+    "real_accounts_or_media_used": false,
+    "images_included_in_package": false
+  },
+  "retained_device_evidence": "display-wrap-update.json"
 }

@@ -42,6 +42,7 @@ struct ui_slot {
  struct wlr_buffer base;
  int fd, dma_fd;
  uint32_t handle, pitch;
+ size_t prefix_bytes;
  uint64_t size;
  uint8_t *pixels;
  pixman_region32_t stale;
@@ -64,6 +65,7 @@ struct cg_live_ui {
  uint64_t considered_pixels, equal_pixels;
  uint64_t work_ns, work_max_ns, first_alpha_zero, first_alpha_fractional, first_alpha_opaque;
  bool ready;
+ size_t overlay_prefix_bytes;
  uint64_t last_commit_ns, awake_since_ns;
  bool awake;
  double next_health_check;
@@ -106,22 +108,26 @@ static bool slot_dmabuf(struct wlr_buffer *base,struct wlr_dmabuf_attributes *at
  return true;
 }
 static const struct wlr_buffer_impl slot_impl={.destroy=destroy_slot,.get_dmabuf=slot_dmabuf};
-static struct ui_slot *create_slot(int fd) {
+static struct ui_slot *create_slot(int fd, size_t prefix_bytes) {
  struct ui_slot *slot=calloc(1,sizeof(*slot)); if (!slot) return NULL;
+ slot->prefix_bytes=prefix_bytes;
  slot->fd=fcntl(fd,F_DUPFD_CLOEXEC,3); slot->dma_fd=-1;
  pixman_region32_init_rect(&slot->stale,0,0,UI_W,UI_H);
  wlr_buffer_init(&slot->base,&slot_impl,UI_W,UI_H);
  if (slot->fd<0) goto bad;
- struct drm_mode_create_dumb create={.width=UI_W,.height=UI_H,.bpp=32};
+ /* Reserve backing storage without changing exposed framebuffer geometry/offset. */
+ struct drm_mode_create_dumb create={.width=UI_W,.height=UI_H+(prefix_bytes ? 1 : 0),.bpp=32};
  if (drmIoctl(slot->fd,DRM_IOCTL_MODE_CREATE_DUMB,&create)!=0) goto bad;
  slot->handle=create.handle; slot->pitch=create.pitch; slot->size=create.size;
- if (slot->pitch<UI_STRIDE || slot->size<(uint64_t)slot->pitch*UI_H || slot->size>SIZE_MAX) goto bad;
+ if (slot->pitch<UI_STRIDE || slot->size<(uint64_t)prefix_bytes+(uint64_t)slot->pitch*UI_H || slot->size>SIZE_MAX) goto bad;
+ if (prefix_bytes && slot->pitch!=UI_STRIDE) goto bad;
  struct drm_mode_map_dumb map={.handle=slot->handle};
  if (drmIoctl(slot->fd,DRM_IOCTL_MODE_MAP_DUMB,&map)!=0) goto bad;
  slot->pixels=mmap(NULL,slot->size,PROT_READ|PROT_WRITE,MAP_SHARED,slot->fd,map.offset);
  if (slot->pixels==MAP_FAILED) goto bad;
  memset(slot->pixels,0,slot->size);
  if (drmPrimeHandleToFD(slot->fd,slot->handle,DRM_CLOEXEC|DRM_RDWR,&slot->dma_fd)!=0) goto bad;
+ if(prefix_bytes)fprintf(stderr,UI_PREFIX "{\"event\":\"overlay_slot\",\"prefix_bytes\":%zu,\"pitch\":%u,\"allocation_bytes\":%" PRIu64 ",\"exposed_width\":%d,\"exposed_height\":%d,\"fb_offset\":0}\n",prefix_bytes,slot->pitch,slot->size,UI_W,UI_H);
  return slot;
  bad: wlr_buffer_drop(&slot->base); return NULL;
 }
@@ -133,7 +139,7 @@ static void update_slot(struct cg_live_ui *ui) {
  int count; pixman_box32_t *boxes=pixman_region32_rectangles(&slot->stale,&count);
  for (int i=0;i<count;i++) for (int y=boxes[i].y1;y<boxes[i].y2;y++) {
   size_t start=(size_t)boxes[i].x1*4, bytes=(size_t)(boxes[i].x2-boxes[i].x1)*4;
-  memcpy(slot->pixels+(size_t)y*slot->pitch+start,ui->canonical+(size_t)y*UI_STRIDE+start,bytes);
+  memcpy(slot->pixels+slot->prefix_bytes+(size_t)y*slot->pitch+start,ui->canonical+(size_t)y*UI_STRIDE+start,bytes);
   ui->copied_pixels+=bytes/4;
  }
  pixman_region32_clear(&slot->stale); slot->generation=ui->generation; ui->selected=slot;
@@ -214,7 +220,17 @@ static void on_ui_commit(struct wl_listener *listener,void *data) {
 }
 bool cg_live_ui_init(struct cg_server *server,struct wlr_compositor *normal) {
  const char *enabled=getenv("MIRROR_LIVE_DASHBOARD"); if (!enabled || strcmp(enabled,"1")) return false;
+ size_t overlay_prefix_bytes=0;
+ const char *prefix=getenv("MIRROR_LIVE_MXSFB_OVERLAY_PREFIX_BYTES");
+ if(prefix && strcmp(prefix,"0")!=0) {
+  if(strcmp(prefix,"64")!=0) {
+   fprintf(stderr,UI_PREFIX "{\"event\":\"failure\",\"reason\":\"invalid_mxsfb_overlay_prefix_bytes\"}\n");
+   return false;
+  }
+  overlay_prefix_bytes=64;
+ }
  struct cg_live_ui *ui=calloc(1,sizeof(*ui)); if(!ui)return false;
+ ui->overlay_prefix_bytes=overlay_prefix_bytes;
  ui->server=server; ui->normal_compositor=normal; ui->video_active=true; server->live_ui=ui;
  const char *run=getenv("MIRROR_LIVE_RUN_DIR"); if(!run || run[0]!='/'){set_error(ui,"missing_private_run_directory");return false;}
  ui->run_dir=strdup(run);ui->canonical=calloc(1,UI_BYTES);ui->previous_premultiplied=calloc(1,UI_BYTES);if(!ui->run_dir||!ui->canonical||!ui->previous_premultiplied)return false;
@@ -250,7 +266,7 @@ void cg_live_ui_unmap(struct cg_view *view) {
 bool cg_live_ui_attach_output(struct cg_output *output) {
  struct cg_live_ui *ui=output->server->live_ui;if(!ui||ui->output)return false;
  ui->output=output;int fd=wlr_backend_get_drm_fd(output->wlr_output->backend);
- for(int i=0;i<3;i++){ui->slots[i]=create_slot(fd);if(!ui->slots[i]){set_error(ui,"triple_AR24_allocation_failed");return false;}}
+ for(int i=0;i<3;i++){ui->slots[i]=create_slot(fd,ui->overlay_prefix_bytes);if(!ui->slots[i]){set_error(ui,"triple_AR24_allocation_failed");return false;}}
  return true;
 }
 struct wlr_buffer *cg_live_ui_buffer(struct cg_server *server){struct cg_live_ui *ui=server->live_ui;if(!ui||!ui->ready)return NULL;update_slot(ui);return ui->selected?&ui->selected->base:NULL;}

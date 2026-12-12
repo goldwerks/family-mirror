@@ -1,0 +1,155 @@
+{
+  "schema": "family-mirror-selective-update-v1",
+  "id": "2026-12-11-overlay-prefix-and-inset-mask",
+  "base_commit": "0c70a6e8e1f45403d0271863f474e1d0ea3be129",
+  "base_release": "v0.1.0",
+  "new_release_or_tag": false,
+  "scope": "Native overlay address correction, approved video mask, documentation and targeted fixture corrections; original application feature boundary retained",
+  "files": [
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/cage-source/live-ui.c",
+      "previous_source_sha256": "683b3f69315941f183cf776fd669690acf07d1bc833c2d2ac0ec3abcc1019ae6",
+      "previous_release_sha256": "683b3f69315941f183cf776fd669690acf07d1bc833c2d2ac0ec3abcc1019ae6",
+      "current_source_sha256": "b4deac08a6a89db54d1dc3c74b09759b6194ab658810185afb9b5165d7b19805",
+      "current_release_sha256": "b4deac08a6a89db54d1dc3c74b09759b6194ab658810185afb9b5165d7b19805",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/supervisor.py",
+      "previous_source_sha256": "477d6c30689bf6e25195f6590456d8c131be0366ffab7468833fb31e839431a8",
+      "previous_release_sha256": "477d6c30689bf6e25195f6590456d8c131be0366ffab7468833fb31e839431a8",
+      "current_source_sha256": "27f40faae8a871b7ea7ed2f7323bcf235a5c96c6e24fd552ba69970d28dbfb03",
+      "current_release_sha256": "27f40faae8a871b7ea7ed2f7323bcf235a5c96c6e24fd552ba69970d28dbfb03",
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/tests/verify-supervisor-lifecycle.py",
+      "previous_source_sha256": "135019cecb1ac1280a7d2f5bd322ec322e5ef4df8eb2a11d59777c4ef07dd69a",
+      "previous_release_sha256": "135019cecb1ac1280a7d2f5bd322ec322e5ef4df8eb2a11d59777c4ef07dd69a",
+      "current_source_sha256": "f961e6cf849dd5861a2a53a1dc17fb952546049ffb8edc90ef2385a660403e7a",
+      "current_release_sha256": "f961e6cf849dd5861a2a53a1dc17fb952546049ffb8edc90ef2385a660403e7a",
+      "transformations": []
+    },
+    {
+      "path": "test/calendar-labels.test.mjs",
+      "previous_source_sha256": "e4555277c73671911ae6cca94687be6fd12080e900f96c5598e1b6c49df24bc5",
+      "previous_release_sha256": "e4555277c73671911ae6cca94687be6fd12080e900f96c5598e1b6c49df24bc5",
+      "current_source_sha256": "cea8563a97a141ec8d28aaa0661adf947fd2b21dfbe965fcaabf3cd610609678",
+      "current_release_sha256": "cea8563a97a141ec8d28aaa0661adf947fd2b21dfbe965fcaabf3cd610609678",
+      "transformations": []
+    },
+    {
+      "path": "public/styles/video-edge.css",
+      "previous_source_sha256": null,
+      "previous_release_sha256": null,
+      "current_source_sha256": "31f85e6c704362013a7d1ee8873b285c55c5642ccb53a1ea9bc2933bc61713c4",
+      "current_release_sha256": "31f85e6c704362013a7d1ee8873b285c55c5642ccb53a1ea9bc2933bc61713c4",
+      "transformations": []
+    },
+    {
+      "path": "public/index.html",
+      "previous_source_sha256": "16a7e811c540b7ca876159cd8b08790e48ec70b1bb59fae90c1ead1b54f15cda",
+      "previous_release_sha256": "d701602e8eac2763560564cb33239c680a5a11f16af25e7e372b12572b30a866",
+      "current_source_sha256": "16a7e811c540b7ca876159cd8b08790e48ec70b1bb59fae90c1ead1b54f15cda",
+      "current_release_sha256": "53c36829f4c838e3df9e43d94d69b856a9d1a186b1ae4718eb5a6cb0be93df97",
+      "transformations": [
+        "Neutral location placeholder",
+        "Post-v0.1.0: added only the video-edge stylesheet link; original application feature boundary retained"
+      ]
+    },
+    {
+      "path": "docs/GRAPHICS_INVESTIGATION.md",
+      "previous_source_sha256": "3a0b070172df1060cbf2101f04a21e5b0e97fa8b9e81bb4a5fe644e2a0481922",
+      "previous_release_sha256": "3a0b070172df1060cbf2101f04a21e5b0e97fa8b9e81bb4a5fe644e2a0481922",
+      "current_source_sha256": "3a0b070172df1060cbf2101f04a21e5b0e97fa8b9e81bb4a5fe644e2a0481922",
+      "current_release_sha256": "35bcd557bd86ecb1dad44f58380de4cebfdf2a1762bfa48c513407ea8552c4f1",
+      "transformations": [
+        "Post-v0.1.0: appended verified overlay-prefix and mask findings; original investigation evidence retained"
+      ]
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/README.md",
+      "previous_source_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
+      "previous_release_sha256": "9cd5b34604e265a92d864065e98d3538b15db79db5fca970462016481eab1f01",
+      "current_source_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
+      "current_release_sha256": "cfb3f89c1eb08ae36575d2f8f6da76f1c43834c2474c7adf6c0de2182cf11e8d",
+      "transformations": [
+        "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved",
+        "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved"
+      ]
+    }
+  ],
+  "documentation": "../docs/DISPLAY_WRAP_FIX.md",
+  "device_validation": {
+    "hardware": "BOE lululemon Mirror V1.1 original i.MX8M Mini board",
+    "kernel_baseline": "6.18.60-based mxsfb-drm",
+    "native_ui": [
+      1080,
+      1920
+    ],
+    "physical_framebuffer": [
+      1920,
+      1080
+    ],
+    "video_asset_dimensions": [
+      540,
+      960
+    ],
+    "prefix_bytes": 64,
+    "pitch_bytes": 7680,
+    "framebuffer_offset": 0,
+    "backing_height": 1081,
+    "runtime_binary_sha256": "11385be94fc0fea1131786b2dd1f9f313a8fc103bc6b077882a34ddbef633b2d",
+    "physical_wrap_resolved_confirmed": true,
+    "service_restart_verified": true,
+    "board_reboot_tested": false,
+    "samples": [
+      {
+        "style": "aquarium",
+        "elapsed_seconds": 60.049903,
+        "advancing_video_presentations_per_second_after_warmup": 24.004,
+        "skipped_video_generations": 0,
+        "kms_verified": true
+      },
+      {
+        "style": "deep-sea",
+        "elapsed_seconds": 60.106934,
+        "advancing_video_presentations_per_second_after_warmup": 23.9822,
+        "skipped_video_generations": 0,
+        "kms_verified": true
+      }
+    ],
+    "interpretation": "Bounded advancing-video presentation counters, not uniform cadence or long-term reliability; no raw logs, device addresses or household captures included"
+  },
+  "mask": {
+    "inset_px": 12,
+    "corner_radius_px": 80,
+    "inward_fade_px": 4,
+    "native_guard_px": 1,
+    "css_sha256": "31f85e6c704362013a7d1ee8873b285c55c5642ccb53a1ea9bc2933bc61713c4"
+  },
+  "fixture_correction": "Calendar-label fixture explicitly uses UTC for both settings and all-day dates, retaining complete default settings; production calendar behavior unchanged.",
+  "offline_validation": {
+    "application_tests": {
+      "passed": 116,
+      "failed": 0
+    },
+    "supervisor_checks": 78,
+    "exact_webkit_source_files_verified": 15,
+    "mask_browser_checks": {
+      "synthetic_only": true,
+      "release_css_sha256": "31f85e6c704362013a7d1ee8873b285c55c5642ccb53a1ea9bc2933bc61713c4",
+      "chromium_cases": 14,
+      "webkit_cases": 14,
+      "passed": true,
+      "inset_px": 12,
+      "corner_radius_px": 80,
+      "inward_fade_px": 4,
+      "native_first_row_alpha_zero": true,
+      "ui_video_geometry_unchanged": true,
+      "extra_chromium_drawing_layers": false,
+      "real_accounts_or_media_used": false,
+      "images_included_in_package": false
+    }
+  }
+}

@@ -353,6 +353,7 @@
     "public/styles/ocean-phone.css",
     "public/styles/ocean-scene.js",
     "public/styles/ocean.css",
+    "public/styles/video-edge.css",
     "server.mjs",
     "static-file.mjs",
     "storage.mjs",

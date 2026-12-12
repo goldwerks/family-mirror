@@ -1,0 +1,33 @@
+/* A defined rounded-rectangle aperture for the five video backgrounds. Paint it
+   after the background scene at the same negative stacking level, behind UI.
+   A solid black 12px outer band brings the aperture inward on every side.
+   Its 80px corner radius joins the sides with a 4px inward-only fade.
+   No filter, mask, blur, animation, extra media element or forced GPU layer. */
+body:is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"]) .mirror-display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  box-sizing: border-box;
+  border: 12px solid #000;
+  background:
+    radial-gradient(circle at right bottom, #0000 76px, #0002 77.5px, #0007 78.5px, #000e 79.5px, #000 80px) left top / 80px 80px no-repeat,
+    radial-gradient(circle at left bottom, #0000 76px, #0002 77.5px, #0007 78.5px, #000e 79.5px, #000 80px) right top / 80px 80px no-repeat,
+    radial-gradient(circle at right top, #0000 76px, #0002 77.5px, #0007 78.5px, #000e 79.5px, #000 80px) left bottom / 80px 80px no-repeat,
+    radial-gradient(circle at left top, #0000 76px, #0002 77.5px, #0007 78.5px, #000e 79.5px, #000 80px) right bottom / 80px 80px no-repeat,
+    linear-gradient(to right, #000 0px, #000e 0.5px, #0007 1.5px, #0002 2.5px, #0000 4px) left center / 4px calc(100% - 160px) no-repeat,
+    linear-gradient(to left, #000 0px, #000e 0.5px, #0007 1.5px, #0002 2.5px, #0000 4px) right center / 4px calc(100% - 160px) no-repeat,
+    linear-gradient(to bottom, #000 0px, #000e 0.5px, #0007 1.5px, #0002 2.5px, #0000 4px) center top / calc(100% - 160px) 4px no-repeat,
+    linear-gradient(to top, #000 0px, #000e 0.5px, #0007 1.5px, #0002 2.5px, #0000 4px) center bottom / calc(100% - 160px) 4px no-repeat;
+  background-origin: padding-box;
+  background-clip: padding-box;
+}
+
+/* The native UI is rotated CCW. Its logical rightmost column maps to the
+   physical first row, which the unchanged compositor requires to stay clear.
+   Leave that single pixel untouched rather than weakening the alpha guard. */
+body[data-native-video="1"]:is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"]) .mirror-display::after {
+  right: 1px;
+}

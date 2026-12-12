@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased - native overlay alignment and inset mask
+
+- Corrected the visible top-to-bottom wrap on the tested BOE original-board native path by reserving a 64-byte prefix before each ARGB UI buffer. The driver already adds 64 bytes to the overlay DMA address; the exposed framebuffer remains 1920 × 1080, pitch 7680, offset zero.
+- Added a strictly validated, native-only prefix setting while preserving the existing transparency guard, full-resolution portrait UI and browser fallback. The owner confirmed physical alignment before permanent installation.
+- Verified 24.004 advancing video presentations/s with zero skipped generations in the first production 60-second report; a later Deep Sea report measured 23.9822/s with the accepted mask. These bounded counters do not claim uniform cadence, reboot reliability or 1080p source video.
+- Added the accepted video mask: 12px black inset, 80px corners and a 4px inward fade, with the one-pixel native guard retained.
+- Documented the cause, inconclusive comparisons, update procedure and future-driver limitations in [the display-wrap fix guide](docs/DISPLAY_WRAP_FIX.md). Existing v0.1.0 feature boundaries and historical evidence remain intact.
+- Added native-prefix/fallback regression checks and made the calendar-label fixture use one explicit time zone for settings and all-day dates. Application tests pass independently of the household default time zone.
+
 ## Unreleased - native connection-warning correction
 
 - Identified a concrete fallback trigger: when the application server disconnects, the body-level connection warning can paint the first physical row outside the rotated dashboard. The compositor correctly rejects that nontransparent edge.

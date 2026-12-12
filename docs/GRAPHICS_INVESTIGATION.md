@@ -1,6 +1,8 @@
 # Original-board graphics investigation
 
-Status: December 10, 2026. This is a categorized record for the BOE lululemon Mirror conversion, including useful fixes, unsuccessful comparisons, and ideas that have only been researched. It is not a boot or flashing guide.
+Status: December 11, 2026. This is a categorized record for the BOE lululemon Mirror conversion, including useful fixes, unsuccessful comparisons, and ideas that have only been researched. It is not a boot or flashing guide.
+
+**Native edge wrapping is now corrected on the tested board.** The UI overlay now reserves a 64-byte backing prefix to match the driver's existing DMA-address adjustment. The owner confirmed aligned edges with the complete dashboard visible; the permanent restart reported 24.004 advancing video presentations/s with zero skipped generations. The accepted mask is inset 12px, with 80px corners and a 4px inward fade. See the [display-wrap fix guide](DISPLAY_WRAP_FIX.md) for the source-backed explanation, inconclusive tests and update procedure. Historical measurements below retain their original scope.
 
 **The corrected native Ocean and Cyberpunk Retro/live-UI integration is installed and retained after service-restart verification.** Two actual display-buffer captures six seconds apart preserved all sections, clock rollover had zero mismatches, post-start video progress was **23.975 advancing presentations/s**, and the owner confirmed the complete UI looks right. That activation selected native rendering only for Ocean; Cinematic was restored as the selected style and uses the normal renderer. Later loop/style checks and the separately retained Cyberpunk activation are recorded below. The existing 540 × 960 video and native 1080 × 1920 geometry were unchanged; no board reboot was tested.
 
@@ -23,6 +25,7 @@ The normal renderer uses the established WebKitGTK configuration, private browse
 - [Direct decoded video with cached transparent UI](#direct-decoded-nv12-with-cached-transparent-ui-2026-12-10)
 - [Live native video and hardware UI integration](#live-native-video-and-hardware-ui-integration-2026-12-10)
 - [Recent loop and style checks](#recent-loop-and-style-checks)
+- [Native overlay wrapping correction](#native-overlay-wrapping-correction-2026-12-11)
 - [Reproduction and next steps](#reproduce-the-reasoning-without-repeating-the-dead-ends)
 
 ## Hardware and platform
@@ -642,6 +645,16 @@ Permanent restart verification then retained all sections in two actual display-
 **Amber waves:** decorative border rails, outlines, flutters and dial motion were removed. Two small radial-gradient patches inside each of the header, calendar and chores pills provide six slow transform-only waves over static warm fills. All six advanced in physical WebKit. Reading text, calendar-owned event edges and the functional next-meeting pulse remain. There is no per-frame DOM update, animated full-panel gradient or new blur filter. Neither style check establishes physical FPS or GPU allocation.
 
 Public source and appearance contracts are in [Cinematic](../design-presets/fui-cinematic/STYLE.md), [Amber](../design-presets/fui-amber/STYLE.md), [Cyberpunk Retro](../design-presets/cyberpunk-retro/STYLE.md), and the [native runtime](../hardware-tools/linux/live-dashboard-v1/README.md). Private calendar images and raw device receipts stay outside the public source bundle.
+
+## Native overlay wrapping correction (2026-12-11)
+
+The visible mask wrapped only on the fast native path; the ordinary WebKit renderer aligned correctly. Source screenshots and framebuffer readbacks were already aligned, and DRM reported offset zero. The remaining address change occurs inside `mxsfb_plane_overlay_atomic_update()`: the pinned driver adds 64 bytes before programming the overlay. At four bytes per pixel, that corresponds to 16 physical pixels, with the displacement rotated vertically in portrait. [Linux 6.18.60 source](https://github.com/gregkh/linux/blob/v6.18.60/drivers/gpu/drm/mxsfb/mxsfb_kms.c#L511-L541)
+
+The retained userspace correction adds a zeroed 64-byte backing prefix and copies dirty UI spans after it. An extra backing row provides space; the exposed 1920 × 1080 AR24 framebuffer, pitch 7680, offset zero, full-resolution UI, alpha guard and video route remain unchanged. Physical confirmation with the mask present established the fix on this device. It does not prove that primary-video pixels moved, nor establish a controller FIFO fault.
+
+The successful production restart reported **24.004 advancing video presentations/s** after warm-up at 60 seconds, with zero skipped generations and verified planes. A later Deep Sea session with the accepted 12px inset mask reported **23.9822/s** and zero skipped generations. No new reboot, long-term soak or per-frame cadence claim follows. The video source remains 540 × 960 while the UI/display remain native resolution.
+
+An overlay-disabled comparison could not establish alignment because the owner needed the mask as a reference. Its first implementation also failed before presentation due to a registered-layer state omission; that rejection was corrected and is not a display-performance result. The [complete fix guide](DISPLAY_WRAP_FIX.md) records these limits, installation steps, prefix-aware readback and kernel-change revalidation.
 
 ## Reproduce the reasoning without repeating the dead ends
 
