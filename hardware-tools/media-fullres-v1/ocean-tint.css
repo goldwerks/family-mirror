@@ -1,0 +1,9 @@
+/* Historical Ocean overlay, retained only for the offline tint renderer.
+   Never add this overlay to playback of an already tinted video. */
+body[data-style="ocean"] .ocean-scene::after {
+  background:
+    radial-gradient(ellipse at 18% 22%, #18cdae38, transparent 48%),
+    radial-gradient(ellipse at 75% 64%, #2268bf42, transparent 49%),
+    radial-gradient(ellipse at 16% 90%, #e5c48d29, transparent 35%),
+    linear-gradient(145deg, #00556a30, transparent 38%, #163b732e 73%, #e3c99114);
+}

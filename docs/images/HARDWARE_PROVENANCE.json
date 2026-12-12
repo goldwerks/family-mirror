@@ -1,0 +1,30 @@
+{
+  "schema": "family-mirror-hardware-photographs-v1",
+  "date": "2026-12-11",
+  "owner_confirmation": "Owner confirmed the round and square pads inside the white rectangle beside L2/C163 are the exact two pads used for the successful recovery wiring.",
+  "scope": "Photographic location and owner confirmation for the reference BOE Mirror V1.1 EVT rev A08, not a measured electrical pinout or support for other boards.",
+  "images": [
+    {
+      "file": "prog1-detail.png",
+      "sha256": "b147a70f829bafe7b6d2e5d42770b6977b09d58d3c7ba21b65988a4ded4c167a",
+      "bytes": 354127,
+      "width": 570,
+      "height": 552,
+      "source": "Owner-supplied IMG_2855.HEIC; existing photographic inspection derivative",
+      "new_image_edits": false,
+      "contains_real_account_data": false,
+      "exif_or_xmp_present": false
+    },
+    {
+      "file": "prog1-location.jpg",
+      "sha256": "12a22d734e1e3dbbdf39e755fd51e370a1c9ab8fa25b44b8077e9bbe7534792b",
+      "bytes": 1106122,
+      "width": 1512,
+      "height": 2016,
+      "source": "Owner-supplied IMG_2855.HEIC; existing photographic inspection derivative",
+      "new_image_edits": false,
+      "contains_real_account_data": false,
+      "exif_or_xmp_present": false
+    }
+  ]
+}

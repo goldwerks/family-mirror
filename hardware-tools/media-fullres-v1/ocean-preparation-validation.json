@@ -1,0 +1,40 @@
+{
+  "schema": "family-mirror-ocean-preparation-validation-v1",
+  "date": "2026-12-11",
+  "purpose": "Recover source-to-intermediate preparation without distributing footage",
+  "original_source": {
+    "provider": "Mixkit",
+    "item": "51505",
+    "url": "https://assets.mixkit.co/videos/51505/51505-1080.mp4",
+    "bytes": 78430747,
+    "sha256": "cf93a2d40151e2a37e7e0c33cf844bfb056f8c8e78026d789c6362f6356c961e"
+  },
+  "recipe_provenance": "Recovered the successful December 4 encode command from its execution record; the source record independently describes the same trim, dissolve and encoder settings",
+  "encoder": {
+    "version": "FFmpeg 9.0.2, x264 core 165 r3223",
+    "executable_sha256": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec"
+  },
+  "rebuilt_intermediate": {
+    "size": [1080, 1920],
+    "frames": 480,
+    "fps": 24,
+    "full_decode_passed": true,
+    "sha256": "0c9ff682e7f934d0dbfd39082a64f9980464aacfbbaa47e2483f6124e9e9c5b3",
+    "matches_historical_bytes": false,
+    "limitation": "The recovered recipe does not yield a bit-identical encode on rerun; use its checked preparation receipt, not a hard-coded replacement hash"
+  },
+  "checks": {
+    "python_syntax": true,
+    "accepted_checked_receipt_in_final_builder": true,
+    "rejected_changed_intermediate_hash": true,
+    "rejected_nonhistorical_intermediate_without_receipt": true,
+    "tint_css_four_gradients_match_historical_capture": true
+  },
+  "not_performed": [
+    "New WebKitGTK tint PNG render",
+    "New final masked Ocean encode",
+    "New visual approval",
+    "Live mirror deployment or service changes"
+  ],
+  "footage_or_credentials_distributed": false
+}

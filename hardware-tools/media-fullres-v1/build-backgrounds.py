@@ -2,6 +2,7 @@
 import hashlib, json, subprocess, sys, time
 from pathlib import Path
 import argparse
+import importlib.util
 RECIPE_HOME = Path(__file__).resolve().parent
 ROOT = RECIPE_HOME.parent.parent
 BASE = OUT = FF = MASK = ARGS = None
@@ -64,8 +65,21 @@ def aquarium():
 def ocean():
     wait_mask()
     original=ARGS.ocean_source.resolve(strict=True); tint=ARGS.ocean_tint.resolve(strict=True)
-    assert sha(original)=='8dc6251a0e47f3bc87358b44ab2f25d7acd939d105b9307c26d2d153b0fb41c5'
-    assert sha(tint)=='f75c22e7ebb6cae681a411da28d43831ec91f2a23fd453fb80779a86b08885e5'
+    if ARGS.ocean_preparation:
+        # Read only; receipt content is never executed or used as a command/path.
+        spec=importlib.util.spec_from_file_location('ocean_recipe',RECIPE_HOME/'prepare-ocean.py')
+        recipe=importlib.util.module_from_spec(spec);spec.loader.exec_module(recipe)
+        receipt=json.loads(ARGS.ocean_preparation.read_text())
+        required={'schema':'family-mirror-ocean-intermediate-v1',
+                  'source_sha256':recipe.SOURCE_SHA256,'source_bytes':recipe.SOURCE_BYTES,
+                  'recipe_graph':recipe.GRAPH,'output_sha256':sha(original),
+                  'decoded_1080x1920_480_frames':True,'valid':True}
+        if any(receipt.get(key)!=value for key,value in required.items()):
+            raise ValueError('Ocean preparation receipt does not match the source or recipe')
+    elif sha(original)!='8dc6251a0e47f3bc87358b44ab2f25d7acd939d105b9307c26d2d153b0fb41c5':
+        raise ValueError('Ocean intermediate differs; provide its checked --ocean-preparation receipt')
+    if sha(tint)!='f75c22e7ebb6cae681a411da28d43831ec91f2a23fd453fb80779a86b08885e5':
+        raise ValueError('Ocean tint differs from the reviewed offscreen capture')
     graph=f'[0:v]setpts=PTS-STARTPTS,{TO_RGB}[source];[1:v]setpts=PTS-STARTPTS,format=rgba[tint];[source][tint]overlay=x=0:y=0:eval=init:format=rgb:alpha=straight:eof_action=repeat:repeatlast=1,format=gbrp,split=2[sharp][soft];[soft]gblur=sigma=6:steps=3[blurred];[sharp][blurred]blend=all_expr=0.75*A+0.25*B,format=rgb24[base];[2:v]format=rgba[edge];[base][edge]overlay=x=0:y=0:format=rgb:shortest=1:repeatlast=1,{TO_YUV}[out]'
     cmd=[FF,'-hide_banner','-nostdin','-n','-filter_complex_threads','4','-i',original,'-i',tint,'-loop','1','-framerate','24','-i',MASK,'-filter_complex',graph,'-map','[out]',*ENC,'-frames:v','480',OUT/'ocean-loop.mp4']
     print('Building ocean',flush=True);run(cmd,OUT/'ocean-encode.log');post('ocean',480,cmd)
@@ -81,6 +95,8 @@ def main():
     parser.add_argument('--source-dir', type=Path)
     parser.add_argument('--ocean-source', type=Path)
     parser.add_argument('--ocean-tint', type=Path)
+    parser.add_argument('--ocean-preparation', type=Path,
+                        help='Receipt from prepare-ocean.py for a newly encoded intermediate')
     ARGS=parser.parse_args()
     if ARGS.style=='procedures' and ARGS.playwright is None: parser.error('--playwright is required')
     if ARGS.style=='aquarium' and ARGS.source_dir is None: parser.error('--source-dir is required')

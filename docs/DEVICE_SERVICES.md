@@ -20,6 +20,8 @@ The camera hub configures the media graph at 1920 × 1080, UYVY422, 30 FPS. The 
 
 Required tools are Python 3, FFmpeg with V4L2 input/output, `media-ctl` and `v4l2-ctl` from `v4l-utils`, and `modprobe`. The matching kernel must already support the sensor/media graph and the `v4l2loopback` module. Installing these scripts cannot add a missing sensor driver. The reference image's kernel/module patches are separate upstream components; preserve their licenses and version compatibility.
 
+On the supported Debian image, missing user-space tools can be installed **on the mirror** with `sudo apt-get install --no-install-recommends python3 ffmpeg v4l-utils kmod`. Review the proposed package changes before accepting them. Do not substitute a generic `v4l2loopback-dkms` package for the image's matching kernel module without separately validating that kernel build.
+
 Check the reference assumptions before copying files:
 
 ```sh
@@ -101,6 +103,8 @@ findmnt /sys/kernel/config
 for tool in python3 modprobe ip nmcli dnsmasq; do command -v "$tool"; done
 ```
 
+On Debian, `iproute2` supplies `ip`, and `dnsmasq-base` supplies the `dnsmasq` executable without introducing a second general-purpose DHCP service. If they are absent, install those tools on the mirror with `sudo apt-get install --no-install-recommends iproute2 dnsmasq-base`. The reference already uses NetworkManager for Wi-Fi; replacing another network manager is not part of this guide. The dedicated `family-mirror-usb.service` below owns the USB DHCP process. Do not enable a separate system-wide dnsmasq service for this setup.
+
 The reference transport uses `192.168.77.1/24` on the mirror, normally leases `192.168.77.2` to the computer, and uses locally administered virtual MACs `02:77:00:00:00:01`/`02:77:00:00:00:02`. These are generic defaults, not identifiers copied from a household device. If your LAN already uses that subnet or you connect multiple mirrors to one computer, choose nonconflicting USB addresses/MACs consistently in the Python source and DHCP configuration before installation.
 
 ```sh
@@ -126,7 +130,7 @@ ssh mirror@192.168.77.1
 For desktop access to the mirror's local setup pages, run the tunnel in a separate computer terminal and leave it open:
 
 ```sh
-ssh -N -L 8792:127.0.0.1:8792 mirror@192.168.77.1
+ssh -N -L 127.0.0.1:8792:127.0.0.1:8792 -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 mirror@192.168.77.1
 ```
 
 Open `http://localhost:8792/` in that computer's browser. Start and finish OAuth on the same loopback hostname; Oura's registered callback uses literal `localhost`. If that port is already occupied by a local mirror app or tunnel, stop the correct local process before starting another tunnel. The phone still uses the mirror's Wi-Fi address and paired-control port; a USB cable alone does not put the phone on this link.
@@ -137,7 +141,7 @@ After proving USB SSH and independent Wi-Fi operation, enable startup:
 sudo systemctl enable family-mirror-usb.service
 ```
 
-Disconnecting USB only removes that management route; the mirror's local app/display and Wi-Fi continue independently. To remove the USB gadget, stop/disable `family-mirror-usb.service` from a Wi-Fi SSH session or local console, since doing it through USB cuts that session. Its stop hook unbinds and removes only its named configfs gadget. Do not enable internet sharing or bridging for this setup.
+Disconnecting USB only removes that management route; the mirror's local app/display and Wi-Fi continue independently. Confirm that behavior and reconnect the cable using the [installation acceptance checklist](INSTALL_ACCEPTANCE.md). To remove the USB gadget, stop/disable `family-mirror-usb.service` from a Wi-Fi SSH session or local console, since doing it through USB cuts that session. Its stop hook unbinds and removes only its named configfs gadget. Do not enable internet sharing or bridging for this setup.
 
 ## Offline validation and evidence limits
 

@@ -19,8 +19,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 8096,
-      "sha256": "0cb49f63089f494453e033e18b7ce20c6419be6e0a06d2facbc57321b9185520"
+      "bytes": 9231,
+      "sha256": "0dd60035b3057188174d1b0f6d9788d4e570fff3e60dfa4fe4d1582c3d7f8a92"
     },
     {
       "path": "design-presets/aquarium/aquarium-phone.css",
@@ -459,8 +459,8 @@
     },
     {
       "path": "docs/APP_SETUP.md",
-      "bytes": 20989,
-      "sha256": "cdfb4cf073031d01e2f74a2a9b7105ae99ab7ed2cc21c0ede02b843fc26169d8"
+      "bytes": 21313,
+      "sha256": "3fe02b597bf631a97e03336432d91f2fd2c91ca8c3d7b6470a1b8760ca4013e6"
     },
     {
       "path": "docs/CONFIGURATION.md",
@@ -469,8 +469,8 @@
     },
     {
       "path": "docs/DEVICE_SERVICES.md",
-      "bytes": 11694,
-      "sha256": "168530856604770b6f2de210fbeb47c7ec1754b68e2b96bcefc2654aa37059bc"
+      "bytes": 12789,
+      "sha256": "7592a59daef6a7fd3e98192c0eab8f2dfeab01255abba1d3dc6a8496781a71c0"
     },
     {
       "path": "docs/DISPLAY_WRAP_FIX.md",
@@ -493,9 +493,34 @@
       "sha256": "32b16ae13c5f792abeb3712c0b29953e0b63b547a8bd1c4718f759a133b22347"
     },
     {
+      "path": "docs/images/HARDWARE_PROVENANCE.json",
+      "bytes": 1242,
+      "sha256": "2158420b220c438e9e7b29a4d613731c0f717ae9fa4666af2e0a69bf4f669b1d"
+    },
+    {
+      "path": "docs/images/prog1-detail.png",
+      "bytes": 354127,
+      "sha256": "b147a70f829bafe7b6d2e5d42770b6977b09d58d3c7ba21b65988a4ded4c167a"
+    },
+    {
+      "path": "docs/images/prog1-location.jpg",
+      "bytes": 1106122,
+      "sha256": "12a22d734e1e3dbbdf39e755fd51e370a1c9ab8fa25b44b8077e9bbe7534792b"
+    },
+    {
       "path": "docs/images/PROVENANCE.json",
       "bytes": 450,
       "sha256": "764fa1bd55fdfeb695413d749b5bc91c8761faca7d65b8492aa42bb449d61917"
+    },
+    {
+      "path": "docs/INSTALL_ACCEPTANCE.md",
+      "bytes": 7085,
+      "sha256": "83d68958bbf0d847260400b4caf5c3555364fee7ca3d4adc20ccd9b8c632ea6e"
+    },
+    {
+      "path": "docs/INSTALL_PREPARATION.md",
+      "bytes": 10725,
+      "sha256": "95f44056075d980658db4ebf4f90db085e705f81e375ac7789e74b83192270c3"
     },
     {
       "path": "docs/INSTALLATION_RECONSTRUCTION.md",
@@ -503,14 +528,19 @@
       "sha256": "9def3532136ac9318847e707458d9c7180993ad45d0ece9222893efd4a58b091"
     },
     {
+      "path": "docs/INSTALLER_SOURCE_HANDOFF.md",
+      "bytes": 6859,
+      "sha256": "1facad77ea30337563691ee0392f63d822725603e11fdda182625b2f40fc1674"
+    },
+    {
       "path": "docs/MEDIA.md",
-      "bytes": 6137,
-      "sha256": "cb2bfa56de88bddb7ad8a4d227466715dd5887070a6f5614ce06a17419b6c1da"
+      "bytes": 6282,
+      "sha256": "2c0d9dd6032f1b426ec2aceb0a86ceb7ce854bb55daf325880bda370e086ad41"
     },
     {
       "path": "docs/NATIVE_RUNTIME_SETUP.md",
-      "bytes": 23795,
-      "sha256": "eefdd3a51a1671dafc678bca0705c5647bee7c07317a1c204f958297a71d42e8"
+      "bytes": 28582,
+      "sha256": "d29fcfdc19019bb2a17076d83a2f0387a3685ac9d131086ecdabc3cb84c819c4"
     },
     {
       "path": "docs/OURA_SETUP.md",
@@ -518,9 +548,14 @@
       "sha256": "292a893cd222b8aed5b759c20c51bcd78ffb2533584ed6f4aa39617ed25bba64"
     },
     {
+      "path": "docs/PROG1_REFERENCE.md",
+      "bytes": 3400,
+      "sha256": "5b67b21b14fabc30e1277ae2bb99ff704de8f7b01dbe606b7dfa792ab12015f6"
+    },
+    {
       "path": "docs/RELEASE_GAPS.md",
-      "bytes": 2825,
-      "sha256": "f223198f1d0dd88ae5e26579e03162e105b973b88bb5df8b099b6e6cbe56aeda"
+      "bytes": 3786,
+      "sha256": "e321860635ddde1e192cc128a6328508386b6133ee1c070f785c4a09e85c11d4"
     },
     {
       "path": "docs/RELOAD_RECOVERY_FIX.md",
@@ -529,13 +564,13 @@
     },
     {
       "path": "docs/START_HERE.md",
-      "bytes": 11324,
-      "sha256": "96dc679ef166942396b8f7fe9794d358fa9d463fff5997a161e73b95d2726af8"
+      "bytes": 12449,
+      "sha256": "cc6787bd26db027b46d20114663cf84d4589b3f12f4b56b64bcdc448e4eb98db"
     },
     {
       "path": "docs/STOCK_TO_LINUX.md",
-      "bytes": 23226,
-      "sha256": "1ae3b9ccb606b226171b164b75430bf97b0917956880aee66e4c9c91e4d90342"
+      "bytes": 24084,
+      "sha256": "04e79112d29acc1350ff4bd69a34537010dcf1dbcf46840aab0ce6b713949853"
     },
     {
       "path": "docs/UI_PERFORMANCE.md",
@@ -1634,8 +1669,8 @@
     },
     {
       "path": "hardware-tools/media-fullres-v1/build-backgrounds.py",
-      "bytes": 8624,
-      "sha256": "4882f878e01c755c145b92f7e9a445693c0bd1a4d6f6c850f8b12718d45a8993"
+      "bytes": 9813,
+      "sha256": "233a417f97625e0d05271479babb8564376646ea0083a5fab79a8e4aa32823a8"
     },
     {
       "path": "hardware-tools/media-fullres-v1/build-jellyfish.py",
@@ -1663,14 +1698,29 @@
       "sha256": "5dc2b32edf0c1a53140dbe7786bc605b8cf6aa49f27b3aafaf24ab7b95e84409"
     },
     {
+      "path": "hardware-tools/media-fullres-v1/ocean-preparation-validation.json",
+      "bytes": 1680,
+      "sha256": "cc32e0a9f9b06718dcf2eaf8b08cc38587ecf908e8b02924c338e691806225c3"
+    },
+    {
+      "path": "hardware-tools/media-fullres-v1/ocean-tint.css",
+      "bytes": 496,
+      "sha256": "0a82b0c471cd2f5c003a43c7e5b30c866a24cb091df8e67e0b624bfb3afe69ee"
+    },
+    {
       "path": "hardware-tools/media-fullres-v1/prepare-jellyfish-hdr.py",
       "bytes": 5844,
       "sha256": "1699c68705b2b5aaf6992f3c9c6eae0b8f3954f19996f4038b67e90425b9c68d"
     },
     {
+      "path": "hardware-tools/media-fullres-v1/prepare-ocean.py",
+      "bytes": 4343,
+      "sha256": "f9075ea265442c178423eb54e8c99ceecf6e5e21f40d6d5e65b150fac73ddf0c"
+    },
+    {
       "path": "hardware-tools/media-fullres-v1/README.md",
-      "bytes": 7638,
-      "sha256": "4b39261daf74ce4da5f2a91e4744eee1a492fc38036a3395bde03c0f28d2c007"
+      "bytes": 10419,
+      "sha256": "eaf4acbba64ed3ef1941e51bb5a94e8d26f8112f121201351b4766c6e3640335"
     },
     {
       "path": "hardware-tools/media-fullres-v1/validation.json",
@@ -2044,8 +2094,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14572,
-      "sha256": "a761e6628510896a7c88ad6256e0a3b8bb8cbf44afc50db86fbb979e89307bf1"
+      "bytes": 15058,
+      "sha256": "cefdb48149dd7aee9856ee3cce6ed27d412fb516d918f57beb2c8d61f3dfc222"
     },
     {
       "path": "release-tools/admission.json",
@@ -2078,6 +2128,11 @@
       "sha256": "390a4cd6770f2e590d3b2e915296bf84faf06af519a7f0a05acd95d73e363819"
     },
     {
+      "path": "release-tools/installation-preparation-update.json",
+      "bytes": 5404,
+      "sha256": "c460548659cd2a6f1e96f07c4faed0096c7f80c945ba42fef6d3c601adfa2a5f"
+    },
+    {
       "path": "release-tools/installation-reconstruction-update.json",
       "bytes": 3767,
       "sha256": "a1e29551eae1841de6549b8b8fca2bc9f3144ef9a78ef2c807101d17f449b357"
@@ -2099,8 +2154,8 @@
     },
     {
       "path": "release-tools/README.md",
-      "bytes": 4449,
-      "sha256": "546b8d005bcbcf70284c5a123bb1108d6471c68b9ef4fbcedf84eac5b4e2b3f7"
+      "bytes": 4953,
+      "sha256": "b73eedc510e760c63e2708b907ad4717bdbf6821a29af8c442e76b7a07e701fc"
     },
     {
       "path": "release-tools/reload-recovery-update.json",
@@ -2134,8 +2189,8 @@
     },
     {
       "path": "release-tools/validation-report.json",
-      "bytes": 15246,
-      "sha256": "ce2edc1e32dc34263bfd1cf14450c922b3397afaff24b44d37738922299d3318"
+      "bytes": 16112,
+      "sha256": "8d022887085c1eb23833e982378dd05c3c75f97846672d4ebfeb6d3d5469bce5"
     },
     {
       "path": "release-tools/verify-native-alert.mjs",
@@ -2144,8 +2199,8 @@
     },
     {
       "path": "release-tools/verify-package.py",
-      "bytes": 7363,
-      "sha256": "17f781db2d6ba9c73f541e59b248c57858f221dec0113b27f60c80c9c9684ec2"
+      "bytes": 8260,
+      "sha256": "8d2698e151a389d1b2c79463773d6a96adbcc98d402fd2da7aa35a3d861879c4"
     },
     {
       "path": "RELEASE_NOTES.md",
@@ -2263,8 +2318,8 @@
       "sha256": "0c1e4ce9ae0252a48237a8bcc5ee8eb4fbb0140e79364a676645f6feea428453"
     }
   ],
-  "file_count": 452,
-  "total_bytes": 3589189,
+  "file_count": 463,
+  "total_bytes": 5107825,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",

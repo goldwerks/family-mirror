@@ -57,13 +57,34 @@ The final output is `deep-sea-loop.mp4` and `deep-sea-poster.jpg`. `--mode still
 
 ## Ocean
 
-The current full-resolution recipe still requires two verified prepared inputs: the original 1080 × 1920, 20-second Ocean intermediate and the full-size tint PNG. Their source hashes are checked by the builder. The [historical preparation notes](../ocean-video-preparation/README.md) and [source record](../../public/media/SOURCE.md) explain their origin. **The public repository does not yet contain a complete source-download-to-intermediate recipe**, and neither input is bundled. Do not substitute the old half-resolution encode to claim added detail.
+The complete input preparation is now included. Obtain **Full HD 1080 × 1920** from the [Mixkit item page](https://mixkit.co/free-stock-video/foaming-waves-on-the-shore-of-a-beach-51505/) under its stated license. The original [source record](../../public/media/SOURCE.md) identifies the official download. The reviewed original is 78,430,747 bytes, SHA-256 `cf93a2d40151e2a37e7e0c33cf844bfb056f8c8e78026d789c6362f6356c961e`; a changed provider file is rejected rather than silently substituted.
+
+Prepare its native-resolution 20-second loop. [prepare-ocean.py](prepare-ocean.py) preserves the recovered original FFmpeg recipe: normalize to 24 FPS, trim seconds 1–21, dissolve the last second into source seconds 0–1, then encode with `libx264`, `fast`, CRF 25, 4.5 Mb/s maximum and 9 Mb buffer. It verifies a full decode of 480 frames at 1080 × 1920. This is an intermediate, not the final masked video.
 
 ```sh
-python hardware-tools/media-fullres-v1/build-backgrounds.py ocean --ocean-source /path/to/verified-ocean-intermediate.mp4 --ocean-tint /path/to/verified-ocean-tint.png --ffmpeg /path/to/ffmpeg --mask /path/to/new-mask/edge-overlay-1080x1920.png --output /path/to/new-ocean-output
+python hardware-tools/media-fullres-v1/prepare-ocean.py --source /path/to/mixkit-51505-1080.mp4 --ffmpeg /path/to/ffmpeg --output /path/to/new-ocean-preparation
 ```
 
-It preserves the existing 20-second loop, tint and 75% sharp / 25% softened blend with a six-pixel full-resolution blur radius, then bakes the black edge. Use the complete procedural, Aquarium or Jellyfish recipes if those Ocean prerequisites are unavailable.
+The original recipe used FFmpeg 9.0.2 / x264 core 165 r3223. A fresh build may differ byte-for-byte even with the recorded executable because automatic encoding/filter concurrency is not a reproducible binary contract. The generated receipt pins **your** verified intermediate while retaining the original source and filter recipe. Pass that receipt to the final builder; do not edit a hash to bypass its checks.
+
+Next, render the historical four-gradient tint from the included [ocean-tint.css](ocean-tint.css). Current playback CSS intentionally no longer contains that overlay, because the tint is baked. Run the existing [offscreen renderer](../ocean-video-preparation/render-tint.py) in an installed WebKitGTK **2.54.3** / GTK 3 environment with its Python GI and Cairo bindings and access to its Wayland session:
+
+```sh
+test ! -e /path/to/new-ocean-tint || exit 1
+python3 hardware-tools/ocean-video-preparation/render-tint.py --css hardware-tools/media-fullres-v1/ocean-tint.css --out /path/to/new-ocean-tint
+```
+
+This creates an offscreen window, not a second dashboard. Keep the generated `ocean-tint.png`; the final builder requires its recorded SHA-256 `f75c22e7ebb6cae681a411da28d43831ec91f2a23fd453fb80779a86b08885e5`. A renderer mismatch must be investigated rather than bypassed. `--prepare-only` checks/extracts the CSS and creates HTML without requiring GTK, but does **not** produce the PNG. Copy the tint PNG to the computer doing the offline encoding if needed. The [historical preparation notes](../ocean-video-preparation/README.md) explain the capture and alpha checks.
+
+Finally combine the new intermediate, tint, softening and edge:
+
+```sh
+python hardware-tools/media-fullres-v1/build-backgrounds.py ocean --ocean-source /path/to/new-ocean-preparation/ocean-intermediate.mp4 --ocean-preparation /path/to/new-ocean-preparation/prepare-receipt.json --ocean-tint /path/to/new-ocean-tint/ocean-tint.png --ffmpeg /path/to/ffmpeg --mask /path/to/new-mask/edge-overlay-1080x1920.png --output /path/to/new-ocean-output
+```
+
+It preserves the 20-second loop, tint and 75% sharp / 25% softened blend with a six-pixel full-resolution blur radius, then bakes the black edge. Owners retaining the historical intermediate may omit `--ocean-preparation`; that route still requires the original intermediate hash. Both routes produce `ocean-loop.mp4` and `ocean-poster.jpg`. No footage, prepared intermediate or tint binary is bundled.
+
+The publication check downloaded and hash-verified the original, rebuilt and fully decoded the intermediate, and confirmed the included tint CSS extracts the same four gradients as the historical capture. It did not rerender the WebKit tint, perform a new final Ocean encode or change the physical mirror. Inspect the completed loop and color before deployment.
 
 ## Evidence and limits
 

@@ -215,6 +215,8 @@ For a Windows-to-Linux move, install the application afresh and copy `settings.j
 
 ## Troubleshooting and completion checks
 
+For an original-board installation, use the [installation acceptance checklist](INSTALL_ACCEPTANCE.md) after this application guide, the display runtime and any optional device services are complete. It separates a working web server from a verified picture, automatic startup, working phone controls and USB independence.
+
 | Symptom | Check |
 | --- | --- |
 | Browser cannot reach the mirror | Is Node running? Does `/health` work on the host? For remote administration, is the SSH tunnel still open and local port 8792 free? |

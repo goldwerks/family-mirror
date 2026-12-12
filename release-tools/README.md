@@ -6,7 +6,7 @@ This directory records an explicit source admission list and reproducible stagin
 
 Release-only transformations replace the household default weather location with a neutral example, align its cache fixture, use household-neutral setup wording, and require explicit procedural-generator tool paths. They are recorded per file. Upstream copyright/license headers and the WebKit correction's exact-source artifacts remain unchanged.
 
-The top-level README, setup/security/media notes, release notes, notices and this tooling are authored for the public package. A separately approved synthetic screenshot is the sole image exception; its provenance is recorded independently. Background videos/posters and all private captures remain excluded.
+The top-level README, setup/security/media notes, release notes, notices and this tooling are authored for the public package. Image exceptions are a separately approved synthetic screenshot and two hash-pinned owner-confirmed board photographs; their provenance is recorded independently. Background videos/posters and private account/camera captures remain excluded.
 
 Before publication, refresh admitted application files after the final source freeze, run the app tests and exact-source verifier, then run `python -B release-tools/verify-package.py`. Inspect its report and generated `RELEASE_MANIFEST.json` rather than assuming ignore rules are a privacy boundary. New source names require explicit admission review.
 
@@ -29,3 +29,5 @@ It checks the old edge failure, the visible inset warning and the hidden-warning
 The [reload recovery update](reload-recovery-update.json) records the explicitly admitted compositor, supervisor, tests and sanitized device evidence. It also includes the tested full-resolution NV12 geometry contract. Public application features, media paths and the original v0.1.0 tag remain unchanged. The [remaining gaps](../docs/RELEASE_GAPS.md) distinguish missing conversion helpers and newer private features from intentional media/credential exclusions.
 
 The later mirror-parity update deliberately expands the original v0.1.0 application boundary: Oura, current UI/data refresh behavior, camera wake, USB networking and full-resolution media preparation are included. `mirror-parity-update.json` records reviewed source admission and deployment comparisons; `source-freeze.json` and original release notes remain historical. Account credentials/configuration, runtime records and video bytes remain excluded.
+
+The [installation preparation update](installation-preparation-update.json) records the subsequent input-preparation guide, owner-confirmed PROG1 photographs, dependency/acceptance instructions and recovered Ocean recipe. It does not claim receipt or publication of the installation-laptop helpers, a new flash or a second-unit installation. Hardware-image exceptions are exact paths and byte hashes in the verifier, with separate provenance.

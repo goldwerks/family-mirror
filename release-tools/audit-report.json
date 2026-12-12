@@ -1,8 +1,8 @@
 {
   "schema": "family-mirror-public-release-audit-v1",
   "passed": true,
-  "file_count": 452,
-  "total_bytes": 3589189,
+  "file_count": 463,
+  "total_bytes": 5107825,
   "source_files": 387,
   "release_transformations": [
     {
@@ -240,6 +240,6 @@
     }
   ],
   "missing_local_markdown_targets": [],
-  "media_policy": "Only the reviewed synthetic dashboard PNG is included; no stock clips, generated video, posters or real UI capture.",
+  "media_policy": "Only the reviewed synthetic dashboard PNG and two hash-pinned owner-confirmed hardware photos are included; no stock clips, generated video, posters or real UI capture.",
   "scan_limit": "Pattern/admission checks plus manual source review; not a proof of absence of every possible secret."
 }

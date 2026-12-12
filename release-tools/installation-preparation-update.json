@@ -1,0 +1,153 @@
+{
+  "schema": "family-mirror-installation-preparation-update-v1",
+  "date": "2026-12-11",
+  "base_commit": "208dc477aafd266064f63099b8a93cf5470cdd33",
+  "new_release_or_tag": false,
+  "stock_to_dashboard_installer_complete": false,
+  "scope": [
+    "pinned input preparation and offline extraction",
+    "owner-confirmed PROG1 photograph reference",
+    "mirror-side dependency and header commands",
+    "stock screen-off service handling",
+    "installation acceptance checklist",
+    "original-to-intermediate Ocean recipe and offline tint CSS"
+  ],
+  "validation": {
+    "reference_FIT_extraction": {
+      "fresh_private_output": true,
+      "matching_components": 4,
+      "host": "Windows, existing Python 3.14"
+    },
+    "preparation_powershell_examples_parsed": 7,
+    "post_linux_shell_examples_parsed": 45,
+    "reviewed_documentation_files": 23,
+    "local_links_and_anchors_checked": 282,
+    "local_links_and_anchors_passed": true,
+    "python_syntax_passed": true,
+    "hardware_photos_reviewed": 2,
+    "hardware_photo_exact_pad_owner_confirmation": true,
+    "media_recipe_receipt": "hardware-tools/media-fullres-v1/ocean-preparation-validation.json",
+    "independent_documentation_source_and_photo_review": true,
+    "live_device_changed": false,
+    "host_OS_or_drivers_changed": false,
+    "new_tint_render_or_final_Ocean_encode": false,
+    "new_install_or_reboot_test": false
+  },
+  "still_required": [
+    "original installation-laptop helper source and dependencies, generalized with identity/range checks preserved",
+    "matching exact graphics runtime packages and binary hashes",
+    "fresh-unit stock-to-dashboard installation and recovery qualification"
+  ],
+  "intentional_exclusions": [
+    "credentials, account stores and household data",
+    "disk or partition images, private logs and personalized boot images",
+    "vendor firmware, stock footage and finished video files"
+  ],
+  "changed_source_hashes": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "0dd60035b3057188174d1b0f6d9788d4e570fff3e60dfa4fe4d1582c3d7f8a92",
+      "bytes": 9231
+    },
+    {
+      "path": "README.md",
+      "sha256": "cefdb48149dd7aee9856ee3cce6ed27d412fb516d918f57beb2c8d61f3dfc222",
+      "bytes": 15058
+    },
+    {
+      "path": "docs/APP_SETUP.md",
+      "sha256": "3fe02b597bf631a97e03336432d91f2fd2c91ca8c3d7b6470a1b8760ca4013e6",
+      "bytes": 21313
+    },
+    {
+      "path": "docs/DEVICE_SERVICES.md",
+      "sha256": "7592a59daef6a7fd3e98192c0eab8f2dfeab01255abba1d3dc6a8496781a71c0",
+      "bytes": 12789
+    },
+    {
+      "path": "docs/INSTALLER_SOURCE_HANDOFF.md",
+      "sha256": "1facad77ea30337563691ee0392f63d822725603e11fdda182625b2f40fc1674",
+      "bytes": 6859
+    },
+    {
+      "path": "docs/INSTALL_ACCEPTANCE.md",
+      "sha256": "83d68958bbf0d847260400b4caf5c3555364fee7ca3d4adc20ccd9b8c632ea6e",
+      "bytes": 7085
+    },
+    {
+      "path": "docs/INSTALL_PREPARATION.md",
+      "sha256": "95f44056075d980658db4ebf4f90db085e705f81e375ac7789e74b83192270c3",
+      "bytes": 10725
+    },
+    {
+      "path": "docs/MEDIA.md",
+      "sha256": "2c0d9dd6032f1b426ec2aceb0a86ceb7ce854bb55daf325880bda370e086ad41",
+      "bytes": 6282
+    },
+    {
+      "path": "docs/NATIVE_RUNTIME_SETUP.md",
+      "sha256": "d29fcfdc19019bb2a17076d83a2f0387a3685ac9d131086ecdabc3cb84c819c4",
+      "bytes": 28582
+    },
+    {
+      "path": "docs/PROG1_REFERENCE.md",
+      "sha256": "5b67b21b14fabc30e1277ae2bb99ff704de8f7b01dbe606b7dfa792ab12015f6",
+      "bytes": 3400
+    },
+    {
+      "path": "docs/RELEASE_GAPS.md",
+      "sha256": "e321860635ddde1e192cc128a6328508386b6133ee1c070f785c4a09e85c11d4",
+      "bytes": 3786
+    },
+    {
+      "path": "docs/START_HERE.md",
+      "sha256": "cc6787bd26db027b46d20114663cf84d4589b3f12f4b56b64bcdc448e4eb98db",
+      "bytes": 12449
+    },
+    {
+      "path": "docs/STOCK_TO_LINUX.md",
+      "sha256": "04e79112d29acc1350ff4bd69a34537010dcf1dbcf46840aab0ce6b713949853",
+      "bytes": 24084
+    },
+    {
+      "path": "docs/images/HARDWARE_PROVENANCE.json",
+      "sha256": "2158420b220c438e9e7b29a4d613731c0f717ae9fa4666af2e0a69bf4f669b1d",
+      "bytes": 1242
+    },
+    {
+      "path": "hardware-tools/media-fullres-v1/README.md",
+      "sha256": "eaf4acbba64ed3ef1941e51bb5a94e8d26f8112f121201351b4766c6e3640335",
+      "bytes": 10419
+    },
+    {
+      "path": "hardware-tools/media-fullres-v1/build-backgrounds.py",
+      "sha256": "233a417f97625e0d05271479babb8564376646ea0083a5fab79a8e4aa32823a8",
+      "bytes": 9813
+    },
+    {
+      "path": "hardware-tools/media-fullres-v1/ocean-preparation-validation.json",
+      "sha256": "cc32e0a9f9b06718dcf2eaf8b08cc38587ecf908e8b02924c338e691806225c3",
+      "bytes": 1680
+    },
+    {
+      "path": "hardware-tools/media-fullres-v1/ocean-tint.css",
+      "sha256": "0a82b0c471cd2f5c003a43c7e5b30c866a24cb091df8e67e0b624bfb3afe69ee",
+      "bytes": 496
+    },
+    {
+      "path": "hardware-tools/media-fullres-v1/prepare-ocean.py",
+      "sha256": "f9075ea265442c178423eb54e8c99ceecf6e5e21f40d6d5e65b150fac73ddf0c",
+      "bytes": 4343
+    },
+    {
+      "path": "release-tools/README.md",
+      "sha256": "b73eedc510e760c63e2708b907ad4717bdbf6821a29af8c442e76b7a07e701fc",
+      "bytes": 4953
+    },
+    {
+      "path": "release-tools/verify-package.py",
+      "sha256": "8d2698e151a389d1b2c79463773d6a96adbcc98d402fd2da7aa35a3d861879c4",
+      "bytes": 8260
+    }
+  ]
+}

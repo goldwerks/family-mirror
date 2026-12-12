@@ -32,7 +32,9 @@ A wireless-module FCC ID or similar enclosure does not establish compatibility. 
 
 ## 2. Prepare PROG1 and the host
 
-The owner soldered a separate wire to each identified PROG1 pad and connected their free ends for recovery. For normal boot, those ends were separated. **PROG1 is not UART.** The record does not supply pad-orientation photographs, a measured pinout, cable-connector identification or a soldering guide. Do not infer pads from a similar board photo. Read [Gouda-percha's recovery research](https://failedattempts.neocities.org/) and the [pinned Mirror 1.1 research](https://github.com/jmurzy/mirror1.1/tree/2f48c62a6576f27bc0da5f26ce1f54d8a69ddde5) before choosing a connection method.
+Use [the preparation guide](INSTALL_PREPARATION.md) for exact pinned-source checkout, reference size/hash checks, offline FIT extraction and enumeration-only UUU commands. These steps are reproducible independently of the missing installation-laptop helpers. They do not send a RAM payload or write storage.
+
+The owner soldered a separate wire to each identified PROG1 pad and connected their free ends for recovery. For normal boot, those ends were separated. **PROG1 is not UART.** The [owner-confirmed board photographs](PROG1_REFERENCE.md) now show the exact round/square pad pair used on this unit and its orientation beside L2/C163. The original reconstruction did not include those photos; the owner confirmed the location separately. No measured electrical pinout, cable-connector identification or soldering qualification is supplied. Do not infer pads on another revision from a similar-looking board. Read [Gouda-percha's recovery research](https://failedattempts.neocities.org/) and the [pinned Mirror 1.1 research](https://github.com/jmurzy/mirror1.1/tree/2f48c62a6576f27bc0da5f26ce1f54d8a69ddde5) before choosing a connection method.
 
 The recorded power sequence was:
 
@@ -160,6 +162,8 @@ The reference model is `lululemon Mirror V1.1`, architecture `aarch64`, kernel `
 Continue with [application setup](APP_SETUP.md), then the [original-board display runtime](NATIVE_RUNTIME_SETUP.md), optional [media](MEDIA.md) and [display alignment correction](DISPLAY_WRAP_FIX.md). Those are later work; the installation reconstruction does not claim that simply flashing Debian produces FamilyMirror's accelerated dashboard.
 
 ## Missing-helper inventory
+
+The [source handoff request](INSTALLER_SOURCE_HANDOFF.md) gives the original installation workspace a precise export list and review requirements. Recover these sources and their dependencies before generalizing the installation route; a summary of their behavior does not supply their guards.
 
 These are **private evidence-relative filenames from the reconstruction, not downloadable repository paths**. Export source only from the installation laptop for review; do not copy the surrounding directories wholesale. Parameterize identities and private paths, preserve all guards, review licensing, and test the result on a fresh owner-controlled unit before calling it a public installer.
 

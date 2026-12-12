@@ -24,7 +24,29 @@ The retained installation uses the following combination. A different board, ker
 | Build tools | Python 3.12+, C compiler, `pkg-config`, `dpkg-deb`, `wayland-scanner`, Wayland protocols and development headers for GLib, Wayland server, xkbcommon and pixman; matching wlroots/libdrm headers |
 | Application | Node.js 22+, application service running as `mirror`, using the default `/home/mirror/.local/share/FamilyMirror` data location |
 
-Read-only checks:
+### Install the missing user-space tools on Debian
+
+The base Linux image is not a complete graphical desktop. In particular, do not assume it already includes Cage, the Python GI bindings or the WebKit introspection package. On the **mirror**, inspect available versions first:
+
+```sh
+sudo apt-get update
+apt-cache policy libwlroots-0.18 libwebkit2gtk-4.1-0 gir1.2-webkit2-4.1 gstreamer1.0-plugins-bad
+```
+
+The exact-build native correction below requires WebKit `2.54.3-1~deb13u1`; both its library and introspection package must resolve together. Debian's [WebKit introspection package](https://packages.debian.org/trixie/gir1.2-webkit2-4.1) supplies the `WebKit2` API used by Python, and its dependencies select the matching library. The following simulation requests the missing runtime/build tools without applying package changes:
+
+```sh
+mirror_packages='cage wlr-randr python3-gi python3-cairo python3-gi-cairo gir1.2-gtk-3.0 gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-gl dbus-user-session libpam-systemd kbd build-essential pkg-config libglib2.0-dev libwayland-dev wayland-protocols libxkbcommon-dev libpixman-1-dev ca-certificates curl'
+sudo apt-get --simulate install --no-install-recommends $mirror_packages \
+  libwlroots-0.18=0.18.2-3 \
+  libwebkit2gtk-4.1-0=2.54.3-1~deb13u1 \
+  gir1.2-webkit2-4.1=2.54.3-1~deb13u1 \
+  gstreamer1.0-plugins-bad=1.26.2-3+deb13u3
+```
+
+For a fresh matching image, review the proposed package actions, then repeat that command without `--simulate` to install them. If the exact packages are unavailable, or resolution would remove/downgrade unrelated installed software, stop and resolve the version mismatch first. This is not a command to reinstall the kernel or change the desktop computer. These packages do not install the private Mesa, patched decoder or WebKit correction; those steps follow separately. Record the resolved package versions with your build.
+
+Read-only checks after the tools are present:
 
 ```sh
 uname -m
@@ -33,7 +55,7 @@ id
 tr -d '\000' < /sys/firmware/devicetree/base/model
 printf '\n'
 dpkg-query -W libwebkit2gtk-4.1-0 libwlroots-0.18 gstreamer1.0-plugins-bad
-command -v cage wlr-randr python3 cc pkg-config dpkg-deb wayland-scanner
+command -v cage wlr-randr python3 cc pkg-config dpkg-deb wayland-scanner chvt gst-inspect-1.0
 pkg-config --modversion gobject-2.0 wayland-server xkbcommon pixman-1
 ls -l /dev/dri /sys/class/backlight
 curl --fail http://127.0.0.1:8792/ -o /dev/null
@@ -147,6 +169,28 @@ Record your actual build hashes and compiler/dependency versions.
 
 ## 4. Establish the normal browser fallback first
 
+### Remove the base image's deliberate screen-off behavior
+
+The pinned LemonadeMirror image contains [`screen-off.service`](https://github.com/ikiiftekhar2/lemonademirror/blob/900b4ca4c0f7152be96108bb7f4a2d15bd10c1bb/rootfs/overlay/etc/systemd/system/screen-off.service), a one-shot unit that writes brightness `0` at boot. It can leave a healthy kiosk invisible. Inspect the installed unit first:
+
+```sh
+systemctl cat screen-off.service || true
+cat /sys/class/backlight/backlight/brightness
+cat /sys/class/backlight/backlight/max_brightness
+```
+
+If it is the documented stock screen-off unit, disable that unit before enabling the dashboard. For the reference backlight, set the lowest nonzero level for the initial picture check:
+
+```sh
+sudo systemctl disable --now screen-off.service
+test "$(cat /sys/class/backlight/backlight/max_brightness)" -ge 1
+printf '1\n' | sudo tee /sys/class/backlight/backlight/brightness >/dev/null
+```
+
+Skip the disable command if the unit is absent; do not disable an unrelated power-management service under an assumed name. The one-time sysfs write proves the panel is visible now, not that brightness will persist through a reboot. The optional [presence service](DEVICE_SERVICES.md) applies the dashboard's saved brightness and camera-wake settings after installation. With that service installed, saved brightness `0` is intentional manual off; raise it in Settings for a visible startup.
+
+Only one compositor should own this display. If the Linux installation already runs a desktop/display manager, stop that configured graphical session before starting this kiosk, retaining SSH access. An occupied display is not evidence that the panel or Node app failed.
+
 Install the kiosk and GTK wrapper as executable files. The repository does not give every script an executable Git mode; `install -m 755` here is intentional.
 
 ```sh
@@ -185,7 +229,28 @@ Enable the application service independently as described in the application gui
 
 The build script needs matching **wlroots 0.18.2 and libdrm development headers** in an extracted tree. These headers are not bundled. Its default points to an old private `hardware-overlay-v1/deps` directory that is also not bundled; explicitly set `MIRROR_DIRECT_DEPS`.
 
-Obtain the development packages matching the installed runtime packages through Debian's authenticated package tools, then extract those `.deb` files with `dpkg-deb -x` into `$work/cage-deps`. Record their exact versions and hashes. The required files include:
+Obtain the development packages matching the installed runtime packages through Debian's authenticated package tools, then extract those `.deb` files into `$work/cage-deps`. This avoids installing the development package's broader optional build environment. Debian supplies the headers as [`libwlroots-0.18-dev`](https://packages.debian.org/trixie/libwlroots-0.18-dev); do not substitute `libwlroots-dev` from another distribution or a newer ABI.
+
+Run in the shell where `work` is defined. These commands download and extract packages; they do not install or replace runtime libraries:
+
+```sh
+wlroots_version=$(dpkg-query -W -f='${Version}' libwlroots-0.18)
+drm_version=$(dpkg-query -W -f='${Version}' libdrm2)
+test ! -e "$work/cage-debs"
+test ! -e "$work/cage-deps"
+mkdir "$work/cage-debs" "$work/cage-deps"
+(
+    cd "$work/cage-debs"
+    apt-get download "libwlroots-0.18-dev:arm64=$wlroots_version" "libdrm-dev:arm64=$drm_version"
+    sha256sum ./*.deb > SHA256SUMS
+    for deb in ./*.deb; do
+        dpkg-deb -f "$deb" Package Version Architecture
+        dpkg-deb -x "$deb" "$work/cage-deps"
+    done
+)
+```
+
+An unavailable exact version is a stop, not permission to remove the version argument. Keep `SHA256SUMS` and the package metadata with your build. The required extracted files include:
 
 ```text
 $work/cage-deps/usr/include/wlroots-0.18/wlr/types/wlr_output_layer.h
@@ -295,7 +360,7 @@ Only after successful checks should a new owner enable startup:
 sudo systemctl enable family-mirror-kiosk.service
 ```
 
-The application service must also be enabled independently. This project has service-restart evidence; it does not claim a validated universal cold-boot sequence. Schedule your first reboot when local power access and a recovery route are available, then verify the application and kiosk again.
+The application service must also be enabled independently. This project has service-restart evidence; it does not claim a validated universal cold-boot sequence. Schedule your first reboot when local power access and a recovery route are available, then complete the [installation acceptance checklist](INSTALL_ACCEPTANCE.md) on your own unit.
 
 ## Recovery and maintenance
 

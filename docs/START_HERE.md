@@ -20,6 +20,8 @@ The custom original-board runtime is not a Raspberry Pi image or a universal LCD
 
 ## 1. Identify the hardware and prepare access
 
+For the USB-only route, [prepare the pinned inputs](INSTALL_PREPARATION.md) first. That page supplies executable local verification and extraction commands and a recovery-enumeration check. The subsequent builders and storage writers still depend on the [installation-source handoff](INSTALLER_SOURCE_HANDOFF.md); do not interpret the preparation page as a complete installer.
+
 Read the [stock-to-Linux guide](STOCK_TO_LINUX.md) before opening the mirror or buying an adapter. The successful documented route was USB-only through PROG1; it did not use UART/JTAG. The guide separates this path from the alternative community UART installer, identifies the Linux image and missing helpers, and preserves what remains unverified for a new unit. Save the original board/panel labels and your own backups privately.
 
 The mirror contains exposed mains-voltage circuitry when opened. Disconnect wall power and USB before wiring or soldering; do not use the power board as a connection reference. Follow the board-specific connection instructions rather than guessing from connector shape. If choosing the separate UART route, verify its specified logic voltage; PROG1 is not UART. If the board does not match the documented variant, stop at identification.
@@ -54,7 +56,7 @@ Do not install every old test override in `hardware-tools`. Many folders preserv
 
 ## 5. Add one optional video background
 
-Follow [Media preparation](MEDIA.md). The source repository intentionally contains no stock footage or finished video files. Cyberpunk Retro and Digital Rise have procedural recipes; Deep Sea and Aquarium have source-verified stock recipes. Ocean's historical recipe has an unavailable prepared-intermediate dependency, so use one of the complete recipes for a new installation.
+Follow [Media preparation](MEDIA.md). The source repository intentionally contains no stock footage or finished video files. Cyberpunk Retro and Digital Rise have procedural recipes; Deep Sea and Aquarium have source-verified stock recipes. Ocean now includes source-to-intermediate preparation and its offline tint CSS; rendering that tint requires the documented matching WebKit environment.
 
 Use the exact documented filenames in `public/media/fullres-v1/`. Current recipes produce **1080 × 1920 H.264 at 24 FPS**, matching the native UI/display. Prepare and verify videos on a separate computer, then copy the outputs to the mirror. The rounded black edge is baked into current media.
 
@@ -63,6 +65,12 @@ Finish the native-runtime prerequisites before selecting that path. In particula
 **Checkpoint:** native status reports the intended background and no failed-native latch; video advances behind the complete calendar and chores; adding and deleting a test chore leaves no missing or stale pixels. Check the physical corners and the [64-byte overlay alignment correction](DISPLAY_WRAP_FIX.md). The approved opening uses a **12px inset, 80px corners and 4px inward fade**.
 
 Record a warmed-up video presentation rate with the scene awake, motion enabled and its speed set to **Lively**. Roughly 24 advancing frames/s is the tested target; Ocean's Subtle mode intentionally runs at 0.7 speed. DOM animation callbacks, decoder throughput and GTK frame counters alone do not prove the physical video presentation rate.
+
+## 6. Add optional device features and accept the installation
+
+Follow [Oura setup](OURA_SETUP.md) to connect each person using their own authorization. Follow [device-service setup](DEVICE_SERVICES.md) for camera wake and direct USB management. Pair phones over the home network; USB is a separate maintenance connection, not the phone's address.
+
+Work through [installation acceptance](INSTALL_ACCEPTANCE.md) before considering the mirror self-contained. In particular, verify startup without a desktop tunnel, the complete visible dashboard, phone edits, optional sleep/wake, and continued Wi-Fi operation when USB is disconnected. Record actual results rather than treating enabled service files as proof of a successful boot.
 
 ## What the public package includes
 

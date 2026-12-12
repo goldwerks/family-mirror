@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased - installation preparation and acceptance
+
+- Added pinned-source preparation, reference-file verification and tested offline FIT extraction commands, with enumeration-only recovery checks.
+- Added actual board/detail photographs after the owner confirmed the exact recovery pad pair. No electrical pinout or other-board compatibility is inferred.
+- Added a source-only handoff request for the still-missing installation-laptop helpers, dependencies, synthetic manifest schemas and tests.
+- Filled missing Debian runtime/header setup steps, documented the stock screen-off service, clarified USB dependencies, and added a full installation acceptance checklist.
+- Recovered Ocean's original-to-intermediate encoding recipe and historical offline tint CSS. Verified the original and fully decoded a rebuilt 1080 × 1920 / 24 FPS intermediate; checked receipts admit rebuilt derivatives without changing historical input checks.
+- No installation, reboot, flash or live-device change was performed for this update. A complete portable stock installer still requires the laptop source review and a fresh-unit qualification.
+
 ## Unreleased - running-mirror feature parity
 
 - Added the two-account Oura integration for readiness, steps, sleep duration/score, graph-derived wake-ups and daytime stress, including localhost OAuth setup, private storage and paired-phone summaries.
