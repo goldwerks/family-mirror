@@ -1,0 +1,26 @@
+{
+  "schema": "family-mirror-numbered-source-release-v1",
+  "version": "v0.2.0",
+  "date": "2026-12-11",
+  "previous_tag": "v0.1.0",
+  "previous_release_notes": "../docs/releases/v0.1.0.md",
+  "installer_tested_commit": "1dcb6c8b73f6b7d5fdf64eea70258abbf6dd656e",
+  "installer_validation_run": "https://github.com/goldwerks/family-mirror/actions/runs/48942061203",
+  "package_changes": [
+    {
+      "path": "package.json",
+      "previous_release_sha256": "23fed1a15e6da42b508d87319becc97992edab7396373d0516da7707e88b19db",
+      "release_sha256": "159fe457a369cae79c6ec4ea63b3b802364a3e82dbe2c8944338c5e99917c586",
+      "change": "Version metadata only; dependencies and runtime code unchanged"
+    },
+    {
+      "path": "package-lock.json",
+      "previous_release_sha256": "9bd7d89d4790980c4c5ad988b172b17d289b529e42dd817d0a8d3f7df303b37f",
+      "release_sha256": "a6f73ed6fe4b035e1705f3c523993b0575852d2a80db24ce31f93b91e604b852",
+      "change": "Version metadata only; dependencies and runtime code unchanged"
+    }
+  ],
+  "runtime_or_installer_logic_changed": false,
+  "credentials_or_binaries_added": false,
+  "physical_installation_retested": false
+}

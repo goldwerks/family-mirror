@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased - matching-hardware stock installer
+## v0.2.0 - 2026-12-11
+
+- Published the matching BOE Mirror V1.1 installer, recovered laptop source, confirmed wiring reference and stock-to-dashboard instructions.
+- Included current Oura, camera wake, USB networking, phone/UI behavior and full-resolution media recipes.
+- Included the native overlay wrapping and reload-recovery fixes, with separate device evidence and passing installer CI/build records.
+- Aligned package, lockfile, staging and manifest version metadata. Runtime behavior and dependency versions were unchanged by release packaging.
+- See [v0.2.0 release notes](RELEASE_NOTES.md). The development snapshots below preserve the implementation sequence; their then-missing components are superseded by this release. [v0.1.0 notes](docs/releases/v0.1.0.md) remain historical.
+
+## Development snapshot - matching-hardware stock installer
 
 - Adapted the installation laptop's source bundle into a fixed BOE Mirror V1.1 / A08 workflow. Preserved the original Linux builders and added pinned workspaces, four-variant manifests, reviewed RAM transport and per-owner identity binding.
 - Added verified UserArea/Boot0/Boot1 backups, offline GPT/FAT/environment preparation and bounded EnvTest, Rootfs, Boot and EnvFinal writes with stock-boot proof and reopened readback checks.
@@ -8,7 +16,7 @@
 - Added synthetic failure tests, an automated Linux compile workflow and a read-only installed-system checker. Updated the installation order and helper inventory; account credentials, owner backups and vendor binaries remain excluded.
 - The adapted installer has not been used to reflash the working reference mirror or a second stock unit. Original device evidence and new automated checks remain separately identified.
 
-## Unreleased - installation preparation and acceptance
+## Development snapshot - installation preparation and acceptance
 
 - Added pinned-source preparation, reference-file verification and tested offline FIT extraction commands, with enumeration-only recovery checks.
 - Added actual board/detail photographs after the owner confirmed the exact recovery pad pair. No electrical pinout or other-board compatibility is inferred.
@@ -17,7 +25,7 @@
 - Recovered Ocean's original-to-intermediate encoding recipe and historical offline tint CSS. Verified the original and fully decoded a rebuilt 1080 × 1920 / 24 FPS intermediate; checked receipts admit rebuilt derivatives without changing historical input checks.
 - No installation, reboot, flash or live-device change was performed for this update. A complete portable stock installer still requires the laptop source review and a fresh-unit qualification.
 
-## Unreleased - running-mirror feature parity
+## Development snapshot - running-mirror feature parity
 
 - Added the two-account Oura integration for readiness, steps, sleep duration/score, graph-derived wake-ups and daytime stress, including localhost OAuth setup, private storage and paired-phone summaries.
 - Ported the current incremental Oura UI, calendar cache-deadline scheduling, steady next-meeting highlight, compact chores, and simplified Cyan/Cinematic artwork. Active app sources matched the running mirror; public defaults/examples remain neutral.
@@ -25,7 +33,7 @@
 - Updated native/browser media paths to fullres-v1 and included portable 1080 x 1920 preparation recipes, baked edge generator, longer Jellyfish shot plan, source provenance and HDR conversion. Licensed video files remain separate.
 - Retained the reload-recovery fix, strict graphics checks and original release history. Updated [remaining gaps](docs/RELEASE_GAPS.md), [Oura setup](docs/OURA_SETUP.md), [device services](docs/DEVICE_SERVICES.md) and [UI update behavior](docs/UI_PERFORMANCE.md).
 
-## Unreleased - native reload recovery
+## Development snapshot - native reload recovery
 
 - Fixed two causes of persistent slow rendering after a dashboard reload: an intermediate loading frame could violate the native transparent-edge guard, then a same-theme failure latch prevented another native attempt.
 - Validate reload frames before changing retained pixels or damage history. Keep the last valid overlay for a fixed five-second recovery interval, fully compare the valid replacement once, and retain strict geometry, alpha, ownership and scanout checks.
@@ -34,18 +42,18 @@
 - Added frame-guard regression tests and expanded supervisor checks. Seven reloads and an application-server restart/reload retained the native process; an intentionally stopped UI recovered automatically. A full-resolution Aquarium device session measured 24.0075 advancing video buffers/s with zero skipped generations. No reboot, indefinite soak or uniform-cadence result is claimed.
 - Documented the [root cause, implementation, evidence and update procedure](docs/RELOAD_RECOVERY_FIX.md). The original `v0.1.0` notes remain historical; the qualification record does not add private media or health-card features to the public application.
 
-## Unreleased - successful stock-to-Linux reconstruction
+## Development snapshot - successful stock-to-Linux reconstruction
 
 - Added the owner's [sanitized installation evidence](docs/INSTALLATION_RECONSTRUCTION.md) and rewrote the [stock-to-Linux guide](docs/STOCK_TO_LINUX.md) around the actual Windows/WSL, PROG1 USB-only path. No UART/JTAG or persistent custom-U-Boot flash was used in that record.
 - Documented own-unit user-area/boot0/boot1 backups, RAM transport and build pins, EnvTest and independent stock-UMS proof, Rootfs/Boot/EnvFinal writes, firstboot firmware import, temporary NCM recovery, Wi-Fi PSK repair and ordinary boot-script restoration.
 - Added a stage-by-stage inventory of missing local helpers and explicit limits: unknown GPT-normalization cause, incomplete original outer build/preparation commands, no RPMB/OTP backup or tested restoration, and no recorded reboot after final cleanup. Working LAN SSH and persisted boot-script readback are not presented as that missing reboot test.
 - Removed unnecessary laptop/chat identifiers from the public report. No firmware, vendor blobs, private helpers, backups, credentials, application code or graphics changes are included in this documentation update. The historical v0.1.0 release notes and graphics measurements remain unchanged.
 
-## Unreleased - installation guides
+## Development snapshot - installation guides
 
 - Added a sequential installation guide for new owners, covering board compatibility, the external stock-to-Linux route, application and Google setup, paired phones, services, native-runtime dependencies, backups, troubleshooting and explicit unbundled features. Instructions distinguish source review from a fresh-board installation test.
 
-## Unreleased - native overlay alignment and inset mask
+## Development snapshot - native overlay alignment and inset mask
 
 - Corrected the visible top-to-bottom wrap on the tested BOE original-board native path by reserving a 64-byte prefix before each ARGB UI buffer. The driver already adds 64 bytes to the overlay DMA address; the exposed framebuffer remains 1920 × 1080, pitch 7680, offset zero.
 - Added a strictly validated, native-only prefix setting while preserving the existing transparency guard, full-resolution portrait UI and browser fallback. The owner confirmed physical alignment before permanent installation.
@@ -54,7 +62,7 @@
 - Documented the cause, inconclusive comparisons, update procedure and future-driver limitations in [the display-wrap fix guide](docs/DISPLAY_WRAP_FIX.md). Existing v0.1.0 feature boundaries and historical evidence remain intact.
 - Added native-prefix/fallback regression checks and made the calendar-label fixture use one explicit time zone for settings and all-day dates. Application tests pass independently of the household default time zone.
 
-## Unreleased - native connection-warning correction
+## Development snapshot - native connection-warning correction
 
 - Identified a concrete fallback trigger: when the application server disconnects, the body-level connection warning can paint the first physical row outside the rotated dashboard. The compositor correctly rejects that nontransparent edge.
 - Added a native-only CSS rule that rotates and insets the warning inside the portrait layout. The warning remains visible; the Cage alpha guard, video route and renderer fallback are unchanged.

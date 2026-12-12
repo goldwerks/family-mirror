@@ -2,6 +2,8 @@
 
 A private calendar, weather and chores dashboard for a repurposed lululemon Mirror. This project keeps the original i.MX8M Mini processor board and drives a native **1080 × 1920** interface with transparent, rounded panels over animated video.
 
+**[Download v0.2.0](https://github.com/goldwerks/family-mirror/releases/tag/v0.2.0)** · [Release notes](RELEASE_NOTES.md) · [Installation guide](docs/START_HERE.md)
+
 On the tested BOE Mirror V1.1, the native video path reaches approximately **24 advancing video frames per second** while the clock, calendar and chores remain live. The latest retained Aquarium reload test also used **1080 × 1920 video**, reporting **24.0075 advancing buffers/s** with no skipped generations. Current media recipes target **1080 × 1920**, including the rounded black edge baked into the video; the compositor retains support for older half-size assets. This is a device-specific source release, not a universal firmware image or one-click conversion kit.
 
 <img src="docs/images/dashboard-demo.png" width="420" alt="FamilyMirror with three calendar columns and compact chores on a black background">

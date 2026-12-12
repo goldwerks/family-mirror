@@ -1,31 +1,40 @@
-# v0.1.0 — first public source preview
+# v0.2.0 — BOE Mirror installer and dashboard updates
 
-FamilyMirror combines a local household dashboard with the source and qualified findings from converting an original BOE lululemon Mirror V1.1 to Linux.
+FamilyMirror v0.2.0 brings the current dashboard, full-resolution native video fixes and the recovered stock-to-Linux installer into one versioned source release for the original **BOE lululemon Mirror V1.1 / EVT A08 / DV430FHM-NN6** hardware.
 
-## Included
+## Start here
 
-- Local Node.js app, read-only Google Calendar setup, weather, repeating chores and paired phone controls.
-- Compact native portrait layout, three-day calendar option and independent mirror/phone styles.
-- Source for the original-board native video/live-transparent-UI route, normal renderer fallback, guarded GTK optimization, decoder compatibility fixes and exact-build WebKit repaint correction.
-- Bounded profiling helpers, tests, source provenance, package hashes and an investigation record that retains failed and withdrawn approaches.
-- Procedural media generators and licensed footage provenance. The README screenshot uses synthetic data.
+- [Complete setup order](https://github.com/goldwerks/family-mirror/blob/v0.2.0/docs/START_HERE.md)
+- [Stock BOE Mirror installer](https://github.com/goldwerks/family-mirror/blob/v0.2.0/installer/README.md), including the confirmed PROG1 wiring photographs
+- [Application setup](https://github.com/goldwerks/family-mirror/blob/v0.2.0/docs/APP_SETUP.md) and [native graphics setup](https://github.com/goldwerks/family-mirror/blob/v0.2.0/docs/NATIVE_RUNTIME_SETUP.md)
 
-## Deliberately excluded
+Download the source ZIP or TAR.GZ below, or clone the `v0.2.0` tag. The guides can be followed directly or with an LLM assistant; retain the hardware identification, hash checks and stage checkpoints in either case.
 
-No household accounts, credentials, private configuration, real UI captures, raw verification archive, downloaded stock clips, rendered background videos, `node_modules`, Debian packages, debug-symbol archives, ELF libraries, kernel/rootfs image or bootloader is included.
+## Added since v0.1.0
 
-The public copy uses London/Celsius/Europe-London example defaults, household-neutral setup wording, and explicit tool arguments instead of personal generator paths. The source-copy receipt records these release-only changes; the working mirror source was not changed by staging.
+- **Matching-hardware installer source:** four pinned RAM-boot builds, verified UserArea/Boot0/Boot1 backups, offline image preparation, guarded Windows installation stages, stock-boot confirmation and clean temporary USB networking.
+- **Oura and device services:** two-person readiness, steps, sleep and stress; camera motion wake; brightness control; direct USB management alongside independent Wi-Fi operation.
+- **Current dashboard:** incremental Oura updates, calendar refreshes following cache deadlines, compact recurring chores, a steady next-meeting highlight, and the newer phone/theme controls.
+- **Full-resolution backgrounds:** 1080 × 1920 preparation recipes, with the rounded black edge baked into the video. Media remains a separate owner-supplied input.
 
-## Evidence and limits
+## Graphics fixes
 
-The new native backgrounds recorded approximately 23.98 advancing video buffers/s in the tested 60–120-second windows with zero skipped generations. UI integrity was checked in actual display buffers, not only browser screenshots. The source video is 540 × 960 at 24 FPS; native UI/output geometry remains 1080 × 1920 portrait.
+- Corrected the overlay address offset responsible for top-to-bottom wrapping, while retaining full resolution and transparent pills.
+- Fixed native-renderer failures during dashboard reload and added automatic recovery after genuine failures.
+- Retained the faster direct decoded-video path, GTK/WebKit corrections and decoder compatibility fixes. The documented reference-device Aquarium run measured **24.0075 advancing buffers/s at 1080 × 1920**, with zero skipped generations. This is a bounded measurement, not a claim of perfectly even frame timing or an extended reliability test.
 
-These results belong to the documented original-board stack. They do not establish a generic installer, other-board compatibility, flawless frame spacing, a new physical visual approval for every style, board-reboot recovery or long-duration reliability. The full investigation preserves older proxy measurements and withdrawn results rather than presenting them as successes.
+## Validation
 
-Aquarium is included as locally tested source: five distinct licensed takes form a 330-second background. Its selection, optional-media routes and lifecycle fixtures passed local checks; no physical-mirror FPS or appearance result is claimed for it.
+The installer passed **123 offline checks**, hosted Windows and Ubuntu test jobs, and a fresh Ubuntu build of **all four RAM-boot variants**. [Build results](https://github.com/goldwerks/family-mirror/actions/runs/48942061203) and the [validation record](https://github.com/goldwerks/family-mirror/blob/v0.2.0/release-tools/validation-report.json) distinguish these checks from the original mirror's physical results. Release preparation changed version metadata and documentation; the tested installer logic is unchanged.
 
-Known issue: a UI reload can fail the native compositor's initial transparency guard and select the normal WebKit fallback. After a web-asset update, wait for application readiness and restart the kiosk instead of hot navigation. The dashboard remains available, but the native-video performance result does not apply while fallback is active. Investigation is ongoing.
+The public installer adaptation has not been used for a fresh physical installation on another stock unit. Follow the [acceptance checklist](https://github.com/goldwerks/family-mirror/blob/v0.2.0/docs/INSTALL_ACCEPTANCE.md) on matching hardware. Other board revisions, complete Android restoration and long-duration reliability are not qualified by this release.
 
-The included H.264 backport carries a dated FamilyMirror modification notice. Its release source patch and preparation checksums include that notice; previously recorded device binary hashes remain historical and unchanged.
+## Updating an existing installation
 
-Published as the `goldwerks/family-mirror` source preview, with original code under MIT. Third-party licenses remain in force.
+Back up private application data first. Updating the repository does **not** rebuild native binaries or deploy service changes; follow the application and native-runtime guides for the components you use. Keep the previous working runtime until the updated installation passes its checks.
+
+## Distribution
+
+This is a source release, not a ready-to-flash firmware image. Boot references, the Linux image, compiler, matching graphics packages and optional media are obtained separately. Credentials, personal settings, account data, device backups, proprietary boot blobs, built runtime binaries and licensed video are excluded. Each owner creates their own Google and optional Oura application.
+
+Original project code is MIT-licensed; third-party licenses remain in force. The v0.1.0 tag and its [historical notes](https://github.com/goldwerks/family-mirror/blob/v0.2.0/docs/releases/v0.1.0.md) are preserved.

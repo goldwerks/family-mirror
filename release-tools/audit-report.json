@@ -1,8 +1,8 @@
 {
   "schema": "family-mirror-public-release-audit-v1",
   "passed": true,
-  "file_count": 499,
-  "total_bytes": 5367384,
+  "file_count": 501,
+  "total_bytes": 5374762,
   "source_files": 387,
   "release_transformations": [
     {
@@ -84,13 +84,13 @@
     {
       "path": "package-lock.json",
       "changes": [
-        "Public source-preview version 0.1.0 and authorized MIT metadata"
+        "Public source release version 0.2.0 and authorized MIT metadata"
       ]
     },
     {
       "path": "package.json",
       "changes": [
-        "Public source-preview version 0.1.0 and authorized MIT metadata"
+        "Public source release version 0.2.0 and authorized MIT metadata"
       ]
     },
     {

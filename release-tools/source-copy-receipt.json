@@ -2315,19 +2315,19 @@
     {
       "path": "package-lock.json",
       "source_sha256": "1077ab199a0d1ec9038319e01ddcc2610aa8bc35811a222393c6933e1de0c510",
-      "release_sha256": "9bd7d89d4790980c4c5ad988b172b17d289b529e42dd817d0a8d3f7df303b37f",
+      "release_sha256": "a6f73ed6fe4b035e1705f3c523993b0575852d2a80db24ce31f93b91e604b852",
       "bytes": 10731,
       "transformations": [
-        "Public source-preview version 0.1.0 and authorized MIT metadata"
+        "Public source release version 0.2.0 and authorized MIT metadata"
       ]
     },
     {
       "path": "package.json",
       "source_sha256": "8d42af420d1670b5c4a33a987b2180ddb2cc624cb85c2fafc833c08b501e2007",
-      "release_sha256": "23fed1a15e6da42b508d87319becc97992edab7396373d0516da7707e88b19db",
+      "release_sha256": "159fe457a369cae79c6ec4ea63b3b802364a3e82dbe2c8944338c5e99917c586",
       "bytes": 377,
       "transformations": [
-        "Public source-preview version 0.1.0 and authorized MIT metadata"
+        "Public source release version 0.2.0 and authorized MIT metadata"
       ]
     },
     {

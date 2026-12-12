@@ -56,14 +56,14 @@ def release_text(rel, data, source):
     changes = []
     if rel in ('package.json', 'package-lock.json'):
         package = json.loads(text)
-        package['version'] = '0.1.0'
+        package['version'] = '0.2.0'
         if rel == 'package.json':
             package['license'] = 'MIT'
         elif '' in package.get('packages', {}):
-            package['packages']['']['version'] = '0.1.0'
+            package['packages']['']['version'] = '0.2.0'
             package['packages']['']['license'] = 'MIT'
         text = json.dumps(package, indent=2) + '\n'
-        changes.append('Public source-preview version 0.1.0 and authorized MIT metadata')
+        changes.append('Public source release version 0.2.0 and authorized MIT metadata')
     if rel == 'server.mjs':
         pattern = r"const DEFAULTS=\{config:\{timezone:'[^']+',units:'[^']+',location:\{name:'[^']+',latitude:[-\d.]+,longitude:[-\d.]+\}\},chores:\[\]\};"
         after = "const DEFAULTS={config:{timezone:'Europe/London',units:'celsius',location:{name:'London, United Kingdom',latitude:51.5074,longitude:-0.1278}},chores:[]};"

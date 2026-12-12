@@ -42,6 +42,13 @@ def sha(data):
 
 def main():
     issues, reviewed, missing_links, rows = [], [], [], []
+    package = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))
+    lock = json.loads((ROOT / 'package-lock.json').read_text(encoding='utf-8'))
+    version = package.get('version', '')
+    if (not re.fullmatch(r'\d+\.\d+\.\d+', version)
+            or lock.get('version') != version
+            or lock.get('packages', {}).get('', {}).get('version') != version):
+        issues.append({'kind': 'release-version-mismatch'})
     admission = json.loads((ROOT / 'release-tools/admission.json').read_text(encoding='utf-8'))
     receipt = json.loads((ROOT / 'release-tools/source-copy-receipt.json').read_text(encoding='utf-8'))
     owned = {row['path']: row for row in receipt['files']}
@@ -107,7 +114,7 @@ def main():
                 target = link.split('#', 1)[0].split(' "', 1)[0]
                 if target and not (path.parent / target).exists():
                     missing_links.append({'path': rel, 'target': target})
-    manifest = {'schema': 'family-mirror-public-release-manifest-v1', 'release': 'v0.1.0', 'files': rows, 'file_count': len(rows), 'total_bytes': sum(row['bytes'] for row in rows), 'excludes_self_and_derived_reports': sorted(GENERATED)}
+    manifest = {'schema': 'family-mirror-public-release-manifest-v1', 'release': 'v' + version, 'files': rows, 'file_count': len(rows), 'total_bytes': sum(row['bytes'] for row in rows), 'excludes_self_and_derived_reports': sorted(GENERATED)}
     (ROOT / 'RELEASE_MANIFEST.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
     report = {'schema': 'family-mirror-public-release-audit-v1', 'passed': not issues, 'file_count': len(rows), 'total_bytes': manifest['total_bytes'], 'source_files': len(owned), 'release_transformations': [{'path': rel, 'changes': row['transformations']} for rel, row in owned.items() if row['transformations']], 'issues': issues, 'reviewed_address_classes': reviewed, 'missing_local_markdown_targets': missing_links, 'media_policy': 'Only the reviewed synthetic dashboard PNG and two hash-pinned owner-confirmed hardware photos are included; no stock clips, generated video, posters or real UI capture.', 'scan_limit': 'Pattern/admission checks plus manual source review; not a proof of absence of every possible secret.'}
     (ROOT / 'release-tools/audit-report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')

@@ -1,6 +1,6 @@
 {
   "schema": "family-mirror-public-release-manifest-v1",
-  "release": "v0.1.0",
+  "release": "v0.2.0",
   "files": [
     {
       "path": ".gitattributes",
@@ -24,8 +24,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 10289,
-      "sha256": "76575d3d9836924b564fba1d76675f4491b1ff286e2995e4b328627c483db606"
+      "bytes": 11163,
+      "sha256": "0159c00a9b48a6acc3d707c1c348297a188a24617988ff0a6088f80f99b30242"
     },
     {
       "path": "design-presets/aquarium/aquarium-phone.css",
@@ -559,8 +559,13 @@
     },
     {
       "path": "docs/RELEASE_GAPS.md",
-      "bytes": 3296,
-      "sha256": "a8c657b082e74d85f049b89878571c86e36cae46966d2a84c0083fbbbc2dbfda"
+      "bytes": 3358,
+      "sha256": "84b8a457f946a6ca76a9c5241fd7c0c9507f319a3e96ae034ef0da10d4fd63ae"
+    },
+    {
+      "path": "docs/releases/v0.1.0.md",
+      "bytes": 3149,
+      "sha256": "cf38846171c2f4bb822ba32d975ff061335fc0a6b11fd2d0990c6b5d1c931115"
     },
     {
       "path": "docs/RELOAD_RECOVERY_FIX.md",
@@ -2060,12 +2065,12 @@
     {
       "path": "package-lock.json",
       "bytes": 10731,
-      "sha256": "9bd7d89d4790980c4c5ad988b172b17d289b529e42dd817d0a8d3f7df303b37f"
+      "sha256": "a6f73ed6fe4b035e1705f3c523993b0575852d2a80db24ce31f93b91e604b852"
     },
     {
       "path": "package.json",
       "bytes": 377,
-      "sha256": "23fed1a15e6da42b508d87319becc97992edab7396373d0516da7707e88b19db"
+      "sha256": "159fe457a369cae79c6ec4ea63b3b802364a3e82dbe2c8944338c5e99917c586"
     },
     {
       "path": "phone-server.mjs",
@@ -2274,8 +2279,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14735,
-      "sha256": "07ccf195084858656a26d09fb96d82a4c00b45a115ae0f3ec4b6984a1a7672b9"
+      "bytes": 14903,
+      "sha256": "839dd5aec8f56bc81a60b2b681e92bcf70358a6fbd93fbd30bf41135a297929f"
     },
     {
       "path": "release-tools/admission.json",
@@ -2334,8 +2339,8 @@
     },
     {
       "path": "release-tools/README.md",
-      "bytes": 4959,
-      "sha256": "42420c27438a947504c065e872421ba8f51a117f3a8a9e839a964db4ce06dd55"
+      "bytes": 5401,
+      "sha256": "1724f6713745be4dc8c6b8ed8f430798038ab1a84e663472e77181316069f89c"
     },
     {
       "path": "release-tools/reload-recovery-update.json",
@@ -2350,7 +2355,7 @@
     {
       "path": "release-tools/source-copy-receipt.json",
       "bytes": 122724,
-      "sha256": "5f2b370c65566809213ed02d9a2022c267867e6b3e0fc93a17383493271b15fa"
+      "sha256": "3c8de7303f1b95e362a6d57a964c449b96812d433c92194d8a50458f728f1b88"
     },
     {
       "path": "release-tools/source-freeze.json",
@@ -2360,12 +2365,17 @@
     {
       "path": "release-tools/stage.py",
       "bytes": 12229,
-      "sha256": "509e48db4a8589f7affc981df7c16c7b2c53f654e9ad0193d21e89a6de9335ec"
+      "sha256": "f17d0d17e0ae42f8df710dce9c491f434008cfdc8ccde7f9198aa1df675a2fee"
     },
     {
       "path": "release-tools/test-report.json",
       "bytes": 308,
       "sha256": "5e80f0e5dfe8244f74c6cd020bfcd244f8b95b1ec31fbb0db0dc66eacee3bcf8"
+    },
+    {
+      "path": "release-tools/v0.2.0-publication.json",
+      "bytes": 1164,
+      "sha256": "5db143edc9e3b4a754a0b9e588644f31b868be40cf85dc878a02c9e875e8f523"
     },
     {
       "path": "release-tools/validation-report.json",
@@ -2379,13 +2389,13 @@
     },
     {
       "path": "release-tools/verify-package.py",
-      "bytes": 8359,
-      "sha256": "d1a8736bf3a286fb70d94c276d077f6b203990161de5c80bb8a6b3b2c63f0c37"
+      "bytes": 8801,
+      "sha256": "41732d57fc0a400133cdf92421c586228bf1d49d35a3f62d76d720795119ec87"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "bytes": 3180,
-      "sha256": "5f5222e217fb04f586ba7f8f95909ca772a0a39e85581e9370cffbdee6601770"
+      "bytes": 4257,
+      "sha256": "53638cc0d04432bb68f46cb71f229920034fc19d090a3e968a7dba4630d493bc"
     },
     {
       "path": "SECURITY.md",
@@ -2498,8 +2508,8 @@
       "sha256": "fae7fc6d2efdca152253cc68a49493db71a6d3eeb2bb6580bd3bd7d1c6deaf30"
     }
   ],
-  "file_count": 499,
-  "total_bytes": 5367384,
+  "file_count": 501,
+  "total_bytes": 5374762,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",

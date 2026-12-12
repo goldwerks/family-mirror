@@ -14,6 +14,8 @@ The manifest identifies package bytes; historical device manifests identify the 
 
 `source-freeze.json` retains the original v0.1.0 feature boundary. Later selective corrections are recorded in `post-release-updates.json`; they do not admit newer application features automatically. Preserve the original tag and its release notes when applying a follow-up.
 
+The current numbered source release is v0.2.0. [Publication metadata](v0.2.0-publication.json) records its version-only package changes and tested installer commit. `stage.py` reproduces the public version metadata, and the verifier derives the release-manifest version from the matching package/lockfile roots. The [v0.1.0 notes](../docs/releases/v0.1.0.md) remain historical; [current notes](../RELEASE_NOTES.md) describe the new release.
+
 The overlay-address and final mask update is recorded in `display-wrap-update.json`, including exact source hashes, bounded device measurements and browser-check summaries. Historical source/build manifests describe their original tested builds; `RELEASE_MANIFEST.json` describes the current package bytes.
 
 The [installation reconstruction update](installation-reconstruction-update.json) records the owner-supplied evidence document's source hash, public redactions, corrections and then-remaining gaps. Its [public appendix](../docs/INSTALLATION_RECONSTRUCTION.md) is historical documentation, not raw device evidence. The laptop source has since been reviewed and adapted into the [installer](../installer/README.md), with [separate source provenance](../installer/SOURCE_PROVENANCE.md). Do not publish the referenced `work/` or `outputs/` directories wholesale.
