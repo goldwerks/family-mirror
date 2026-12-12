@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased - running-mirror feature parity
+
+- Added the two-account Oura integration for readiness, steps, sleep duration/score, graph-derived wake-ups and daytime stress, including localhost OAuth setup, private storage and paired-phone summaries.
+- Ported the current incremental Oura UI, calendar cache-deadline scheduling, steady next-meeting highlight, compact chores, and simplified Cyan/Cinematic artwork. Active app sources matched the running mirror; public defaults/examples remain neutral.
+- Included the actual camera capture/presence service chain and demand wrapper, with upstream attribution, module prerequisites and sleep/wake verification instructions. Added direct USB NCM networking and DHCP service without copying Wi-Fi or SSH credentials.
+- Updated native/browser media paths to fullres-v1 and included portable 1080 x 1920 preparation recipes, baked edge generator, longer Jellyfish shot plan, source provenance and HDR conversion. Licensed video files remain separate.
+- Retained the reload-recovery fix, strict graphics checks and original release history. Updated [remaining gaps](docs/RELEASE_GAPS.md), [Oura setup](docs/OURA_SETUP.md), [device services](docs/DEVICE_SERVICES.md) and [UI update behavior](docs/UI_PERFORMANCE.md).
+
 ## Unreleased - native reload recovery
 
 - Fixed two causes of persistent slow rendering after a dashboard reload: an intermediate loading frame could violate the native transparent-edge guard, then a same-theme failure latch prevented another native attempt.

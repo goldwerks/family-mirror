@@ -1,6 +1,6 @@
 # Install and configure the FamilyMirror application
 
-This guide takes a computer or an **already working Linux mirror** from a source checkout to a saved calendar, shared chores and phone controls. It does not flash a stock mirror or install its display drivers. For that starting point, use [the installation roadmap](START_HERE.md). The public application includes calendar, weather, chores, styles and quotes; Oura/health integration from the author's private installation is not included.
+This guide takes a computer or an **already working Linux mirror** from a source checkout to a saved calendar, shared chores and phone controls. It does not flash a stock mirror or install its display drivers. For that starting point, use [the installation roadmap](START_HERE.md). The public application includes calendar, weather, chores, styles, quotes and two-person Oura summaries. Follow [Oura setup](OURA_SETUP.md) for separate account authorization and [device services](DEVICE_SERVICES.md) for optional original-board camera wake and USB management.
 
 ## 1. Install and start the application
 
@@ -39,7 +39,7 @@ There is one application server and one saved household database. For a standalo
 | `http://127.0.0.1:8792/?display=1` | On the display host | Portrait mirror view; Escape restores dashboard controls |
 | `http://MIRROR_LAN_IP:8793/phone` | A paired phone on the same home LAN | Chores and supported display controls |
 
-`127.0.0.1` always means the device opening the link. Sending that address to a phone does not reach the mirror. Use the exact numeric loopback address above for administration: this release validates the Host and Origin, so `localhost`, a LAN hostname, an alternate local tunnel port or a reverse proxy is not interchangeable.
+`127.0.0.1` and `localhost` refer to the device opening the link; sending either address to a phone does not reach the mirror. Both loopback hosts are supported for administration, but their browser sessions are separate. Keep the same host throughout an OAuth flow: use the numeric address in the Google examples here, and literal `localhost` for [Oura setup](OURA_SETUP.md). LAN hostnames, alternate tunnel ports and reverse proxies are not interchangeable with these validated origins.
 
 ### Administer a headless mirror from another computer
 
@@ -97,7 +97,7 @@ Production status and verification are separate. Google documents a limited-audi
 
 The server must be on the home network before it starts. By default the terminal launcher selects a private IPv4 interface. On a machine with USB networking, VPNs or multiple adapters, that may not be the Wi-Fi/LAN address your phone can reach. The Windows background launcher only chooses an active **Private** network.
 
-On the administration page, open **Settings → Phone controls** and choose **Pair a phone** to generate a code. Open the **displayed address** on the phone and enter that six-digit code. It expires in five minutes and works once; generate a separate code for the second phone. The phone interface does not expose calendar accounts or Google setup.
+On the administration page, open **Settings → Phone controls** and choose **Pair a phone** to generate a code. Open the **displayed address** on the phone and enter that six-digit code. It expires in five minutes and works once; generate a separate code for the second phone. The phone interface does not expose calendar accounts or Google setup. It does show Oura health summaries for connected accounts and allows refresh; account setup/removal remains on the local administration page.
 
 If the chosen interface is wrong, stop the server and explicitly bind the phone listener to the host's existing home-network IPv4 address. Replace the example `192.168.1.50` with your address; `0.0.0.0` is deliberately rejected.
 
@@ -187,7 +187,7 @@ Source and private data are separate. Run the server under the same account each
 | Linux service above | `/home/mirror/.local/share/FamilyMirror` |
 | Linux with a custom `XDG_DATA_HOME` | `$XDG_DATA_HOME/FamilyMirror` |
 
-`settings.json` contains location, display settings, aliases and chores; `google.dat` contains OAuth configuration/tokens; `phone.dat` contains paired-phone credentials; `weather.json` contains cached weather. Keep the entire directory out of Git and public issue attachments. [Storage details](CONFIGURATION.md) and [security boundaries](../SECURITY.md) explain the platform protection.
+`settings.json` contains location, display settings, aliases and chores; `google.dat` contains OAuth configuration/tokens; `phone.dat` contains paired-phone credentials; `oura.dat` contains Oura client credentials, account tokens and cached health summaries; `weather.json` contains cached weather. Keep the entire directory out of Git and public issue attachments. [Storage details](CONFIGURATION.md) and [security boundaries](../SECURITY.md) explain the platform protection.
 
 Stop the application before making or restoring a consistent backup. On Linux with the example service, run the following as `mirror` (use your configured data path instead if different):
 
@@ -211,14 +211,14 @@ npm test
 
 Restart the app and verify `/health`, then restart the existing kiosk if installed. `git pull` updates source; it **does not rebuild or deploy** native compositor binaries, patched libraries or systemd files. Follow [the native runtime update instructions](../hardware-tools/linux/live-dashboard-v1/README.md) and the relevant changelog for those changes. Keep your previous checkout and runtime backup until the new version passes the same checks.
 
-For a Windows-to-Linux move, install the application afresh and copy `settings.json` only while both servers are stopped if you want to retain chores/preferences. Windows secret stores use current-user DPAPI and cannot simply be decrypted by the Linux service: import the Desktop OAuth JSON and authorize Google accounts on the new host, then pair phones again. Phone shortcuts must use the new host's LAN URL. Media files must also be installed separately. Do not copy a browser profile or the Windows credential ciphertext as a substitute for reconnecting.
+For a Windows-to-Linux move, install the application afresh and copy `settings.json` only while both servers are stopped if you want to retain chores/preferences. Windows secret stores use current-user DPAPI and cannot simply be decrypted by the Linux service: import the Desktop OAuth JSON and authorize Google accounts on the new host, re-enter the Oura client configuration and authorize its accounts, then pair phones again. Phone shortcuts must use the new host's LAN URL. Media files must also be installed separately. Do not copy a browser profile or the Windows credential ciphertext as a substitute for reconnecting.
 
 ## Troubleshooting and completion checks
 
 | Symptom | Check |
 | --- | --- |
 | Browser cannot reach the mirror | Is Node running? Does `/health` work on the host? For remote administration, is the SSH tunnel still open and local port 8792 free? |
-| “Use the local mirror address” or session errors | Use exactly `http://127.0.0.1:8792`, stay in the same browser for OAuth, then reload. Do not use a LAN address or `localhost` for admin. |
+| “Use the local mirror address” or session errors | Use `http://127.0.0.1:8792` or `http://localhost:8792` consistently in the same browser. Oura requires the localhost flow. Do not switch hosts mid-sign-in or use a LAN address for admin. |
 | JSON import rejected | Download a **Desktop app** client JSON with an `installed` entry, not a Web client or service-account key. |
 | Google 403 / access blocked | Enable Calendar API in the same project and add the signing-in account as a Testing user; authorize both read permissions. Workspace administrators may impose additional restrictions. |
 | Google access expired/revoked | Reconnect in Settings. Review the Testing-mode expiry discussion above. |

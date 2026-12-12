@@ -1,0 +1,24 @@
+[Unit]
+Description=Family Mirror local camera motion wake
+Wants=camhub.service
+After=camhub.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/lib/family-mirror/presence.py
+ExecStopPost=/usr/bin/python3 /usr/local/lib/family-mirror/presence.py --restore
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=family-mirror-presence
+RuntimeDirectoryMode=0755
+TimeoutStopSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ReadWritePaths=/sys/devices/platform/backlight/backlight/backlight
+UMask=0022
+
+[Install]
+WantedBy=multi-user.target

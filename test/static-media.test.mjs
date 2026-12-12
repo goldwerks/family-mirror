@@ -111,8 +111,12 @@ test('Aquarium assets use fixed routes and byte streaming while phones receive o
     for(const pathname of ['/media/aquarium-private.mp4','/styles/aquarium-private.js','/media/../server.mjs'])assert.equal((await fetch(app.origin+pathname)).status,404);
     const html=await (await fetch(app.origin+'/')).text(),phone=await (await fetch(app.phoneOrigin+'/phone')).text();
     assert.equal((html.match(/<option value="aquarium">Aquarium<\/option>/g)||[]).length,2);
-    assert.equal((phone.match(/<option value="aquarium">Aquarium<\/option>/g)||[]).length,2);
-    assert.match(html,/<script src="\/styles\/aquarium-scene\.js" defer><\/script>/);
+    assert.match(phone,/<select data-style-select><\/select>/);
+    assert.match(phone,/<select id="mirror-style"[^>]*><\/select>/);
+    const catalog=await (await fetch(app.phoneOrigin+'/styles/controls.js')).text();
+    assert.match(catalog,/'aquarium':\s*\{\s*name:\s*'Aquarium'/);
+    assert.match(catalog,/querySelectorAll\('\[data-style-select\], #mirror-style'\)/);
+    assert.match(html,/<script src="\/styles\/aquarium-scene\.js(?:\?[^\"]*)?" defer><\/script>/);
     assert.match(phone,/href="\/styles\/aquarium-phone\.css"/);assert.doesNotMatch(phone,/aquarium-scene\.js|aquarium-loop\.mp4/);
   } finally {await app.close();}
 });

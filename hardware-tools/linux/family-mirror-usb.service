@@ -1,0 +1,21 @@
+[Unit]
+Description=Family Mirror direct USB management network
+Wants=sys-kernel-config.mount
+After=sys-kernel-config.mount NetworkManager.service
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/python3 /usr/local/lib/family-mirror/usb_network.py start
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/etc/family-mirror/usb-dhcp.conf
+ExecStopPost=/usr/bin/python3 /usr/local/lib/family-mirror/usb_network.py stop
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=30
+TimeoutStopSec=10
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

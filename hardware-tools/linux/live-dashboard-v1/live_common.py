@@ -4,11 +4,11 @@ from pathlib import Path
 
 BASE = Path('/home/mirror/family-mirror-browser-test/live-dashboard-v1')
 NATIVE_BACKGROUNDS = {
-    'ocean': '/home/mirror/family-mirror/public/media/ocean-tint-baked-half-blur25.mp4',
-    'cyberpunk-retro': '/home/mirror/family-mirror/public/media/cyberpunk-retro-loop.mp4',
-    'digital-rise': '/home/mirror/family-mirror/public/media/digital-rise-loop.mp4',
-    'deep-sea': '/home/mirror/family-mirror/public/media/deep-sea-loop.mp4',
-    'aquarium': '/home/mirror/family-mirror/public/media/aquarium-loop.mp4',
+    'ocean': '/home/mirror/family-mirror/public/media/fullres-v1/ocean-loop.mp4',
+    'cyberpunk-retro': '/home/mirror/family-mirror/public/media/fullres-v1/cyberpunk-retro-loop.mp4',
+    'digital-rise': '/home/mirror/family-mirror/public/media/fullres-v1/digital-rise-loop.mp4',
+    'deep-sea': '/home/mirror/family-mirror/public/media/fullres-v1/deep-sea-loop.mp4',
+    'aquarium': '/home/mirror/family-mirror/public/media/fullres-v1/aquarium-loop.mp4',
 }
 STYLES = {'base-style-1', 'fui-cyan', 'fui-cinematic', 'fui-amber', *NATIVE_BACKGROUNDS}
 

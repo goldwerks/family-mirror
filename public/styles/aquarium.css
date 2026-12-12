@@ -26,18 +26,13 @@ body[data-style="aquarium"] .mirror-display {
   isolation: isolate;
   background: #020807;
 }
-body[data-style="aquarium"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area) {
-  background: rgba(3, 10, 17, .46);
-  border-color: #5a99a42e;
-  border-top-color: #6d9eaa50;
-  border-bottom-color: #01060c7a;
+/* Let the aquarium surround the individual reading pills. Keep outer border
+   widths and padding in place so opening the panels changes no layout. */
+body[data-style="aquarium"] .mirror-display :is(.mirror-header, .calendar-area, .chore-area, .daily-quote) {
+  background: transparent;
+  border-color: transparent;
   box-shadow: none;
 }
-body[data-style="aquarium"] .mirror-display .mirror-header {
-  border-top-color: #6dbdc255;
-  background: rgba(3, 11, 18, .48);
-}
-body[data-style="aquarium"] .mirror-display .chore-area { border-top-color: #8b91c955; }
 body[data-style="aquarium"] .mirror-display :is(.all-day-card, .event-info, .chore-row) {
   background: rgba(6, 16, 27, .50);
   border-top-color: #ae91ce2b;
@@ -61,7 +56,6 @@ body[data-style="aquarium"] .mirror-display :is(#weather-range, .day-heading spa
 body[data-style="aquarium"] .mirror-display :is(.chore-meta.overdue, .weather-error) { color: #f0b4d7; }
 body[data-style="aquarium"] .mirror-display .chore-row.waiting .chore-meta { color: #8ccbd3; }
 body[data-style="aquarium"] .mirror-display .daily-quote {
-  background: rgba(2, 7, 13, .46);
   color: #acc2cc;
   text-shadow: none;
 }
@@ -91,7 +85,7 @@ body[data-style="aquarium"] .danger-button { color: #eaa3c7; background: transpa
 body[data-style="aquarium"] .mirror-display > .aquarium-scene {
   display: block; position: absolute; inset: 0; z-index: -1;
   overflow: hidden; pointer-events: none; user-select: none;
-  background: #020807 url('/media/aquarium-poster.jpg') center / cover no-repeat;
+  background: #020807 url('/media/fullres-v1/aquarium-poster.jpg') center / cover no-repeat;
 }
 body[data-style="aquarium"] .aquarium-scene.has-video-frame { background-image: none; }
 body[data-style="aquarium"] .aquarium-scene video {

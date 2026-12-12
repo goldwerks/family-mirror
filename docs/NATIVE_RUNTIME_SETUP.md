@@ -244,17 +244,17 @@ sudo chmod 755 "$native/build/cage-live-dashboard-v1"
 
 The Python helpers are called through `/usr/bin/python3`; the Cage binary and two top-level wrappers must be executable. Root owns installed code; `mirror` needs read/execute access. The explicit permission adjustment is for this code-only package, including the private WebKit receipt, and avoids inheriting an unreadable build-directory umask. Never apply it to account data or OAuth stores. Writable run directories belong under systemd's private `/run/family-mirror-kiosk`, not inside this package.
 
-Prepare at least one background using [Media preparation](MEDIA.md). Clips and posters are not included, and licensing is separate from the MIT code license. The native player accepts only fixed paths under `/home/mirror/family-mirror/public/media/`:
+Prepare at least one background using [Media preparation](MEDIA.md). Clips and posters are not included, and licensing is separate from the MIT code license. The native player accepts only fixed paths under `/home/mirror/family-mirror/public/media/fullres-v1/`:
 
 | Style | Native video filename |
 | --- | --- |
-| Ocean | `ocean-tint-baked-half-blur25.mp4` |
+| Ocean | `ocean-loop.mp4` |
 | Cyberpunk Retro | `cyberpunk-retro-loop.mp4` |
 | Digital Rise | `digital-rise-loop.mp4` |
 | Deep Sea | `deep-sea-loop.mp4` |
 | Aquarium | `aquarium-loop.mp4` |
 
-The included MP4/H.264 recipes produce 540 x 960 at 24 FPS. The current compositor also supports compatible 1080 x 1920 video for these five styles, with validated visible crop and 1080/1088 storage widths. UI output stays 1080 x 1920. The filenames above remain the public defaults; full-resolution media recipes are not bundled. A missing or incompatible file causes fallback; selecting a style does not download its video. The same named styles in a desktop browser do not prove native hardware playback is active.
+Current MP4/H.264 recipes target 1080 x 1920 at 24 FPS with the black edge baked offline. The compositor retains valid 540/544 x 960 decoder support, but the current app and native player use the fullres-v1 filenames above. Follow the media guide to prepare compatible files; switching themes does not download them. Preserve the 12px inset, 80px corners and 4px inward fade, since native UI CSS now suppresses the redundant browser mask. A missing or incompatible file causes fallback.
 
 ## 8. Activate only after the application and fallback work
 
@@ -323,4 +323,4 @@ Do not remove the video compatibility libraries or normal-renderer environment a
 
 After system library, kernel or display-driver updates, repeat the compatibility checks. Retain previous working binaries and hashes. Do not publish real calendar screenshots, OAuth stores or raw household diagnostics in support reports.
 
-Camera wake, backlight automation, original-speaker setup and USB networking are separate board integrations. Their complete services are **not bundled in this public source release**; this guide does not install them. The kiosk can read the existing backlight state to pause video, but that does not create a motion sensor or screen-power daemon. A working clock/calendar/chores mirror does not require those optional integrations.
+Camera wake, backlight automation and USB networking now have included source and a separate [device-service guide](DEVICE_SERVICES.md). This graphics guide does not install them. The kiosk reads backlight state to pause video; the presence service supplies motion and power control. Original-speaker support still depends on the Linux audio drivers and configuration. A working dashboard does not require these optional integrations.

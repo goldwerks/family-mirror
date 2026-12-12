@@ -1,0 +1,21 @@
+{
+  "source": "Read-only deployed baseline captured before demand wrapper",
+  "files": [
+    {
+      "name": "presence.py",
+      "sha256": "1836b7808378a581d86f4be6ed95c5455542f16c574480dd3f5bf51e7002d329"
+    },
+    {
+      "name": "family-mirror-presence.service",
+      "sha256": "f93ea822db18ef399242c170dc177e2fc7501a69f58920deae8c663ef921126d"
+    },
+    {
+      "name": "camhub.service",
+      "sha256": "44b219aff5dc41383a79df6caa6595f6b663ffdeea0915a83bb9bf35cb97a715"
+    },
+    {
+      "name": "camhub.sh",
+      "sha256": "0e5b492ebc670aadd186056ddbbe3c4637cda0471d15d2535b1200f224bd23dd"
+    }
+  ]
+}

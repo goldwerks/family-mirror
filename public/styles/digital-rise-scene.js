@@ -6,7 +6,7 @@
   const display = document.querySelector('.mirror-display');
   if (!display) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const bakedSource = '/media/digital-rise-loop.mp4';
+  const bakedSource = '/media/fullres-v1/digital-rise-loop.mp4';
   const bakedSourceUrl = new URL(bakedSource, location.href).href;
   const healthInterval = 5000, stallLimit = 15000, recoveryCooldown = 30000, healthyReset = 30000;
   let video, playPending = false, playInterrupted = false, restartQueued = false, pageActive = true;
@@ -91,7 +91,7 @@
       video.loop = false;
       video.playsInline = true;
       video.preload = 'none';
-      video.poster = '/media/digital-rise-poster.jpg';
+      video.poster = '/media/fullres-v1/digital-rise-poster.jpg';
       video.setAttribute('tabindex', '-1');
       const showFrame = shown => {
         if (scene.classList.contains('has-video-frame') !== shown) {

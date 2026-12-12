@@ -1,69 +1,46 @@
 # Optional background media
 
-This source release includes no background videos, stock footage, posters or old media archives. The default Base Style 1 and the FUI themes work without media. A video theme without its optional files cannot show its video; choose a nonvideo style until the assets are prepared.
+The current public application and native renderer use **1080 × 1920, 24 FPS** backgrounds with the black edge already baked into each video and poster. Media files remain excluded from GitHub; Base Style 1 and FUI themes work without them. Selecting a video style does not download its footage.
 
-The interface stays 1080 × 1920. The supplied recipes produce silent 540 × 960 H.264 High level 4.0, yuv420p, limited-range BT.709 at 24 FPS. Current native source also accepts 1080 × 1920 video for all five allowlisted video styles, including the observed 1088-pixel decoder row padding. The latest Aquarium reload check used full-resolution video; see [its evidence](RELOAD_RECOVERY_FIX.md#validation-and-its-limits). The newer full-resolution and longer Jellyfish recipes are not yet in this package. Existing filenames and the browser mask remain unchanged; do not disable the mask without baking an equivalent edge into your own asset. Re-encoding with a different FFmpeg/x264 build can produce different bytes, so a historical output hash alone is not a universal rebuild requirement. Source hashes guard the stock inputs used by the supplied recipes.
+The [full-resolution recipe guide](../hardware-tools/media-fullres-v1/README.md) now includes the current procedural, Aquarium and longer Jellyfish preparation scripts, source provenance, HDR conversion and edge generator. It preserves the earlier scripts under `design-presets/` as historical 540 × 960 recipes; those older outputs do not directly match the new runtime's baked-edge asset contract.
 
-## Original procedural backgrounds
+## Install generated assets
 
-Cyberpunk Retro and Digital Rise are generated from included Canvas source, with no external footage. They render offline into a single loop; the live dashboard does not run their particle or terrain generator.
+Create `public/media/fullres-v1/` in the application folder. Copy only the completed videos and their generated masked posters into it:
 
-Use your own existing Playwright/Chromium and FFmpeg with libx264. The release scripts have no personal machine-path defaults and install nothing. From each preset folder:
-
-```sh
-node render.mjs --playwright /path/to/playwright/index.mjs --ffmpeg /path/to/ffmpeg
-```
-
-The generator writes beside itself. Use a fresh working copy of that preset when rebuilding. Copy the finished video and poster into `public/media/` using these exact names:
-
-| Style | Video | Poster | Recipe |
+| Style | Video filename | Poster filename | Duration |
 | --- | --- | --- | --- |
-| Cyberpunk Retro | `cyberpunk-retro-loop.mp4` | `cyberpunk-retro-poster.jpg` | [Terrain source](../design-presets/cyberpunk-retro/SOURCE.md) |
-| Digital Rise | `digital-rise-loop.mp4` | `digital-rise-poster.jpg` | [Upward particles](../design-presets/digital-rise/SOURCE.md) |
+| Ocean | `ocean-loop.mp4` | `ocean-poster.jpg` | 20 seconds |
+| Cyberpunk Retro | `cyberpunk-retro-loop.mp4` | `cyberpunk-retro-poster.jpg` | 16 seconds |
+| Digital Rise | `digital-rise-loop.mp4` | `digital-rise-poster.jpg` | 16 seconds |
+| Deep Sea | `deep-sea-loop.mp4` | `deep-sea-poster.jpg` | 284.5 seconds / 4:44.5 |
+| Aquarium | `aquarium-loop.mp4` | `aquarium-poster.jpg` | 330 seconds / 5:30 |
 
-Both recipes produce 16-second loops. Their source notes preserve historical output hashes and the endpoint/continuity checks; the release's personal-path changes affect tool selection, not the artwork generator.
+The browser uses URLs under `/media/fullres-v1/`; the native player uses the matching fixed paths under `/home/mirror/family-mirror/public/media/fullres-v1/`. That native root assumes the documented original-board setup. Do not change only one side of the path contract when adapting it.
 
-## Deep Sea stock footage
+## Edge and encoding contract
 
-The source is Pexels video [17177445, by Nothing Ahead](https://www.pexels.com/video/jellyfish-in-the-dark-with-green-and-blue-lights-17177445/). Review the [Pexels License](https://www.pexels.com/license/) and [project provenance](../design-presets/deep-sea/PROVENANCE.md) before obtaining it. It is licensed stock media, not CC0 or MIT-licensed artwork.
+The approved edge is symmetric, with a **12px black inset, 80px corners and a 4px inward fade**, generated at full output resolution. It is composited offline after crop, grade and loop assembly. The current UI disables duplicate edge painting for these baked assets. Using an old unmasked clip with the new code leaves the edge absent; baking a second edge produces a darker or narrower border.
 
-Download from the provider's page or its recorded official endpoint, then verify the original:
+The native UI's transparent edge row and 64-byte framebuffer-prefix correction are separate display invariants. Keep them intact; changing the video mask is not a substitute for the [wrapping correction](DISPLAY_WRAP_FIX.md).
 
-```text
-15,266,665 bytes
-SHA256 b6e044f4b183ba4a123521f4e67649d10b41133e5d5d4b076ca1fbd5d514905a
-```
+Delivery is silent H.264 High level 4.0, YUV420, limited-range BT.709, square pixels and constant 24 FPS. The common recipes use CRF 18, a 48-frame GOP, two B-frames and three reference frames; Jellyfish additionally uses a 5 Mb/s maximum rate and 10 Mb buffer. The native compositor supports both established half-size storage and full-size NV12 storage, including 1088-pixel decoder padding around a 1080-pixel visible crop. UI/output resolution stays 1080 × 1920 throughout.
 
-The build refuses a different input and requires a new output directory:
+## Source and recipe choices
 
-```sh
-python design-presets/deep-sea/build-media.py --source /path/to/pexels-17177445.mp4 --ffmpeg /path/to/ffmpeg --output-dir /path/to/new-deep-sea-output
-```
+- **Cyberpunk and Digital Rise:** original project Canvas artwork is rerasterized at full resolution, not upscaled from a 540 × 960 video. Both keep deterministic 16-second loop checks.
+- **Aquarium:** five distinct licensed Pexels takes by Engin Akyurt, retaining the [source hashes and crops](../design-presets/aquarium/grade-plan.json) and [provenance](../design-presets/aquarium/PROVENANCE.md). The new builder normalizes full-resolution intermediates before joining and masking them.
+- **Deep Sea:** 16 selected shots from 12 native 4K Pexels originals, with dark matched grades and two-second transitions. The [source table](../hardware-tools/media-fullres-v1/JELLYFISH_SOURCES.md) and [shot plan](../hardware-tools/media-fullres-v1/jellyfish-plan.json) retain creators, original hashes, actual dimensions, crop/trim/rate choices and official source links. One source requires genuine BT.2020/HLG-to-SDR conversion before assembly.
+- **Ocean:** the [source record](../public/media/SOURCE.md) identifies Mixkit footage. The current full-resolution builder is included, but it still requires a hash-pinned prepared 1080p intermediate and tint PNG. A complete original-download-to-intermediate recipe remains missing; see the [recipe guide](../hardware-tools/media-fullres-v1/README.md#ocean). Use another complete recipe if these inputs are unavailable.
 
-It applies the recorded crop, dark grade, slowdown and forward dissolve offline. Copy `deep-sea-loop.mp4` and `deep-sea-poster.jpg` into `public/media/`. Keep the provenance with any separately distributed permitted derivative; this repository does not redistribute the clip.
+Obtain stock footage under the provider's applicable license. Pexels footage is not CC0 or MIT-licensed project artwork; retain its [license](https://www.pexels.com/license/) and source provenance with permitted derivatives. Ocean uses the source's stated Mixkit license. This source release does not redistribute those clips or promise permission to redistribute them as a stock collection.
 
-## Aquarium stock footage
+## Validation and deployment
 
-Aquarium uses five distinct Pexels takes by Engin Akyurt, with a dark grade and forward dissolves, for **330 seconds / 5 minutes 30 seconds**. Some takes show the same aquarium from different framing or moments; it is not one short clip repeated or one uninterrupted camera shot.
+The builders use explicit tool/source paths and refuse existing output directories. They verify source hashes and retain build receipts. The background builder decodes each completed video to check frame count and dimensions; the Jellyfish builder checks its final frame count and full decode. Inspect colors, the black edge and closing transition before copying assets to the mirror.
 
-The [provenance table](../design-presets/aquarium/PROVENANCE.md) lists all five source pages, original lengths and SHA-256 hashes. [grade-plan.json](../design-presets/aquarium/grade-plan.json) records their official download links and exact filenames. Obtain those originals under the [Pexels License](https://www.pexels.com/license/); the build verifies each hash before encoding:
+Do not overwrite a file while the native player is reading it. Stage completed media separately, then deploy during a controlled kiosk restart or swap the finished files atomically as part of your update process. Preserve the previous working files until the full dashboard and native playback pass checks. The [native runtime guide](NATIVE_RUNTIME_SETUP.md) explains status and FPS verification; a 24 FPS encoded file does not prove that every frame is presented on time.
 
-```sh
-python design-presets/aquarium/build-media.py --source-dir /path/to/originals --ffmpeg /path/to/ffmpeg --output-dir /path/to/new-aquarium-output
-```
+The [full-resolution qualification](../hardware-tools/linux/live-dashboard-v1/fullres-video-qualification-v1.json), [longer Jellyfish qualification](../hardware-tools/linux/live-dashboard-v1/jellyfish-five-minute-qualification-v1.json) and [reload test](RELOAD_RECOVERY_FIX.md#validation-and-its-limits) describe bounded retained-device observations. Portable packaging checks do not claim a new full encode, a second mirror installation, board-reboot reliability or uniform frame cadence.
 
-Copy `aquarium-loop.mp4` and `aquarium-poster.jpg` into `public/media/`. The approximately 81 MB derivative and all raw footage are omitted from this repository. Source/media/browser checks alone do not establish physical-mirror performance. Later bounded device checks, including a full loop and the retained wrapping correction, are recorded in the [runtime evidence](../hardware-tools/linux/live-dashboard-v1/README.md#latest-style-and-loop-checks) and [display-wrap guide](DISPLAY_WRAP_FIX.md); repeat playback and UI checks on your installation.
-
-## Ocean historical recipe
-
-Ocean is based on Mixkit's [Foaming waves on the shore of a beach](https://mixkit.co/free-stock-video/foaming-waves-on-the-shore-of-a-beach-51505/) under the **Mixkit Stock Video Free License**. The [source record](../public/media/SOURCE.md) preserves the original provider URL and preparation parameters.
-
-The later [baked tint/half-resolution preparation](../hardware-tools/ocean-video-preparation/README.md) requires the previously prepared `ocean.mp4` with SHA256 `8dc6251a0e47f3bc87358b44ab2f25d7acd939d105b9307c26d2d153b0fb41c5`. That is the project's prepared intermediate, **not** the original provider download. This initial public package does not claim a one-command, byte-identical reconstruction of that intermediate from the stock download. Do not disable the input-hash check or silently substitute another clip.
-
-The current browser/native scene expects `public/media/ocean-tint-baked-half-blur25.mp4` and `public/media/ocean-poster.jpg`. Use a procedural style or Deep Sea's complete recipe if you do not already have the verified Ocean intermediate. The preserved Ocean tooling remains useful for understanding the measured tint/conversion comparison.
-
-## Validation and distribution
-
-Check the encoded dimensions, frame rate, H.264 profile/level, YUV420 pixel format and BT.709 tags; fully decode the result and inspect the loop before testing the actual display. A valid MP4 is not proof that a browser/compositor presents every frame. The graphics investigation explains the difference.
-
-Do not commit downloaded footage, generated videos, private screenshots or large encodes to the source repository. The synthetic README screenshot is a separate, explicitly reviewed exception and contains no stock video or real account data.
+Never commit downloaded footage, build intermediates, rendered videos or real household screenshots. The synthetic README screenshot is a separate reviewed exception.

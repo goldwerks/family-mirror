@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {randomBytes,createHash,timingSafeEqual} from 'node:crypto';
 import {OAuth2Client} from 'google-auth-library';
 import {Storage} from './storage.mjs';
+import {createOura} from './oura.mjs';
 import {createPhoneServer,defaultPhoneHost} from './phone-server.mjs';
 import {streamStaticFile} from './static-file.mjs';
 import {createChangeEvents} from './change-events.mjs';
@@ -14,6 +15,7 @@ const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const SCOPES=['openid','email','https://www.googleapis.com/auth/calendar.calendarlist.readonly','https://www.googleapis.com/auth/calendar.events.readonly'];
 const DEFAULTS={config:{timezone:'Europe/London',units:'celsius',location:{name:'London, United Kingdom',latitude:51.5074,longitude:-0.1278}},chores:[]};
 const WEATHER_INTERVAL_MS=12*60*60*1000;
+const CALENDAR_INTERVAL_MS=5*60*1000;
 const text=(v,max=150)=>typeof v==='string'?v.slice(0,max):'';
 function safeEqual(a,b){return typeof a==='string'&&typeof b==='string'&&a.length===b.length&&timingSafeEqual(Buffer.from(a),Buffer.from(b));}
 function publicError(error) {
@@ -23,7 +25,7 @@ function publicError(error) {
   if(error?.response?.status===429)return {message:'Google is temporarily limiting requests. Try again in a few minutes.',reconnect:false};
   return {message:'Could not reach Google Calendar. Check the internet connection and try Refresh.',reconnect:false};
 }
-export async function createMirror({port=8792,directory,store:providedStore,fetchImpl=fetch,choreClock=Date.now,weatherClock=Date.now,phone,phoneClock=Date.now}={}) {
+export async function createMirror({port=8792,directory,store:providedStore,fetchImpl=fetch,choreClock=Date.now,weatherClock=Date.now,ouraClock=Date.now,calendarClock=Date.now,phone,phoneClock=Date.now}={}) {
   const store=providedStore||new Storage(directory);
   const data=store.read('settings.json',DEFAULTS);
   const vault=store.read('google.dat',{client:null,accounts:[]},true);
@@ -31,6 +33,7 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
   let sync={lastSuccess:null,lastAttempt:null,errors:[],partial:false},syncPromise=null,weatherPromise=null,origin='',phoneControl=null;
   const changeEvents=createChangeEvents();
   const publish=domains=>{changeEvents.publish(domains);phoneControl?.notify(domains);};
+  const oura=createOura({store,fetchImpl,clock:ouraClock,getTimezone:()=>data.config.timezone,onChange:()=>publish(['oura'])});
   let weatherRecord;
   try {weatherRecord=store.read('weather.json',null);}catch {weatherRecord=null;}
   if(!weatherRecord||typeof weatherRecord!=='object'||Array.isArray(weatherRecord))weatherRecord={cache:null,lastAttempt:null};
@@ -71,13 +74,13 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
   }
   async function syncCalendars(force=false) {
     if(syncPromise)return syncPromise;
-    if(!force&&sync.lastAttempt&&Date.now()-Date.parse(sync.lastAttempt)<300000)return;
-    if(force&&sync.lastAttempt&&Date.now()-Date.parse(sync.lastAttempt)<15000)return;
+    if(!force&&sync.lastAttempt&&calendarClock()-Date.parse(sync.lastAttempt)<CALENDAR_INTERVAL_MS)return;
+    if(force&&sync.lastAttempt&&calendarClock()-Date.parse(sync.lastAttempt)<15000)return;
     syncPromise=(async()=>{
       const revision=()=>JSON.stringify({accounts:vault.accounts.map(({tokens,...account})=>account),events:[...eventCache.values()].map(item=>item.events),errors:sync.errors,partial:sync.partial});
       const before=revision();
-      sync.lastAttempt=new Date().toISOString();const errors=[],active=new Set();
-      const range=agendaRange(Date.now(),data.config.timezone);
+      sync.lastAttempt=new Date(calendarClock()).toISOString();const errors=[],active=new Set();
+      const range=agendaRange(calendarClock(),data.config.timezone);
       for(const account of vault.accounts) {
         try {
           const calendars=await googlePages(account,'users/me/calendarList',{maxResults:250,minAccessRole:'reader',showHidden:false});
@@ -93,7 +96,7 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
           if(account.needsReconnect)continue;
           try {
             const items=await googlePages(account,`calendars/${encodeURIComponent(calendar.id)}/events`,{timeMin:range.timeMin,timeMax:range.timeMax,maxResults:250,singleEvents:true,orderBy:'startTime',showDeleted:false,timeZone:data.config.timezone});
-            eventCache.set(key,{events:items.map(e=>normalizeEvent(e,calendar,data.config.timezone)).filter(Boolean),updatedAt:new Date().toISOString()});
+            eventCache.set(key,{events:items.map(e=>normalizeEvent(e,calendar,data.config.timezone)).filter(Boolean),updatedAt:new Date(calendarClock()).toISOString()});
           } catch(e) {
             const problem=publicError(e);if(problem.reconnect)account.needsReconnect=true;
             errors.push({accountId:account.id,calendarId:calendar.id,message:calendar.summary+': '+problem.message});
@@ -102,20 +105,22 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
       }
       for(const key of eventCache.keys())if(!active.has(key))eventCache.delete(key);
       sync.errors=errors;sync.partial=errors.length>0;
-      if(!errors.length&&vault.accounts.length)sync.lastSuccess=new Date().toISOString();
+      if(!errors.length&&vault.accounts.length)sync.lastSuccess=new Date(calendarClock()).toISOString();
       saveVault();
       if(revision()!==before)publish(['calendar']);
     })().finally(()=>{syncPromise=null;});
     return syncPromise;
   }
   function agenda() {
-    const range=agendaRange(Date.now(),data.config.timezone);
+    const range=agendaRange(calendarClock(),data.config.timezone);
     const selected=new Set(vault.accounts.flatMap(a=>a.calendars.filter(c=>c.selected).map(c=>a.id+'|'+c.id)));
     const labels=new Map((data.config.calendarLabels||[]).map(value=>[value.accountId+'|'+value.calendarId,value.label]));
     // Apply aliases at read time so cached and shared events change immediately,
     // without a Google refresh or mutation of the original source metadata.
     const events=mergeEvents([...eventCache.entries()].filter(([key])=>selected.has(key)).map(([key,value])=>value.events.map(event=>({...event,calendarLabel:labels.get(key)||event.calendarName})))).filter(e=>e.allDay?e.end>range.from&&e.start<range.to:Date.parse(e.end)>Date.parse(range.timeMin)&&Date.parse(e.start)<Date.parse(range.timeMax));
-    return {events,timezone:data.config.timezone,from:range.from,to:range.to,stale:sync.partial,errors:sync.errors,lastSuccess:sync.lastSuccess};
+    const attemptedAt=Date.parse(sync.lastAttempt);
+    const nextRefreshAt=new Date((Number.isFinite(attemptedAt)?attemptedAt:calendarClock())+CALENDAR_INTERVAL_MS).toISOString();
+    return {events,timezone:data.config.timezone,from:range.from,to:range.to,stale:sync.partial,errors:sync.errors,lastSuccess:sync.lastSuccess,nextRefreshAt};
   }
   const weatherKey=(config=data.config)=>JSON.stringify([config.location.latitude,config.location.longitude,config.units,config.timezone]);
   async function weather() {
@@ -170,17 +175,26 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
     try{return JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw new Error('Invalid JSON.');}
   }
   async function handle(req,res) {
-    if(req.headers.host!==new URL(origin).host)return send(res,403,{error:'Use the local mirror address.'});
-    const url=new URL(req.url,origin);
+    const localPort=new URL(origin).port,localhostOrigin=`http://localhost:${localPort}`;
+    if(![new URL(origin).host,new URL(localhostOrigin).host].includes(req.headers.host))return send(res,403,{error:'Use the local mirror address.'});
+    const requestOrigin=req.headers.host===new URL(localhostOrigin).host?localhostOrigin:origin;
+    const url=new URL(req.url,requestOrigin);
     if(url.pathname==='/health')return send(res,200,{ok:true,app:'FamilyMirror'});
+    if(url.pathname==='/oauth/oura/callback'&&req.method==='GET') {
+      const s=session(req,res);
+      if(!s)return redirect(res,'/?oura=invalid');
+      const result=await oura.callback({sessionId:s.id,state:url.searchParams.get('state'),code:url.searchParams.get('code'),error:url.searchParams.get('error'),redirectUri:requestOrigin+'/oauth/oura/callback'});
+      const status=['connected','invalid','denied','scope','failed','limit'].includes(result.status)?result.status:'failed';
+      return redirect(res,'/?oura='+status);
+    }
     if(url.pathname==='/oauth/callback'&&req.method==='GET') {
       const state=url.searchParams.get('state'),p=pending.get(state),s=session(req,res);
-      if(!p||p.expires<Date.now()||!s||p.sessionId!==s.id)return redirect(res,'/?oauth=invalid');
+      if(!p||p.expires<Date.now()||!s||p.sessionId!==s.id||p.redirectUri!==requestOrigin+'/oauth/callback')return redirect(res,'/?oauth=invalid');
       pending.delete(state);
       if(url.searchParams.has('error'))return redirect(res,'/?oauth=denied');
       const code=url.searchParams.get('code');if(!code||code.length>4096)return redirect(res,'/?oauth=invalid');
       try {
-        const client=oauth(null),{tokens}=await client.getToken({code,codeVerifier:p.verifier,redirect_uri:origin+'/oauth/callback'});
+        const client=oauth(null,p.redirectUri),{tokens}=await client.getToken({code,codeVerifier:p.verifier,redirect_uri:p.redirectUri});
         if(!tokens.id_token)throw new Error('Missing identity.');
         const ticket=await client.verifyIdToken({idToken:tokens.id_token,audience:vault.client.client_id}),identity=ticket.getPayload();
         if(!identity?.sub||!identity.email_verified||identity.nonce!==p.nonce)throw new Error('Identity could not be verified.');
@@ -194,7 +208,7 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
       }catch{return redirect(res,'/?oauth=failed');}
     }
     if(url.pathname.startsWith('/api/')) {
-      if(req.headers['sec-fetch-site']==='cross-site'||(req.headers.origin&&req.headers.origin!==origin))return send(res,403,{error:'Open this page directly on this computer.'});
+      if(req.headers['sec-fetch-site']==='cross-site'||(req.headers.origin&&req.headers.origin!==requestOrigin))return send(res,403,{error:'Open this page directly on this computer.'});
       const s=session(req,res,req.method==='GET'&&url.pathname==='/api/state');
       if(!s)return send(res,401,{error:'Reload the page to reconnect to the local app.'});
       if(req.method==='GET') {
@@ -203,6 +217,7 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
           normalizeChores();return send(res,200,{csrfToken:s.csrf,config:data.config,setup:{configured:Boolean(vault.client),projectId:vault.client?.project_id||null},accounts:vault.accounts.map(({tokens,...a})=>a),chores:data.chores,sync});
         }
         if(url.pathname==='/api/phone')return send(res,200,phoneControl?.info()||{enabled:false,url:null,pairedDevices:[]});
+        if(url.pathname==='/api/oura')return send(res,200,{...oura.summary(),redirectUri:localhostOrigin+'/oauth/oura/callback',setupUrl:localhostOrigin+'/'});
         if(url.pathname==='/api/agenda'){await syncCalendars();return send(res,200,agenda());}
         if(url.pathname==='/api/weather')return send(res,200,await weather());
         if(url.pathname==='/api/locations') {
@@ -212,9 +227,16 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
           return send(res,200,{locations:(found.results||[]).map(c=>({name:[c.name,c.admin1,c.country].filter(Boolean).join(', '),latitude:c.latitude,longitude:c.longitude,timezone:c.timezone}))});
         }
       } else if(req.method==='POST') {
-        if(req.headers.origin!==origin||!safeEqual(req.headers['x-csrf-token'],s.csrf))return send(res,403,{error:'Your session changed. Reload the page and try again.'});
+        if(req.headers.origin!==requestOrigin||!safeEqual(req.headers['x-csrf-token'],s.csrf))return send(res,403,{error:'Your session changed. Reload the page and try again.'});
         const body=await jsonBody(req);
         if(!body||Array.isArray(body)||typeof body!=='object')throw new Error('Invalid request.');
+        if(url.pathname==='/api/oura/client')return send(res,200,await oura.configure(body));
+        if(url.pathname==='/api/oura/connect') {
+          if(requestOrigin!==localhostOrigin)return send(res,400,{error:'Open the mirror at '+localhostOrigin+' to connect Oura.'});
+          return send(res,200,await oura.begin({sessionId:s.id,label:body.label,redirectUri:localhostOrigin+'/oauth/oura/callback'}));
+        }
+        if(url.pathname==='/api/oura/disconnect')return send(res,200,await oura.disconnect(body.accountId));
+        if(url.pathname==='/api/oura/refresh')return send(res,200,await oura.refresh(true));
         if(url.pathname==='/api/phone/code'||url.pathname==='/api/phone/revoke') {
           if(!phoneControl)return send(res,503,{error:'Phone control is not available. Connect this computer to your home network and restart the mirror.'});
           return send(res,200,url.pathname==='/api/phone/code'?phoneControl.issueCode():phoneControl.revoke(body));
@@ -229,8 +251,8 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
         if(url.pathname==='/api/google/connect') {
           if(vault.accounts.length>=5)throw new Error('Up to five Google accounts are supported. Disconnect an unused account first.');
           for(const [key,p] of pending)if(p.expires<Date.now())pending.delete(key);
-          const client=oauth(null),state=randomBytes(32).toString('hex'),nonce=randomBytes(24).toString('hex'),verifier=randomBytes(48).toString('base64url');
-          pending.set(state,{sessionId:s.id,nonce,verifier,expires:Date.now()+600000});
+          const redirectUri=requestOrigin+'/oauth/callback',client=oauth(null,redirectUri),state=randomBytes(32).toString('hex'),nonce=randomBytes(24).toString('hex'),verifier=randomBytes(48).toString('base64url');
+          pending.set(state,{sessionId:s.id,nonce,verifier,redirectUri,expires:Date.now()+600000});
           const authUrl=client.generateAuthUrl({access_type:'offline',scope:SCOPES,prompt:'consent select_account',state,nonce,code_challenge:createHash('sha256').update(verifier).digest('base64url'),code_challenge_method:'S256'});
           return send(res,200,{url:authUrl});
         }
@@ -270,6 +292,9 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
     if(req.method!=='GET'&&req.method!=='HEAD')return send(res,405,{error:'Method not allowed.'});
     const files={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/setup.html':'setup.html','/styles/controls.css':'styles/controls.css','/styles/controls.js':'styles/controls.js','/styles/fui-cyan.css':'styles/fui-cyan.css','/styles/fui-cinematic.css':'styles/fui-cinematic.css','/styles/fui-amber.css':'styles/fui-amber.css','/styles/ocean.css':'styles/ocean.css','/styles/ocean-phone.css':'styles/ocean-phone.css','/styles/fui-motion.css':'styles/fui-motion.css','/styles/fui-motion.js':'styles/fui-motion.js','/styles/fui-instruments.css':'styles/fui-instruments.css','/styles/fui-instruments.js':'styles/fui-instruments.js','/styles/fui-rails.css':'styles/fui-rails.css','/styles/fui-rails.js':'styles/fui-rails.js','/styles/fui-cyan-lively.css':'styles/fui-cyan-lively.css','/styles/fui-cinematic-lively.css':'styles/fui-cinematic-lively.css','/styles/fui-amber-lively.css':'styles/fui-amber-lively.css'};
     files['/styles/ocean-scene.js']='styles/ocean-scene.js';
+    files['/styles/video-edge.css']='styles/video-edge.css';
+    files['/oura.js']='oura.js';
+    files['/oura.css']='oura.css';
     files['/styles/cyberpunk-retro.css']='styles/cyberpunk-retro.css';
     files['/styles/cyberpunk-retro-phone.css']='styles/cyberpunk-retro-phone.css';
     files['/styles/digital-rise.css']='styles/digital-rise.css';
@@ -293,6 +318,11 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
     files['/media/ocean.mp4']='media/ocean.mp4';
     files['/media/ocean-tint-baked-half-blur25.mp4']='media/ocean-tint-baked-half-blur25.mp4';
     files['/media/ocean-poster.jpg']='media/ocean-poster.jpg';
+    // Versioned full-resolution media; no wildcard file serving.
+    for(const style of ['ocean','cyberpunk-retro','digital-rise','deep-sea','aquarium']) {
+      files['/media/fullres-v1/'+style+'-loop.mp4']='media/fullres-v1/'+style+'-loop.mp4';
+      files['/media/fullres-v1/'+style+'-poster.jpg']='media/fullres-v1/'+style+'-poster.jpg';
+    }
     const filename=files[url.pathname];if(!filename)return send(res,404,{error:'Not found.'});
     const file=path.join(ROOT,'public',filename);if(!fs.existsSync(file))return send(res,503,{error:'The local interface is being prepared.'});
     const contentType=filename.endsWith('.css')?'text/css; charset=utf-8':filename.endsWith('.js')?'text/javascript; charset=utf-8':filename.endsWith('.mp4')?'video/mp4':filename.endsWith('.jpg')?'image/jpeg':'text/html; charset=utf-8';
@@ -303,11 +333,13 @@ export async function createMirror({port=8792,directory,store:providedStore,fetc
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});
   origin=`http://127.0.0.1:${server.address().port}`;
   if(phone) {
-    try {phoneControl=await createPhoneServer({...phone,store,publicDirectory:path.join(ROOT,'public'),clock:phoneClock,getChores:()=>{normalizeChores();return {timezone:data.config.timezone,chores:data.chores};},mutateChores,getDisplay:()=>data.config.display,mutateDisplay,onDevicesChanged:()=>publish(['phones'])});}
+    try {phoneControl=await createPhoneServer({...phone,store,publicDirectory:path.join(ROOT,'public'),clock:phoneClock,getChores:()=>{normalizeChores();return {timezone:data.config.timezone,chores:data.chores};},mutateChores,getDisplay:()=>data.config.display,mutateDisplay,getOura:()=>oura.summary(),refreshOura:()=>oura.refresh(true),onDevicesChanged:()=>publish(['phones'])});}
     catch(error){await new Promise(resolve=>{server.close(resolve);server.closeIdleConnections();});throw error;}
   }
   const timer=setInterval(()=>{normalizeChores();for(const [key,s] of sessions)if(s.expires<Date.now()){sessions.delete(key);changeEvents.closeSession(key);}},60000);timer.unref();
-  return {server,origin,phoneOrigin:phoneControl?.origin||null,close:async()=>{clearInterval(timer);changeEvents.shutdown();await Promise.all([new Promise(resolve=>{server.close(resolve);server.closeIdleConnections();}),phoneControl?.close()]);}};
+  const ouraTimer=setInterval(()=>{void oura.refresh(false).catch(()=>{});},15*60000);ouraTimer.unref();
+  void oura.refresh(false).catch(()=>{});
+  return {server,origin,phoneOrigin:phoneControl?.origin||null,close:async()=>{clearInterval(timer);clearInterval(ouraTimer);oura.close?.();changeEvents.shutdown();await Promise.all([new Promise(resolve=>{server.close(resolve);server.closeIdleConnections();}),phoneControl?.close()]);}};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===path.resolve(process.argv[1])) {
   try {

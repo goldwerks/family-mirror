@@ -115,5 +115,84 @@
       "missing": 0,
       "independent_review_passed": true
     }
+  },
+  "mirror_parity_publication": {
+    "date": "2026-12-11",
+    "application_test_report": "test-report.json",
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "hardware-tools/linux/camera-demand-v1/test_camera_demand.py"
+        ],
+        "exit_code": 0,
+        "output": "test_excludes_only_owned_group_and_keeps_unrelated_readers (__main__.ConsumerTests.test_excludes_only_owned_group_and_keeps_unrelated_readers) ... ok\ntest_idle_relay_scan_detects_existing_reader_and_device_alias (__main__.ConsumerTests.test_idle_relay_scan_detects_existing_reader_and_device_alias) ... ok\ntest_missing_or_noncharacter_device_is_unknown (__main__.ConsumerTests.test_missing_or_noncharacter_device_is_unknown) ... ok\ntest_permission_failure_is_not_a_clear_scan (__main__.ConsumerTests.test_permission_failure_is_not_a_clear_scan) ... ok\ntest_crash_backoff_and_no_duplicate_initialization (__main__.DemandTests.test_crash_backoff_and_no_duplicate_initialization) ... ok\ntest_enabled_launch_and_asleep_is_not_an_input (__main__.DemandTests.test_enabled_launch_and_asleep_is_not_an_input) ... ok\ntest_external_consumer_prevents_stop_and_restarts_idle (__main__.DemandTests.test_external_consumer_prevents_stop_and_restarts_idle) ... ok\ntest_group_shutdown_reaps_and_escalates (__main__.DemandTests.test_group_shutdown_reaps_and_escalates) ... ok\ntest_initial_disabled_never_spawns (__main__.DemandTests.test_initial_disabled_never_spawns) ... ok\ntest_off_debounce_minimum_run_and_fast_reenable (__main__.DemandTests.test_off_debounce_minimum_run_and_fast_reenable) ... ok\ntest_spawn_errors_are_bounded_and_disable_cancels_retry (__main__.DemandTests.test_spawn_errors_are_bounded_and_disable_cancels_retry) ... ok\ntest_uncertain_scan_and_manual_override_fail_open (__main__.DemandTests.test_uncertain_scan_and_manual_override_fail_open) ... ok\ntest_idle_main_checks_consumers_and_writes_only_transitions (__main__.MainTests.test_idle_main_checks_consumers_and_writes_only_transitions) ... ok\ntest_cached_clear_result_cannot_directly_stop_controller (__main__.ScanCadenceTests.test_cached_clear_result_cannot_directly_stop_controller) ... ok\ntest_idle_external_reader_starts_within_ten_seconds (__main__.ScanCadenceTests.test_idle_external_reader_starts_within_ten_seconds) ... ok\ntest_idle_scans_at_ten_seconds_not_each_settings_tick (__main__.ScanCadenceTests.test_idle_scans_at_ten_seconds_not_each_settings_tick) ... ok\ntest_saved_wake_starts_immediately_without_waiting_for_scan (__main__.ScanCadenceTests.test_saved_wake_starts_immediately_without_waiting_for_scan) ... ok\ntest_stop_does_fresh_scan_and_new_reader_prevents_kill (__main__.ScanCadenceTests.test_stop_does_fresh_scan_and_new_reader_prevents_kill) ... ok\ntest_unknown_scan_blocks_stop_and_process_exit_invalidates_cache (__main__.ScanCadenceTests.test_unknown_scan_blocks_stop_and_process_exit_invalidates_cache) ... ok\ntest_bool_is_not_brightness_and_no_partial_field_update (__main__.SettingsTests.test_bool_is_not_brightness_and_no_partial_field_update) ... ok\ntest_invalid_or_missing_retains_last_known_and_recovers (__main__.SettingsTests.test_invalid_or_missing_retains_last_known_and_recovers) ... ok\ntest_missing_corrupt_start_defaults_on (__main__.SettingsTests.test_missing_corrupt_start_defaults_on) ... ok\ntest_saved_settings_and_manual_zero (__main__.SettingsTests.test_saved_settings_and_manual_zero) ... ok\ntest_transient_read_failure_recovers_fresh_without_file_change (__main__.SettingsTests.test_transient_read_failure_recovers_fresh_without_file_change) ... ok\ntest_unchanged_valid_file_does_not_parse_json_again (__main__.SettingsTests.test_unchanged_valid_file_does_not_parse_json_again) ... ok\n\n----------------------------------------------------------------------\nRan 25 tests in 0.057s\n\nOK\n"
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "hardware-tools/linux/camera-services/presence.py",
+          "--self-test"
+        ],
+        "exit_code": 0,
+        "output": "PASS: still scene, exposure shift, localized motion, sensor noise, idle expiry, motion reset, backlight transitions, atomic status\nSelf-test never touches the physical backlight or camera.\nWARNING Retaining last valid display settings: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\nINFO Backlight off (0)\nINFO Backlight awake (1)\n"
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "hardware-tools/linux/test_usb_network.py"
+        ],
+        "exit_code": 0,
+        "output": "USB management ready at 192.168.77.1\ntest_dhcp_disables_router_dns_and_binds_only_usb (__main__.USBTests.test_dhcp_disables_router_dns_and_binds_only_usb) ... ok\ntest_missing_controller_is_bounded (__main__.USBTests.test_missing_controller_is_bounded) ... ok\ntest_other_gadget_ownership_stops_before_config_or_network_changes (__main__.USBTests.test_other_gadget_ownership_stops_before_config_or_network_changes) ... ok\ntest_start_changes_only_usb_and_advertises_no_other_interface (__main__.USBTests.test_start_changes_only_usb_and_advertises_no_other_interface) ... ok\ntest_stop_without_owned_gadget_has_no_effect (__main__.USBTests.test_stop_without_owned_gadget_has_no_effect) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nOK\n"
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "hardware-tools/linux/live-dashboard-v1/verify-player.py"
+        ],
+        "exit_code": 0,
+        "output": "{\n  \"passed\": 16,\n  \"checks\": [\n    \"ocean: fixed media, lively/subtle, position-preserving rate, EOS rate, same-pipeline pause/resume and seek failure guards\",\n    \"ocean: all lifecycle gates fail closed while permitting deliberate pause\",\n    \"cyberpunk-retro: fixed media, lively/subtle, position-preserving rate, EOS rate, same-pipeline pause/resume and seek failure guards\",\n    \"cyberpunk-retro: all lifecycle gates fail closed while permitting deliberate pause\",\n    \"digital-rise: fixed media, lively/subtle, position-preserving rate, EOS rate, same-pipeline pause/resume and seek failure guards\",\n    \"digital-rise: all lifecycle gates fail closed while permitting deliberate pause\",\n    \"deep-sea: fixed media, lively/subtle, position-preserving rate, EOS rate, same-pipeline pause/resume and seek failure guards\",\n    \"deep-sea: all lifecycle gates fail closed while permitting deliberate pause\",\n    \"aquarium: fixed media, lively/subtle, position-preserving rate, EOS rate, same-pipeline pause/resume and seek failure guards\",\n    \"aquarium: all lifecycle gates fail closed while permitting deliberate pause\",\n    \"all non-native styles require paused video\",\n    \"unknown, URI, path and pipeline-injection selectors rejected before parse\",\n    \"rate whitelist rejects bool and nonfinite data\",\n    \"owner and sequence gates\",\n    \"injection pattern is valid portless loopback; bridge retains exact-origin gate\",\n    \"private content filter blocks all five duplicate browser background decoders and original rails, exact local origin only\"\n  ]\n}\n"
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "hardware-tools/linux/live-dashboard-v1/tests/verify-supervisor-lifecycle.py"
+        ],
+        "exit_code": 0,
+        "output": "PASS 84 supervisor lifecycle/cache checks (all process/signal/IO effects mocked)\n"
+      },
+      {
+        "command": [
+          "node",
+          "hardware-tools/linux/live-dashboard-v1/verify-bridge.cjs"
+        ],
+        "exit_code": 0,
+        "output": "PASS: Ocean, Cyberpunk, Digital Rise, Deep Sea and Aquarium startup/deduplication, all native style transitions, rates, power/dialog/motion/visibility/reduced/page lifecycle, no media URI contract, and exact-origin/opt-in gates\n"
+      }
+    ],
+    "python_syntax_files": 10,
+    "same_path_canonical_sources_refreshed": 46,
+    "release_owned_sources": 21,
+    "source_copy_receipt_sha256": "5f2b370c65566809213ed02d9a2022c267867e6b3e0fc93a17383493271b15fa",
+    "running_device_comparison": {
+      "normalized_line_endings": true,
+      "application_files_matched": 29,
+      "application_mismatches": 0,
+      "service_and_runtime_files_matched": 13,
+      "service_and_runtime_mismatches": 0,
+      "device_services_changed": false,
+      "household_account_stores_read": false,
+      "device_configuration_review": "Recognized camera numeric defaults matched; historical state marker omitted"
+    },
+    "media_checks": "../hardware-tools/media-fullres-v1/validation.json",
+    "no_new_live_sleep_or_reboot_test": true,
+    "documentation_links_checked": 244,
+    "documentation_link_issues": [],
+    "privacy_source_audit": "Explicit source admission plus all-file credential/path scan; no household account stores read and no media binaries published"
   }
 }

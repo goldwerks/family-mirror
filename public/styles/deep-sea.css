@@ -1,7 +1,7 @@
 /* Deep Sea: one dark underwater scene beneath GOLOVINOV reading pills.
    No live full-screen gradients, blur, filters, canvas or animated SVG layers. */
 body[data-style="deep-sea"] {
-  --bg: #020609;
+  --bg: #000000;
   --surface: #07111a;
   --text: #e8f4f5;
   --muted: #9cbbc5;
@@ -17,14 +17,14 @@ body[data-style="deep-sea"] {
   --mirror-bevel: none;
   --fui-motion-color: #7cdbd5;
   --fui-motion-secondary: #b99adf;
-  background: #020609;
+  background: #000000;
   color: var(--text);
 }
 body[data-style="deep-sea"] .mirror-frame { box-shadow: 0 0 0 1px #9580ac40; }
 body[data-style="deep-sea"] .mirror-display {
   position: relative;
   isolation: isolate;
-  background: #020609;
+  background: #000000;
 }
 /* Let the underwater scene surround the individual reading pills. Keep outer
    border widths and padding in place so opening the panels changes no layout. */
@@ -85,7 +85,7 @@ body[data-style="deep-sea"] .danger-button { color: #eaa3c7; background: transpa
 body[data-style="deep-sea"] .mirror-display > .deep-sea-scene {
   display: block; position: absolute; inset: 0; z-index: -1;
   overflow: hidden; pointer-events: none; user-select: none;
-  background: #020609 url('/media/deep-sea-poster.jpg') center / cover no-repeat;
+  background: #000000 url('/media/fullres-v1/deep-sea-poster.jpg?v=jellyfish-five-minute-v1') center / cover no-repeat;
 }
 body[data-style="deep-sea"] .deep-sea-scene.has-video-frame { background-image: none; }
 body[data-style="deep-sea"] .deep-sea-scene video {

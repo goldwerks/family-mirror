@@ -37,3 +37,6 @@ body[data-native-video="1"] #connection-alert {
   font-size: 21px !important; transform-origin: 0 0 !important;
   transform: rotate(-90deg) !important; z-index: 50 !important;
 }
+
+/* All five video backgrounds include the approved full-resolution black edge offline. */
+body[data-native-video="1"]:is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"]) .mirror-display::after { content:none !important; }

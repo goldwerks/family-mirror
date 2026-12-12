@@ -91,7 +91,7 @@ body[data-style="cyberpunk-retro"] .danger-button { color: #eaa3c7; background: 
 body[data-style="cyberpunk-retro"] .mirror-display > .cyberpunk-scene {
   display: block; position: absolute; inset: 0; z-index: -1;
   overflow: hidden; pointer-events: none; user-select: none;
-  background: #000000 url('/media/cyberpunk-retro-poster.jpg') center / cover no-repeat;
+  background: #000000 url('/media/fullres-v1/cyberpunk-retro-poster.jpg') center / cover no-repeat;
 }
 body[data-style="cyberpunk-retro"] .cyberpunk-scene.has-video-frame { background-image: none; }
 body[data-style="cyberpunk-retro"] .cyberpunk-scene video {

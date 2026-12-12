@@ -109,7 +109,7 @@ test('a pending Ocean play restarts once after quick pause/resume transitions',a
 
 test('only a playing frame from the exact baked asset suppresses the live tint',async()=>{
   const s=createScene();
-  assert.equal(s.video.src,'/media/ocean-tint-baked-half-blur25.mp4');
+  assert.equal(s.video.src,'/media/fullres-v1/ocean-loop.mp4');
   assert.equal(s.scene.classList.contains('has-video-frame'),false);
   assert.equal(s.scene.classList.contains('has-baked-tint'),false);
   s.plays[0].resolve();await settle();
@@ -118,7 +118,7 @@ test('only a playing frame from the exact baked asset suppresses the live tint',
   s.document.body.dataset.motion='off';s.sync();
   assert.equal(s.video.paused,true);
   assert.equal(s.scene.classList.contains('has-baked-tint'),true,'the retained baked frame still needs no extra tint');
-  for(const source of ['http://localhost/media/ocean.mp4','http://example.invalid/media/ocean-tint-baked-half-blur25.mp4','http://localhost/media/ocean-tint-baked-half-blur25.mp4?other=1']){
+  for(const source of ['http://localhost/media/ocean.mp4','http://example.invalid/media/fullres-v1/ocean-loop.mp4','http://localhost/media/fullres-v1/ocean-loop.mp4?other=1']){
     s.video.dispatchEvent(new Event('emptied'));
     assert.equal(s.scene.classList.contains('has-video-frame'),false);
     assert.equal(s.scene.classList.contains('has-baked-tint'),false);
@@ -135,7 +135,7 @@ test('decode errors and emptied media restore the original poster/tint without r
     s.video.dispatchEvent(new Event(event));await settle();
     assert.equal(s.scene.classList.contains('has-video-frame'),false,event);
     assert.equal(s.scene.classList.contains('has-baked-tint'),false,event);
-    assert.equal(s.video.poster,'/media/ocean-poster.jpg');
+    assert.equal(s.video.poster,'/media/fullres-v1/ocean-poster.jpg');
     assert.equal(s.plays.length,1,'no error retry timer or loop');
   }
 });
@@ -190,7 +190,7 @@ test('Ocean replays only after ended and keeps the existing frame and baked tint
   assert.equal(s.video.currentTime,0);
   assert.equal(s.scene.classList.contains('has-video-frame'),true);
   assert.equal(s.scene.classList.contains('has-baked-tint'),true);
-  assert.equal(s.video.src,'/media/ocean-tint-baked-half-blur25.mp4');
+  assert.equal(s.video.src,'/media/fullres-v1/ocean-loop.mp4');
   s.sync();s.video.dispatchEvent(new Event('ended'));
   assert.equal(s.plays.length,2,'an unresolved restart cannot spawn another play');
   s.plays[1].resolve();await settle();s.video.finish();

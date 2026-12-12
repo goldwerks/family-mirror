@@ -1,9 +1,9 @@
 {
   "schema": "family-mirror-public-release-audit-v1",
   "passed": true,
-  "file_count": 412,
-  "total_bytes": 3254276,
-  "source_files": 370,
+  "file_count": 452,
+  "total_bytes": 3589189,
+  "source_files": 387,
   "release_transformations": [
     {
       "path": "design-presets/base-style-1/index.html",
@@ -36,12 +36,19 @@
       ]
     },
     {
+      "path": "hardware-tools/linux/camera-demand-v1/baseline-sha256.json",
+      "changes": [
+        "Normalize JSON line endings to LF; baseline values unchanged"
+      ]
+    },
+    {
       "path": "hardware-tools/linux/live-dashboard-v1/README.md",
       "changes": [
         "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved",
         "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved",
         "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained",
-        "Post-v0.1.0: current reload recovery and full-resolution support guidance; preserved historical activation evidence and public media mappings"
+        "Post-v0.1.0: current reload recovery and full-resolution support guidance; preserved historical activation evidence and public media mappings",
+        "Current fullres-v1 paths and baked mask for running-mirror parity update"
       ]
     },
     {
@@ -96,13 +103,43 @@
       "path": "public/index.html",
       "changes": [
         "Neutral location placeholder",
-        "Post-v0.1.0: added only the video-edge stylesheet link; original application feature boundary retained"
+        "Neutral Oura account-label examples instead of household names"
+      ]
+    },
+    {
+      "path": "public/phone.html",
+      "changes": [
+        "Normalize CRLF to LF for reproducible public source text"
       ]
     },
     {
       "path": "public/setup.html",
       "changes": [
         "Household-neutral setup wording"
+      ]
+    },
+    {
+      "path": "public/styles/deep-sea-scene.js",
+      "changes": [
+        "Normalize CRLF to LF for reproducible public source text"
+      ]
+    },
+    {
+      "path": "public/styles/deep-sea.css",
+      "changes": [
+        "Normalize CRLF to LF for reproducible public source text"
+      ]
+    },
+    {
+      "path": "public/styles/fui-cinematic-lively.css",
+      "changes": [
+        "Normalize CRLF to LF for reproducible public source text"
+      ]
+    },
+    {
+      "path": "public/styles/fui-cyan-lively.css",
+      "changes": [
+        "Normalize CRLF to LF for reproducible public source text"
       ]
     },
     {
@@ -190,6 +227,11 @@
       "path": "test/backend.test.mjs",
       "kind": "synthetic-test-addresses",
       "count": 3
+    },
+    {
+      "path": "test/calendar-cache.test.mjs",
+      "kind": "synthetic-test-addresses",
+      "count": 1
     },
     {
       "path": "test/clock-sync.test.mjs",

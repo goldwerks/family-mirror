@@ -15,6 +15,7 @@
   let lastChoresSignature = '';
   let lastAgendaSignature = '';
   let renderedAllDay = { events: [], page: -1 };
+  let renderedAgenda = { page: -1, show: null };
   const choreLabels = new Map();
   let nextChoreReveal = Infinity;
   let lastAccountSignature = '';
@@ -27,6 +28,8 @@
   let stateBusy = false;
   let stateReadVersion = 0, writeVersion = 0;
   let agendaBusy = false;
+  let agendaTimer = null, agendaQueued = false, agendaRefreshAt = 0;
+  const AGENDA_REFRESH_MS = 5 * 60 * 1000, AGENDA_RETRY_MS = 60000;
   let weatherBusy = false;
   let weatherTimer = null;
   const WEATHER_REFRESH_MS = 12 * 60 * 60 * 1000;
@@ -353,6 +356,11 @@
     if (page.length) pages.push(page);
     return pages.length ? pages : [[]];
   }
+  function renderTimedPage() {
+    renderedAgenda.show?.(agendaPage);
+    renderedAgenda.page = agendaPage;
+    renderPagination('#agenda-pagination', agendaPage, agendaPages, 'schedule', page => { agendaPage = page; renderAgenda(); });
+  }
   function renderSplitDays(days, problem) {
     const content = $('#agenda-content');
     const columns = node('div', 'day-columns');
@@ -375,16 +383,21 @@
     for (const day of measured) {
       for (const row of day.rows) row.height = Math.ceil(parseFloat(getComputedStyle(row.element).height));
       day.pages = paginateRows(day.rows, Math.max(1, day.viewport.clientHeight - 2));
+      day.renderedPage = -1;
+      if (!day.rows.length) day.viewport.replaceChildren(node('p', 'empty-state', problem ? 'Schedule unavailable' : 'No timed events'));
     }
     agendaPages = Math.max(...measured.map(day => day.pages.length));
     agendaPage = Math.min(agendaPage, agendaPages - 1);
-    for (const day of measured) {
-      const page = agendaPage % day.pages.length;
-      day.date.textContent = `${dateLabel(day.key, {month:'short', day:'numeric'})}${day.pages.length > 1 ? ` · ${page + 1}/${day.pages.length}` : ''}`;
-      if (!day.rows.length) day.viewport.replaceChildren(node('p', 'empty-state', problem ? 'Schedule unavailable' : 'No timed events'));
-      else day.list.replaceChildren(...day.pages[page].map(row => row.element));
-    }
-    columns.style.visibility = 'visible';
+    renderedAgenda.show = selected => {
+      for (const day of measured) {
+        const page = selected % day.pages.length;
+        if (page === day.renderedPage) continue;
+        day.date.textContent = `${dateLabel(day.key, {month:'short', day:'numeric'})}${day.pages.length > 1 ? ` · ${page + 1}/${day.pages.length}` : ''}`;
+        if (day.rows.length) day.list.replaceChildren(...day.pages[page].map(row => row.element));
+        day.renderedPage = page;
+      }
+      columns.style.visibility = 'visible';
+    };
   }
   // Date headings and empty-day messages keep fixed heights; event rows fit their text.
   function paginateDays(days, budget, heightFor) {
@@ -418,7 +431,7 @@
     // Polling settings must not rebuild and remeasure every event. Include each
     // timed event's phase so start/end changes still update on the next poll.
     const phases = events.map(event => event.allDay ? null : [Date.parse(event.start) <= now && Date.parse(event.end) > now, Date.parse(event.end) <= now]);
-    return JSON.stringify([today, zone(), view, displayMode, agendaPage,
+    return JSON.stringify([today, zone(), view, displayMode,
       document.body.dataset.style, document.body.dataset.motionLevel,
       content.clientWidth, content.clientHeight, Boolean(agenda), events, phases,
       (appState?.accounts || []).map(account => [account.id, (account.calendars || []).filter(calendar => calendar.selected).map(calendar => calendar.id)]),
@@ -445,9 +458,13 @@
       // This strip reserves the same height on every page. Keep the timed
       // rows and their running reminder animation when only its page changes.
       if (allDayPage !== renderedAllDay.page) renderAllDay(renderedAllDay.events, today);
+      // Rows and page capacities were measured in this same layout. A page turn
+      // only moves cached rows; unchanged split columns retain their pulse/DOM.
+      if (agendaPage !== renderedAgenda.page) renderTimedPage();
       return;
     }
     meetingRows = [];
+    renderedAgenda = { page: -1, show: null };
     setText('#agenda-title', view === 'today' ? 'Today' : view === 'today-tomorrow' ? 'Today + Tomorrow' : view === 'three-days' ? '3 days' : 'Week');
     $$('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
     const accounts = appState?.accounts || [];
@@ -464,6 +481,7 @@
       agendaPages = 1; agendaPage = 0;
       renderAllDay([], today);
       $('#agenda-pagination').replaceChildren();
+      renderedAgenda.page = 0;
       if (!appState) renderEmptyCalendar('Connecting to the local mirror app…');
       else if (!accounts.length) renderEmptyCalendar('Connect Google Calendar to see your actual schedule here.', 'Set up Google Calendar');
       else if (!selectedCount) renderEmptyCalendar('Choose the calendars you want to see on the mirror.', 'Choose calendars');
@@ -486,8 +504,8 @@
       if (!events.length) content.append(node('p', 'empty-state', problem ? 'Your schedule could not be fully loaded.' : allDay.length ? 'No timed appointments today.' : 'Nothing scheduled today. A little room to breathe.'));
       else {
         const list = node('ol', 'event-list');
-        pages[agendaPage].forEach(row => list.append(row.element));
         content.append(list);
+        renderedAgenda.show = page => list.replaceChildren(...pages[page].map(row => row.element));
       }
     } else {
       const dayCount = view === 'today-tomorrow' ? 2 : view === 'three-days' ? 3 : 7;
@@ -504,7 +522,7 @@
         const pages = paginateDays(days, Math.max(174, content.clientHeight - 6), (event, key) => rows.get(key).get(event).height);
         agendaPages = pages.length;
         agendaPage = Math.min(agendaPage, agendaPages - 1);
-        for (const { key, offset, events, continued } of pages[agendaPage]) {
+        const pageElements = pages.map(groups => groups.map(({ key, offset, events, continued }) => {
           const group = node('section', 'day-group');
           const heading = node('h3', 'day-heading', offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : dateLabel(key, { weekday: 'long' }));
           heading.append(node('span', '', `${dateLabel(key, { month: 'short', day: 'numeric' })}${continued ? ' · continued' : ''}`));
@@ -515,11 +533,12 @@
             events.forEach(event => list.append(rows.get(key).get(event).element));
             group.append(list);
           }
-          content.append(group);
-        }
+          return group;
+        }));
+        renderedAgenda.show = page => content.replaceChildren(...pageElements[page]);
       }
     }
-    renderPagination('#agenda-pagination', agendaPage, agendaPages, 'schedule', page => { agendaPage = page; renderAgenda(); });
+    renderTimedPage();
     updateMeetingNotice(now);
     lastAgendaSignature = agendaSignature(today);
   }
@@ -588,10 +607,10 @@
     // The phone's Timers tab retains every running timer for management.
     nextChoreReveal = chores.reduce((next, chore) => deferredChore(chore, now) ? Math.min(next, Date.parse(chore.nextDueAt) - 86400000) : next, Infinity);
     const visible = chores.filter(chore => !deferredChore(chore, now) && (showCompleted || !chore.done || waitingChore(chore))).sort((a, b) => Number(a.done) - Number(b.done) || (a.nextDueAt || a.due || '9999').localeCompare(b.nextDueAt || b.due || '9999'));
-    const choresPerPage = 8;
+    const choresPerPage = 12;
     chorePages = Math.max(1, Math.ceil(visible.length / choresPerPage));
     chorePage = Math.min(chorePage, chorePages - 1);
-    const signature = JSON.stringify([chores, visible.map(chore => chore.id), showCompleted, displayMode, zone(), chorePage]);
+    const signature = JSON.stringify([chores, visible.map(chore => chore.id), showCompleted, displayMode, zone(), chorePage, choresPerPage]);
     if (!force && signature === lastChoresSignature) { updateChoreLabels(); return; }
     lastChoresSignature = signature;
     const activeId = document.activeElement?.dataset?.choreId;
@@ -688,6 +707,7 @@
       clockDay = calendarDay(now);
       updateDailyQuote(clockDay);
       lastClockMinute = minute;
+      window.dispatchEvent(new CustomEvent('mirror-data-minute'));
     }
     // Seconds and minutes use this same wall-clock instant before the next paint.
     setText('#clock-seconds', `:${String(now.getSeconds()).padStart(2, '0')}`);
@@ -707,7 +727,6 @@
   function syncClock() {
     stopClock();
     const awake = clockPageActive && clockDisplayAwake && !document.hidden;
-    if (document.body.classList.contains('meeting-pulse-awake') !== awake) document.body.classList.toggle('meeting-pulse-awake', awake);
     if (!awake) return;
     updateClock(new Date());
     // Recalculate from wall time after each update, including delayed callbacks.
@@ -715,10 +734,14 @@
   }
   window.addEventListener('mirror-display-power', event => {
     if (typeof event.detail?.awake !== 'boolean') return;
+    const wasSleeping = mirrorSleeping();
     clockDisplayAwake = event.detail.awake;
     syncClock();
     if (clockDisplayAwake && appState) { renderAgenda(); renderChores(); }
+    if (mirrorSleeping()) { stopAgendaRefresh(); agendaQueued = true; }
+    else if (wasSleeping && appState && !agendaBusy) loadAgenda();
   });
+  window.addEventListener('mirror-oura-layout', () => { if (appState) renderChores(true); });
   document.addEventListener('visibilitychange', syncClock);
   window.addEventListener('pagehide', () => { clockPageActive = false; syncClock(); });
   window.addEventListener('pageshow', () => { clockPageActive = true; syncClock(); });
@@ -923,6 +946,7 @@
       if (version !== stateReadVersion || writes !== writeVersion) return false;
       const previousChores = new Map((appState?.chores || []).map(chore => [chore.id, Boolean(chore.done)]));
       appState = nextState;
+      window.dispatchEvent(new CustomEvent('mirror-data-session', { detail: { csrfToken: appState.csrfToken, paired: true, timezone: appState.config?.timezone } }));
       applySharedDisplay();
       const newlyCompleted = appState.chores.filter(chore => chore.done && previousChores.get(chore.id) === false).length;
       setMessage('#connection-alert', '');
@@ -934,14 +958,43 @@
     } catch (error) { setMessage('#connection-alert', error.message); return false; }
     finally { if (version === stateReadVersion) stateBusy = false; }
   }
+  function agendaReadAllowed() { return clockPageActive && !document.hidden && !mirrorSleeping(); }
+  function stopAgendaRefresh() {
+    if (agendaTimer !== null) clearTimeout(agendaTimer);
+    agendaTimer = null;
+  }
+  function refreshAgendaAtDeadline() {
+    agendaTimer = null;
+    return loadAgenda();
+  }
+  function scheduleAgendaRefresh() {
+    stopAgendaRefresh();
+    if (!agendaReadAllowed()) return;
+    agendaTimer = setTimeout(refreshAgendaAtDeadline, Math.max(1000, agendaRefreshAt - Date.now()));
+  }
   async function loadAgenda() {
-    if (agendaBusy) return;
+    if (!agendaReadAllowed()) { agendaQueued = true; stopAgendaRefresh(); return; }
+    if (agendaBusy) { agendaQueued = true; return; }
+    stopAgendaRefresh();
+    agendaQueued = false;
     agendaBusy = true;
-    try { agenda = await api('/api/agenda'); renderAgenda(); }
+    try {
+      agenda = await api('/api/agenda');
+      const next = Date.parse(agenda?.nextRefreshAt), now = Date.now();
+      // Old servers get the normal cache cadence. An expired/skewed deadline
+      // gets a bounded retry rather than repeatedly polling a stale response.
+      agendaRefreshAt = Number.isFinite(next) ? next > now ? next : now + AGENDA_RETRY_MS : now + AGENDA_REFRESH_MS;
+      renderAgenda();
+    }
     catch (error) {
+      agendaRefreshAt = Date.now() + AGENDA_RETRY_MS;
       if (agenda) agenda.stale = true;
       setMessage('#calendar-notice', `${agenda ? 'Showing the last available schedule. ' : ''}${error.message}`);
-    } finally { agendaBusy = false; }
+    } finally {
+      agendaBusy = false;
+      if (agendaQueued && agendaReadAllowed()) loadAgenda();
+      else scheduleAgendaRefresh();
+    }
   }
   async function loadWeather() {
     if (weatherBusy) return;
@@ -981,6 +1034,9 @@
     liveSource?.close(); liveSource = null;
     if (await loadState()) {
       if ($('#settings-dialog').open) loadPhoneControls();
+      // Visibility may have cancelled the agenda timer before a failed session
+      // renewal. Restore that work even when this browser has no EventSource.
+      if (!agendaBusy && (agendaQueued || agendaTimer === null)) await loadAgenda();
       openLiveUpdates();
     }
     if (!liveSource) scheduleLiveRecovery();
@@ -1003,6 +1059,7 @@
       if (['state','settings','calendar','calendars'].some(domain => domains.has(domain))) reads.push(loadAgenda());
       if (['state','settings','weather'].some(domain => domains.has(domain))) reads.push(loadWeather());
       if (domains.has('phones') && $('#settings-dialog').open) reads.push(loadPhoneControls());
+      if (domains.has('oura')) window.dispatchEvent(new CustomEvent('mirror-oura-change'));
       await Promise.all(reads);
     } finally {
       liveDrainBusy = false;
@@ -1019,7 +1076,7 @@
       if (liveSource !== source) return;
       if (liveRecoveryTimer !== null) clearTimeout(liveRecoveryTimer);
       liveRecoveryTimer = null;
-      queueLiveChanges(['state','phones']);
+      queueLiveChanges(['state','phones','oura']);
     });
     source.addEventListener('change', event => {
       if (liveSource !== source) return;
@@ -1037,7 +1094,7 @@
   }
   async function resumeLiveUpdates() {
     if (!liveAllowed()) return;
-    if (await loadState()) openLiveUpdates(); else scheduleLiveRecovery();
+    if (await loadState()) { openLiveUpdates(); loadAgenda(); } else scheduleLiveRecovery();
   }
   function setDisplayMode(enabled) {
     displayMode = enabled;
@@ -1047,6 +1104,8 @@
     if (enabled) url.searchParams.set('display', '1'); else url.searchParams.delete('display');
     history.replaceState({}, '', url);
     renderChores(true); renderAgenda();
+    if (mirrorSleeping()) { stopAgendaRefresh(); agendaQueued = true; }
+    else if (agendaQueued && !agendaBusy) loadAgenda();
     fitMirror();
   }
 
@@ -1249,9 +1308,8 @@
       else showToast('Google account connected. Choose the calendars you want to display.');
     }
     setInterval(turnPages, 20000);
-    setInterval(() => { if (liveAllowed()) { loadAgenda(); if (clockDisplayAwake) updateChoreLabels(); } }, 60000);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stopLiveUpdates(); else resumeLiveUpdates(); });
-    window.addEventListener('pagehide', () => { livePageActive = false; stopLiveUpdates(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { stopLiveUpdates(); stopAgendaRefresh(); agendaQueued = true; } else resumeLiveUpdates(); });
+    window.addEventListener('pagehide', () => { livePageActive = false; stopLiveUpdates(); stopAgendaRefresh(); agendaQueued = true; });
     window.addEventListener('pageshow', () => { livePageActive = true; resumeLiveUpdates(); });
     window.addEventListener('online', resumeLiveUpdates);
     openLiveUpdates();

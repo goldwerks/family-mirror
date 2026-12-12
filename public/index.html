@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Your local family mirror: calendars, weather, and chores.">
   <title>Mirror · Your day at a glance</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=next-meeting-highlight-v1">
   <link rel="stylesheet" href="/styles/controls.css">
   <link rel="stylesheet" href="/styles/fui-cyan.css">
   <link rel="stylesheet" href="/styles/fui-cinematic.css">
@@ -14,27 +14,29 @@
   <link rel="stylesheet" href="/styles/fui-motion.css">
   <link rel="stylesheet" href="/styles/fui-instruments.css">
   <link rel="stylesheet" href="/styles/fui-rails.css">
-  <link rel="stylesheet" href="/styles/fui-cyan-lively.css">
-  <link rel="stylesheet" href="/styles/fui-cinematic-lively.css">
+  <link rel="stylesheet" href="/styles/fui-cyan-lively.css?v=simple-art-v1">
+  <link rel="stylesheet" href="/styles/fui-cinematic-lively.css?v=simple-art-v1">
   <link rel="stylesheet" href="/styles/fui-amber-lively.css">
-  <link rel="stylesheet" href="/styles/ocean.css">
-  <link rel="stylesheet" href="/styles/cyberpunk-retro.css">
-  <link rel="stylesheet" href="/styles/digital-rise.css">
-  <link rel="stylesheet" href="/styles/deep-sea.css">
-  <link rel="stylesheet" href="/styles/aquarium.css">
-  <link rel="stylesheet" href="/styles/video-edge.css">
-  <script src="/styles/controls.js" defer></script>
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/styles/ocean.css?v=fullres-v1">
+  <link rel="stylesheet" href="/styles/cyberpunk-retro.css?v=fullres-v1">
+  <link rel="stylesheet" href="/styles/digital-rise.css?v=fullres-v1">
+  <link rel="stylesheet" href="/styles/deep-sea.css?v=jellyfish-five-minute-v1">
+  <link rel="stylesheet" href="/styles/aquarium.css?v=fullres-v1">
+  <link rel="stylesheet" href="/styles/video-edge.css?v=jellyfish-five-minute-v1">
+  <link rel="stylesheet" href="/oura.css">
+  <script src="/styles/controls.js?v=simple-art-v1" defer></script>
+  <script src="/app.js?v=calendar-deadline-v1" defer></script>
+  <script src="/oura.js?v=incremental-cards-v1" defer></script>
   <script src="/styles/fui-motion.js" defer></script>
   <script src="/styles/fui-instruments.js" defer></script>
-  <script src="/styles/fui-rails.js" defer></script>
-  <script src="/styles/ocean-scene.js" defer></script>
-  <script src="/styles/cyberpunk-scene.js" defer></script>
-  <script src="/styles/digital-rise-scene.js" defer></script>
-  <script src="/styles/deep-sea-scene.js" defer></script>
-  <script src="/styles/aquarium-scene.js" defer></script>
+  <script src="/styles/fui-rails.js?v=simple-art-v1" defer></script>
+  <script src="/styles/ocean-scene.js?v=fullres-v1" defer></script>
+  <script src="/styles/cyberpunk-scene.js?v=fullres-v1" defer></script>
+  <script src="/styles/digital-rise-scene.js?v=fullres-v1" defer></script>
+  <script src="/styles/deep-sea-scene.js?v=jellyfish-five-minute-v1" defer></script>
+  <script src="/styles/aquarium-scene.js?v=fullres-v1" defer></script>
 </head>
-<body>
+<body data-video-edge="baked-fullres-v1">
   <header class="toolbar" aria-label="Mirror controls">
     <a class="wordmark" href="/">Mirror <span>at home</span></a>
     <nav class="view-switch" aria-label="Calendar view">
@@ -96,6 +98,8 @@
           <label class="show-finished"><input type="checkbox" id="show-completed"> Show finished</label>
         </div>
       </section>
+
+      <section class="oura-summary" data-oura-summary aria-label="Oura readiness, steps, sleep and stress" hidden></section>
 
       <blockquote class="daily-quote" aria-label="Buddhist verse of the day">
         <p id="daily-quote-text"></p>
@@ -164,6 +168,34 @@
         <button type="submit" id="save-calendars-button">Save calendar selection</button>
         <p id="calendar-selection-status" class="small muted" role="status"></p>
       </form>
+    </section>
+
+    <section class="settings-section oura-settings" aria-labelledby="oura-heading" data-oura-settings>
+      <h3 id="oura-heading">Oura · Daily health summaries</h3>
+      <p class="muted">Connect each person's Oura account. Sync your ring in the Oura app first; the mirror displays the latest available daily data.</p>
+      <p class="small muted">Readiness, steps, sleep duration and score, estimated overnight wake-ups, and daytime stress. Wake-ups are counted from Oura's sleep stages; stressed time is a daily total, not a live mood reading.</p>
+      <p class="small muted" data-oura-configuration>Checking Oura setup…</p>
+      <details data-oura-setup>
+        <summary>Set up the Oura connection</summary>
+        <p class="small muted">Create an Oura OAuth application, then enter its client ID and secret here. Your Oura password belongs only on Oura's sign-in page.</p>
+        <p class="small muted"><a href="https://cloud.ouraring.com/oauth/applications" target="_blank" rel="noopener noreferrer">Open Oura applications</a> · Request daily data access.</p>
+        <p class="small muted" data-oura-redirect hidden></p>
+        <form data-oura-client-form>
+          <label>Client ID<input name="clientId" autocomplete="off" maxlength="512" required></label>
+          <label>Client secret<input name="clientSecret" type="password" autocomplete="new-password" maxlength="2048" required></label>
+          <button type="submit">Save Oura setup</button>
+        </form>
+      </details>
+      <div data-oura-accounts class="oura-account-list"></div>
+      <p class="small muted" data-oura-localhost hidden>To connect an account, <a data-oura-setup-link>open Oura setup on this computer</a>.</p>
+      <form data-oura-connect-form class="oura-connect-form">
+        <label>Name on the mirror<input name="label" value="Person 1" list="oura-person-labels" maxlength="40" required autocomplete="off"></label>
+        <datalist id="oura-person-labels"><option value="Person 1"><option value="Person 2"></datalist>
+        <button type="submit" disabled>Connect an Oura account</button>
+      </form>
+      <button type="button" data-oura-refresh disabled>Refresh Oura</button>
+      <p class="small muted" data-oura-message role="status" hidden></p>
+      <p class="inline-error" data-oura-error role="alert" hidden></p>
     </section>
 
     <section class="settings-section" aria-labelledby="weather-heading">

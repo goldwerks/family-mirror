@@ -91,7 +91,7 @@ body[data-style="digital-rise"] .danger-button { color: #a3d9ea; background: tra
 body[data-style="digital-rise"] .mirror-display > .digital-rise-scene {
   display: block; position: absolute; inset: 0; z-index: -1;
   overflow: hidden; pointer-events: none; user-select: none;
-  background: #05090e url('/media/digital-rise-poster.jpg') center / cover no-repeat;
+  background: #05090e url('/media/fullres-v1/digital-rise-poster.jpg') center / cover no-repeat;
 }
 body[data-style="digital-rise"] .digital-rise-scene.has-video-frame { background-image: none; }
 body[data-style="digital-rise"] .digital-rise-scene video {

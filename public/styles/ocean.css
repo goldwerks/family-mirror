@@ -107,7 +107,7 @@ body[data-style="ocean"] .mirror-display > .ocean-scene {
   display: block; position: absolute; inset: 0; z-index: -1;
   overflow: hidden; pointer-events: none; user-select: none;
   contain: paint;
-  background: #075263 url('/media/ocean-poster.jpg') center / cover no-repeat;
+  background: #075263 url('/media/fullres-v1/ocean-poster.jpg') center / cover no-repeat;
 }
 /* Once video is visible, its own poster/frame covers this fallback image. */
 body[data-style="ocean"] .mirror-display > .ocean-scene.has-video-frame {

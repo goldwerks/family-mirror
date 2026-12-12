@@ -82,6 +82,9 @@ def release_text(rel, data, source):
         changes.append('Neutral location placeholder')
         if rel == 'public/index.html':
             text = text.replace('id="time-zone" type="text" value="America/Los_Angeles"', 'id="time-zone" type="text" value="Europe/London"')
+            text = re.sub(r'name="label" value="[^"]+"', 'name="label" value="Person 1"', text)
+            text = re.sub(r'<datalist id="oura-person-labels">.*?</datalist>', '<datalist id="oura-person-labels"><option value="Person 1"><option value="Person 2"></datalist>', text)
+            changes.append('Neutral Oura display-name examples')
     if rel == 'test/weather-cache.test.mjs':
         text = text.replace("timezone:'America/Los_Angeles',units:'fahrenheit'", "timezone:'Europe/London',units:'celsius'")
         location = re.search(r"name:'([^']+)',latitude:[-\d.]+,longitude:[-\d.]+", text)
@@ -121,6 +124,11 @@ def release_text(rel, data, source):
         if apply_unified(original, text) != modified:
             raise ValueError('Release source patch does not reproduce the distributed decoder')
         changes.append('Source patch also emits the dated LGPL modification notice')
+    if rel in ('hardware-tools/linux/camera-demand-v1/baseline-sha256.json',
+               'public/phone.html', 'public/styles/deep-sea-scene.js', 'public/styles/deep-sea.css',
+               'public/styles/fui-cinematic-lively.css', 'public/styles/fui-cyan-lively.css') and '\r\n' in text:
+        text = text.replace('\r\n', '\n')
+        changes.append('Normalize line endings to LF')
     if '\x00' in text or '\ufffd' in text:
         raise ValueError('Non-text or invalid text: ' + rel)
     return text.encode('utf-8'), changes

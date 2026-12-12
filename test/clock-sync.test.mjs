@@ -20,6 +20,7 @@ function createClock(initialTime, initialStyle = 'fui-amber', responses = null, 
     constructor() {
       super();
       this.children = []; this.dataset = {}; this.attributes = {}; this.open = false;
+      this.selectedOptions = [];
       this.textWrites = 0; this.classWrites = 0; this.replacements = 0;
       let text = '';
       Object.defineProperty(this, 'textContent', {get: () => text, set: value => { text = String(value); this.textWrites++; }});
@@ -190,6 +191,36 @@ function populatedResponses() {
   };
 }
 
+test('Oura summary keeps six chore rows per column without rebuilding calendar rows, including asleep layout changes', async () => {
+  const responses=populatedResponses();
+  responses['/api/state'].chores=Array.from({length:14},(_,i)=>({id:`oura-chore-${i}`,title:`Chore ${i}`,done:false,repeat:'none'}));
+  const clock=createClock('2026-12-04T19:59:10Z','base-style-1',responses,{display:true});await settle();
+  const rows=calendarRows(clock),work={...clock.work},list=clock.element('#chore-list');
+  assert.equal(list.children.length,12);
+  clock.element('.mirror-display').classList.add('has-oura');
+  clock.window.dispatchEvent(new CustomEvent('mirror-oura-layout'));
+  assert.equal(list.children.length,12);assert.deepEqual(calendarRows(clock),rows);assert.deepEqual(clock.work,work);
+  clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:false}}));
+  const replacements=list.replacements;
+  clock.element('.mirror-display').classList.remove('has-oura');
+  clock.window.dispatchEvent(new CustomEvent('mirror-oura-layout'));
+  assert.equal(list.replacements,replacements,'asleep layout updates defer work');
+  clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:true}}));
+  assert.equal(list.children.length,12);assert.deepEqual(calendarRows(clock),rows);assert.deepEqual(clock.work,work);
+});
+
+test('Oura notices reuse mirror and phone streams without refetching unrelated app data', async () => {
+  for(const phone of [false,true]){
+    const clock=createClock('2026-12-04T19:59:10Z','base-style-1',phone?phoneResponses():populatedResponses(),{phone});await settle();
+    let notices=0;clock.window.addEventListener('mirror-oura-change',()=>notices++);
+    const requests=clock.requests.length;
+    clock.streams[0].emit('change',{domains:['oura']});
+    if(!phone)await clock.runTask('drainLiveChanges');
+    await settle();assert.equal(notices,1);assert.equal(clock.requests.length,requests);
+    assert.equal(clock.streams.length,1);
+  }
+});
+
 test('daily verse stays unchanged through seconds and minutes, changes at local midnight, and survives reload', () => {
   const clock = createClock('2026-12-10T07:58:59.250Z');
   const verse = clock.element('#daily-quote-text'), reference = clock.element('#daily-quote-reference');
@@ -339,6 +370,83 @@ test('calendar event boundaries update from the clock without another state requ
   assert.equal(clock.requests.length,requests);
 });
 
+test('agenda follows the server cache deadline rather than making minute reads',async()=>{
+  const responses=populatedResponses();responses['/api/agenda'].nextRefreshAt='2026-12-04T20:02:10Z';
+  const clock=createClock('2026-12-04T19:59:10Z','fui-amber',responses);await settle();
+  const deadlines=()=>clock.tasks().filter(task=>task.callback.name==='refreshAgendaAtDeadline');
+  assert.equal(deadlines().length,1);assert.equal(deadlines()[0].delay,180000);
+  assert.ok(clock.intervals.every(interval=>interval.delay!==60000));
+  const reads=clock.requests.filter(request=>request.path==='/api/agenda').length;
+  clock.tick('2026-12-04T20:00:00Z');clock.tick('2026-12-04T20:01:00Z');
+  assert.equal(clock.requests.filter(request=>request.path==='/api/agenda').length,reads);
+  responses['/api/agenda'].nextRefreshAt='2026-12-04T20:07:10Z';clock.setTime('2026-12-04T20:02:10Z');
+  await clock.runTask('refreshAgendaAtDeadline');await settle();
+  assert.equal(clock.requests.filter(request=>request.path==='/api/agenda').length,reads+1);
+  assert.equal(deadlines().length,1);assert.equal(deadlines()[0].delay,300000);
+});
+
+test('calendar changes read immediately and retain a single timer for the returned deadline',async()=>{
+  const responses=populatedResponses();responses['/api/agenda'].nextRefreshAt='2026-12-04T20:04:10Z';
+  const clock=createClock('2026-12-04T19:59:10Z','fui-amber',responses);await settle();
+  const reads=clock.requests.filter(request=>request.path==='/api/agenda').length;
+  clock.setTime('2026-12-04T20:00:10Z');responses['/api/agenda'].events[0].title='Immediate change';
+  clock.streams.at(-1).emit('change',{domains:['calendar']});await clock.runTask('drainLiveChanges');await settle();
+  assert.equal(clock.requests.filter(request=>request.path==='/api/agenda').length,reads+1);
+  assert.ok(allText(clock.element('#agenda-content')).includes('Immediate change'));
+  const deadlines=clock.tasks().filter(task=>task.callback.name==='refreshAgendaAtDeadline');
+  assert.equal(deadlines.length,1);assert.equal(deadlines[0].delay,240000);
+});
+
+test('calendar network failures and past deadlines use bounded retries while old responses keep a five-minute fallback',async()=>{
+  for(const [reply,delay] of [
+    [{__status:503,__body:{error:'Offline'}},60000],
+    [{events:[],nextRefreshAt:'2026-12-04T19:59:09Z'},60000],
+    [{events:[],nextRefreshAt:'2026-12-04T19:59:10Z'},60000],
+    [{events:[]},300000],
+    [{events:[],nextRefreshAt:'invalid'},300000],
+  ]){
+    const responses=populatedResponses();responses['/api/agenda']=reply;
+    const clock=createClock('2026-12-04T19:59:10Z','fui-amber',responses);await settle();
+    const deadlines=clock.tasks().filter(task=>task.callback.name==='refreshAgendaAtDeadline');
+    assert.equal(deadlines.length,1);assert.equal(deadlines[0].delay,delay);
+  }
+});
+
+test('hidden calendar cancels its deadline and catches up on visibility without accumulating timers',async()=>{
+  const responses=populatedResponses();responses['/api/agenda'].nextRefreshAt='2026-12-04T20:04:10Z';
+  const clock=createClock('2026-12-04T19:59:10Z','fui-amber',responses,{display:true});await settle();
+  const reads=clock.requests.filter(request=>request.path==='/api/agenda').length;
+  clock.document.hidden=true;clock.document.dispatchEvent(new Event('visibilitychange'));
+  assert.ok(clock.tasks().every(task=>task.callback.name!=='refreshAgendaAtDeadline'));
+  clock.setTime('2026-12-04T20:09:10Z');responses['/api/agenda'].nextRefreshAt='2026-12-04T20:14:10Z';
+  responses['/api/agenda'].events[0].title='Changed while hidden';
+  assert.equal(clock.requests.filter(request=>request.path==='/api/agenda').length,reads);
+  clock.document.hidden=false;clock.document.dispatchEvent(new Event('visibilitychange'));await settle();
+  assert.equal(clock.requests.filter(request=>request.path==='/api/agenda').length,reads+1);
+  assert.ok(allText(clock.element('#agenda-content')).includes('Changed while hidden'));
+  assert.equal(clock.tasks().filter(task=>task.callback.name==='refreshAgendaAtDeadline').length,1);
+});
+
+test('calendar deadline resumes after failed visibility renewal without EventSource and does not become minute polling',async()=>{
+  const responses=populatedResponses(),state=responses['/api/state'];
+  responses['/api/agenda'].nextRefreshAt='2026-12-04T20:04:10Z';
+  const clock=createClock('2026-12-04T19:59:10Z','fui-amber',responses,{eventSource:false});await settle();
+  const agendaReads=()=>clock.requests.filter(request=>request.path==='/api/agenda').length;
+  const agendaTimers=()=>clock.tasks().filter(task=>task.callback.name==='refreshAgendaAtDeadline');
+  assert.equal(agendaReads(),1);assert.equal(agendaTimers().length,1);
+  clock.document.hidden=true;clock.document.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(agendaTimers().length,0);
+  responses['/api/state']={__status:503,__body:{error:'Temporarily offline'}};
+  clock.document.hidden=false;clock.document.dispatchEvent(new Event('visibilitychange'));await settle();
+  assert.equal(agendaReads(),1);assert.equal(agendaTimers().length,0);
+  responses['/api/state']=state;
+  await clock.runTask('recoverLiveUpdates');await settle();
+  assert.equal(agendaReads(),2);assert.equal(agendaTimers().length,1);
+  await clock.runTask('recoverLiveUpdates');await settle();
+  assert.equal(agendaReads(),2,'ordinary one-minute session recovery must not read a warm agenda');
+  assert.equal(agendaTimers().length,1);
+});
+
 function phoneResponses(paired=true) {
   return {'/api/state':{paired,csrfToken:'phone-csrf',timezone:'America/Los_Angeles',chores:[{id:'one',title:'Sweep',done:false,repeat:'none'}],display:{style:'fui-amber',calendarView:'today',motionEnabled:true,motionLevel:'lively',brightness:1,wakeEnabled:true,wakeTimeoutSeconds:300}}};
 }
@@ -383,7 +491,7 @@ test('weekly mirror timer returns at completion plus six exact days through the 
   assert.equal(list.replacements,writes+1);assert.equal(list.children[0].classList.contains('waiting'),true);assert.equal(list.children[0].querySelector('.chore-label').children[0].checked,true);
   const revealed=list.replacements;clock.tick('2026-03-13T20:30:01Z');clock.tick('2026-03-13T20:31:00Z');
   assert.equal(list.replacements,revealed);assert.equal(clock.requests.length,requests);assert.equal(chore.done,true);assert.equal(chore.nextDueAt,'2026-03-14T20:30:00Z');
-  assert.equal(clock.clockTasks().length,1);assert.deepEqual(clock.intervals.map(interval=>interval.delay),[20000,60000]);
+  assert.equal(clock.clockTasks().length,1);assert.deepEqual(clock.intervals.map(interval=>interval.delay),[20000]);
 });
 
 test('phone To do shows approaching repeats, while Timers retains every running timer and Finished retains one-offs',async()=>{
@@ -597,23 +705,6 @@ test('tomorrow pulses when no timed meeting remains today, after any current mee
   assert.ok(allText(tomorrow).includes('Tomorrow meeting'));
 });
 
-test('reminder motion eligibility follows visibility, page lifecycle and backlight without extra timers', async () => {
-  const clock=createClock('2026-12-04T19:59:10Z','base-style-1',populatedResponses());await settle();
-  const awake=()=>clock.document.body.classList.contains('meeting-pulse-awake');
-  assert.equal(awake(),true);
-  clock.document.hidden=true;clock.document.dispatchEvent(new Event('visibilitychange'));
-  assert.equal(awake(),false);assert.equal(clock.clockTasks().length,0);
-  clock.document.hidden=false;clock.document.dispatchEvent(new Event('visibilitychange'));
-  assert.equal(awake(),true);
-  clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:false}}));
-  assert.equal(awake(),false);assert.equal(clock.clockTasks().length,0);
-  clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:true}}));
-  assert.equal(awake(),true);assert.equal(clock.clockTasks().length,1);
-  clock.window.dispatchEvent(new Event('pagehide'));assert.equal(awake(),false);
-  clock.window.dispatchEvent(new Event('pageshow'));assert.equal(awake(),true);
-  assert.equal(clock.clockTasks().length,1);
-});
-
 test('Today + Tomorrow shows only those days, labels all-day coverage, and preserves compact past rows', async () => {
   const responses=populatedResponses();
   responses['/api/state'].config.display.calendarView='today-tomorrow';
@@ -693,7 +784,7 @@ test('3 days defers sleeping updates and can return to the unchanged two-day vie
   clock.intervals.find(interval=>interval.delay===20000).callback();
   assert.equal(content.replacements,before);assert.deepEqual(clock.work,work);
   clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:true}}));
-  assert.ok(allText(content).includes('Third day after sleep'));assert.equal(content.children[0].children.length,3);
+  await settle();assert.ok(allText(content).includes('Third day after sleep'));assert.equal(content.children[0].children.length,3);
   responses['/api/state'].config.display.calendarView='today-tomorrow';
   clock.streams.at(-1).emit('change',{domains:['display']});await clock.runTask('drainLiveChanges');await settle();
   assert.equal(content.children[0].children.length,2);assert.equal(clock.element('.calendar-area').classList.contains('three-days'),false);
@@ -750,19 +841,109 @@ test('all-day-only manual and automatic turns retain timed rows, measurements an
   }
 });
 
-test('simultaneous timed and all-day page turns still remeasure and show the correct timed page', async () => {
+test('simultaneous timed and all-day page turns reuse measured rows and show both correct pages', async () => {
   const clock=createClock('2026-12-04T15:00:00Z','ocean',overflowingAllDayResponses('today-tomorrow'),{display:true});
   clock.element('#agenda-content').clientHeight=240;await settle();
   const rows=calendarRows(clock),measurements=clock.work.eventRowMeasurements;
   clock.intervals.find(interval=>interval.delay===20000).callback();
   assert.notEqual(calendarRows(clock)[0],rows[0]);
-  assert.ok(clock.work.eventRowMeasurements>measurements);
+  assert.equal(clock.work.eventRowMeasurements,measurements);
   assert.equal(clock.element('#all-day-list').children.length,3);
   assert.match(clock.element('#agenda-pagination').querySelector('.page-count').textContent,/^2 \/ /);
   assert.ok(allText(clock.element('#agenda-content')).includes('Meeting 2'));
 });
 
-test('sleep keeps live data and refreshes active without pagination, row rebuilding or measurements; wake renders the latest state', async () => {
+test('timed page turns retain measured row identity through repeated manual and automatic wraps in every view', async () => {
+  for(const view of ['today','today-tomorrow','three-days','upcoming']) {
+    const responses=overflowingAllDayResponses(view);responses['/api/agenda'].events=responses['/api/agenda'].events.filter(event=>!event.allDay);
+    const clock=createClock('2026-12-04T15:00:00Z','fui-cyan',responses,{display:true});clock.element('#agenda-content').clientHeight=240;await settle();
+    const work={...clock.work},allDay=clock.element('#all-day-list').replacements,seen=new Map();
+    const remember=()=>{for(const row of calendarRows(clock)){const title=row.querySelector('.event-title').textContent;if(seen.has(title))assert.equal(row,seen.get(title),`${view}: ${title} was rebuilt`);else seen.set(title,row);}};
+    const total=Number(clock.element('#agenda-pagination').querySelector('.page-count').textContent.split('/')[1]);assert.ok(total>1);
+    remember();clock.intervals.find(interval=>interval.delay===20000).callback();remember();assert.deepEqual(clock.work,work);
+    for(let page=0;page<total*2;page++){clock.element('#agenda-pagination').children[3].dispatchEvent(new Event('click'));remember();assert.deepEqual(clock.work,work);}
+    assert.equal(seen.size,7);assert.equal(clock.element('#all-day-list').replacements,allDay);
+    clock.element('#agenda-pagination').children[1].dispatchEvent(new Event('click'));assert.deepEqual(clock.work,work);
+    assert.ok([...seen.values()].some(row=>row.classList.contains('is-starting-soon')));
+  }
+});
+
+test('unequal split-day page counts retain columns and leave a short pulsing column untouched', async () => {
+  const responses=populatedResponses();responses['/api/state'].config.display.calendarView='three-days';
+  responses['/api/agenda'].events=[1,3,7].flatMap((count,day)=>Array.from({length:count},(_,i)=>({id:`${day}-${i}`,title:`Day ${day} event ${i}`,start:`2026-12-0${4+day}T${String(10+i).padStart(2,'0')}:00:00-08:00`,end:`2026-12-0${4+day}T${String(10+i).padStart(2,'0')}:30:00-08:00`})));
+  const clock=createClock('2026-12-04T15:00:00Z','fui-cyan',responses,{display:true});clock.element('#agenda-content').clientHeight=240;await settle();
+  const content=clock.element('#agenda-content'),columns=content.children[0],firstList=columns.children[0].querySelector('.event-list'),firstRow=firstList.children[0];
+  const replacements=firstList.replacements,pulseWrites=firstRow.classWrites,work={...clock.work};
+  assert.equal(firstRow.classList.contains('is-starting-soon'),true);
+  for(let n=0;n<8;n++){
+    assert.equal(content.children[0],columns);assert.equal(firstList.children[0],firstRow);assert.equal(firstList.replacements,replacements);assert.equal(firstRow.classWrites,pulseWrites);
+    assert.match(columns.children[1].children[0].children[0].textContent,new RegExp(`${n%2+1}/2`));
+    assert.match(columns.children[2].children[0].children[0].textContent,new RegExp(`${n%4+1}/4`));
+    clock.intervals.find(interval=>interval.delay===20000).callback();assert.deepEqual(clock.work,work);
+  }
+});
+
+test('cached pages invalidate on event content, calendar labels/colors, style, motion and geometry changes', async () => {
+  for(const change of ['title','label','color','style','motion','width','height']){
+    const responses=overflowingAllDayResponses('three-days');responses['/api/agenda'].events=responses['/api/agenda'].events.filter(event=>!event.allDay);
+    const clock=createClock('2026-12-04T15:00:00Z','fui-cyan',responses,{display:true});const content=clock.element('#agenda-content');content.clientHeight=240;await settle();
+    const initial=calendarRows(clock)[0],before=clock.work.eventRowMeasurements;
+    if(['title','label','color'].includes(change)){
+      responses['/api/agenda'].events[0][{title:'title',label:'calendarLabel',color:'color'}[change]]={title:'Updated title',label:'Updated label',color:'#abcdef'}[change];
+      clock.streams.at(-1).emit('change',{domains:['calendar']});await clock.runTask('drainLiveChanges');await settle();
+    }else{
+      if(change==='style')clock.document.body.dataset.style='fui-amber';
+      if(change==='motion')clock.document.body.dataset.motionLevel='subtle';
+      if(change==='width')content.clientWidth=900;
+      if(change==='height')content.clientHeight=400;
+      clock.window.dispatchEvent(new CustomEvent('mirror-style-change'));
+    }
+    assert.equal(clock.work.eventRowMeasurements,before+7,change);assert.notEqual(calendarRows(clock)[0],initial,change);
+    const updated=calendarRows(clock)[0],measured=clock.work.eventRowMeasurements;
+    clock.intervals.find(interval=>interval.delay===20000).callback();clock.element('#agenda-pagination').children[1].dispatchEvent(new Event('click'));
+    assert.equal(clock.work.eventRowMeasurements,measured);assert.equal(calendarRows(clock)[0],updated);
+  }
+});
+
+test('all-day footprint changes remeasure timed capacity and clamp a no-longer-existing page', async () => {
+  const responses=overflowingAllDayResponses('three-days');responses['/api/agenda'].events=responses['/api/agenda'].events.filter(event=>!event.allDay);
+  const clock=createClock('2026-12-04T15:00:00Z','ocean',responses,{display:true});const content=clock.element('#agenda-content');content.clientHeight=240;await settle();
+  for(let n=0;n<3;n++)clock.intervals.find(interval=>interval.delay===20000).callback();assert.equal(clock.element('#agenda-pagination').querySelector('.page-count').textContent,'4 / 4');
+  const before=clock.work.eventRowMeasurements;responses['/api/agenda'].events.push(...Array.from({length:5},(_,i)=>({id:`new-all-${i}`,title:`All day ${i}`,allDay:true,start:'2026-12-04',end:'2026-12-05'})));
+  // The DOM fixture models the resulting viewport separately; real CSS is checked in browser QA.
+  content.clientHeight=400;await clock.runTask('refreshAgendaAtDeadline');await settle();
+  assert.equal(clock.element('.calendar-area').style.getPropertyValue('--all-day-rows'),'2');assert.equal(clock.work.eventRowMeasurements,before+7);
+  assert.equal(clock.element('#agenda-pagination').querySelector('.page-count').textContent,'2 / 2');assert.equal(calendarRows(clock).length,3);
+});
+
+test('event phase changes discard off-page cached rows and preserve current/next-meeting rules', async () => {
+  const responses=overflowingAllDayResponses('today');responses['/api/agenda'].events=responses['/api/agenda'].events.filter(event=>!event.allDay);
+  const clock=createClock('2026-12-04T19:59:10Z','fui-cyan',responses,{display:true});clock.element('#agenda-content').clientHeight=170;await settle();
+  const first=calendarRows(clock)[0];clock.intervals.find(interval=>interval.delay===20000).callback();const before=clock.work.eventRowMeasurements;
+  clock.tick('2026-12-04T20:00:00Z');assert.equal(clock.work.eventRowMeasurements,before+7);
+  clock.element('#agenda-pagination').children[1].dispatchEvent(new Event('click'));assert.notEqual(calendarRows(clock)[0],first);assert.equal(calendarRows(clock)[0].classList.contains('is-current'),true);assert.equal(calendarRows(clock).some(row=>row.classList.contains('is-starting-soon')),false);
+  clock.tick('2026-12-04T20:25:00Z');assert.equal(calendarRows(clock)[0].classList.contains('is-past'),true);assert.equal(calendarRows(clock)[1].classList.contains('is-starting-soon'),true);
+});
+
+test('sleep/wake with unchanged data preserves cached page while sleeping changes replace it once on wake', async () => {
+  const responses=overflowingAllDayResponses('three-days');responses['/api/agenda'].events=responses['/api/agenda'].events.filter(event=>!event.allDay);
+  const clock=createClock('2026-12-04T15:00:00Z','fui-cyan',responses,{display:true});clock.element('#agenda-content').clientHeight=240;await settle();clock.intervals.find(interval=>interval.delay===20000).callback();
+  const rows=calendarRows(clock),work={...clock.work};clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:false}}));clock.setTime('2026-12-04T15:01:00Z');clock.intervals.find(interval=>interval.delay===20000).callback();
+  clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:true}}));await settle();assert.deepEqual(calendarRows(clock),rows);assert.deepEqual(clock.work,work);assert.equal(clock.element('#agenda-pagination').querySelector('.page-count').textContent,'2 / 4');
+  clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:false}}));responses['/api/agenda'].events[2].title='New while asleep';clock.streams.at(-1).emit('change',{domains:['calendar']});await clock.runTask('drainLiveChanges');await settle();assert.deepEqual(clock.work,work);
+  clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:true}}));await settle();assert.equal(clock.work.eventRowMeasurements,work.eventRowMeasurements+7);assert.ok(allText(clock.element('#agenda-content')).includes('New while asleep'));assert.equal(clock.element('#agenda-pagination').querySelector('.page-count').textContent,'2 / 4');
+});
+
+test('account removal clears cached pages and restored calendar state cannot revive old rows', async () => {
+  const responses=overflowingAllDayResponses('three-days');responses['/api/agenda'].events=responses['/api/agenda'].events.filter(event=>!event.allDay);
+  const clock=createClock('2026-12-04T15:00:00Z','fui-cyan',responses,{display:true});clock.element('#agenda-content').clientHeight=240;await settle();const original=calendarRows(clock)[0];clock.intervals.find(interval=>interval.delay===20000).callback();
+  responses['/api/state'].accounts[0].calendars[0].selected=false;clock.streams.at(-1).emit('change',{domains:['calendar']});await clock.runTask('drainLiveChanges');await settle();assert.equal(calendarRows(clock).length,0);assert.equal(clock.element('#agenda-pagination').children.length,0);
+  responses['/api/agenda'].events[0].title='Replacement event';responses['/api/agenda'].stale=true;responses['/api/state'].accounts[0].calendars[0].selected=true;clock.streams.at(-1).emit('change',{domains:['calendar']});await clock.runTask('drainLiveChanges');await settle();
+  assert.notEqual(calendarRows(clock)[0],original);assert.ok(allText(clock.element('#agenda-content')).includes('Replacement event'));assert.match(clock.element('#agenda-pagination').querySelector('.page-count').textContent,/^1 \/ /);
+  assert.match(clock.element('#calendar-notice').textContent,/out of date/);
+});
+
+test('sleep keeps live notices without agenda reads, pagination or measurements; wake reads and renders the latest schedule once', async () => {
   const responses=overflowingAllDayResponses('today-tomorrow');
   responses['/api/state'].chores=Array.from({length:10},(_,index)=>({id:`chore-${index}`,title:`Chore ${index}`,done:false,repeat:'none'}));
   const clock=createClock('2026-12-04T15:00:00Z','ocean',responses,{display:true});clock.element('#agenda-content').clientHeight=240;await settle();
@@ -770,21 +951,23 @@ test('sleep keeps live data and refreshes active without pagination, row rebuild
   const originalRows=calendarRows(clock),originalChore=chores.children[0];
   clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:false}}));
   const before={content:content.replacements,chores:chores.replacements,allDay:allDay.replacements,...clock.work};
-  const turns=clock.intervals.find(interval=>interval.delay===20000),refresh=clock.intervals.find(interval=>interval.delay===60000);
+  const turns=clock.intervals.find(interval=>interval.delay===20000);
+  assert.ok(clock.tasks().every(task=>task.callback.name!=='refreshAgendaAtDeadline'));
   for(const time of ['2026-12-04T15:00:20Z','2026-12-04T15:00:40Z','2026-12-04T15:01:00Z']){clock.setTime(time);turns.callback();}
   responses['/api/state'].chores[0].title='Updated while asleep';
   responses['/api/agenda'].events.find(event=>event.id==='timed-0').title='Updated meeting while asleep';
   responses['/api/agenda'].events.find(event=>event.id==='all-0').calendarLabel='Alex + Sam';
   const requests=clock.requests.length,stream=clock.streams.at(-1);
   stream.emit('change',{domains:['calendar','chores']});await clock.runTask('drainLiveChanges');await settle();
-  refresh.callback();await settle();
   clock.window.dispatchEvent(new CustomEvent('mirror-style-change'));
   assert.deepEqual({content:content.replacements,chores:chores.replacements,allDay:allDay.replacements,...clock.work},before);
   assert.deepEqual(calendarRows(clock),originalRows);assert.equal(chores.children[0],originalChore);
-  assert.deepEqual(clock.requests.slice(requests).map(request=>request.path),['/api/state','/api/agenda','/api/agenda']);
+  assert.deepEqual(clock.requests.slice(requests).map(request=>request.path),['/api/state']);
   assert.equal(stream.closed,false);assert.equal(clock.streams.length,1);assert.equal(clock.document.hidden,false);
   assert.equal(clock.clockTasks().length,0);
   clock.window.dispatchEvent(new CustomEvent('mirror-display-power',{detail:{awake:true}}));
+  await settle();
+  assert.deepEqual(clock.requests.slice(requests).map(request=>request.path),['/api/state','/api/agenda']);
   assert.ok(allText(content).includes('Updated meeting while asleep'));assert.ok(allText(chores).includes('Updated while asleep'));
   assert.match(allDay.children[0].children[1].textContent,/Alex \+ Sam/);
   assert.equal(clock.element('#agenda-pagination').querySelector('.page-count').textContent,'1 / 4','sleep must not silently turn to a later timed page');

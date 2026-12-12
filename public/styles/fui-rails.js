@@ -155,6 +155,9 @@
 
     let lastGeometry = '';
     function updateGeometry() {
+      // The simplified Cyan/Cinematic artwork has no SVG rails or runners.
+      // Keep shared geometry dormant until a style that actually uses it is shown.
+      if (['fui-cyan', 'fui-cinematic'].includes(document.body.dataset.style)) return;
       const frame = display.getBoundingClientRect();
       const width = display.clientWidth, height = display.clientHeight;
       if (!width || !height || !frame.width || !frame.height) return;

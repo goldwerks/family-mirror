@@ -1,0 +1,33 @@
+{
+  "python_recipes_syntax_and_help": 5,
+  "mask_production_hash_matches": true,
+  "actual_source_plan_hash_validation": 16,
+  "expected_frames": 6828,
+  "expected_duration_seconds": 284.5,
+  "full_videos_reencoded_during_publication": false,
+  "limitations": [
+    "Existing production encoding and visual qualification retained; portable orchestration not re-encoded end to end"
+  ],
+  "procedural_fullres_preview_checks": {
+    "cyberpunk-retro": {
+      "canvas": [
+        1080,
+        1920
+      ],
+      "endpoint_max_difference": 0
+    },
+    "digital-rise": {
+      "canvas": [
+        1080,
+        1920
+      ],
+      "endpoint_max_difference": 0
+    }
+  },
+  "independent_recipe_review": {
+    "passed": true,
+    "scope": "Explicit input/output paths, mask and media naming, procedural transformations, HDR derived-plan flow, source provenance and documentation"
+  },
+  "services_changed": false,
+  "stock_media_published": false
+}

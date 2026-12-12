@@ -2,7 +2,7 @@
 
 A private calendar, weather and chores dashboard for a repurposed lululemon Mirror. This project keeps the original i.MX8M Mini processor board and drives a native **1080 × 1920** interface with transparent, rounded panels over animated video.
 
-On the tested BOE Mirror V1.1, the native video path reaches approximately **24 advancing video frames per second** while the clock, calendar and chores remain live. The latest retained Aquarium reload test also used **1080 × 1920 video**, reporting **24.0075 advancing buffers/s** with no skipped generations. The public media recipes still produce **540 × 960** assets; the compositor supports both sizes. This is a device-specific source release, not a universal firmware image or one-click conversion kit.
+On the tested BOE Mirror V1.1, the native video path reaches approximately **24 advancing video frames per second** while the clock, calendar and chores remain live. The latest retained Aquarium reload test also used **1080 × 1920 video**, reporting **24.0075 advancing buffers/s** with no skipped generations. Current media recipes target **1080 × 1920**, including the rounded black edge baked into the video; the compositor retains support for older half-size assets. This is a device-specific source release, not a universal firmware image or one-click conversion kit.
 
 <img src="docs/images/dashboard-demo.png" width="420" alt="FamilyMirror with three calendar columns and compact chores on a black background">
 
@@ -17,15 +17,17 @@ On the tested BOE Mirror V1.1, the native video path reaches approximately **24 
 3. [Prepare the original-board display and accelerated video runtime](docs/NATIVE_RUNTIME_SETUP.md).
 4. [Prepare optional background media](docs/MEDIA.md), then verify the [display alignment fix](docs/DISPLAY_WRAP_FIX.md).
 
-The guides distinguish included source from external prerequisites. The [owner's installation reconstruction](docs/INSTALLATION_RECONSTRUCTION.md) now documents the successful Windows/WSL **USB-only PROG1 route**, including own-unit backups, RAM-only custom U-Boot, persistent Linux writes and networking recovery. It used the linked community Linux image and local guarded helpers that are **not yet bundled**; the [helper inventory](docs/STOCK_TO_LINUX.md#missing-helper-inventory) identifies what is still needed for a reproducible installer. Matching graphics libraries must also be prepared separately. Camera-wake/power-control services, permanent USB networking setup and Oura widgets are not included in this public package. See the [capability table](docs/START_HERE.md#what-the-public-package-includes) and [remaining release gaps](docs/RELEASE_GAPS.md) before planning an installation.
+The guides distinguish included source from external prerequisites. The [owner's installation reconstruction](docs/INSTALLATION_RECONSTRUCTION.md) now documents the successful Windows/WSL **USB-only PROG1 route**, including own-unit backups, RAM-only custom U-Boot, persistent Linux writes and networking recovery. It used the linked community Linux image and local guarded helpers that are **not yet bundled**; the [helper inventory](docs/STOCK_TO_LINUX.md#missing-helper-inventory) identifies what is still needed for a reproducible installer. Matching graphics libraries must also be prepared separately. Oura widgets, camera-wake/power-control services and permanent USB networking are now included, with separate [Oura](docs/OURA_SETUP.md) and [device-service](docs/DEVICE_SERVICES.md) setup guides. See the [capability table](docs/START_HERE.md#what-the-public-package-includes) and [remaining release gaps](docs/RELEASE_GAPS.md) before planning an installation.
 
 ## What it does
 
 - Combines read-only Google calendars, including shared schedules; events are still edited in Google Calendar.
 - Offers Today, Today + Tomorrow, three-day and week views, compact all-day events and smaller finished appointments.
-- Highlights the next timed meeting when no timed meeting is in progress. All-day events do not receive that treatment.
+- Highlights the next timed meeting with a steady brighter outline when no timed meeting is in progress. All-day events do not receive that treatment. Calendar reads follow the server cache deadline.
 - Shares one-off and repeating chores with paired phones. Completing a repeating chore starts its next interval; it stays out of the main list until 24 hours before it is due. The phone's Timers view keeps every running timer manageable.
 - Shows a synchronized clock, weather and a daily Buddhist quote. Weather requests are cached for twelve hours.
+- Shows two Oura accounts side by side: readiness, steps, sleep duration/score, estimated wake-ups and daytime stress. Only changed values update.
+- Includes original-board camera motion wake, brightness control and a direct USB management network. Wi-Fi operation remains independent of the USB cable.
 - Lets a phone change the mirror's appearance and supported display settings. The phone's own theme is independent.
 - Runs locally with Node.js. Home Assistant and a cloud-hosted application server are not required.
 
@@ -38,7 +40,7 @@ npm ci
 npm start
 ```
 
-Open [http://127.0.0.1:8792](http://127.0.0.1:8792). Use [mirror mode](http://127.0.0.1:8792/?display=1) for the fixed portrait canvas; it scales to fit the browser window. The source package starts with Base Style 1 and contains no connected accounts or household data. Change the example London location, Celsius units and time zone in Settings.
+Open [http://127.0.0.1:8792](http://127.0.0.1:8792). Use [mirror mode](http://127.0.0.1:8792/?display=1) for the fixed portrait canvas; it scales to fit the browser window. The source package starts with the nonvideo FUI Amber theme and contains no connected accounts or household data. Choose Base Style 1 for an initial static display check. Change the example London location, Celsius units and time zone in Settings.
 
 On Windows, `Start Mirror.ps1` optionally runs the server in the background and opens the browser; `Stop Mirror.ps1` stops only its launcher-owned process. Neither script installs an automatic startup task. The terminal method above also works on Windows.
 
@@ -59,11 +61,15 @@ Google's External/Testing refresh tokens normally expire after seven days when C
 
 Optional local labels in `config.calendarLabels` change how calendar sources appear without renaming the original Google calendars. See [configuration and data boundaries](docs/CONFIGURATION.md).
 
+## Connect Oura
+
+Follow [Oura setup](docs/OURA_SETUP.md) to register your own application and connect up to two accounts. Use `http://localhost:8792/oauth/oura/callback` and begin sign-in at `http://localhost:8792/` on the computer hosting the app or SSH tunnel. The server refreshes every 15 minutes; paired phones can view summaries and request a refresh without receiving credentials.
+
 ## Use a phone as the remote
 
 Keep the server running and connect the phone to the same trusted home network. In the desktop app, open **Settings → Phone controls**, generate a pairing code, then open the displayed address on the phone and enter it. Each code expires after five minutes and works once. Pair each phone separately.
 
-The phone offers To do, Timers and Finished chore views, plus mirror settings. **Mirror settings → Style** changes the shared display; **Appearance → Phone style** changes only that phone. Browser Add to Home Screen creates a convenient shortcut. It does not make the server independent of the host or provide offline writes.
+The phone offers To do, Timers and Finished chore views, Oura summaries, and mirror settings. **Mirror settings → Style** changes the shared display; **Appearance → Phone style** changes only that phone. Browser Add to Home Screen creates a convenient shortcut. It does not make the server independent of the host or provide offline writes.
 
 Phone controls use a separate listener, normally port 8793, with pairing, session and CSRF checks. The local dashboard and Google setup stay on loopback port 8792. No router port forwarding is needed. This is a trusted-LAN HTTP interface, not an internet-facing hosted service. See [security and privacy](SECURITY.md).
 
@@ -72,18 +78,18 @@ Phone controls use a separate listener, normally port 8793, with pairing, sessio
 | Style | Direction |
 | --- | --- |
 | Base Style 1 | Static GOLOVINOV rounded panels |
-| FUI Cyan | Cool light traces |
-| FUI Cinematic | Indigo instrument frames with moving highlights |
+| FUI Cyan | Simplified cool blue artwork with two small moving accents |
+| FUI Cinematic | Simplified indigo artwork with two small moving accents |
 | FUI Amber | Warm copper gradients and soft light inside the panels |
 | Ocean | Aerial shoreline video |
 | Cyberpunk Retro | Black terrain with cyan/violet/magenta wireframe mountains |
 | Digital Rise | Cyan squares and short trails rising through deep navy |
-| Deep Sea | Real jellyfish in dark water |
+| Deep Sea | A 16-shot, roughly 4¾-minute dark Jellyfish sequence from twelve 4K sources |
 | Aquarium | Five distinct dark aquarium takes in a 5½-minute sequence |
 
 Motion can be disabled and respects reduced-motion, hidden-page, dialog and display-power states. Video styles use one baked background; phone themes do not load the video.
 
-**Video clips and posters are deliberately not bundled.** Base and FUI styles work without them. [Media preparation](docs/MEDIA.md) explains the included procedural generators, licensed source links, exact source hashes and output filenames. Installing media is optional and does not require changing UI resolution.
+**Video clips and posters are deliberately not bundled.** Full-resolution preparation recipes and source provenance are included. Base and FUI styles work without media. [Media preparation](docs/MEDIA.md) explains the included procedural generators, licensed source links, exact source hashes and output filenames. Installing media is optional and does not require changing UI resolution.
 
 ## The original-board rendering path
 

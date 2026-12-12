@@ -18,8 +18,8 @@ export function defaultPhoneHost() {
   return Object.entries(os.networkInterfaces()).sort(([a],[b])=>Number(/virtual|vmware|vethernet|wsl|docker|tailscale|vpn/i.test(a))-Number(/virtual|vmware|vethernet|wsl|docker|tailscale|vpn/i.test(b))).flatMap(([,values])=>values||[]).find(address=>!address.internal&&address.family==='IPv4'&&privateIPv4(address.address))?.address||null;
 }
 
-// This listener receives only chores and validated display controls, never Google data.
-export async function createPhoneServer({host,port=8793,store,publicDirectory,getChores,mutateChores,getDisplay,mutateDisplay,onDevicesChanged=()=>{},clock=Date.now}) {
+// Paired phones receive chores, display controls and safe Oura summaries, never credentials or Google data.
+export async function createPhoneServer({host,port=8793,store,publicDirectory,getChores,mutateChores,getDisplay,mutateDisplay,getOura=()=>({configured:false,accounts:[]}),refreshOura=async()=>getOura(),onDevicesChanged=()=>{},clock=Date.now}) {
   if(!isIPv4(host)||host==='0.0.0.0')throw fail('Choose the computer\'s home-network IPv4 address.');
   if(!Number.isInteger(port)||port<0||port>65535)throw fail('Choose a valid phone control port.');
   const saved=store.read('phone.dat',{devices:[]},true);
@@ -73,9 +73,13 @@ export async function createPhoneServer({host,port=8793,store,publicDirectory,ge
     if(url.pathname==='/health'&&req.method==='GET')return send(res,200,{ok:true,app:'FamilyMirrorPhone'});
     if(url.pathname.startsWith('/api/')) {
       if(req.headers['sec-fetch-site']==='cross-site'||(req.headers.origin&&req.headers.origin!==origin))return send(res,403,{error:'Open the phone control page directly.'});
-      if(!['/api/state','/api/events','/api/pair','/api/chores','/api/display','/api/logout'].includes(url.pathname))return send(res,404,{error:'Not found.'});
+      if(!['/api/state','/api/events','/api/pair','/api/chores','/api/display','/api/logout','/api/oura','/api/oura/refresh'].includes(url.pathname))return send(res,404,{error:'Not found.'});
       const device=session(req);
       if(req.method==='GET'&&url.pathname==='/api/state')return send(res,200,state(device));
+      if(req.method==='GET'&&url.pathname==='/api/oura') {
+        if(!device)return send(res,401,{error:'Pair this phone with the mirror to continue.'});
+        return send(res,200,getOura());
+      }
       if(req.method==='GET'&&url.pathname==='/api/events'){
         if(!device)return send(res,401,{error:'Pair this phone with the mirror to continue.'});
         headers(res);return changeEvents.open(req,res,{key:device.id,authorized:()=>devices.some(item=>item.id===device.id&&item.expiresAt>clock())});
@@ -93,6 +97,7 @@ export async function createPhoneServer({host,port=8793,store,publicDirectory,ge
       if(!device)return send(res,401,{error:'Pair this phone with the mirror to continue.'});
       if(!equal(req.headers['x-csrf-token'],device.csrf))return send(res,403,{error:'Your session changed. Reload this page and try again.'});
       const input=await body(req);
+      if(url.pathname==='/api/oura/refresh')return send(res,200,await refreshOura());
       if(url.pathname==='/api/chores'){mutateChores(input);return send(res,200,{ok:true,...getChores()});}
       if(url.pathname==='/api/display')return send(res,200,{ok:true,display:mutateDisplay(input)});
       if(url.pathname==='/api/logout'){devices=devices.filter(item=>item.id!==device.id);persist();changeEvents.closeSession(device.id);onDevicesChanged();setCookie(res);return send(res,200,{ok:true,paired:false});}
@@ -102,6 +107,8 @@ export async function createPhoneServer({host,port=8793,store,publicDirectory,ge
     if(url.pathname==='/'){headers(res);res.writeHead(303,{Location:'/phone'});return res.end();}
     const files={'/phone':'phone.html','/phone/':'phone.html','/phone.css':'phone.css','/phone.js':'phone.js','/styles/controls.css':'styles/controls.css','/styles/controls.js':'styles/controls.js','/styles/fui-cyan.css':'styles/fui-cyan.css','/styles/fui-cinematic.css':'styles/fui-cinematic.css','/styles/fui-amber.css':'styles/fui-amber.css','/styles/ocean.css':'styles/ocean.css','/styles/ocean-phone.css':'styles/ocean-phone.css'};
     files['/styles/cyberpunk-retro.css']='styles/cyberpunk-retro.css';
+    files['/oura.js']='oura.js';
+    files['/oura.css']='oura.css';
     files['/styles/cyberpunk-retro-phone.css']='styles/cyberpunk-retro-phone.css';
     files['/styles/digital-rise.css']='styles/digital-rise.css';
     files['/styles/digital-rise-phone.css']='styles/digital-rise-phone.css';
@@ -120,7 +127,7 @@ export async function createPhoneServer({host,port=8793,store,publicDirectory,ge
   origin=`http://${host}:${server.address().port}`;
   return {
     server,origin,
-    notify(domains){changeEvents.publish(domains.filter(domain=>domain==='chores'||domain==='display'));},
+    notify(domains){changeEvents.publish(domains.filter(domain=>domain==='chores'||domain==='display'||domain==='oura'));},
     info(){prune();return {enabled:true,url:origin+'/phone',pairedDevices:devices.map(({id,name,createdAt,lastSeenAt})=>({id,name,createdAt,lastSeenAt}))};},
     issueCode(){const code=String(randomInt(1000000)).padStart(6,'0'),expiresAt=clock()+PAIR_MS;pairing={hash:hash(code),expiresAt};return {code,expiresAt:new Date(expiresAt).toISOString(),url:origin+'/phone'};},
     revoke(input){

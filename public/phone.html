@@ -22,8 +22,10 @@
   <link rel="stylesheet" href="/styles/digital-rise-phone.css">
   <link rel="stylesheet" href="/styles/deep-sea-phone.css">
   <link rel="stylesheet" href="/styles/aquarium-phone.css">
-  <script src="/styles/controls.js" defer></script>
+  <link rel="stylesheet" href="/oura.css">
+  <script src="/styles/controls.js?v=simple-art-v1" defer></script>
   <script src="/phone.js" defer></script>
+  <script src="/oura.js?v=incremental-cards-v1" defer></script>
 </head>
 <body>
   <main class="phone-shell">
@@ -63,8 +65,9 @@
       <p class="field-help">Saved changes appear on your mirror right away while connected.</p>
       <fieldset id="mirror-settings-fields" class="mirror-settings-grid">
         <div class="settings-card">
-          <label for="mirror-style">Style</label>
-          <select id="mirror-style"><option value="base-style-1">Base Style 1</option><option value="fui-cyan">FUI Cyan</option><option value="fui-cinematic">FUI Cinematic</option><option value="fui-amber">FUI Amber</option><option value="ocean">Ocean</option><option value="cyberpunk-retro">Cyberpunk Retro</option><option value="digital-rise">Digital Rise</option><option value="deep-sea">Deep Sea</option><option value="aquarium">Aquarium</option></select>
+          <label for="mirror-style">Mirror theme</label>
+          <select id="mirror-style" aria-describedby="mirror-style-description"></select>
+          <p id="mirror-style-description" class="field-help"></p>
           <label for="mirror-calendar-view">Calendar</label>
           <select id="mirror-calendar-view"><option value="today">Today</option><option value="today-tomorrow">Today + Tomorrow</option><option value="three-days">3 days</option><option value="upcoming">Week</option></select>
           <label class="motion-control"><input id="mirror-motion" type="checkbox"> Animated details</label>
@@ -87,8 +90,14 @@
       <p id="mirror-settings-status" class="field-help" role="status"></p>
       <p id="mirror-settings-error" class="error-message" role="alert" hidden></p>
     </section>
-    <details class="phone-appearance"><summary>Appearance</summary><div class="appearance-options">
-      <label>Phone style<select data-style-select><option value="base-style-1">Base Style 1</option><option value="fui-cyan">FUI Cyan</option><option value="fui-cinematic">FUI Cinematic</option><option value="fui-amber">FUI Amber</option><option value="ocean">Ocean</option><option value="cyberpunk-retro">Cyberpunk Retro</option><option value="digital-rise">Digital Rise</option><option value="deep-sea">Deep Sea</option><option value="aquarium">Aquarium</option></select></label>
+    <section class="oura-phone" data-oura-phone hidden aria-labelledby="oura-phone-title">
+      <div class="oura-phone-heading"><h2 id="oura-phone-title">Oura · Daily summaries</h2><button type="button" data-oura-refresh>Refresh</button></div>
+      <div class="oura-summary" data-oura-summary hidden></div>
+      <p class="small muted" data-oura-message role="status" hidden></p>
+      <p class="error-message" data-oura-error role="alert" hidden></p>
+    </section>
+    <details class="phone-appearance"><summary>Phone appearance</summary><div class="appearance-options">
+      <label>Phone theme<select data-style-select></select></label>
       <p class="style-description" data-style-description></p>
       <label class="motion-control"><input type="checkbox" data-style-motion checked> Animated details</label>
       <p class="field-help" data-motion-note></p>

@@ -47,6 +47,7 @@
     stopLiveUpdates();
     if($('#chore-editor').open){suspendedEditor=true;$('#chore-editor').close();}
     state={...state,paired:false,csrfToken:null,chores:[]};lastList='';
+    window.dispatchEvent(new CustomEvent('mirror-data-session',{detail:{paired:false}}));
     render();
   }
   async function request(path,body) {
@@ -62,6 +63,7 @@
     pairingKnown=true;
     if(!result.paired){unpair();connection(true,'Ready to pair');return;}
     state={...state,...result};connection(true);render();
+    window.dispatchEvent(new CustomEvent('mirror-data-session',{detail:{csrfToken:state.csrfToken,paired:true,timezone:state.timezone}}));
     if(suspendedEditor){suspendedEditor=false;$('#chore-editor').showModal();message('#editor-error','Your draft is still here. Review it before saving.');}
     openLiveUpdates();
   }
@@ -107,10 +109,10 @@
     let source;
     try{source=new EventSource('/api/events');}catch{scheduleRecovery();return;}
     liveSource=source;
-    source.addEventListener('ready',()=>{if(liveSource!==source)return;if(recoveryTimer!==null)clearTimeout(recoveryTimer);recoveryTimer=null;queueRefresh();});
+    source.addEventListener('ready',()=>{if(liveSource!==source)return;if(recoveryTimer!==null)clearTimeout(recoveryTimer);recoveryTimer=null;queueRefresh();window.dispatchEvent(new CustomEvent('mirror-oura-change'));});
     source.addEventListener('change',event=>{
       if(liveSource!==source)return;
-      try{const change=JSON.parse(event.data);if(Array.isArray(change.domains)&&change.domains.some(domain=>domain==='chores'||domain==='display'))queueRefresh();}catch{/* Ignore malformed notices. */}
+      try{const change=JSON.parse(event.data);if(Array.isArray(change.domains)){if(change.domains.some(domain=>domain==='chores'||domain==='display'))queueRefresh();if(change.domains.includes('oura'))window.dispatchEvent(new CustomEvent('mirror-oura-change'));}}catch{/* Ignore malformed notices. */}
     });
     source.addEventListener('error',()=>{
       if(liveSource!==source)return;
@@ -183,6 +185,7 @@
     const display=state.display;if(!display)return;
     const value=(id,next)=>{const element=$(id);if(document.activeElement!==element&&element.value!==String(next))element.value=next;};
     value('#mirror-style',display.style);value('#mirror-motion-level',display.motionLevel);value('#mirror-calendar-view',display.calendarView||'today');
+    setText('#mirror-style-description',$('#mirror-style').selectedOptions[0]?.dataset.description||'');
     $('#mirror-motion').checked=display.motionEnabled;$('#mirror-wake').checked=display.wakeEnabled;
     $('#mirror-motion').disabled=display.style==='base-style-1';
     $('#mirror-motion-level').disabled=display.style==='base-style-1'||!display.motionEnabled;
@@ -276,6 +279,6 @@
   window.addEventListener('pageshow',()=>{pageActive=true;resumeConnection();});
   window.addEventListener('online',resumeConnection);
   window.addEventListener('offline',()=>{stopLiveUpdates();connection(false,'You’re offline. Reconnect to home Wi-Fi to update chores.');scheduleRecovery();});
-  setInterval(()=>{if(liveAllowed()&&state.paired)updateChoreLabels();},60000);
+  setInterval(()=>{if(liveAllowed()&&state.paired){updateChoreLabels();window.dispatchEvent(new CustomEvent('mirror-data-minute'));}},60000);
   refresh();
 })();

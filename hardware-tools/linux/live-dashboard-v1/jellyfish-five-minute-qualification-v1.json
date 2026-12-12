@@ -1,0 +1,52 @@
+{
+  "status": "retained",
+  "time": 1797044797.9235945,
+  "files": [
+    {
+      "path": "/home/mirror/family-mirror/public/styles/deep-sea-scene.js",
+      "sha256": "7659e96ee5a2c1436e9d88329ea528b75197d0f18d44f1421803f870f7e77f60"
+    },
+    {
+      "path": "/home/mirror/family-mirror/public/styles/deep-sea.css",
+      "sha256": "4ed8562cc1c8ea37670f0215bc9bafdc94f431a03be3415d339805c9928b9579"
+    },
+    {
+      "path": "/home/mirror/family-mirror/public/styles/video-edge.css",
+      "sha256": "deb63c6edf27d9e835b565a0003342d5db99e50a91f1a9e52107b0116dec0d4c"
+    },
+    {
+      "path": "/home/mirror/family-mirror/public/index.html",
+      "sha256": "925beb253e6ac33743689965c278f8ae8f3eb2af5e5ff00756f4fa467bad4cf4"
+    },
+    {
+      "path": "/usr/local/lib/family-mirror/all-video-fullres-v1/live_common.py",
+      "sha256": "d640c8b5abf4bbd37c6974c1a7eb919eb91b8ae0e3872b97e6bc6fb664039b31"
+    },
+    {
+      "path": "/usr/local/lib/family-mirror/all-video-fullres-v1/verify-player.py",
+      "sha256": "26835e662ade5c1de0cfe82cb788eb5b27534a255421eeedfc7d8fead7233fca"
+    },
+    {
+      "path": "/usr/local/lib/family-mirror/all-video-fullres-v1/native-ui.css",
+      "sha256": "f5bdb2f500d2de7f2c1ef8a86a1fd97a3bc6655b4c3e1f9d6aa047cdc75db934"
+    },
+    {
+      "path": "/home/mirror/family-mirror/public/media/fullres-v1/deep-sea-loop.mp4",
+      "sha256": "6450164d5f33d27a6abd8a0fd475e5dead2edd0dd6b52607e22750f0cf3fb454"
+    },
+    {
+      "path": "/home/mirror/family-mirror/public/media/fullres-v1/deep-sea-poster.jpg",
+      "sha256": "33fef5cb99fffd17a67fb45070928cff3d5cda967fa2d269c3b4ac1947cbde28"
+    }
+  ],
+  "video_fps": 23.1682,
+  "progress_elapsed_s": 360.76755,
+  "qualified_for_seconds": 340.08,
+  "player_loops": 1,
+  "skipped_buffer_generations": 0,
+  "temperature_C": 68.0,
+  "ui_review": "Actual overlay pixels retain clock, calendar, chores, Oura and quote with fractional alpha. Legacy large-container threshold is inapplicable to compact Deep Sea layout.",
+  "rollback_timer_stopped": true,
+  "compositor_unchanged": true,
+  "board_reboot_tested": false
+}

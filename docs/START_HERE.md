@@ -56,7 +56,7 @@ Do not install every old test override in `hardware-tools`. Many folders preserv
 
 Follow [Media preparation](MEDIA.md). The source repository intentionally contains no stock footage or finished video files. Cyberpunk Retro and Digital Rise have procedural recipes; Deep Sea and Aquarium have source-verified stock recipes. Ocean's historical recipe has an unavailable prepared-intermediate dependency, so use one of the complete recipes for a new installation.
 
-Use the exact documented filenames in `public/media/`. The supplied recipes produce **540 × 960 H.264 at 24 FPS** and the UI/display remains **1080 × 1920**. Current native source also accepts compatible **1080 × 1920** assets; full-resolution recipes remain a [release gap](RELEASE_GAPS.md). Generating the clip can be done on a separate computer, then the result copied to the mirror.
+Use the exact documented filenames in `public/media/fullres-v1/`. Current recipes produce **1080 × 1920 H.264 at 24 FPS**, matching the native UI/display. Prepare and verify videos on a separate computer, then copy the outputs to the mirror. The rounded black edge is baked into current media.
 
 Finish the native-runtime prerequisites before selecting that path. In particular, private Mesa, the prepared GStreamer plugin set, matching wlroots headers/runtime, and the exact-build private WebKit correction are separate requirements. The [runtime guide](NATIVE_RUNTIME_SETUP.md) lists each one. If your library versions differ, do not bypass hash checks to make installation proceed.
 
@@ -72,10 +72,10 @@ Record a warmed-up video presentation rate with the scene awake, motion enabled 
 | Theme selection and calendar layout controls | Included; video files are separate |
 | Original-board native video with transparent UI | Source, retained patches and build/deployment instructions; matching external Linux stack required |
 | Stock firmware replacement / initial Linux boot | Successful USB-only Windows/WSL sequence documented, with pinned external sources and missing-helper inventory; no installer, firmware image or private write helpers bundled |
-| Camera wake and physical power/brightness automation | Optional device-side integration is not included; saving a wake setting alone does not install a camera service |
-| Permanent USB network gadget/DHCP connection | Not installed by this package; the reconstruction's temporary NCM recovery was removed. Normal SSH over the mirror's LAN address is sufficient |
+| Camera wake and physical power/brightness automation | Included source and [device-service setup](DEVICE_SERVICES.md); requires the supported camera/backlight drivers |
+| Permanent USB networking | Included NCM service and [device-service setup](DEVICE_SERVICES.md); ordinary SSH authentication remains required |
 | Original speakers and camera drivers | Depend on the selected Linux image/device tree; this dashboard is not their driver installer |
-| Oura readiness, sleep, steps or health widgets | Not included in the current public application |
+| Oura readiness, sleep, steps and stress | Included two-account integration; register your own app using [Oura setup](OURA_SETUP.md) |
 | Google credentials, household settings and backups | Created locally by each owner; never included in the source release |
 
 ## If something fails

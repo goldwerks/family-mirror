@@ -2,7 +2,7 @@
 
 The app stores private data outside this source tree. On Windows the directory is `%LOCALAPPDATA%\FamilyMirror`; on Linux it is `${XDG_DATA_HOME:-~/.local/share}/FamilyMirror`.
 
-`settings.json` holds local display/weather preferences, calendar display aliases and chores. `google.dat` holds imported OAuth configuration and account credentials. `phone.dat` holds paired-phone state. `weather.json` holds cached weather and request timing. These files are not release artifacts.
+`settings.json` holds local display/weather preferences, calendar display aliases and chores. `google.dat` holds imported OAuth configuration and account credentials. `phone.dat` holds paired-phone state. `oura.dat` holds Oura client credentials, account tokens and cached health summaries. `weather.json` holds cached weather and request timing. These files are not release artifacts.
 
 On Windows, secret stores use DPAPI for the current Windows user and the directory ACL is restricted. On Linux, the directory is mode 0700 and files are mode 0600; credentials are not encrypted at rest by this application. Protect the host account and backups. Google credentials must be authorized again after a Windows-to-Linux migration rather than copying DPAPI ciphertext.
 
@@ -14,6 +14,12 @@ On Windows, secret stores use DPAPI for the current Windows user and the directo
 | `MIRROR_PHONE_PORT` | Change the phone listener port from 8793. |
 
 Keep the dashboard/setup endpoint on `127.0.0.1:8792`. The original-board runtime has additional device-specific environment contracts documented with its source; they are not general browser settings.
+
+## Oura and device services
+
+[Oura setup](OURA_SETUP.md) covers the localhost callback, two-person authorization, 15-minute provider refresh and 60-second manual refresh throttle. The paired-phone listener can read health summaries but cannot configure or disconnect accounts.
+
+[Device services](DEVICE_SERVICES.md) connects the saved `config.display` brightness/wake settings to the physical backlight and camera. Saving these settings alone does not install the services. The USB network is separate from Wi-Fi; its default address is transport configuration, not a saved household network.
 
 ## Calendar display labels
 

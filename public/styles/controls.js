@@ -1,16 +1,28 @@
 (() => {
   'use strict';
   const styles = {
-    'base-style-1': 'Original charcoal pills, soft bevels, and blue controls.',
-    'fui-cyan': 'Luminous cyan gradients, drifting accents, and flowing clock rings.',
-    'fui-cinematic': 'Indigo holographic surfaces, segmented light details, and mechanical clock rings.',
-    'fui-amber': 'Soft copper gradients and gentle waves of warm light inside the pills.',
-    'ocean': 'Lagoon gradients, deep-blue glass, sandy light, and flowing ocean currents.',
-    'cyberpunk-retro': 'Neon wireframe mountains and sweeping valleys behind dark glass pills.',
-    'digital-rise': 'Cyan pixels and soft light trails rising through deep navy glass.',
-    'deep-sea': 'Colorful jellyfish drifting through near-black water and transparent glass pills.',
-    'aquarium': 'Reef fish and coral scenes behind translucent reading pills.'
+    'base-style-1': { name: 'Base Style 1', description: 'Original charcoal pills, soft bevels, and blue controls.' },
+    'fui-cyan': { name: 'FUI Cyan', description: 'Cool translucent pills, mint edges, and two small drifting accents.' },
+    'fui-cinematic': { name: 'FUI Cinematic', description: 'Indigo translucent pills with small ice-blue and amber registration marks.' },
+    'fui-amber': { name: 'FUI Amber', description: 'Soft copper gradients and gentle waves of warm light inside the pills.' },
+    'ocean': { name: 'Ocean', description: 'Lagoon gradients, deep-blue glass, sandy light, and flowing ocean currents.' },
+    'cyberpunk-retro': { name: 'Cyberpunk Retro', description: 'Neon wireframe mountains and sweeping valleys on a black background.' },
+    'digital-rise': { name: 'Digital Rise', description: 'Cyan pixels and soft light trails rising through deep navy glass.' },
+    'deep-sea': { name: 'Deep Sea · Jellyfish', description: 'Colorful jellyfish drifting through near-black water behind the smaller glass pills.' },
+    'aquarium': { name: 'Aquarium', description: 'Reef fish and coral scenes behind translucent reading pills.' }
   };
+  // Both the mirror controls and local appearance menus use this one catalog.
+  document.querySelectorAll('[data-style-select], #mirror-style').forEach(select => {
+    const selected = select.value;
+    select.replaceChildren(...Object.entries(styles).map(([id, style]) => {
+      const option = document.createElement('option');
+      option.value = id;
+      option.textContent = style.name;
+      option.dataset.description = style.description;
+      return option;
+    }));
+    if (Object.hasOwn(styles, selected)) select.value = selected;
+  });
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Preference still works for this page. */ } };
   const requested = new URL(location.href).searchParams.get('style');
@@ -33,7 +45,7 @@
   function apply(save = false) {
     document.body.dataset.style = current;
     document.querySelectorAll('[data-style-select]').forEach(select => { select.value = current; });
-    document.querySelectorAll('[data-style-description]').forEach(element => { element.textContent = styles[current]; });
+    document.querySelectorAll('[data-style-description]').forEach(element => { element.textContent = styles[current].description; });
     if (save) {
       write('mirror-style', current);
       const url = new URL(location.href);

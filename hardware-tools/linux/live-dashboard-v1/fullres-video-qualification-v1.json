@@ -1,0 +1,122 @@
+{
+  "status": "retained_after_permanent_service_restart",
+  "measurements": {
+    "ocean": {
+      "fps": 23.5285,
+      "elapsed_s": 60.114309,
+      "skipped": 0,
+      "loops": 3,
+      "CMA": [
+        "CmaTotal:         262144 kB",
+        "CmaFree:           60896 kB"
+      ]
+    },
+    "cyberpunk-retro": {
+      "fps": 23.4729,
+      "elapsed_s": 60.026911,
+      "skipped": 0,
+      "loops": 4,
+      "CMA": [
+        "CmaTotal:         262144 kB",
+        "CmaFree:           60904 kB"
+      ]
+    },
+    "digital-rise": {
+      "fps": 23.277,
+      "elapsed_s": 60.088051,
+      "skipped": 0,
+      "loops": 4,
+      "CMA": [
+        "CmaTotal:         262144 kB",
+        "CmaFree:           60904 kB"
+      ]
+    },
+    "aquarium": {
+      "fps": 23.2276,
+      "elapsed_s": 360.70805,
+      "skipped": 0,
+      "loops": 1,
+      "CMA": [
+        "CmaTotal:         262144 kB",
+        "CmaFree:           60904 kB"
+      ]
+    }
+  },
+  "original_jellyfish_preserved": true,
+  "mask": {
+    "inset": 12,
+    "radius": 80,
+    "inward_fade": 4,
+    "baked_for": [
+      "ocean",
+      "cyberpunk-retro",
+      "digital-rise",
+      "aquarium"
+    ]
+  },
+  "board_reboot_tested": false,
+  "binary_sha256": "6f1febc4f43c1baa0bdf3cadf23da309bbb0a125ce523af3a3956bc9d5807762",
+  "dropin": "/etc/systemd/system/family-mirror-kiosk.service.d/zzzzzzz-fullres-v1.conf",
+  "time": 1797041434.6257288,
+  "restored_style": "deep-sea",
+  "restored_surface": {
+    "event": "native_surface",
+    "sink": "waylandsink",
+    "width": 1080,
+    "height": 1920,
+    "buffer_width": 544,
+    "buffer_height": 960,
+    "buffer_transform": 0,
+    "buffer_scale": 1,
+    "area_background_1x1": true,
+    "selected_video_DMA_BUF": true,
+    "viewport_has_src": true,
+    "viewport_src": [
+      0.0,
+      0.0,
+      540.0,
+      960.0
+    ],
+    "viewport_has_dst": true,
+    "viewport_dst": [
+      1080,
+      1920
+    ]
+  },
+  "ui_capture_review": "Actual overlay image visually retains clock, calendar, chores, Oura and quote; fractional alpha remains. Legacy large-container threshold is inapplicable to approved compact Aquarium layout.",
+  "canonical_source_files": [
+    {
+      "path": "cage-source/cached-overlay.c",
+      "action": "replace",
+      "canonical_old_sha256": "78d3697c83ddcf7f1083dc7e470bd556f656fa64f85b3a45f4f4a718155f61d7",
+      "candidate_sha256": "5042c85cab1745b5129b05b584aaf224a924ae35b1b49d52486d80fcedfb1ddc"
+    },
+    {
+      "path": "live_common.py",
+      "action": "replace",
+      "canonical_old_sha256": "1351a077a5e0efcc052456bf98dd32ead82415f4f07109df73a1a415ad9bc37d",
+      "candidate_sha256": "847633d20cfec9a6451658cf094740b837e35bf82c6d96a3744fb75b9464d095"
+    },
+    {
+      "path": "native-ui.css",
+      "action": "replace",
+      "canonical_old_sha256": "6bc46e9b297413a21d8a93b11bd99f8b51dd607d9d8f8140bbf392589e13257a",
+      "candidate_sha256": "bf22066caa79fef4d4c1d5b8d1616165208129113769bf572e45a6caa67369c2"
+    },
+    {
+      "path": "verify-player.py",
+      "action": "replace",
+      "canonical_old_sha256": "6599e263a57bc2f4a1ca81b781593fcde6f9e5859c53d19f7a836188aa70c103",
+      "candidate_sha256": "cea75c7b14f9de4b9969f8f0acffc61d465de8b553eb4ef7642a50b218bfea2b"
+    },
+    {
+      "path": "tests/verify-video-geometry.py",
+      "action": "add",
+      "canonical_old_sha256": null,
+      "candidate_sha256": "d9d2840e535a484cf7bb7a7a2e3473d7e317e12083eca19aadc3c66e6b17f96f"
+    }
+  ],
+  "public_repository_updated_with_media_changes": false,
+  "invalid_prior_suite": "First four-style suite ran the original runtime; its FPS values do not qualify full-resolution media.",
+  "visual_review": "Actual Aquarium ARGB overlay inspected: time/calendar/chores/Oura/quote present. Small pills retain fractional alpha; old large-container coverage threshold is inapplicable."
+}

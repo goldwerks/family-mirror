@@ -1,0 +1,650 @@
+{
+  "schema": "jellyfish-reviewed-shots-v1",
+  "fps": 24,
+  "canvas": [
+    1080,
+    1920
+  ],
+  "target_frames": 6828,
+  "fade_frames": 48,
+  "final_visual_approval": true,
+  "shots": [
+    {
+      "file": "pexels-29700435.mp4",
+      "sha256": "e25d7fbc119be104279239292fcfe7ba7fcb862e37f7bdd32d224d8422778d68",
+      "source": {
+        "width": 2160,
+        "height": 3840,
+        "fps": 30.0,
+        "duration_seconds": 30.3,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        90,
+        320,
+        1980,
+        3520
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/mesmerizing-blue-jellyfish-gliding-underwater-29700435/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "ZanoXonaZ",
+        "download": "https://videos.pexels.com/video-files/29700435/12771816_2160_3840_30fps.mp4"
+      },
+      "id": "blue-group",
+      "start_seconds": 0.3,
+      "speed": 0.8,
+      "output_frames": 888,
+      "grade": {
+        "black_input": 0.035,
+        "low_output": 0.13,
+        "mid_output": 0.46,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Many blue moon jellyfish at once over deep navy/near-black water. Distributed large and small bells drift/contract steadily. Thin tank rim appears at the very top around0-3s and20s; modest9:16 crop removes it. Overview frames0,3.33,6.67,10,13.33,16.67,20s reviewed; final10s also reviewed in locally decoded contact sheet; group composition remains suitable. Keep saturated natural blue and translucent bell detail; gentle grade approved by the production review."
+      }
+    },
+    {
+      "file": "pexels-2731905.mp4",
+      "sha256": "e648771595c9d6ffb32c31cdcf0ce6b6358bd4d1f9f6a59f880c8d8d483a1f16",
+      "source": {
+        "width": 3840,
+        "height": 2160,
+        "fps": 24,
+        "duration_seconds": 21.375,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        1400,
+        24,
+        1188,
+        2112
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/a-medusa-jellyfish-swimming-gracefully-underwater-2731905/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Vova Kras",
+        "download": "https://videos.pexels.com/video-files/2731905/2731905-uhd_3840_2160_24fps.mp4"
+      },
+      "id": "amber-drift",
+      "start_seconds": 2,
+      "speed": 1,
+      "output_frames": 456,
+      "grade": {
+        "black_input": 0.015,
+        "low_output": 0.17,
+        "mid_output": 0.48,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Warm orange/cream jelly centered against nearblackwater, fine flowingtentacles and suspendedparticles. Softfocus opening1.5sec so startat2sec. Alreadycalm;24fpsnative, recommend1x. Bells neverfillframe. Little grade needed. Some softfocus shifts later but usable."
+      }
+    },
+    {
+      "file": "pexels-13320123.mp4",
+      "sha256": "6f46c4187db09db658b2f2bc535dd3b4422700379a53d036cd35dc5501271ef3",
+      "source": {
+        "width": 2160,
+        "height": 3840,
+        "fps": "60000/1001",
+        "duration_seconds": 60.29,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        0,
+        0,
+        2160,
+        3840
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/medusa-in-water-13320123/",
+        "license": "https://www.pexels.com/license/",
+        "download": "https://videos.pexels.com/video-files/13320123/13320123-uhd_2160_3840_60fps.mp4"
+      },
+      "id": "colored-bell-a",
+      "start_seconds": 0.2,
+      "speed": 0.5,
+      "output_frames": 696,
+      "grade": {
+        "black_input": 0.035,
+        "low_output": 0.13,
+        "mid_output": 0.46,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Local FFmpeg contact sheet inspected: amber and blue lighting, bright translucent bells. Avoid extreme close-up around20 seconds. Reviewed selected accents0/30/40/50."
+      }
+    },
+    {
+      "file": "pexels-17005173.mp4",
+      "sha256": "bb0bfc91b977b59bcab790dc69059ae69e9adb887396078cf0b3205bfd3a8021",
+      "source": {
+        "width": 3840,
+        "height": 2160,
+        "fps": 59.94005994005994,
+        "duration_seconds": 22.25,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        1100,
+        24,
+        1188,
+        2112
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/jellyfish-swimming-in-a-blue-ocean-17005173/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Huu Huynh",
+        "download": "https://videos.pexels.com/video-files/17005173/17005173-uhd_3840_2160_60fps.mp4"
+      },
+      "id": "moon-group-a",
+      "start_seconds": 0.1,
+      "speed": 0.5,
+      "output_frames": 528,
+      "grade": {
+        "mode": "luma-multiply",
+        "black_255": 45,
+        "span_255": 75
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Excellent multiplewhite/translucent moonjellies plus occasionalpink, detailedveins, gracefulconsistentmotion. Verybrightblue water; requires selective offline water suppression, preservewhitedetail. At0.5x nearly44sec. Centerportraitcrop works0-12sec;groupsmoveleftlater, consider x900or slowcroptrack. VideoUnderstanding originaldecodefailed; reviewed a59.94fps FFmpegproxy from original, which decoded normally."
+      }
+    },
+    {
+      "file": "pexels-30868941.mp4",
+      "sha256": "a0086995c3943ed84170595b065dada7714d0cf0d9184130e87248cb4ba04612",
+      "source": {
+        "width": 3840,
+        "height": 2160,
+        "fps": 30.0,
+        "duration_seconds": 10.0,
+        "matrix": "bt709",
+        "range": "tv",
+        "matrix_assumption": "Source is untagged SDR HD; explicit BT709 limited interpretation for this candidate, visually checked against source."
+      },
+      "crop": [
+        1326,
+        24,
+        1188,
+        2112
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/mesmerizing-pink-jellyfish-in-underwater-ocean-scene-30868941/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "CESAR CASANOVA",
+        "download": "https://videos.pexels.com/video-files/30868941/13200190_3840_2160_30fps.mp4"
+      },
+      "id": "pink-curl",
+      "start_seconds": 0.1,
+      "speed": 0.8,
+      "output_frames": 288,
+      "grade": {
+        "black_input": 0.015,
+        "low_output": 0.17,
+        "mid_output": 0.48,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Pink jellyfish rotates and contracts against almost black water, long reddish tendrils extending upward; a second partial jellyfish stays bottom-left. Natural pink details remain clear. Landscape bell spans more than a portrait-width crop, so center crop is intentionally close and trims outer bell. Producer should inspect crop; fit/inset is an alternative if preserving complete bell matters. No harsh blue tint."
+      }
+    },
+    {
+      "file": "pexels-36543993.mp4",
+      "sha256": "f66212183d517df9e1d9c4c6f6b7708af16f324cdd9b68de47a55c421e25cd73",
+      "source": {
+        "width": 3840,
+        "height": 2160,
+        "fps": 59.94005994005994,
+        "duration_seconds": 11.428083333333333,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        1326,
+        24,
+        1188,
+        2112
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/mesmerizing-jellyfish-gliding-underwater-36543993/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Alex Moliski",
+        "download": "https://videos.pexels.com/video-files/36543993/15495270_3840_2160_60fps.mp4"
+      },
+      "id": "teal-macro",
+      "start_seconds": 0.1,
+      "speed": 0.5,
+      "output_frames": 240,
+      "grade": {
+        "black_input": 0.015,
+        "low_output": 0.17,
+        "mid_output": 0.48,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Dark black-water teal-blue moon-jelly macro. Whole bell frequently larger than portraitcrop, but delicate tissue movement is graceful. Best as restrained12-18secaccent with little grade, not dominant repeated shot."
+      }
+    },
+    {
+      "id": "amber-tentacles",
+      "file": "pexels-26592990-sdr-bt709-3840x2160-5994.mkv",
+      "sha256": "6d838a4df032d3e3cef4b0c19b8d119adece8c00089b9cd4591770eb48c391e7",
+      "source": {
+        "width": 3840,
+        "height": 2160,
+        "fps": "60000/1001",
+        "duration_seconds": 10.527183333333333,
+        "matrix": "bt709",
+        "range": "tv",
+        "conversion": "Lossless4K SDR derivative of original HLG source, see conversion receipt. Do not tone-map twice."
+      },
+      "start_seconds": 0.5,
+      "speed": 0.5,
+      "output_frames": 432,
+      "crop": [
+        738,
+        24,
+        1188,
+        2112
+      ],
+      "grade": {
+        "black_input": 0.015,
+        "low_output": 0.17,
+        "mid_output": 0.48,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Root and source reviewer approved actual4K Hable SDR derivative and6-frame contact. Clear whole amber/orange/red bell and cream tentacles, dark water, controlled highlights. Gentle shadow match only."
+      },
+      "provenance": {
+        "page": "https://www.pexels.com/video/orange-jellyfish-swimming-26592990/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Sherlene Q",
+        "download": "https://videos.pexels.com/video-files/26592990/11967730_3840_2160_60fps.mp4",
+        "original_sha256": "77b98b90b20288a7d7415ad73daccd1f7ccd32354e2773eb1ccbfecec36a1303",
+        "conversion_receipt": "derivative-receipt.json"
+      }
+    },
+    {
+      "file": "pexels-13320123.mp4",
+      "sha256": "6f46c4187db09db658b2f2bc535dd3b4422700379a53d036cd35dc5501271ef3",
+      "source": {
+        "width": 2160,
+        "height": 3840,
+        "fps": "60000/1001",
+        "duration_seconds": 60.29,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        0,
+        0,
+        2160,
+        3840
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/medusa-in-water-13320123/",
+        "license": "https://www.pexels.com/license/",
+        "download": "https://videos.pexels.com/video-files/13320123/13320123-uhd_2160_3840_60fps.mp4"
+      },
+      "id": "colored-bell-b",
+      "start_seconds": 24.4,
+      "speed": 0.5,
+      "output_frames": 888,
+      "grade": {
+        "black_input": 0.035,
+        "low_output": 0.13,
+        "mid_output": 0.46,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Local FFmpeg contact sheet inspected: amber and blue lighting, bright translucent bells. Avoid extreme close-up around20 seconds. Reviewed selected accents0/30/40/50."
+      }
+    },
+    {
+      "file": "pexels-27303012.mp4",
+      "sha256": "ca61377ce374141872665d844e0d2efded6affeecd5e7f37391115d956e8483b",
+      "source": {
+        "width": 2160,
+        "height": 3840,
+        "fps": 23.976023976023978,
+        "duration_seconds": 47.922875,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        0,
+        0,
+        2160,
+        3840
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/27303012/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Joao Pavese",
+        "download": "https://videos.pexels.com/video-files/27303012/12116144_2160_3840_24fps.mp4"
+      },
+      "id": "close-group-a",
+      "start_seconds": 30,
+      "speed": 1.001,
+      "output_frames": 144,
+      "grade": {
+        "black_input": 0.035,
+        "low_output": 0.13,
+        "mid_output": 0.46,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Dense blue moon jellyfish group very close to camera. Overlapping bells fill most of the frame; a single foreground bell covers nearly the whole view near20s and40s. More open group passages around13-17s and31-35s. Blue/black water visible in gaps, some bubble flecks at top. No cuts in sparse overview. Preserve translucency and avoid crushing blue detail. This is a macro texture shot, not a wide group view."
+      }
+    },
+    {
+      "file": "pexels-12709622.mp4",
+      "sha256": "4a224fc89934cd2793dfa79b9d06a9939b5bb44ac4fd11fbeea7a1f56efc4bee",
+      "source": {
+        "width": 3840,
+        "height": 2160,
+        "fps": 23.976023976023978,
+        "duration_seconds": 24.831666666666667,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        1420,
+        24,
+        1188,
+        2112
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/close-up-of-jellyfish-12709622/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Fernando Sanchez Aranguren",
+        "download": "https://videos.pexels.com/video-files/12709622/12709622-uhd_3840_2160_24fps.mp4"
+      },
+      "id": "pink-drift",
+      "start_seconds": 0.1,
+      "speed": 1.001,
+      "output_frames": 576,
+      "grade": {
+        "mode": "luma-multiply",
+        "black_255": 25,
+        "span_255": 85
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Single pink-mauve jelly gracefully rotating and pulsing against vividblue water. Longer shot but bright water requires selective grade. Near24fps means keep1x unless consciously accepting repeated/interpolated frames. Fixed centralportraitcrop clips bell during earlyframes."
+      }
+    },
+    {
+      "file": "pexels-17005173.mp4",
+      "sha256": "bb0bfc91b977b59bcab790dc69059ae69e9adb887396078cf0b3205bfd3a8021",
+      "source": {
+        "width": 3840,
+        "height": 2160,
+        "fps": 59.94005994005994,
+        "duration_seconds": 22.25,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        900,
+        24,
+        1188,
+        2112
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/jellyfish-swimming-in-a-blue-ocean-17005173/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Huu Huynh",
+        "download": "https://videos.pexels.com/video-files/17005173/17005173-uhd_3840_2160_60fps.mp4"
+      },
+      "id": "moon-group-b",
+      "start_seconds": 11.3,
+      "speed": 0.5,
+      "output_frames": 516,
+      "grade": {
+        "mode": "luma-multiply",
+        "black_255": 45,
+        "span_255": 75
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Excellent multiplewhite/translucent moonjellies plus occasionalpink, detailedveins, gracefulconsistentmotion. Verybrightblue water; requires selective offline water suppression, preservewhitedetail. At0.5x nearly44sec. Centerportraitcrop works0-12sec;groupsmoveleftlater, consider x900or slowcroptrack. VideoUnderstanding originaldecodefailed; reviewed a59.94fps FFmpegproxy from original, which decoded normally."
+      }
+    },
+    {
+      "file": "pexels-36543991.mp4",
+      "sha256": "7936134593cc683b93dbb37965bcb367b8c27e1cb5161c8d9dfc52a93a340c05",
+      "source": {
+        "width": 3840,
+        "height": 2160,
+        "fps": 59.94005994005994,
+        "duration_seconds": 12.595916666666668,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        1326,
+        24,
+        1188,
+        2112
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/mesmerizing-blue-jellyfish-in-underwater-ocean-36543991/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Alex Moliski",
+        "download": "https://videos.pexels.com/video-files/36543991/15495259_3840_2160_60fps.mp4"
+      },
+      "id": "cyan-frills",
+      "start_seconds": 7,
+      "speed": 0.5,
+      "output_frames": 264,
+      "grade": {
+        "black_input": 0.015,
+        "low_output": 0.17,
+        "mid_output": 0.48,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "One large cyan-blue moon-jelly bell and delicate internal frills fill the landscape image; black water is visible at edges. Slow curling/contraction with another bell entering later. Portrait crop becomes an intentional abstract close-up rather than a whole-jelly silhouette. Do not describe as multiple-jelly group. Good0.4-0.5x source motion."
+      }
+    },
+    {
+      "file": "pexels-13320123.mp4",
+      "sha256": "6f46c4187db09db658b2f2bc535dd3b4422700379a53d036cd35dc5501271ef3",
+      "source": {
+        "width": 2160,
+        "height": 3840,
+        "fps": "60000/1001",
+        "duration_seconds": 60.29,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        0,
+        0,
+        2160,
+        3840
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/medusa-in-water-13320123/",
+        "license": "https://www.pexels.com/license/",
+        "download": "https://videos.pexels.com/video-files/13320123/13320123-uhd_2160_3840_60fps.mp4"
+      },
+      "id": "colored-bells-c",
+      "start_seconds": 43.1,
+      "speed": 0.5,
+      "output_frames": 816,
+      "grade": {
+        "black_input": 0.035,
+        "low_output": 0.13,
+        "mid_output": 0.46,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Local FFmpeg contact sheet inspected: amber and blue lighting, bright translucent bells. Avoid extreme close-up around20 seconds. Reviewed selected accents0/30/40/50."
+      }
+    },
+    {
+      "file": "pexels-11043106.mp4",
+      "sha256": "c64224df49e57c59048e7af657a484ff0a8b64bacdd87f7787bc695170767a86",
+      "source": {
+        "width": 2160,
+        "height": 3840,
+        "fps": 30.0,
+        "duration_seconds": 5.9,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        0,
+        0,
+        2160,
+        3840
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/group-of-jellyfish-underwater-11043106/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Diana",
+        "download": "https://videos.pexels.com/video-files/11043106/11043106-uhd_2160_3840_30fps.mp4"
+      },
+      "id": "peach-group",
+      "start_seconds": 0.1,
+      "speed": 0.8,
+      "output_frames": 168,
+      "grade": {
+        "black_input": 0.015,
+        "low_output": 0.17,
+        "mid_output": 0.48,
+        "saturation": 1.0,
+        "exposure": 0.9
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Several cream/peach bells with purple/frilly white arms around dark navy open water. Nice color variety and group composition. Bright whites approach clipping in upper-left after2s; preserve highlight detail. Some small particles. Short clip: do not artificially stretch at0.5x; actual downloaded file is30FPS despite page listing60FPS."
+      }
+    },
+    {
+      "file": "pexels-35149561.mp4",
+      "sha256": "8e9b57f97e0ceb161f4716ea7362854e652f863e7dfd137996cdf55129c2db18",
+      "source": {
+        "width": 3840,
+        "height": 2160,
+        "fps": 29.97002997002997,
+        "duration_seconds": 19.019,
+        "matrix": "smpte170m",
+        "range": "tv"
+      },
+      "crop": [
+        1326,
+        24,
+        1188,
+        2112
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/captivating-blue-jellyfish-underwater-35149561/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Steven May",
+        "download": "https://videos.pexels.com/video-files/35149561/14890152_3840_2160_30fps.mp4"
+      },
+      "id": "blue-frills",
+      "start_seconds": 0.1,
+      "speed": 0.8008,
+      "output_frames": 552,
+      "grade": {
+        "mode": "luma-multiply",
+        "black_255": 25,
+        "span_255": 85
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Large translucent blue moon-jelly macro occupies most frame with a second partial jelly atleft. Strong vibrantblue water; smooth pulsation, no obvious reflections. Portrait crop is macro texture and crops bell edges. Prefer darker alternatives unless gentle grade succeeds."
+      }
+    },
+    {
+      "file": "pexels-27303012.mp4",
+      "sha256": "ca61377ce374141872665d844e0d2efded6affeecd5e7f37391115d956e8483b",
+      "source": {
+        "width": 2160,
+        "height": 3840,
+        "fps": 23.976023976023978,
+        "duration_seconds": 47.922875,
+        "matrix": "bt709",
+        "range": "tv"
+      },
+      "crop": [
+        0,
+        0,
+        2160,
+        3840
+      ],
+      "provenance": {
+        "page": "https://www.pexels.com/video/27303012/",
+        "license": "https://www.pexels.com/license/",
+        "creator": "Joao Pavese",
+        "download": "https://videos.pexels.com/video-files/27303012/12116144_2160_3840_24fps.mp4"
+      },
+      "id": "close-group-b",
+      "start_seconds": 41.5,
+      "speed": 1.001,
+      "output_frames": 144,
+      "grade": {
+        "black_input": 0.035,
+        "low_output": 0.13,
+        "mid_output": 0.46,
+        "saturation": 1.0
+      },
+      "visual_review": {
+        "approved": true,
+        "notes": "Dense blue moon jellyfish group very close to camera. Overlapping bells fill most of the frame; a single foreground bell covers nearly the whole view near20s and40s. More open group passages around13-17s and31-35s. Blue/black water visible in gaps, some bubble flecks at top. No cuts in sparse overview. Preserve translucency and avoid crushing blue detail. This is a macro texture shot, not a wide group view."
+      }
+    }
+  ],
+  "excluded_sources": [
+    {
+      "id": 13287812,
+      "reason": "Bright cyan water and glass reflections."
+    },
+    {
+      "id": 6899894,
+      "reason": "Wide spread group does not frame well in portrait."
+    },
+    {
+      "id": 27050820,
+      "reason": "Visible tank light reflections."
+    },
+    {
+      "id": 5471911,
+      "reason": "Actual1440p, not native4K."
+    },
+    {
+      "id": 5919919,
+      "reason": "Unresolved creator and bright-water source not needed."
+    }
+  ],
+  "color_conversion_notes": [
+    {
+      "id": 26592990,
+      "initial_decision": "Initially omitted because HDR must not be relabeled SDR.",
+      "final_decision": "Included only after genuine BT2020/HLG to BT709 SDR conversion, actual output inspection, full631-frame decode and checksum.",
+      "receipt": "derivative-receipt.json"
+    }
+  ],
+  "approval_notes": "Reviewed 284.5-second quality cut with corrected rim crops, nonoverlapping source windows, matched dark grades, a genuine HLG-to-SDR warm accent, two-second crossfades and a closing-to-opening loop. Review values record the original production decision, not approval of a later modified plan."
+}

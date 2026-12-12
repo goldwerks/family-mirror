@@ -18,9 +18,9 @@
     },
     {
       "path": "change-events.mjs",
-      "source_sha256": "410530c08c4e9d22788d301c5758837b17acfb0f92f82864b055decd785abd1c",
-      "release_sha256": "410530c08c4e9d22788d301c5758837b17acfb0f92f82864b055decd785abd1c",
-      "bytes": 2182,
+      "source_sha256": "13049f03535607eb4ef07925a5abcff9e7b8ae829d02b8dac9cb052c9e5e6528",
+      "release_sha256": "13049f03535607eb4ef07925a5abcff9e7b8ae829d02b8dac9cb052c9e5e6528",
+      "bytes": 2189,
       "transformations": []
     },
     {
@@ -1259,10 +1259,54 @@
       ]
     },
     {
+      "path": "hardware-tools/linux/camera-demand-v1/README.md",
+      "source_sha256": "1b65f520537c408a09158dcc454f20bf089d779cd3df33b0a5ffdc57d4ecad25",
+      "release_sha256": "1b65f520537c408a09158dcc454f20bf089d779cd3df33b0a5ffdc57d4ecad25",
+      "bytes": 7583,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/camera-demand-v1/baseline-sha256.json",
+      "source_sha256": "73dfd80cf5b50bd74da39fabc5260a7ec5ce456e1b0dc62119da2ce426466831",
+      "release_sha256": "0bf63b86e5741386e5272a527c1f0db27db321a0a256a41674b4418bae380987",
+      "bytes": 614,
+      "transformations": [
+        "Normalize JSON line endings to LF; baseline values unchanged"
+      ]
+    },
+    {
+      "path": "hardware-tools/linux/camera-demand-v1/camhub-demand.conf",
+      "source_sha256": "e5f6266ee3513da89149f5a36754e2923e7db158adde1d7db9dc8292746b8089",
+      "release_sha256": "e5f6266ee3513da89149f5a36754e2923e7db158adde1d7db9dc8292746b8089",
+      "bytes": 219,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/camera-demand-v1/camhub-demand.py",
+      "source_sha256": "4b02436d18d3de03ceb6859922d44ae5dee0957bfcd96ae21820c728db38fc82",
+      "release_sha256": "4b02436d18d3de03ceb6859922d44ae5dee0957bfcd96ae21820c728db38fc82",
+      "bytes": 11493,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/camera-demand-v1/test_camera_demand.py",
+      "source_sha256": "d551182df953fd46f31e8b3475cea75fb50372cb809bafbd13b7087ff85c5e46",
+      "release_sha256": "d551182df953fd46f31e8b3475cea75fb50372cb809bafbd13b7087ff85c5e46",
+      "bytes": 13979,
+      "transformations": []
+    },
+    {
       "path": "hardware-tools/linux/family-mirror-kiosk.service",
       "source_sha256": "8fb8732c1483019ad8502e7079ca859e18dda340c037658d44ce3b550bd4cc4e",
       "release_sha256": "8fb8732c1483019ad8502e7079ca859e18dda340c037658d44ce3b550bd4cc4e",
       "bytes": 1986,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/family-mirror-usb.service",
+      "source_sha256": "c79a5bfb9b2e19ab9e03e1f09dd0a3aeecf0514ddb83f15ae32ca99b8665d0b0",
+      "release_sha256": "c79a5bfb9b2e19ab9e03e1f09dd0a3aeecf0514ddb83f15ae32ca99b8665d0b0",
+      "bytes": 602,
       "transformations": []
     },
     {
@@ -1282,13 +1326,14 @@
     {
       "path": "hardware-tools/linux/live-dashboard-v1/README.md",
       "source_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
-      "release_sha256": "7ac0da594dcafa014b33df91c03732d199bf566efd45bfc82742eb56e4df3456",
-      "bytes": 29718,
+      "release_sha256": "9812dedc3f73538459cd38dc425fff001ac7de99ca9131b821970fb9484f0dca",
+      "bytes": 29870,
       "transformations": [
         "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved",
         "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved",
         "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained",
-        "Post-v0.1.0: current reload recovery and full-resolution support guidance; preserved historical activation evidence and public media mappings"
+        "Post-v0.1.0: current reload recovery and full-resolution support guidance; preserved historical activation evidence and public media mappings",
+        "Current fullres-v1 paths and baked mask for running-mirror parity update"
       ]
     },
     {
@@ -1532,10 +1577,24 @@
       ]
     },
     {
+      "path": "hardware-tools/linux/live-dashboard-v1/fullres-video-qualification-v1.json",
+      "source_sha256": "d3093cb2ead542db45653df322fae543dc85d79f7853fcafe399ba072185206a",
+      "release_sha256": "d3093cb2ead542db45653df322fae543dc85d79f7853fcafe399ba072185206a",
+      "bytes": 3835,
+      "transformations": []
+    },
+    {
       "path": "hardware-tools/linux/live-dashboard-v1/gst_api.py",
       "source_sha256": "65bb7838c3f3238210baccf15969021769fd2060e5fc598e2bd5e05275bd7759",
       "release_sha256": "65bb7838c3f3238210baccf15969021769fd2060e5fc598e2bd5e05275bd7759",
       "bytes": 3012,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/jellyfish-five-minute-qualification-v1.json",
+      "source_sha256": "76d5da38246f5ffe3101daa29bbd89fc4a56dc4359bbb01e963b51cc4741d8bd",
+      "release_sha256": "76d5da38246f5ffe3101daa29bbd89fc4a56dc4359bbb01e963b51cc4741d8bd",
+      "bytes": 2100,
       "transformations": []
     },
     {
@@ -1554,9 +1613,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/live_common.py",
-      "source_sha256": "1351a077a5e0efcc052456bf98dd32ead82415f4f07109df73a1a415ad9bc37d",
-      "release_sha256": "1351a077a5e0efcc052456bf98dd32ead82415f4f07109df73a1a415ad9bc37d",
-      "bytes": 4357,
+      "source_sha256": "d640c8b5abf4bbd37c6974c1a7eb919eb91b8ae0e3872b97e6bc6fb664039b31",
+      "release_sha256": "d640c8b5abf4bbd37c6974c1a7eb919eb91b8ae0e3872b97e6bc6fb664039b31",
+      "bytes": 4394,
       "transformations": []
     },
     {
@@ -1575,9 +1634,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/native-ui.css",
-      "source_sha256": "6bc46e9b297413a21d8a93b11bd99f8b51dd607d9d8f8140bbf392589e13257a",
-      "release_sha256": "6bc46e9b297413a21d8a93b11bd99f8b51dd607d9d8f8140bbf392589e13257a",
-      "bytes": 2049,
+      "source_sha256": "f5bdb2f500d2de7f2c1ef8a86a1fd97a3bc6655b4c3e1f9d6aa047cdc75db934",
+      "release_sha256": "f5bdb2f500d2de7f2c1ef8a86a1fd97a3bc6655b4c3e1f9d6aa047cdc75db934",
+      "bytes": 2356,
       "transformations": []
     },
     {
@@ -1645,9 +1704,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/verify-player.py",
-      "source_sha256": "6599e263a57bc2f4a1ca81b781593fcde6f9e5859c53d19f7a836188aa70c103",
-      "release_sha256": "6599e263a57bc2f4a1ca81b781593fcde6f9e5859c53d19f7a836188aa70c103",
-      "bytes": 7040,
+      "source_sha256": "26835e662ade5c1de0cfe82cb788eb5b27534a255421eeedfc7d8fead7233fca",
+      "release_sha256": "26835e662ade5c1de0cfe82cb788eb5b27534a255421eeedfc7d8fead7233fca",
+      "bytes": 7077,
       "transformations": []
     },
     {
@@ -1879,6 +1938,20 @@
       "source_sha256": "a0e0cdb81222bb42a80ffc2749381815844e56eb7ea97349c22cd399613945d2",
       "release_sha256": "a0e0cdb81222bb42a80ffc2749381815844e56eb7ea97349c22cd399613945d2",
       "bytes": 7766,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/usb-dhcp.conf",
+      "source_sha256": "eb43e96edb1335baabd2dfd6bbf5de1219d9788e5fe38712ec31ae65dfb65297",
+      "release_sha256": "eb43e96edb1335baabd2dfd6bbf5de1219d9788e5fe38712ec31ae65dfb65297",
+      "bytes": 321,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/usb_network.py",
+      "source_sha256": "61aee223bdf206a7fa1a826255d6a3eb118aeca052a422b24caa7f7ba5784b9a",
+      "release_sha256": "61aee223bdf206a7fa1a826255d6a3eb118aeca052a422b24caa7f7ba5784b9a",
+      "bytes": 3446,
       "transformations": []
     },
     {
@@ -2233,6 +2306,13 @@
       "transformations": []
     },
     {
+      "path": "oura.mjs",
+      "source_sha256": "c20417de9bc5a0a05bc3302f3619531178931229bb3038d7ebc86eb152f39d88",
+      "release_sha256": "c20417de9bc5a0a05bc3302f3619531178931229bb3038d7ebc86eb152f39d88",
+      "bytes": 23505,
+      "transformations": []
+    },
+    {
       "path": "package-lock.json",
       "source_sha256": "1077ab199a0d1ec9038319e01ddcc2610aa8bc35811a222393c6933e1de0c510",
       "release_sha256": "9bd7d89d4790980c4c5ad988b172b17d289b529e42dd817d0a8d3f7df303b37f",
@@ -2252,28 +2332,28 @@
     },
     {
       "path": "phone-server.mjs",
-      "source_sha256": "0e2468c5bf7a2bad3d53530eb0334565207788841b14e1ffc5b7745d3aa2c6a7",
-      "release_sha256": "0e2468c5bf7a2bad3d53530eb0334565207788841b14e1ffc5b7745d3aa2c6a7",
-      "bytes": 11132,
+      "source_sha256": "9f8da1569b16402b2f63bc5697d502fa647aecf724f06cb6ff770a729928ec0d",
+      "release_sha256": "9f8da1569b16402b2f63bc5697d502fa647aecf724f06cb6ff770a729928ec0d",
+      "bytes": 11634,
       "transformations": []
     },
     {
       "path": "public/app.js",
-      "source_sha256": "c048a787a113d523722b8b41cc102a1a8107f273b3f5e0efecfa0f5c6de794a1",
-      "release_sha256": "a5391638a7e0d61ca04c2d22ba8f76aa51b705fc268da88af1c34ad292a2e8ec",
-      "bytes": 69982,
+      "source_sha256": "433406f6a261e081965ea6bffb8c85bdecc4fa278cdb8c5940320006e12de569",
+      "release_sha256": "8ff578b29a4e40c22151683573f678ed0a5241e85d28e08145847a3a6abb552c",
+      "bytes": 72962,
       "transformations": [
         "Neutral location placeholder"
       ]
     },
     {
       "path": "public/index.html",
-      "source_sha256": "16a7e811c540b7ca876159cd8b08790e48ec70b1bb59fae90c1ead1b54f15cda",
-      "release_sha256": "53c36829f4c838e3df9e43d94d69b856a9d1a186b1ae4718eb5a6cb0be93df97",
-      "bytes": 14564,
+      "source_sha256": "78ff6a5f378ea6202929f5f1be4cc5801a3688eeb82a55fc2fc604ab2c2e4a6c",
+      "release_sha256": "57741b0df0b06dfaad0805b84418d7bf0a52501968c9d0fa24073d2f9d41d082",
+      "bytes": 17280,
       "transformations": [
         "Neutral location placeholder",
-        "Post-v0.1.0: added only the video-edge stylesheet link; original application feature boundary retained"
+        "Neutral Oura account-label examples instead of household names"
       ]
     },
     {
@@ -2281,6 +2361,20 @@
       "source_sha256": "0770b2e878f3815ee28a26bc7ca4d138392fab5f9b49b5bd369e1295c5321970",
       "release_sha256": "0770b2e878f3815ee28a26bc7ca4d138392fab5f9b49b5bd369e1295c5321970",
       "bytes": 2559,
+      "transformations": []
+    },
+    {
+      "path": "public/oura.css",
+      "source_sha256": "1e6c1e04a788d5ba1eb1703133dfc656b3d49e92a18dacb2706572733498242e",
+      "release_sha256": "1e6c1e04a788d5ba1eb1703133dfc656b3d49e92a18dacb2706572733498242e",
+      "bytes": 4801,
+      "transformations": []
+    },
+    {
+      "path": "public/oura.js",
+      "source_sha256": "23b1dca6d2a0dc340600fa63dc394c5880b5a4a0f5151e96c6c57627cebc82d1",
+      "release_sha256": "23b1dca6d2a0dc340600fa63dc394c5880b5a4a0f5151e96c6c57627cebc82d1",
+      "bytes": 17886,
       "transformations": []
     },
     {
@@ -2292,16 +2386,18 @@
     },
     {
       "path": "public/phone.html",
-      "source_sha256": "a3a82524f767c0f49e4310c36898fe287cd87d9080f2e8055b5b68653820a26e",
-      "release_sha256": "a3a82524f767c0f49e4310c36898fe287cd87d9080f2e8055b5b68653820a26e",
-      "bytes": 9664,
-      "transformations": []
+      "source_sha256": "9e8a95bd91137ff918f989caab3377bd815cac9d8ebe083844fea5c1053be95d",
+      "release_sha256": "011b93314d5b8e99e61593c1e091f394e25fe31219377bdaf49a28b25ac18acd",
+      "bytes": 9434,
+      "transformations": [
+        "Normalize CRLF to LF for reproducible public source text"
+      ]
     },
     {
       "path": "public/phone.js",
-      "source_sha256": "25144ed50cacb87a74f4772ddbba8fd2e60c9b672d76d121a249fbc4321c2133",
-      "release_sha256": "25144ed50cacb87a74f4772ddbba8fd2e60c9b672d76d121a249fbc4321c2133",
-      "bytes": 23687,
+      "source_sha256": "14a56d22d3235bcf0c6e9a489adb1e20f8f147d3ad4c2d984a02648878ff5045",
+      "release_sha256": "14a56d22d3235bcf0c6e9a489adb1e20f8f147d3ad4c2d984a02648878ff5045",
+      "bytes": 24242,
       "transformations": []
     },
     {
@@ -2315,9 +2411,9 @@
     },
     {
       "path": "public/style.css",
-      "source_sha256": "8735282feca62cb7d0dbec4d6a775af33854876efd3071beb0f2a410cff2142c",
-      "release_sha256": "8735282feca62cb7d0dbec4d6a775af33854876efd3071beb0f2a410cff2142c",
-      "bytes": 48129,
+      "source_sha256": "716fa556f4d6f400054ee4e34f3324f3a61ceed2c7d86f1285ce65875021282f",
+      "release_sha256": "716fa556f4d6f400054ee4e34f3324f3a61ceed2c7d86f1285ce65875021282f",
+      "bytes": 48111,
       "transformations": []
     },
     {
@@ -2329,16 +2425,16 @@
     },
     {
       "path": "public/styles/aquarium-scene.js",
-      "source_sha256": "2d2daadbc2638575a98da0729eaf63c222faa5f866c078aa637f479a20ba7254",
-      "release_sha256": "2d2daadbc2638575a98da0729eaf63c222faa5f866c078aa637f479a20ba7254",
-      "bytes": 7048,
+      "source_sha256": "301a84e9f1ddb3548fd30fccc8c05b4f275b09bc11382001696c89d849f918f7",
+      "release_sha256": "301a84e9f1ddb3548fd30fccc8c05b4f275b09bc11382001696c89d849f918f7",
+      "bytes": 6897,
       "transformations": []
     },
     {
       "path": "public/styles/aquarium.css",
-      "source_sha256": "81fb66f8d1e56abf948ab9751b3a0de64020de64ff64c0e050c36f54fef65f88",
-      "release_sha256": "81fb66f8d1e56abf948ab9751b3a0de64020de64ff64c0e050c36f54fef65f88",
-      "bytes": 5837,
+      "source_sha256": "c6927d4c0f88c96877f033fce13976d8c22b922579baf4bbc669e9df94ae4eed",
+      "release_sha256": "c6927d4c0f88c96877f033fce13976d8c22b922579baf4bbc669e9df94ae4eed",
+      "bytes": 5580,
       "transformations": []
     },
     {
@@ -2350,9 +2446,9 @@
     },
     {
       "path": "public/styles/controls.js",
-      "source_sha256": "52a6def230807891070e268ad7d3e4d76685933d9834d96b5afd6b7b40288543",
-      "release_sha256": "52a6def230807891070e268ad7d3e4d76685933d9834d96b5afd6b7b40288543",
-      "bytes": 5251,
+      "source_sha256": "a1d5f958832c6a7c739d449a786b10048894c5c633e332d767eba45298cd5fa9",
+      "release_sha256": "a1d5f958832c6a7c739d449a786b10048894c5c633e332d767eba45298cd5fa9",
+      "bytes": 6154,
       "transformations": []
     },
     {
@@ -2364,16 +2460,16 @@
     },
     {
       "path": "public/styles/cyberpunk-retro.css",
-      "source_sha256": "98a0dedffa1aa7c7a62a4aadb765e873d50fa32b4bb82aed2742965ca0bacd5e",
-      "release_sha256": "98a0dedffa1aa7c7a62a4aadb765e873d50fa32b4bb82aed2742965ca0bacd5e",
-      "bytes": 6018,
+      "source_sha256": "96e4c07a6ead1d4709e28c0478983c65ca493112967986e7beedadf0106b7214",
+      "release_sha256": "96e4c07a6ead1d4709e28c0478983c65ca493112967986e7beedadf0106b7214",
+      "bytes": 6029,
       "transformations": []
     },
     {
       "path": "public/styles/cyberpunk-scene.js",
-      "source_sha256": "56b5da0589a80c19c89a6dbc84f154b3b546991906aca7083038beb0603704e3",
-      "release_sha256": "56b5da0589a80c19c89a6dbc84f154b3b546991906aca7083038beb0603704e3",
-      "bytes": 6910,
+      "source_sha256": "ee1a03d15e03d4b68bddea54c9a32bafa276f1e6a84865a4ca37af304c1c302d",
+      "release_sha256": "ee1a03d15e03d4b68bddea54c9a32bafa276f1e6a84865a4ca37af304c1c302d",
+      "bytes": 6932,
       "transformations": []
     },
     {
@@ -2385,17 +2481,21 @@
     },
     {
       "path": "public/styles/deep-sea-scene.js",
-      "source_sha256": "c3d90867e935ca4f51dfe242ee363a158678934976503bd9606041edda7e2f03",
-      "release_sha256": "c3d90867e935ca4f51dfe242ee363a158678934976503bd9606041edda7e2f03",
-      "bytes": 7048,
-      "transformations": []
+      "source_sha256": "7659e96ee5a2c1436e9d88329ea528b75197d0f18d44f1421803f870f7e77f60",
+      "release_sha256": "ddf254970279266da64e267d9ecaa75694b73843629af843e8d41a6ce32189cd",
+      "bytes": 6951,
+      "transformations": [
+        "Normalize CRLF to LF for reproducible public source text"
+      ]
     },
     {
       "path": "public/styles/deep-sea.css",
-      "source_sha256": "f16ad045d2f1517eabf0eead06c1abeec83a3740d711f0c25b85501bd033293d",
-      "release_sha256": "f16ad045d2f1517eabf0eead06c1abeec83a3740d711f0c25b85501bd033293d",
-      "bytes": 5663,
-      "transformations": []
+      "source_sha256": "4ed8562cc1c8ea37670f0215bc9bafdc94f431a03be3415d339805c9928b9579",
+      "release_sha256": "22eb00dc30fcef6205dfb967273c450d259177cb1152d2095b4b0d540c0a453d",
+      "bytes": 5599,
+      "transformations": [
+        "Normalize CRLF to LF for reproducible public source text"
+      ]
     },
     {
       "path": "public/styles/digital-rise-phone.css",
@@ -2406,16 +2506,16 @@
     },
     {
       "path": "public/styles/digital-rise-scene.js",
-      "source_sha256": "fd82d5c60c1d6813792c90a1482ea9bf84a55d976abacd3fa444e48acdda251b",
-      "release_sha256": "fd82d5c60c1d6813792c90a1482ea9bf84a55d976abacd3fa444e48acdda251b",
-      "bytes": 7077,
+      "source_sha256": "bac73e6801561e5acb52b9ae28fd1121c0ccc2469d86abb0e000df4bf5109c0e",
+      "release_sha256": "bac73e6801561e5acb52b9ae28fd1121c0ccc2469d86abb0e000df4bf5109c0e",
+      "bytes": 6926,
       "transformations": []
     },
     {
       "path": "public/styles/digital-rise.css",
-      "source_sha256": "98e26f21cad23f2b11e6789e2888038722b7153b50f28ecd32f9efc8c77773f5",
-      "release_sha256": "98e26f21cad23f2b11e6789e2888038722b7153b50f28ecd32f9efc8c77773f5",
-      "bytes": 6016,
+      "source_sha256": "0790dd488e6fe52b7f79b9d0758e304a0fc876162cfaf594bb3727261da1f126",
+      "release_sha256": "0790dd488e6fe52b7f79b9d0758e304a0fc876162cfaf594bb3727261da1f126",
+      "bytes": 5919,
       "transformations": []
     },
     {
@@ -2434,10 +2534,12 @@
     },
     {
       "path": "public/styles/fui-cinematic-lively.css",
-      "source_sha256": "ae536211e96c32be48ab38de9a0fb72b0393a4b217e38b96c947d5f5df03ad86",
-      "release_sha256": "ae536211e96c32be48ab38de9a0fb72b0393a4b217e38b96c947d5f5df03ad86",
-      "bytes": 15581,
-      "transformations": []
+      "source_sha256": "76beaafbd12d8f95cfbdccad532120441c2977d5e156722d31b2c3cfcabebbc0",
+      "release_sha256": "2521d0a6b677b80487bb62ee19c9e8d0f6355e9e28f7d86debae11dac470de0a",
+      "bytes": 3435,
+      "transformations": [
+        "Normalize CRLF to LF for reproducible public source text"
+      ]
     },
     {
       "path": "public/styles/fui-cinematic.css",
@@ -2448,10 +2550,12 @@
     },
     {
       "path": "public/styles/fui-cyan-lively.css",
-      "source_sha256": "fe75b287669fef6490df8e013a00cbf2757fce1cc898ab6c81e66da0f29b5d36",
-      "release_sha256": "fe75b287669fef6490df8e013a00cbf2757fce1cc898ab6c81e66da0f29b5d36",
-      "bytes": 9695,
-      "transformations": []
+      "source_sha256": "32387e28f8ffe36973b3e11e85b8caf7958191ff6659867acf4a923d7b88627f",
+      "release_sha256": "b42fa2229a7d35669e52e9268860302ea618f0559fa4e4cf8129bc31a04dae5f",
+      "bytes": 3136,
+      "transformations": [
+        "Normalize CRLF to LF for reproducible public source text"
+      ]
     },
     {
       "path": "public/styles/fui-cyan.css",
@@ -2497,9 +2601,9 @@
     },
     {
       "path": "public/styles/fui-rails.js",
-      "source_sha256": "d4c2c42718ca3bec771ebfb3dfc663ee91db9c8c8c358f0d5a1c2b2ba01bbeec",
-      "release_sha256": "d4c2c42718ca3bec771ebfb3dfc663ee91db9c8c8c358f0d5a1c2b2ba01bbeec",
-      "bytes": 11635,
+      "source_sha256": "ebbee66e732eae742c750b1c38c5be5e6f2d5ab11ad3cec5c713e7ec8c8ea42d",
+      "release_sha256": "ebbee66e732eae742c750b1c38c5be5e6f2d5ab11ad3cec5c713e7ec8c8ea42d",
+      "bytes": 11882,
       "transformations": []
     },
     {
@@ -2511,30 +2615,30 @@
     },
     {
       "path": "public/styles/ocean-scene.js",
-      "source_sha256": "990b15c9235f39d784d586a02c5f4ed5e6ffc42480c9ae2ef92345a49c12b468",
-      "release_sha256": "990b15c9235f39d784d586a02c5f4ed5e6ffc42480c9ae2ef92345a49c12b468",
-      "bytes": 6623,
+      "source_sha256": "c820f9b09a323efbed02dd63b7e48ae21412e55b8c6a471c04d7dd3774cffa1b",
+      "release_sha256": "c820f9b09a323efbed02dd63b7e48ae21412e55b8c6a471c04d7dd3774cffa1b",
+      "bytes": 6627,
       "transformations": []
     },
     {
       "path": "public/styles/ocean.css",
-      "source_sha256": "f18dd4ef6ada806b4ef4d44903a3bab73a56e5d428b7f4b64ac9e999ce8b4b40",
-      "release_sha256": "f18dd4ef6ada806b4ef4d44903a3bab73a56e5d428b7f4b64ac9e999ce8b4b40",
-      "bytes": 16143,
+      "source_sha256": "60a9c7060c22baa4a15dcbc1f7285e5e2d99bfa00d9a330d51a32dba5f0d2dc7",
+      "release_sha256": "60a9c7060c22baa4a15dcbc1f7285e5e2d99bfa00d9a330d51a32dba5f0d2dc7",
+      "bytes": 16154,
       "transformations": []
     },
     {
       "path": "public/styles/video-edge.css",
-      "source_sha256": "31f85e6c704362013a7d1ee8873b285c55c5642ccb53a1ea9bc2933bc61713c4",
-      "release_sha256": "31f85e6c704362013a7d1ee8873b285c55c5642ccb53a1ea9bc2933bc61713c4",
-      "bytes": 2349,
+      "source_sha256": "deb63c6edf27d9e835b565a0003342d5db99e50a91f1a9e52107b0116dec0d4c",
+      "release_sha256": "deb63c6edf27d9e835b565a0003342d5db99e50a91f1a9e52107b0116dec0d4c",
+      "bytes": 3200,
       "transformations": []
     },
     {
       "path": "server.mjs",
-      "source_sha256": "152df042146aa3607dfea449b9dd6b2c10aeed552a96006a108cc973ecd53484",
-      "release_sha256": "22b0cfe64c6aafc4cf10c6b40358a1e0d50dcdeda9dfbc0a20dc1a9c9d9ec268",
-      "bytes": 29013,
+      "source_sha256": "d8b49abc29289f980010cb9439110bd71842246a99ebe9f0fb76e2435406b148",
+      "release_sha256": "b4262e5da83992f4ee40b030894ddd5535aee09b4c6f783a17aa8f20d47059fc",
+      "bytes": 31953,
       "transformations": [
         "Neutral example location, Celsius and Europe/London defaults"
       ]
@@ -2568,6 +2672,13 @@
       "transformations": []
     },
     {
+      "path": "test/calendar-cache.test.mjs",
+      "source_sha256": "5be5a81d9af4152d4e891df1f2cd27eb22628626abf19608efae7859f70a4edd",
+      "release_sha256": "5be5a81d9af4152d4e891df1f2cd27eb22628626abf19608efae7859f70a4edd",
+      "bytes": 4616,
+      "transformations": []
+    },
+    {
       "path": "test/calendar-labels.test.mjs",
       "source_sha256": "cea8563a97a141ec8d28aaa0661adf947fd2b21dfbe965fcaabf3cd610609678",
       "release_sha256": "cea8563a97a141ec8d28aaa0661adf947fd2b21dfbe965fcaabf3cd610609678",
@@ -2583,9 +2694,9 @@
     },
     {
       "path": "test/clock-sync.test.mjs",
-      "source_sha256": "89d8a01c85bc6366a265714bd137f35b9c7bb14b8ad8209fe2ca70f8c3e3e229",
-      "release_sha256": "89d8a01c85bc6366a265714bd137f35b9c7bb14b8ad8209fe2ca70f8c3e3e229",
-      "bytes": 66430,
+      "source_sha256": "bff30e95a9ce6959f5693574e96170cb54818a47ec94cf1764c0e5449493bdfb",
+      "release_sha256": "bff30e95a9ce6959f5693574e96170cb54818a47ec94cf1764c0e5449493bdfb",
+      "bytes": 83324,
       "transformations": []
     },
     {
@@ -2606,9 +2717,30 @@
     },
     {
       "path": "test/ocean-scene.test.mjs",
-      "source_sha256": "c3692b16b41762e3176896bb4b0daa4426d7329b4dbb70d44c53747758e5dfcd",
-      "release_sha256": "c3692b16b41762e3176896bb4b0daa4426d7329b4dbb70d44c53747758e5dfcd",
-      "bytes": 17670,
+      "source_sha256": "6fc4969a46fc485bcbd91edaf0490a7322c33b063695a318f918c14d35d8ec8c",
+      "release_sha256": "6fc4969a46fc485bcbd91edaf0490a7322c33b063695a318f918c14d35d8ec8c",
+      "bytes": 17653,
+      "transformations": []
+    },
+    {
+      "path": "test/oura-routes.test.mjs",
+      "source_sha256": "19adeec74f0a1d7730ac86a7b2c82178b785b960bd5f5c044f549e9f6b242680",
+      "release_sha256": "19adeec74f0a1d7730ac86a7b2c82178b785b960bd5f5c044f549e9f6b242680",
+      "bytes": 4229,
+      "transformations": []
+    },
+    {
+      "path": "test/oura-ui.test.mjs",
+      "source_sha256": "447ebb68d0a335a17e2c7cc273459b6f0f3e525252d0cd1d7817803522f62351",
+      "release_sha256": "447ebb68d0a335a17e2c7cc273459b6f0f3e525252d0cd1d7817803522f62351",
+      "bytes": 17567,
+      "transformations": []
+    },
+    {
+      "path": "test/oura.test.mjs",
+      "source_sha256": "b9495532fed3728f47a8cfbd770d1ec3a9d46842a95bbaaef2f79ac5613522da",
+      "release_sha256": "b9495532fed3728f47a8cfbd770d1ec3a9d46842a95bbaaef2f79ac5613522da",
+      "bytes": 38056,
       "transformations": []
     },
     {
@@ -2620,9 +2752,9 @@
     },
     {
       "path": "test/static-media.test.mjs",
-      "source_sha256": "63120f8104a4d6c7d166a5dadbbde3eda2311dbaac47275ab5e8e565978422c0",
-      "release_sha256": "63120f8104a4d6c7d166a5dadbbde3eda2311dbaac47275ab5e8e565978422c0",
-      "bytes": 7499,
+      "source_sha256": "55882b0b52814fd2fc459f8ec563395a79dad831742cc95902ac51128e579223",
+      "release_sha256": "55882b0b52814fd2fc459f8ec563395a79dad831742cc95902ac51128e579223",
+      "bytes": 7791,
       "transformations": []
     },
     {
