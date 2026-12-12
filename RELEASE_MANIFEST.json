@@ -9,8 +9,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 357,
-      "sha256": "b2a3241823316cf2f474aa1d677019b12d280e0f0d55723590d3c05cc3620c4e"
+      "bytes": 387,
+      "sha256": "664e9c29935afcd42deb056d6093ea7208e7aa791d24137173c7637ed97d043e"
     },
     {
       "path": "change-events.mjs",
@@ -2129,8 +2129,8 @@
     },
     {
       "path": "release-tools/installation-preparation-update.json",
-      "bytes": 5404,
-      "sha256": "c460548659cd2a6f1e96f07c4faed0096c7f80c945ba42fef6d3c601adfa2a5f"
+      "bytes": 5881,
+      "sha256": "bbbacefe171a8fe015a32453762e6395cc879688d2766037e5f09bce099152b4"
     },
     {
       "path": "release-tools/installation-reconstruction-update.json",
@@ -2319,7 +2319,7 @@
     }
   ],
   "file_count": 463,
-  "total_bytes": 5107825,
+  "total_bytes": 5108332,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",

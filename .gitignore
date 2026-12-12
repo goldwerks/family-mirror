@@ -30,3 +30,5 @@ GOOGLE_SETUP_STATUS.md
 *.release-tmp
 
 !docs/images/dashboard-demo.png
+!docs/images/prog1-detail.png
+!docs/images/prog1-location.jpg
