@@ -17,7 +17,7 @@ On the tested BOE Mirror V1.1, the native video path reaches approximately **24 
 3. [Prepare the original-board display and accelerated video runtime](docs/NATIVE_RUNTIME_SETUP.md).
 4. [Prepare optional background media](docs/MEDIA.md), then verify the [display alignment fix](docs/DISPLAY_WRAP_FIX.md).
 
-The guides distinguish included source from external prerequisites. A stock-to-Linux image comes from the linked community project; matching graphics libraries must be prepared separately. Camera-wake/power-control services, USB networking setup and Oura widgets are not included in this public package. See the [capability table](docs/START_HERE.md#what-the-public-package-includes) before planning an installation.
+The guides distinguish included source from external prerequisites. The [owner's installation reconstruction](docs/INSTALLATION_RECONSTRUCTION.md) now documents the successful Windows/WSL **USB-only PROG1 route**, including own-unit backups, RAM-only custom U-Boot, persistent Linux writes and networking recovery. It used the linked community Linux image and local guarded helpers that are **not yet bundled**; the [helper inventory](docs/STOCK_TO_LINUX.md#missing-helper-inventory) identifies what is still needed for a reproducible installer. Matching graphics libraries must also be prepared separately. Camera-wake/power-control services, permanent USB networking setup and Oura widgets are not included in this public package. See the [capability table](docs/START_HERE.md#what-the-public-package-includes) before planning an installation.
 
 ## What it does
 

@@ -1,8 +1,8 @@
 {
   "schema": "family-mirror-public-release-audit-v1",
   "passed": true,
-  "file_count": 403,
-  "total_bytes": 3115303,
+  "file_count": 405,
+  "total_bytes": 3206167,
   "source_files": 366,
   "release_transformations": [
     {

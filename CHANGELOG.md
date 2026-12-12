@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased - successful stock-to-Linux reconstruction
+
+- Added the owner's [sanitized installation evidence](docs/INSTALLATION_RECONSTRUCTION.md) and rewrote the [stock-to-Linux guide](docs/STOCK_TO_LINUX.md) around the actual Windows/WSL, PROG1 USB-only path. No UART/JTAG or persistent custom-U-Boot flash was used in that record.
+- Documented own-unit user-area/boot0/boot1 backups, RAM transport and build pins, EnvTest and independent stock-UMS proof, Rootfs/Boot/EnvFinal writes, firstboot firmware import, temporary NCM recovery, Wi-Fi PSK repair and ordinary boot-script restoration.
+- Added a stage-by-stage inventory of missing local helpers and explicit limits: unknown GPT-normalization cause, incomplete original outer build/preparation commands, no RPMB/OTP backup or tested restoration, and no recorded reboot after final cleanup. Working LAN SSH and persisted boot-script readback are not presented as that missing reboot test.
+- Removed unnecessary laptop/chat identifiers from the public report. No firmware, vendor blobs, private helpers, backups, credentials, application code or graphics changes are included in this documentation update. The historical v0.1.0 release notes and graphics measurements remain unchanged.
+
 ## Unreleased - installation guides
 
 - Added a sequential installation guide for new owners, covering board compatibility, the external stock-to-Linux route, application and Google setup, paired phones, services, native-runtime dependencies, backups, troubleshooting and explicit unbundled features. Instructions distinguish source review from a fresh-board installation test.

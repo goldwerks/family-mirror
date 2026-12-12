@@ -19,8 +19,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3878,
-      "sha256": "03cf8197c9e043f4782947ab2f6069a32b722289b9550c70a8955caf352fe6ef"
+      "bytes": 5095,
+      "sha256": "e2d796f7ff63d468ead872ad5ce8e4205c834338aa491916357c1b3890a9b53a"
     },
     {
       "path": "design-presets/aquarium/aquarium-phone.css",
@@ -493,6 +493,11 @@
       "sha256": "764fa1bd55fdfeb695413d749b5bc91c8761faca7d65b8492aa42bb449d61917"
     },
     {
+      "path": "docs/INSTALLATION_RECONSTRUCTION.md",
+      "bytes": 71856,
+      "sha256": "9def3532136ac9318847e707458d9c7180993ad45d0ece9222893efd4a58b091"
+    },
+    {
       "path": "docs/MEDIA.md",
       "bytes": 6192,
       "sha256": "50b5200f03497960122ace2f4c0039d862aa4f3d6907fdf7d165b13d1fc03947"
@@ -504,13 +509,13 @@
     },
     {
       "path": "docs/START_HERE.md",
-      "bytes": 10683,
-      "sha256": "f64b0bb915784d2b30a81f418194815f18d8779b9c667c68c940673715f94628"
+      "bytes": 11305,
+      "sha256": "58728a1d46d5b7b7ef79a6070efb9c58df7514414e60d08b2d172620f615efe5"
     },
     {
       "path": "docs/STOCK_TO_LINUX.md",
-      "bytes": 10682,
-      "sha256": "fb415aa0c111d774dc20fcdb11b28ada53f5f48cde7cd7d31e7c31fa617c2903"
+      "bytes": 23226,
+      "sha256": "1ae3b9ccb606b226171b164b75430bf97b0917956880aee66e4c9c91e4d90342"
     },
     {
       "path": "hardware-tools/etnaviv-completion-trace-v1/completion-trace.c",
@@ -1834,8 +1839,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13156,
-      "sha256": "7be98077edeacb44b91d4993162ceea68cfb29591019bed58d83abc3d87fc79e"
+      "bytes": 13460,
+      "sha256": "8851764905604cf1e7f9bfcd37bae8cbae5866977568af04d3ee28b21b8597dc"
     },
     {
       "path": "release-tools/admission.json",
@@ -1868,6 +1873,11 @@
       "sha256": "390a4cd6770f2e590d3b2e915296bf84faf06af519a7f0a05acd95d73e363819"
     },
     {
+      "path": "release-tools/installation-reconstruction-update.json",
+      "bytes": 3767,
+      "sha256": "a1e29551eae1841de6549b8b8fca2bc9f3144ef9a78ef2c807101d17f449b357"
+    },
+    {
       "path": "release-tools/native-alert-check.json",
       "bytes": 1600,
       "sha256": "415228b2ff2aa8dfb172cd727e87b85d5b210ae1b50bfc4201544d599e10258e"
@@ -1879,8 +1889,8 @@
     },
     {
       "path": "release-tools/README.md",
-      "bytes": 2974,
-      "sha256": "6219004ac1096b917d3b8fe4bb3a4756f18dc1632365f34dd56159454b69e402"
+      "bytes": 3528,
+      "sha256": "fa3229231dbb06703323bda2983e0ae913b27e46ed0348382afdc92e51899658"
     },
     {
       "path": "release-tools/run-staged-tests.py",
@@ -2018,8 +2028,8 @@
       "sha256": "419e00c85edfefe279fd612087fcdf7ef2ece467340c5502a1708c5a29a296dc"
     }
   ],
-  "file_count": 403,
-  "total_bytes": 3115303,
+  "file_count": 405,
+  "total_bytes": 3206167,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",

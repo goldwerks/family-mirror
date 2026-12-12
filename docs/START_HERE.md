@@ -4,7 +4,7 @@ Use this guide as the installation order. The project has two separate parts: a 
 
 **The tested device is a BOE lululemon Mirror V1.1 with the original NXP i.MX8M Mini board.** The BOE panel label on that device is `DV430FHM-NN6`. A brand name, Wi-Fi module FCC ID, or similar-looking case does not establish board compatibility. Other panel/board variants need their own boot and display configuration.
 
-This repository provides application and graphics source, not a ready-to-flash operating-system image. The stock-to-Linux step uses a separate community project. The fastest native video path also depends on specific external library builds. Those dependencies and their stop conditions are part of the instructions below; a successful `npm install` alone does not install them.
+This repository provides application and graphics source, not a ready-to-flash operating-system image. The [installation reconstruction](INSTALLATION_RECONSTRUCTION.md) records this owner's successful stock-to-Linux path using community boot inputs and a Debian image, Windows/WSL build tools, and local guarded USB/storage helpers. Those helpers are [identified but not bundled](STOCK_TO_LINUX.md#missing-helper-inventory). The fastest native video path also depends on specific external library builds. Those dependencies and their stop conditions are part of the instructions below; a successful `npm install` alone does not install them.
 
 ## Choose where you are starting
 
@@ -20,9 +20,9 @@ The custom original-board runtime is not a Raspberry Pi image or a universal LCD
 
 ## 1. Identify the hardware and prepare access
 
-Read the [stock-to-Linux guide](STOCK_TO_LINUX.md) before opening the mirror or buying an adapter. It identifies the supported community route, required recovery access, operating-system source, and what remains unverified for a new unit. Save the original board/panel labels and your own backup privately.
+Read the [stock-to-Linux guide](STOCK_TO_LINUX.md) before opening the mirror or buying an adapter. The successful documented route was USB-only through PROG1; it did not use UART/JTAG. The guide separates this path from the alternative community UART installer, identifies the Linux image and missing helpers, and preserves what remains unverified for a new unit. Save the original board/panel labels and your own backups privately.
 
-The mirror contains exposed mains-voltage circuitry when opened. Disconnect wall power and USB before wiring or soldering; do not use the power board as a connection reference. Follow the board-specific connection instructions, including serial logic voltage, rather than guessing from connector shape. If the board does not match the documented variant, stop at identification.
+The mirror contains exposed mains-voltage circuitry when opened. Disconnect wall power and USB before wiring or soldering; do not use the power board as a connection reference. Follow the board-specific connection instructions rather than guessing from connector shape. If choosing the separate UART route, verify its specified logic voltage; PROG1 is not UART. If the board does not match the documented variant, stop at identification.
 
 **Checkpoint:** compatible Linux boots without an external computer serving its operating system, networking works, the display is usable, and you can log in over SSH. A USB recovery device appearing on the computer is not this checkpoint.
 
@@ -71,9 +71,9 @@ Record a warmed-up video presentation rate with the scene awake, motion enabled 
 | Time, weather, calendars, repeating chores, quotes and phone pairing | Application source and setup instructions included |
 | Theme selection and calendar layout controls | Included; video files are separate |
 | Original-board native video with transparent UI | Source, retained patches and build/deployment instructions; matching external Linux stack required |
-| Stock firmware replacement / initial Linux boot | Linked community project; no firmware image bundled here |
+| Stock firmware replacement / initial Linux boot | Successful USB-only Windows/WSL sequence documented, with pinned external sources and missing-helper inventory; no installer, firmware image or private write helpers bundled |
 | Camera wake and physical power/brightness automation | Optional device-side integration is not included; saving a wake setting alone does not install a camera service |
-| Permanent USB network gadget/DHCP connection | Not installed by this package; normal SSH over the mirror's LAN address is sufficient |
+| Permanent USB network gadget/DHCP connection | Not installed by this package; the reconstruction's temporary NCM recovery was removed. Normal SSH over the mirror's LAN address is sufficient |
 | Original speakers and camera drivers | Depend on the selected Linux image/device tree; this dashboard is not their driver installer |
 | Oura readiness, sleep, steps or health widgets | Not included in the current public application |
 | Google credentials, household settings and backups | Created locally by each owner; never included in the source release |

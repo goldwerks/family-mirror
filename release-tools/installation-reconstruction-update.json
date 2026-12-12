@@ -1,0 +1,82 @@
+{
+  "schema": "family-mirror-installation-reconstruction-update-v1",
+  "id": "2026-12-11-usb-only-installation-reconstruction",
+  "base_commit": "e141e09f4a5ecf3d32c6697da5c193c0888cc572",
+  "new_release_or_tag": false,
+  "scope": "Installation documentation only; no installer helpers, firmware, media, application or display runtime changes",
+  "source_report": {
+    "name": "mirror-linux-installation-reconstruction.md",
+    "sha256": "d8e248e7a2021c998f95640f2b3eb7b00686a7740b2518a45aa168ed8bb960fc",
+    "provided_by": "project owner",
+    "evidence_type": "historical reconstruction from retained laptop execution records and receipts",
+    "underlying_private_evidence_imported": false,
+    "underlying_installation_reexecuted": false
+  },
+  "public_guides": [
+    "docs/STOCK_TO_LINUX.md",
+    "docs/INSTALLATION_RECONSTRUCTION.md",
+    "docs/START_HERE.md"
+  ],
+  "corrections": [
+    "Successful installation used PROG1 USB recovery without UART or JTAG",
+    "Windows remained installed; WSL supplied Linux build tools and native Windows handled USB/storage",
+    "Custom U-Boot and shim ran in RAM; persistent writes changed stock environment, boot_b and userdata",
+    "Own-unit user area, boot0 and boot1 backups were acquired and verified before installation",
+    "Temporary USB NCM recovered networking; PSK mismatch, runtime permissions and unset time were corrected",
+    "Ordinary boot script restored and verified; no post-cleanup reboot recorded in this installation report"
+  ],
+  "remaining_gaps": [
+    "Local Linux builders and Windows identity, backup, preparation and write helpers are not included",
+    "Some original top-level launch commands and first builder source revision were not recovered",
+    "Cause of pre-write GPT-header normalization is unknown",
+    "No full hardware restore, RPMB/OTP backup or fresh second-owner installation was established",
+    "Firmware and reproduced shim redistribution rights are not established by this documentation"
+  ],
+  "validation": {
+    "independent_evidence_and_privacy_review": true,
+    "installation_commands_executed": false,
+    "runtime_code_changed": false,
+    "app_tests_rerun_for_documentation": false,
+    "local_links_and_anchors_checked": 77,
+    "local_links_and_anchors_passed": true,
+    "independent_final_guide_review": true,
+    "two_review_wording_corrections_applied": true,
+    "reference_SPL_and_boot0_hashes_matched_local_retained_inputs": true,
+    "reference_repository_commit_present_in_local_clone": true,
+    "upstream_LemonadeMirror_release_page_reachable": true,
+    "public_package_privacy_and_admission_scan_passed": true,
+    "fenced_installation_commands_executed": false,
+    "line_endings": "Edited documentation normalized to LF; pinned source files unchanged"
+  },
+  "public_redactions": [
+    "Private chat title",
+    "Laptop model, CPU, RAM and personal host inventory",
+    "Historical Windows disk number"
+  ],
+  "documentation": [
+    {
+      "path": "README.md",
+      "sha256": "8851764905604cf1e7f9bfcd37bae8cbae5866977568af04d3ee28b21b8597dc"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "e2d796f7ff63d468ead872ad5ce8e4205c834338aa491916357c1b3890a9b53a"
+    },
+    {
+      "path": "docs/START_HERE.md",
+      "sha256": "58728a1d46d5b7b7ef79a6070efb9c58df7514414e60d08b2d172620f615efe5"
+    },
+    {
+      "path": "docs/STOCK_TO_LINUX.md",
+      "sha256": "1ae3b9ccb606b226171b164b75430bf97b0917956880aee66e4c9c91e4d90342"
+    },
+    {
+      "path": "docs/INSTALLATION_RECONSTRUCTION.md",
+      "sha256": "9def3532136ac9318847e707458d9c7180993ad45d0ece9222893efd4a58b091"
+    },
+    {
+      "path": "release-tools/README.md",
+      "sha256": "fa3229231dbb06703323bda2983e0ae913b27e46ed0348382afdc92e51899658"
+    }
+  ]
+}
