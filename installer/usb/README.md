@@ -21,6 +21,8 @@ silently accepted. No driver installation or WSL setup is performed by this
 script. If Windows cannot enumerate the device, stop and diagnose that state
 before sending a payload.
 
+NXP documents automatic driver binding on Windows 10 in its [UUU README](https://github.com/nxp-imx/mfgtools#key-features). This guide uses Windows 11 and identifies each recovery mode before transfer. If enumeration fails, check the data cable, power/recovery state and Device Manager against the expected IDs first. The later `0525:A4A5` device in **this workflow is USB mass storage**. Do not replace its storage driver with a generic Fastboot/WinUSB driver by following an unrelated UUU flashing example; the backup/writer needs it to remain a disk. This installer performs no driver replacement.
+
 ## 1. Check the files, then identify your port
 
 Run from the repository root. Example paths below are yours to select; the

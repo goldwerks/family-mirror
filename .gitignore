@@ -28,6 +28,14 @@ GOOGLE_SETUP_STATUS.md
 *.a
 *.pyc
 *.release-tmp
+*.img
+*.img.xz
+*.bin
+*.partial
+ram-manifest.json
+build-evidence.json
+install-plan.json
+active-spl.json
 
 !docs/images/dashboard-demo.png
 !docs/images/prog1-detail.png

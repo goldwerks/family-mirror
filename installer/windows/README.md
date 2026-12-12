@@ -133,7 +133,35 @@ $chain = @{
     -Output 'D:\MirrorPrivate\Rootfs-receipt.json'
 ```
 
-After success, append the Rootfs receipt/path hash to `$chain.PriorReceipts` and `$chain.PriorReceiptSHA256`. Repeat **Inspect → review → Write** with `-Stage Boot` and new Boot output filenames. Append the verified Boot receipt/hash, then repeat with `-Stage EnvFinal` and new filenames. No stage is inferred or automatically advanced.
+After Rootfs succeeds, append its receipt and reported hash, then inspect and write Boot:
+
+```powershell
+$chain.PriorReceipts += 'D:\MirrorPrivate\Rootfs-receipt.json'
+$chain.PriorReceiptSHA256 += '<Rootfs receipt SHA-256>'
+.\installer\windows\Write-MirrorInstall.ps1 @plan @device @chain `
+    -Mode Inspect -Stage Boot -Output 'D:\MirrorPrivate\Boot-inspection.json'
+.\installer\windows\Write-MirrorInstall.ps1 @plan @device @chain `
+    -Mode Write -Stage Boot -ConfirmWrite `
+    -Inspection 'D:\MirrorPrivate\Boot-inspection.json' `
+    -InspectionSHA256 '<reviewed Boot inspection SHA-256>' `
+    -Output 'D:\MirrorPrivate\Boot-receipt.json'
+```
+
+After Boot succeeds, append its receipt and reported hash. Inspect and write the final environment:
+
+```powershell
+$chain.PriorReceipts += 'D:\MirrorPrivate\Boot-receipt.json'
+$chain.PriorReceiptSHA256 += '<Boot receipt SHA-256>'
+.\installer\windows\Write-MirrorInstall.ps1 @plan @device @chain `
+    -Mode Inspect -Stage EnvFinal -Output 'D:\MirrorPrivate\EnvFinal-inspection.json'
+.\installer\windows\Write-MirrorInstall.ps1 @plan @device @chain `
+    -Mode Write -Stage EnvFinal -ConfirmWrite `
+    -Inspection 'D:\MirrorPrivate\EnvFinal-inspection.json' `
+    -InspectionSHA256 '<reviewed EnvFinal inspection SHA-256>' `
+    -Output 'D:\MirrorPrivate\EnvFinal-receipt.json'
+```
+
+Review each new inspection before its Write command. If the stock-boot proof expires, repeat section 4 with a fresh output filename, then update both `$chain.StockBootProof` and `$chain.StockBootProofSHA256`. If you previously accepted the exact GPT normalization, include that same switch throughout. No stage is inferred or automatically advanced.
 
 | Stage | Allowed range | Required prior receipts |
 |---|---:|---|

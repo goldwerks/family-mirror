@@ -15,7 +15,7 @@ HARDWARE_IMAGES = {
     'docs/images/prog1-detail.png': 'b147a70f829bafe7b6d2e5d42770b6977b09d58d3c7ba21b65988a4ded4c167a',
     'docs/images/prog1-location.jpg': '12a22d734e1e3dbbdf39e755fd51e370a1c9ab8fa25b44b8077e9bbe7534792b',
 }
-BINARY = {'.mp4', '.mov', '.mkv', '.jpg', '.jpeg', '.zip', '.gz', '.deb', '.dll', '.exe', '.so', '.a', '.o', '.bin', '.pyc', '.dat'}
+BINARY = {'.mp4', '.mov', '.mkv', '.jpg', '.jpeg', '.zip', '.gz', '.xz', '.img', '.deb', '.dll', '.exe', '.so', '.a', '.o', '.bin', '.pyc', '.dat'}
 PATTERNS = {
     'private-key': r'-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----',
     'github-token': r'(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{30,})',
@@ -70,7 +70,7 @@ def main():
                     or entries[0]['contains_real_account_data'] or entries[0]['exif_or_xmp_present']):
                 issues.append({'path': rel, 'kind': 'hardware-photo-provenance'})
             continue
-        if '.verification' in path.parts or path.name in {'MIRROR_DEVICE.md', 'GOOGLE_SETUP_STATUS.md', '.env', 'settings.json', 'weather.json'} or path.suffix.lower() in BINARY or '.so.' in path.name:
+        if '.verification' in path.parts or path.name in {'MIRROR_DEVICE.md', 'GOOGLE_SETUP_STATUS.md', '.env', 'settings.json', 'weather.json', 'ram-manifest.json', 'build-evidence.json', 'install-plan.json', 'active-spl.json'} or path.suffix.lower() in BINARY or '.so.' in path.name:
             issues.append({'path': rel, 'kind': 'excluded-artifact'})
         if rel == 'docs/images/dashboard-demo.png':
             provenance = json.loads((path.parent / 'PROVENANCE.json').read_text(encoding='utf-8'))

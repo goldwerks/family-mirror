@@ -14,8 +14,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 387,
-      "sha256": "664e9c29935afcd42deb056d6093ea7208e7aa791d24137173c7637ed97d043e"
+      "bytes": 490,
+      "sha256": "a0416cf69ba78578cea27c8d9ac71f292b7155f9061f04294fbb46791401e339"
     },
     {
       "path": "change-events.mjs",
@@ -1959,8 +1959,8 @@
     },
     {
       "path": "installer/README.md",
-      "bytes": 7760,
-      "sha256": "b1963b7cf38a455fa5672be5f82a5226844be7b9abe9134495d670756cd4c450"
+      "bytes": 7848,
+      "sha256": "ed54f0a2cc86f643c4644ed5b0b08d792e40e35eeada717cb53ee030a6bc28b4"
     },
     {
       "path": "installer/SOURCE_PROVENANCE.md",
@@ -1984,8 +1984,8 @@
     },
     {
       "path": "installer/usb/README.md",
-      "bytes": 5952,
-      "sha256": "21a0ec8d19c50d4e26506519cee6fa0e64a36d8bbbfcb2c6e1ca56245dd30f45"
+      "bytes": 6554,
+      "sha256": "0db65d3da0b244e72dd92c1de46450f43adf865741f64927de9a9c8130ee00c5"
     },
     {
       "path": "installer/usb/Test-RamGuards.ps1",
@@ -2014,8 +2014,8 @@
     },
     {
       "path": "installer/windows/README.md",
-      "bytes": 11571,
-      "sha256": "5c702f727d505744122a92364dcd20ed2a9de6aac4a9b369aa7c85460f887ee8"
+      "bytes": 12916,
+      "sha256": "71ac2b2a097784ac5c16f4bd0142840b16d9cd2b213fb541f74287c750865e98"
     },
     {
       "path": "installer/windows/Test-StorageGuards.ps1",
@@ -2369,8 +2369,8 @@
     },
     {
       "path": "release-tools/validation-report.json",
-      "bytes": 17648,
-      "sha256": "be32e525b181744fd70c6b6e8d37e01e732a05291bdd92c9eb761918e35045fe"
+      "bytes": 18330,
+      "sha256": "be1902a74b0cb5ddb9957ce62597665afae4ed89d20a94a54daf18ed3ce80edc"
     },
     {
       "path": "release-tools/verify-native-alert.mjs",
@@ -2379,8 +2379,8 @@
     },
     {
       "path": "release-tools/verify-package.py",
-      "bytes": 8260,
-      "sha256": "8d2698e151a389d1b2c79463773d6a96adbcc98d402fd2da7aa35a3d861879c4"
+      "bytes": 8359,
+      "sha256": "d1a8736bf3a286fb70d94c276d077f6b203990161de5c80bb8a6b3b2c63f0c37"
     },
     {
       "path": "RELEASE_NOTES.md",
@@ -2499,7 +2499,7 @@
     }
   ],
   "file_count": 499,
-  "total_bytes": 5364465,
+  "total_bytes": 5367384,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",

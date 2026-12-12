@@ -66,7 +66,7 @@ pwsh -NoProfile -File installer/usb/Test-RamGuards.ps1
 pwsh -NoProfile -File installer/windows/Test-StorageGuards.ps1
 ```
 
-The [GitHub Actions workflow](../.github/workflows/installer-validation.yml) also compiles all four RAM variants on a disposable Linux runner. It requires no device, stock firmware or credentials and does not distribute prepared boot bundles. Read the run associated with the commit you use; a workflow file alone is not proof of a successful run.
+The [GitHub Actions workflow](../.github/workflows/installer-validation.yml) also compiles all four RAM variants on a disposable Linux runner. It requires no device, stock firmware or credentials and does not distribute prepared boot bundles. Check the [build results](https://github.com/goldwerks/family-mirror/actions/workflows/installer-validation.yml) for the commit you use; a workflow file alone is not proof of a successful run.
 
 After the dashboard is installed, `python3 installer/verify_runtime.py` checks the running reference system read-only. For video, follow the [measurement instructions](../docs/INSTALL_ACCEPTANCE.md#1-linux-and-the-local-app); the checker requires two progress reports, approximately two minutes, and verifies current frame progress rather than trusting a retained average alone.
 

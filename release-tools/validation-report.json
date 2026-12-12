@@ -268,8 +268,28 @@
     "host_OS_or_drivers_changed": false,
     "fresh_stock_hardware_install_performed": false,
     "linux_compilation": {
-      "status": "pending CI",
-      "workflow": "../.github/workflows/installer-validation.yml"
-    }
+      "status": "passed",
+      "tested_commit": "1dcb6c8b73f6b7d5fdf64eea70258abbf6dd656e",
+      "run_url": "https://github.com/goldwerks/family-mirror/actions/runs/48942061203",
+      "variants": [
+        "readonly-UserArea",
+        "readonly-Boot0",
+        "readonly-Boot1",
+        "writable-UserArea"
+      ],
+      "vendor_firmware_required": false,
+      "hardware_contacted": false
+    },
+    "hosted_offline_tests": {
+      "status": "passed",
+      "platforms": [
+        "ubuntu-24.04",
+        "windows-2025"
+      ],
+      "run_url": "https://github.com/goldwerks/family-mirror/actions/runs/48942061203"
+    },
+    "installer_executable_files_unchanged_since_CI": 27,
+    "local_documentation_links_and_anchors_checked": 92,
+    "local_documentation_link_issues": []
   }
 }
