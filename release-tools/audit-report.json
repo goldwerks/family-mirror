@@ -1,8 +1,8 @@
 {
   "schema": "family-mirror-public-release-audit-v1",
   "passed": true,
-  "file_count": 398,
-  "total_bytes": 3044602,
+  "file_count": 403,
+  "total_bytes": 3115303,
   "source_files": 366,
   "release_transformations": [
     {
@@ -30,10 +30,17 @@
       ]
     },
     {
+      "path": "hardware-tools/linux/README.md",
+      "changes": [
+        "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained"
+      ]
+    },
+    {
       "path": "hardware-tools/linux/live-dashboard-v1/README.md",
       "changes": [
         "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved",
-        "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved"
+        "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved",
+        "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained"
       ]
     },
     {

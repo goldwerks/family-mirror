@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased - installation guides
+
+- Added a sequential installation guide for new owners, covering board compatibility, the external stock-to-Linux route, application and Google setup, paired phones, services, native-runtime dependencies, backups, troubleshooting and explicit unbundled features. Instructions distinguish source review from a fresh-board installation test.
+
 ## Unreleased - native overlay alignment and inset mask
 
 - Corrected the visible top-to-bottom wrap on the tested BOE original-board native path by reserving a 64-byte prefix before each ARGB UI buffer. The driver already adds 64 bytes to the overlay DMA address; the exposed framebuffer remains 1920 × 1080, pitch 7680, offset zero.

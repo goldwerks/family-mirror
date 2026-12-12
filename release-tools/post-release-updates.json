@@ -34,6 +34,12 @@
       "record": "display-wrap-update.json",
       "status": "owner_confirmed_and_permanently_installed",
       "new_release_or_tag": false
+    },
+    {
+      "id": "2026-12-11-installation-guides",
+      "record": "installation-guide-update.json",
+      "status": "source_and_documentation_reviewed_not_fresh_board_tested",
+      "new_release_or_tag": false
     }
   ]
 }

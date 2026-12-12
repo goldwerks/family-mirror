@@ -1,5 +1,7 @@
 # Original-board Linux startup reference
 
+For a new installation, follow [Start here](../../docs/START_HERE.md) and the ordered [runtime setup guide](../../docs/NATIVE_RUNTIME_SETUP.md). This document preserves the deployment history and dependency rationale; its historical test sequence is not the installation order.
+
 This directory records the Family Mirror startup configuration for the original
 lululemon Mirror V1.1 board. The December 10, 2026 baseline reconciliation was an
 offline source/configuration comparison. The optional GTK runtime described
@@ -40,7 +42,7 @@ files unchanged. Actual complete translucent UI captures passed for Digital
 Rise and Deep Sea. These are counter/UI checks, not new owner visual approval,
 raw frame-cadence analysis or reboot qualification; the earlier Cyberpunk
 figures above describe the previous asset. See the
-[current style and chore behavior](../../README.md#mirror-display-layout).
+[current style and chore behavior](../../README.md#what-it-does).
 
 A private, exact-build WebKit correction passed actual SHM and overlay-plane
 checks: calendar/chores persist and deletion restores the chore region exactly.
@@ -91,8 +93,8 @@ The consolidated unit below records the established normal-renderer fallback.
 The live integration uses one late supervisor override while preserving
 that base unit and its existing drop-ins. Removing that activation restores the
 normal command below. The supervisor starts directly
-with Python. Its source allowlists Ocean, Cyberpunk Retro, Digital Rise and Deep
-Sea with fixed local media paths; private Mesa is applied before Cage only for
+with Python. Its source allowlists Ocean, Cyberpunk Retro, Digital Rise, Deep
+Sea and Aquarium with fixed local media paths; private Mesa is applied before Cage only for
 those native children. This source allowlist is separate from each asset's
 deployment and device qualification. The current normal renderer retains the boundary below.
 

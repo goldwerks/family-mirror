@@ -1,0 +1,47 @@
+{
+  "schema": "family-mirror-docs-update-v1",
+  "id": "2026-12-11-installation-guides",
+  "base_commit": "b5729d06ba4e0c401ede8fb50dd8e4e90fe0b6af",
+  "new_release_or_tag": false,
+  "scope": "Installation documentation and package records only; no application, graphics, firmware or service source changes",
+  "guides": [
+    "docs/START_HERE.md",
+    "docs/STOCK_TO_LINUX.md",
+    "docs/APP_SETUP.md",
+    "docs/NATIVE_RUNTIME_SETUP.md"
+  ],
+  "admitted_documentation_updates": [
+    {
+      "path": "hardware-tools/linux/README.md",
+      "previous_release_sha256": "582f260dbbcf461a139b8a87a022757f782108a51fda08eeaca4ffa98296a122",
+      "current_release_sha256": "a348db77b2b851fabac06ff51441fb86b89cef81206b879d58f2626dc2d127ec"
+    },
+    {
+      "path": "hardware-tools/linux/live-dashboard-v1/README.md",
+      "previous_release_sha256": "cfb3f89c1eb08ae36575d2f8f6da76f1c43834c2474c7adf6c0de2182cf11e8d",
+      "current_release_sha256": "cc71c09707c6dc49157f5905979b8084089d1b431f4a58ffeaedba92043deb0a"
+    }
+  ],
+  "validation": {
+    "markdown_files_checked": 8,
+    "local_links_and_anchors_checked": 125,
+    "shell_blocks_syntax_checked": 27,
+    "service_templates_syntax_parsed": 1,
+    "independent_reviews": [
+      "stock Linux prerequisite and upstream review",
+      "app setup and source/service review",
+      "native dependency and command review",
+      "cross-guide review"
+    ],
+    "runtime_code_changed": false,
+    "app_tests_rerun_for_docs_only_update": false,
+    "installation_commands_executed": false,
+    "fresh_second_board_install_tested": false,
+    "limitations": "Static syntax, links and source review do not establish successful stock unlock or a fresh installation; missing external inputs are documented."
+  },
+  "external_dependency_gaps": [
+    "Stock bootloader access requires compatible external inputs; upstream unlock instructions are not turnkey",
+    "Exact graphics libraries and matching development headers are not bundled",
+    "Camera/power automation, USB networking setup and Oura are not part of the public application"
+  ]
+}

@@ -38,7 +38,7 @@
       "output": "PASS 78 supervisor lifecycle/cache checks (all process/signal/IO effects mocked)"
     }
   ],
-  "source_copy_receipt_sha256": "e32b2203e596090de855687d33be877c5d6bff6e063593d48271efac05af6bc0",
+  "source_copy_receipt_sha256": "11ec5688167497ae46b090bc47be20555ba1a76175eba7331a566fae6e00f492",
   "native_alert_browser_check": {
     "command": "node release-tools/verify-native-alert.mjs --playwright <existing-module-entry>",
     "receipt": "native-alert-check.json",
@@ -67,5 +67,22 @@
     "real_accounts_or_media_used": false,
     "images_included_in_package": false
   },
-  "retained_device_evidence": "display-wrap-update.json"
+  "retained_device_evidence": "display-wrap-update.json",
+  "installation_documentation_review": {
+    "markdown_files_checked": 8,
+    "local_links_and_anchors_checked": 125,
+    "shell_blocks_syntax_checked": 27,
+    "service_templates_syntax_parsed": 1,
+    "independent_reviews": [
+      "stock Linux prerequisite and upstream review",
+      "app setup and source/service review",
+      "native dependency and command review",
+      "cross-guide review"
+    ],
+    "runtime_code_changed": false,
+    "app_tests_rerun_for_docs_only_update": false,
+    "installation_commands_executed": false,
+    "fresh_second_board_install_tested": false,
+    "limitations": "Static syntax, links and source review do not establish successful stock unlock or a fresh installation; missing external inputs are documented."
+  }
 }

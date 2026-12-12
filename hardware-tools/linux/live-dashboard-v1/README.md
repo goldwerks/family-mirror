@@ -1,5 +1,7 @@
 # Live video backgrounds on the original BOE mirror board
 
+New installations should follow the ordered [runtime setup guide](../../../docs/NATIVE_RUNTIME_SETUP.md), starting with the [complete installation roadmap](../../../docs/START_HERE.md). This document records the retained architecture, evidence and recovery behavior.
+
 This device-specific source package separates background video playback from the web interface on the original lululemon Mirror V1.1 board. A native GStreamer player supplies decoded video, while a small Cage extension supplies the transparent live UI to the display's hardware overlay plane.
 
 **The corrected native Ocean and Cyberpunk Retro paths are installed and retained after service-restart verification.** The owner confirmed the complete UI looks right. Two actual display-buffer captures six seconds apart retained all sections; clock rollover checks had zero mismatches and post-start progress reported **23.975 advancing video presentations/s**. At that activation, native rendering was Ocean-only; Cinematic was restored as the selected style and uses the normal renderer. The later Cyberpunk candidate and retained activation are qualified separately below. No board reboot was tested. See the [graphics investigation](../../../docs/GRAPHICS_INVESTIGATION.md) for the preserved chronology.

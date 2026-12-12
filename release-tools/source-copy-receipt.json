@@ -1252,9 +1252,11 @@
     {
       "path": "hardware-tools/linux/README.md",
       "source_sha256": "582f260dbbcf461a139b8a87a022757f782108a51fda08eeaca4ffa98296a122",
-      "release_sha256": "582f260dbbcf461a139b8a87a022757f782108a51fda08eeaca4ffa98296a122",
-      "bytes": 16636,
-      "transformations": []
+      "release_sha256": "a348db77b2b851fabac06ff51441fb86b89cef81206b879d58f2626dc2d127ec",
+      "bytes": 16916,
+      "transformations": [
+        "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained"
+      ]
     },
     {
       "path": "hardware-tools/linux/family-mirror-kiosk.service",
@@ -1280,11 +1282,12 @@
     {
       "path": "hardware-tools/linux/live-dashboard-v1/README.md",
       "source_sha256": "a3a75974d62cecb7eeb3eb8621f1e0d9100d63499c63f2d7ff7751319ab66e1f",
-      "release_sha256": "cfb3f89c1eb08ae36575d2f8f6da76f1c43834c2474c7adf6c0de2182cf11e8d",
-      "bytes": 30727,
+      "release_sha256": "cc71c09707c6dc49157f5905979b8084089d1b431f4a58ffeaedba92043deb0a",
+      "bytes": 30995,
       "transformations": [
         "Post-v0.1.0 clarification and append-only device evidence; original recorded runtime hashes preserved",
-        "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved"
+        "Post-v0.1.0: documented retained overlay-prefix build and linked update procedure; historical build evidence preserved",
+        "Post-v0.1.0: linked ordered installation guides; clarified current allowlist/navigation where applicable; historical evidence retained"
       ]
     },
     {

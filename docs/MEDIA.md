@@ -52,7 +52,7 @@ The [provenance table](../design-presets/aquarium/PROVENANCE.md) lists all five 
 python design-presets/aquarium/build-media.py --source-dir /path/to/originals --ffmpeg /path/to/ffmpeg --output-dir /path/to/new-aquarium-output
 ```
 
-Copy `aquarium-loop.mp4` and `aquarium-poster.jpg` into `public/media/`. The approximately 81 MB derivative and all raw footage are omitted from this repository. Its source/media/browser checks do not establish physical-mirror performance; Aquarium remains locally tested only in this release.
+Copy `aquarium-loop.mp4` and `aquarium-poster.jpg` into `public/media/`. The approximately 81 MB derivative and all raw footage are omitted from this repository. Source/media/browser checks alone do not establish physical-mirror performance. Later bounded device checks, including a full loop and the retained wrapping correction, are recorded in the [runtime evidence](../hardware-tools/linux/live-dashboard-v1/README.md#latest-style-and-loop-checks) and [display-wrap guide](DISPLAY_WRAP_FIX.md); repeat playback and UI checks on your installation.
 
 ## Ocean historical recipe
 

@@ -8,6 +8,17 @@ On the tested BOE Mirror V1.1, the native video path reaches approximately **24 
 
 *Synthetic demonstration: all people, events and chores shown above are fictional.*
 
+## Installing on your own mirror
+
+**Begin with [Start here: your own lululemon Mirror](docs/START_HERE.md).** It connects the hardware, operating-system, application and display steps in order, with a working checkpoint after each stage.
+
+1. [Identify the board and get from stock firmware to Linux](docs/STOCK_TO_LINUX.md).
+2. [Install the app, connect Google, pair phones and configure automatic startup](docs/APP_SETUP.md).
+3. [Prepare the original-board display and accelerated video runtime](docs/NATIVE_RUNTIME_SETUP.md).
+4. [Prepare optional background media](docs/MEDIA.md), then verify the [display alignment fix](docs/DISPLAY_WRAP_FIX.md).
+
+The guides distinguish included source from external prerequisites. A stock-to-Linux image comes from the linked community project; matching graphics libraries must be prepared separately. Camera-wake/power-control services, USB networking setup and Oura widgets are not included in this public package. See the [capability table](docs/START_HERE.md#what-the-public-package-includes) before planning an installation.
+
 ## What it does
 
 - Combines read-only Google calendars, including shared schedules; events are still edited in Google Calendar.
@@ -20,7 +31,7 @@ On the tested BOE Mirror V1.1, the native video path reaches approximately **24 
 
 ## Try it on a computer
 
-Install Node.js 22 or later, then run these commands from this folder:
+For a quick preview, install Node.js 22 or later, clone or download this repository, then run these commands from its folder. The [application guide](docs/APP_SETUP.md) covers the full setup and remote-mirror case.
 
 ```sh
 npm ci
@@ -97,7 +108,7 @@ Recent device counters were approximately 23.98 advancing video buffers/s, with 
 
 **Display alignment update:** the tested BOE board's native overlay now stores UI pixels behind a 64-byte backing prefix to compensate for the driver's overlay address adjustment. The owner confirmed that this resolved the apparent top-to-bottom wrapping. The video-edge mask uses a 12px black inset, 80px rounded corners and a 4px inward fade. Full-resolution UI, transparent panels and approximately 24 advancing video frames/s are retained. See the [cause, implementation and validation](docs/DISPLAY_WRAP_FIX.md) before applying this device-specific correction to another driver or board.
 
-The native package assumes a particular working Linux installation, kernel/display setup, user and paths. It contains source and build records, not the kernel, bootloader, root filesystem, extracted development packages or prebuilt libraries. Do not apply exact-build offsets to a different WebKit binary. Installing Linux on a stock unit is outside this initial release.
+The native package assumes a particular working Linux installation, kernel/display setup, user and paths. It contains source and build records, not the kernel, bootloader, root filesystem, extracted development packages or prebuilt libraries. Follow the [stock-to-Linux guide](docs/STOCK_TO_LINUX.md) for the external operating-system prerequisite and the [runtime setup guide](docs/NATIVE_RUNTIME_SETUP.md) for the retained dependency chain. Do not apply exact-build offsets to a different WebKit binary.
 
 **Native warning-banner correction:** an application-server outage exposed a specific trigger for the fallback described in v0.1.0: the body-level connection warning painted across the first physical row, outside the rotated dashboard. The native-only CSS now rotates and insets that warning inside the portrait layout while preserving the compositor's transparent-edge guard. Synthetic alpha checks passed, and a deliberately displayed test warning kept the edge transparent in real UI/display buffers while the same native player continued. The permanent CSS update then passed a fresh session and two complete translucent UI captures, with **24.0003 advancing buffers/s** and zero skipped generations through 120.2131 seconds. The warning test did not stop the application server; actual server-outage recovery is not claimed. After updating web assets, still wait for the app server to be ready and restart the kiosk rather than hot-navigating the running native UI. See the [runtime recovery note](hardware-tools/linux/live-dashboard-v1/README.md#updating-web-assets-in-native-mode) and [changelog](CHANGELOG.md).
 
