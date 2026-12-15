@@ -10,6 +10,10 @@ This was a super fun project, I hope it can be helpful to someone else, enjoy!
 
 -Dmitriy Golovinov
 
+**Mirror hardware:**
+- Mirror 1.1 (`FCC ID: VPYLBEE5HY1MW`)
+- Purchased on OfferUp for $250
+
 ---
 
 **[Download v0.3.0](https://github.com/goldwerks/family-mirror/releases/tag/v0.3.0)** · [Release notes](RELEASE_NOTES.md) · [Installation guide](docs/START_HERE.md)

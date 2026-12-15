@@ -2359,8 +2359,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 19418,
-      "sha256": "23bb6510b4ec4cf2688a625cb491db1dd5ebe50e106b6fc883a581141e86bb9e"
+      "bytes": 19511,
+      "sha256": "a0bb12670a5656742ec8785daa01fac0c5095a074732affcbd0d5c48fa6808ed"
     },
     {
       "path": "release-tools/admission.json",
@@ -2614,7 +2614,7 @@
     }
   ],
   "file_count": 522,
-  "total_bytes": 6715650,
+  "total_bytes": 6715743,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",
