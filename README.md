@@ -22,6 +22,45 @@ On the tested BOE Mirror V1.1, the native video path reaches approximately **24 
 
 *Synthetic demonstration: all people, events and chores shown above are fictional.*
 
+## Conversion photos (BOE lululemon Mirror V1.1)
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/images/build-01-model-label.jpg" width="260" alt="Rear housing label showing MODEL: Model 1.1 and FCC ID VPYLBEE5HY1MW"><br>
+      <sub><strong>1. Verify Mirror Model 1.1</strong><br>Rear housing label (<code>MODEL: Model 1.1</code>).</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/build-02-rear-internals.jpg" width="260" alt="Open rear chassis of the BOE Mirror V1.1 showing speakers, power board, LCD chassis, and bottom mainboard"><br>
+      <sub><strong>2. Open Rear Chassis</strong><br>Speakers &amp; power at top, LCD panel in middle, green i.MX8M Mini mainboard at bottom.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/build-03-panel-label.jpg" width="260" alt="BOE DV430FHM-NN6 LCD panel identification sticker"><br>
+      <sub><strong>3. BOE Panel Identification</strong><br>Reference LCD panel sticker (<code>DV430FHM-NN6</code>).</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/images/build-04-mainboard-prog1.jpg" width="260" alt="Mirror v1.1 EVT rev A08 green mainboard with red circle around PROG1 recovery pads"><br>
+      <sub><strong>4. Mainboard &amp; PROG1 Location</strong><br><code>Mirror v1.1 EVT rev A08</code> with <code>PROG1</code> circled beside the USB-C port.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/build-05-prog1-jumper.jpg" width="260" alt="Close-up of temporary jumper wire bridging the two PROG1 pads next to the SanDisk eMMC"><br>
+      <sub><strong>5. Temporary PROG1 Jumper</strong><br>Bridging the two <code>PROG1</code> pads next to the eMMC to enter USB Serial Download Mode.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/images/build-06-debian-tty1.jpg" width="260" alt="First Debian GNU/Linux 13 tty1 login prompt glowing through the mirror glass"><br>
+      <sub><strong>6. First Debian 13 Boot</strong><br>Native ARM64 Linux console booting directly on the original board.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3">
+      <img src="docs/images/build-07-display-calibration.jpg" width="280" alt="Full-height 1080 by 1920 portrait framebuffer alignment and color test on the mirror glass"><br>
+      <sub><strong>7. 1080 × 1920 Portrait Calibration</strong><br>Verifying 90° CCW rotation, 0–100 px edge framing, and RGBW colors through the two-way glass.</sub>
+    </td>
+  </tr>
+</table>
+
 ## Installing on your own mirror
 
 **Begin with [Start here: your own lululemon Mirror](docs/START_HERE.md).** It connects the hardware, operating-system, application and display steps in order, with a working checkpoint after each stage.

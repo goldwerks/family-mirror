@@ -14,6 +14,13 @@ EXCLUDED = {'.git', 'node_modules', '__pycache__'}
 HARDWARE_IMAGES = {
     'docs/images/prog1-detail.png': 'b147a70f829bafe7b6d2e5d42770b6977b09d58d3c7ba21b65988a4ded4c167a',
     'docs/images/prog1-location.jpg': '12a22d734e1e3dbbdf39e755fd51e370a1c9ab8fa25b44b8077e9bbe7534792b',
+    'docs/images/build-01-model-label.jpg': 'b3b2e8ac3c2437f9bd598a597c57b759a9d65a4109b1739826374a4cbc05d67c',
+    'docs/images/build-02-rear-internals.jpg': '59847204340f962888356b342ab4d905ec5e590d14544092ba2ca50aa4c0b14f',
+    'docs/images/build-03-panel-label.jpg': 'efd2d9f6ccaa19a7d8d315bed1996c9ec357961e93a2482228128a261ac90c90',
+    'docs/images/build-04-mainboard-prog1.jpg': '6169ca72c8900f5388821ff9ff0197806b2dae5075a6333d35fdef572b70b856',
+    'docs/images/build-05-prog1-jumper.jpg': '8a9a8934c0a55e2b180aa75a269434993e7f904a1f257a7e2123c935dc97da5a',
+    'docs/images/build-06-debian-tty1.jpg': '556ea2b70909fdaf3e8c462b2c37816578de7dea15df72c3d9dbdbf2720040be',
+    'docs/images/build-07-display-calibration.jpg': 'be60b6aaabf84d77fd045cadcf76cbbc8b08989966791207bd2d15fc683b8a87',
 }
 BINARY = {'.mp4', '.mov', '.mkv', '.jpg', '.jpeg', '.zip', '.gz', '.xz', '.img', '.deb', '.dll', '.exe', '.so', '.a', '.o', '.bin', '.pyc', '.dat'}
 PATTERNS = {
