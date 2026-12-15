@@ -6,14 +6,18 @@
   const display = document.querySelector('.mirror-display');
   if (!display) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const bakedSource = '/media/fullres-v1/aquarium-loop.mp4';
-  const bakedSourceUrl = new URL(bakedSource, location.href).href;
+  const sources = {
+    aquarium: { video: '/media/fullres-v1/aquarium-loop.mp4', poster: '/media/fullres-v1/aquarium-poster.jpg' },
+    'aquarium-static': { video: '/media/fullres-v1/aquarium-static-loop.mp4', poster: '/media/fullres-v1/aquarium-static-poster.jpg' }
+  };
+  const currentAsset = () => sources[document.body.dataset.style] || null;
+  let activeSource = '', activeSourceUrl = '';
   const healthInterval = 5000, stallLimit = 15000, recoveryCooldown = 30000, healthyReset = 30000;
-  let video, playPending = false, playInterrupted = false, restartQueued = false, pageActive = true;
+  let video, scene, playPending = false, playInterrupted = false, restartQueued = false, pageActive = true;
   let wasActive = false, playFailed = false, hasPlayed = false, playGeneration = 0;
   let healthTimer = null, lastMediaTime = null, lastProgressAt = 0, healthySince = null;
   let recoveryAttempts = 0, lastRecoveryAt = -Infinity;
-  const active = () => pageActive && document.body.dataset.style === 'aquarium' &&
+  const active = () => pageActive && Boolean(currentAsset()) &&
     document.body.classList.contains('style-motion-active') &&
     document.body.dataset.motion !== 'off' && !reduced.matches && !document.hidden && !document.querySelector('dialog[open]');
   const now = () => performance.now();
@@ -82,8 +86,9 @@
   }
 
   function sync() {
-    if (document.body.dataset.style === 'aquarium' && !video) {
-      const scene = document.createElement('div');
+    const asset = currentAsset();
+    if (asset && !video) {
+      scene = document.createElement('div');
       scene.className = 'aquarium-scene';
       scene.setAttribute('aria-hidden', 'true');
       video = document.createElement('video');
@@ -91,14 +96,14 @@
       video.loop = false;
       video.playsInline = true;
       video.preload = 'none';
-      video.poster = '/media/fullres-v1/aquarium-poster.jpg';
+      video.poster = asset.poster;
       video.setAttribute('tabindex', '-1');
       const showFrame = shown => {
         if (scene.classList.contains('has-video-frame') !== shown) {
           scene.classList.toggle('has-video-frame', shown);
         }
         // Suppress the live tint only for a frame from this known baked asset.
-        const baked = shown && video.currentSrc === bakedSourceUrl;
+        const baked = shown && video.currentSrc === activeSourceUrl;
         if (scene.classList.contains('has-baked-tint') !== baked) {
           scene.classList.toggle('has-baked-tint', baked);
         }
@@ -131,7 +136,15 @@
       resetProgress(true);
     }
     video.addEventListener('ended', replayEnded);
-    if (!video.hasAttribute('src')) video.src = bakedSource;
+    if (activeSource !== asset.video) {
+      activeSource = asset.video;
+      activeSourceUrl = new URL(asset.video, location.href).href;
+      video.poster = asset.poster;
+      video.src = asset.video;
+      playFailed = false;
+      hasPlayed = false;
+      resetProgress(true);
+    }
     video.playbackRate = document.body.dataset.motionLevel === 'subtle' ? .7 : 1;
     if (playPending) {
       if (playInterrupted || video.ended) restartQueued = true;

@@ -5,9 +5,9 @@
   "source_under_test": "staged release",
   "exit_code": 0,
   "summary": {
-    "tests": 179,
+    "tests": 191,
     "suites": 0,
-    "pass": 179,
+    "pass": 191,
     "fail": 0,
     "cancelled": 0,
     "skipped": 0,

@@ -1,6 +1,6 @@
 {
   "schema": "family-mirror-public-release-manifest-v1",
-  "release": "v0.2.0",
+  "release": "v0.3.0",
   "files": [
     {
       "path": ".gitattributes",
@@ -19,13 +19,13 @@
     },
     {
       "path": "change-events.mjs",
-      "bytes": 2189,
-      "sha256": "13049f03535607eb4ef07925a5abcff9e7b8ae829d02b8dac9cb052c9e5e6528"
+      "bytes": 2196,
+      "sha256": "d55146784ad71e6dd4d9750425dd297e79a0a453c20907b6cd390417ec7d882d"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 11163,
-      "sha256": "0159c00a9b48a6acc3d707c1c348297a188a24617988ff0a6088f80f99b30242"
+      "bytes": 12598,
+      "sha256": "59a5a5ed184c38f10a0501e1cd5716c28f86705f8432f9e2003c4c10cf0f9454"
     },
     {
       "path": "design-presets/aquarium/aquarium-phone.css",
@@ -474,13 +474,13 @@
     },
     {
       "path": "docs/DEVICE_SERVICES.md",
-      "bytes": 12789,
-      "sha256": "7592a59daef6a7fd3e98192c0eab8f2dfeab01255abba1d3dc6a8496781a71c0"
+      "bytes": 13348,
+      "sha256": "d81ca31fe256a1a47cfc8ffb3b0f498561e6a5f858cb87f7eae189a2b9d24a62"
     },
     {
       "path": "docs/DISPLAY_WRAP_FIX.md",
-      "bytes": 7527,
-      "sha256": "3004829ca49844e6829f745da875d0e0577d0a75067ed9e039852ae3f401f11f"
+      "bytes": 8565,
+      "sha256": "73f284f340b4a80fdc1f90364dbc71eeecbdb8a787b4c01ab8082405c2539e2c"
     },
     {
       "path": "docs/GRAPHICS_INVESTIGATION.md",
@@ -539,8 +539,8 @@
     },
     {
       "path": "docs/MEDIA.md",
-      "bytes": 6282,
-      "sha256": "2c0d9dd6032f1b426ec2aceb0a86ceb7ce854bb55daf325880bda370e086ad41"
+      "bytes": 6385,
+      "sha256": "5ba16fa3776c64d8d12953ac9bf057a20f5cded1cca326b1e062dfed1cd4deb2"
     },
     {
       "path": "docs/NATIVE_RUNTIME_SETUP.md",
@@ -559,13 +559,18 @@
     },
     {
       "path": "docs/RELEASE_GAPS.md",
-      "bytes": 3358,
-      "sha256": "84b8a457f946a6ca76a9c5241fd7c0c9507f319a3e96ae034ef0da10d4fd63ae"
+      "bytes": 3366,
+      "sha256": "b02b796db89480c63c70e68ab84113aafb65ff8821199c06df5e2ba14920e723"
     },
     {
       "path": "docs/releases/v0.1.0.md",
       "bytes": 3149,
       "sha256": "cf38846171c2f4bb822ba32d975ff061335fc0a6b11fd2d0990c6b5d1c931115"
+    },
+    {
+      "path": "docs/releases/v0.2.0.md",
+      "bytes": 4257,
+      "sha256": "53638cc0d04432bb68f46cb71f229920034fc19d090a3e968a7dba4630d493bc"
     },
     {
       "path": "docs/RELOAD_RECOVERY_FIX.md",
@@ -1098,6 +1103,36 @@
       "sha256": "c79a5bfb9b2e19ab9e03e1f09dd0a3aeecf0514ddb83f15ae32ca99b8665d0b0"
     },
     {
+      "path": "hardware-tools/linux/gesture-voice-v1/family-mirror-gesture.service",
+      "bytes": 419,
+      "sha256": "ce8620cdaee859a4649e8376ffec0b78be56eacc1adb5a78bdf8fba91310195a"
+    },
+    {
+      "path": "hardware-tools/linux/gesture-voice-v1/hand_pose.py",
+      "bytes": 10316,
+      "sha256": "87e72ecdf3f78ab6292d65e41872591abdde5b5418403add04770f62b279913b"
+    },
+    {
+      "path": "hardware-tools/linux/gesture-voice-v1/mirror_gesture_voice.py",
+      "bytes": 18451,
+      "sha256": "fd07037d77fab9077aed1954e195db0d27c8ff8f34b6724c5808e3e4ace08a93"
+    },
+    {
+      "path": "hardware-tools/linux/gesture-voice-v1/palm_detector.py",
+      "bytes": 6814,
+      "sha256": "49f90ec7c7ce157d21b2968afb4046baad37b8bb242a682fe0d20e12e2351a6e"
+    },
+    {
+      "path": "hardware-tools/linux/gesture-voice-v1/README.md",
+      "bytes": 2651,
+      "sha256": "dbc8c6267bdce502eda5d7b2f92d50cb352e89c74772e79cb285d86327e1a6ae"
+    },
+    {
+      "path": "hardware-tools/linux/gesture-voice-v1/test_gesture_voice.py",
+      "bytes": 4588,
+      "sha256": "eaf38fb5335fb67e92f595390c6cfa60d59edd0eb24aed29f9a31fcc18ce4add"
+    },
+    {
       "path": "hardware-tools/linux/gtk-opaque-runtime-v1.json",
       "bytes": 382,
       "sha256": "2f387162221496e09b48d8f5fc99674bb0e8db67af4ef01fb17dbc957adf5a5b"
@@ -1134,8 +1169,8 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/cached-overlay.c",
-      "bytes": 36541,
-      "sha256": "5042c85cab1745b5129b05b584aaf224a924ae35b1b49d52486d80fcedfb1ddc"
+      "bytes": 36582,
+      "sha256": "36ff25639ca617c1b3eb06762cfc26affdc421defd6361f03113fe333bc8c877"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/cached-overlay.h",
@@ -1304,23 +1339,23 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/live_common.py",
-      "bytes": 4394,
-      "sha256": "d640c8b5abf4bbd37c6974c1a7eb919eb91b8ae0e3872b97e6bc6fb664039b31"
+      "bytes": 4496,
+      "sha256": "4e974999a3dd9d91eccdd37ac2d5eedcb687784be1623bbfa26423a14f79c2b2"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/native-player.py",
-      "bytes": 8372,
-      "sha256": "778d06ef7289e337bd02b9905318dc30e96af5897757db2fe9c8653b56cc9d85"
+      "bytes": 8418,
+      "sha256": "3567c493ff18e61d1d786ff9410b300fbfd05ca54696c6e9d2c3e5da1d4983cf"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/native-ui-bridge.js",
-      "bytes": 2855,
-      "sha256": "f57472d22a8770ae9b0013d26d2a51453e7ec996baadc3782154ba733c4a9307"
+      "bytes": 2874,
+      "sha256": "91448eaa6ce449590641d9450c179732d58e341ca2a3de8b48807773d57218b1"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/native-ui.css",
-      "bytes": 2356,
-      "sha256": "f5bdb2f500d2de7f2c1ef8a86a1fd97a3bc6655b4c3e1f9d6aa047cdc75db934"
+      "bytes": 2383,
+      "sha256": "fc5e5f02531dfdb495a996ca2282441919e14fb04199affd3f3f9eb46ce1b26c"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/README.md",
@@ -1334,8 +1369,8 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/supervisor.py",
-      "bytes": 11650,
-      "sha256": "44eb930e7898da3a4b4e70371248f30a57c30b3a7bb76d0a6253d98194495985"
+      "bytes": 11765,
+      "sha256": "7ed5edc4425c6485698bc44240bcddd973f1fa6af19e686386a8110ade45746e"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/tests/run-offline-tests.sh",
@@ -1374,8 +1409,8 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/verify-player.py",
-      "bytes": 7077,
-      "sha256": "26835e662ade5c1de0cfe82cb788eb5b27534a255421eeedfc7d8fead7233fca"
+      "bytes": 7178,
+      "sha256": "95009dccbd869ec5f04f21257b343a2625cc2195bd4d4e2b40e43baba27b5672"
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/webkit-software-fix/evidence/caller-calls.json",
@@ -2039,8 +2074,8 @@
     },
     {
       "path": "lib.mjs",
-      "bytes": 11791,
-      "sha256": "95e78d1d1a8b00b72aa621ccf0c0ddb541999ba10ea615db1467a91917dd20ba"
+      "bytes": 11642,
+      "sha256": "5e43ef390a130ffd3bd1a85880e1fa3f5b27c35553fdf7c849dbcb66f5e2b004"
     },
     {
       "path": "LICENSE",
@@ -2065,27 +2100,27 @@
     {
       "path": "package-lock.json",
       "bytes": 10731,
-      "sha256": "a6f73ed6fe4b035e1705f3c523993b0575852d2a80db24ce31f93b91e604b852"
+      "sha256": "243f1853256e0b5713a32f8c474d9f64bfadc700d4ed7448fbb048ba77d2338c"
     },
     {
       "path": "package.json",
       "bytes": 377,
-      "sha256": "159fe457a369cae79c6ec4ea63b3b802364a3e82dbe2c8944338c5e99917c586"
+      "sha256": "b0b4205a504e6aad09caa964b14c6eb55e3baad978038654d3a9b3899db7e19b"
     },
     {
       "path": "phone-server.mjs",
-      "bytes": 11634,
-      "sha256": "9f8da1569b16402b2f63bc5697d502fa647aecf724f06cb6ff770a729928ec0d"
+      "bytes": 11733,
+      "sha256": "5759522590b311ceb4be9899330a067eead1a59c65fa11e000f5822c337b87d1"
     },
     {
       "path": "public/app.js",
-      "bytes": 72962,
-      "sha256": "8ff578b29a4e40c22151683573f678ed0a5241e85d28e08145847a3a6abb552c"
+      "bytes": 73810,
+      "sha256": "c92f18081a58262c53af4f3aa4d63dffb82e558bdf040a2163bd57c5f5d4fa70"
     },
     {
       "path": "public/index.html",
-      "bytes": 17280,
-      "sha256": "57741b0df0b06dfaad0805b84418d7bf0a52501968c9d0fa24073d2f9d41d082"
+      "bytes": 18629,
+      "sha256": "905ee0a1a9ba2a0032e642a9eac1f91b69fb4dd3d08b11f2e1dd4839080bc01c"
     },
     {
       "path": "public/media/SOURCE.md",
@@ -2109,13 +2144,13 @@
     },
     {
       "path": "public/phone.html",
-      "bytes": 9434,
-      "sha256": "011b93314d5b8e99e61593c1e091f394e25fe31219377bdaf49a28b25ac18acd"
+      "bytes": 9490,
+      "sha256": "2f96858c904f909df0c8bb27bfeee47796f971e7f3e4b170def3202da41e83a8"
     },
     {
       "path": "public/phone.js",
-      "bytes": 24242,
-      "sha256": "14a56d22d3235bcf0c6e9a489adb1e20f8f147d3ad4c2d984a02648878ff5045"
+      "bytes": 24437,
+      "sha256": "56860505a3714355bdb103f9357adb60aff9bbd072a427472e11e5ec2b51b0f3"
     },
     {
       "path": "public/setup.html",
@@ -2124,23 +2159,23 @@
     },
     {
       "path": "public/style.css",
-      "bytes": 48111,
-      "sha256": "716fa556f4d6f400054ee4e34f3324f3a61ceed2c7d86f1285ce65875021282f"
+      "bytes": 52305,
+      "sha256": "e2e2536401fd82dbc190bbb0d1e8840dcb0baf5359913373388fc07f951bb525"
     },
     {
       "path": "public/styles/aquarium-phone.css",
-      "bytes": 2317,
-      "sha256": "cb319d9fe65b30fc23a359c7a82ebe89a7f71531034c4ea340497b8b7dbd9c93"
+      "bytes": 2986,
+      "sha256": "8c223d440ee8f00ff48e8b7bb30e12cab28100067017e95075973640bfa419bf"
     },
     {
       "path": "public/styles/aquarium-scene.js",
-      "bytes": 6897,
-      "sha256": "301a84e9f1ddb3548fd30fccc8c05b4f275b09bc11382001696c89d849f918f7"
+      "bytes": 7346,
+      "sha256": "f307657700dc12c9b1e49ad4e72ed3b8992f5a1c15aaa10afa5372b73ca00dc5"
     },
     {
       "path": "public/styles/aquarium.css",
-      "bytes": 5580,
-      "sha256": "c6927d4c0f88c96877f033fce13976d8c22b922579baf4bbc669e9df94ae4eed"
+      "bytes": 7132,
+      "sha256": "e3056391ddcf59c0c6a2605f2918c69455e199b5f4479673b3a2263b64f93cc3"
     },
     {
       "path": "public/styles/controls.css",
@@ -2149,8 +2184,8 @@
     },
     {
       "path": "public/styles/controls.js",
-      "bytes": 6154,
-      "sha256": "a1d5f958832c6a7c739d449a786b10048894c5c633e332d767eba45298cd5fa9"
+      "bytes": 6287,
+      "sha256": "8b161e8b89d5302067d08d3f102910631b795e2dbbc20c90870d984856ac4916"
     },
     {
       "path": "public/styles/cyberpunk-retro-phone.css",
@@ -2274,18 +2309,28 @@
     },
     {
       "path": "public/styles/video-edge.css",
-      "bytes": 3200,
-      "sha256": "deb63c6edf27d9e835b565a0003342d5db99e50a91f1a9e52107b0116dec0d4c"
+      "bytes": 3328,
+      "sha256": "0727f39e1336a5dd4f841d68ba228ca1a1d72720e8146031b8f982e45b829e66"
+    },
+    {
+      "path": "public/surf.css",
+      "bytes": 6270,
+      "sha256": "ec73ce2e4d61b85d278cb55464be7b875287b0ee0a3e3069ea19f4e0248ca001"
+    },
+    {
+      "path": "public/surf.js",
+      "bytes": 12917,
+      "sha256": "4f87a69c2d359e3c2d37c0046b0babec7f71c5f997b32e4b31c882e791310acd"
     },
     {
       "path": "README.md",
-      "bytes": 14903,
-      "sha256": "839dd5aec8f56bc81a60b2b681e92bcf70358a6fbd93fbd30bf41135a297929f"
+      "bytes": 16862,
+      "sha256": "67e4c6027d9cf75a0a6ef886a2aab77731ef3d729deb63cf715863c93d425116"
     },
     {
       "path": "release-tools/admission.json",
-      "bytes": 21651,
-      "sha256": "6226213a3dd8743468b1ca81c37fc88a517a41d753f80646c2a762167d6127ed"
+      "bytes": 22191,
+      "sha256": "cd745bb5fb48f8378a46081bb25755a39e4ad2054f221f3db15888dabdd26993"
     },
     {
       "path": "release-tools/bootstrap-staged.mjs",
@@ -2339,8 +2384,8 @@
     },
     {
       "path": "release-tools/README.md",
-      "bytes": 5401,
-      "sha256": "1724f6713745be4dc8c6b8ed8f430798038ab1a84e663472e77181316069f89c"
+      "bytes": 5408,
+      "sha256": "147949940e99799a284cca192d36fa8a65dd8a8fa34cd03196616ff255d93fe6"
     },
     {
       "path": "release-tools/reload-recovery-update.json",
@@ -2354,8 +2399,8 @@
     },
     {
       "path": "release-tools/source-copy-receipt.json",
-      "bytes": 122724,
-      "sha256": "3c8de7303f1b95e362a6d57a964c449b96812d433c92194d8a50458f728f1b88"
+      "bytes": 126440,
+      "sha256": "f31e04863ac4d0b0d86b231520d46f026efbde546b4aaf20ef5ebdd48c73c9a1"
     },
     {
       "path": "release-tools/source-freeze.json",
@@ -2364,18 +2409,23 @@
     },
     {
       "path": "release-tools/stage.py",
-      "bytes": 12229,
-      "sha256": "f17d0d17e0ae42f8df710dce9c491f434008cfdc8ccde7f9198aa1df675a2fee"
+      "bytes": 12407,
+      "sha256": "cd2398ef7875ee4fa724eff8f2619c4506e571cf9daa79484064628867a083ad"
     },
     {
       "path": "release-tools/test-report.json",
       "bytes": 308,
-      "sha256": "5e80f0e5dfe8244f74c6cd020bfcd244f8b95b1ec31fbb0db0dc66eacee3bcf8"
+      "sha256": "7ca10aff3c4c3123d2ce902fab1b46f2363bab5ae89dad7ba768cfe8be4edf4f"
     },
     {
       "path": "release-tools/v0.2.0-publication.json",
       "bytes": 1164,
       "sha256": "5db143edc9e3b4a754a0b9e588644f31b868be40cf85dc878a02c9e875e8f523"
+    },
+    {
+      "path": "release-tools/v0.3.0-publication.json",
+      "bytes": 704,
+      "sha256": "492d7d52c37cd7ea2d3f0f545fd15e8ab3cc25262e700fbdc1b5397a3fe5abd3"
     },
     {
       "path": "release-tools/validation-report.json",
@@ -2394,8 +2444,8 @@
     },
     {
       "path": "RELEASE_NOTES.md",
-      "bytes": 4257,
-      "sha256": "53638cc0d04432bb68f46cb71f229920034fc19d090a3e968a7dba4630d493bc"
+      "bytes": 6165,
+      "sha256": "a69812b8230583a84e07fcd389fb76ae013d2acf7f858dc4a44ae6e823ce0301"
     },
     {
       "path": "SECURITY.md",
@@ -2404,13 +2454,13 @@
     },
     {
       "path": "server.mjs",
-      "bytes": 31953,
-      "sha256": "b4262e5da83992f4ee40b030894ddd5535aee09b4c6f783a17aa8f20d47059fc"
+      "bytes": 33366,
+      "sha256": "a4a90452f98436a3899b0985e9dec2ac12e5a1a7ffb105d086a8f0992b3199cd"
     },
     {
       "path": "Start Mirror.ps1",
-      "bytes": 2379,
-      "sha256": "2fbf49112bf3a4ea6312949ebfb2dcc7b8818cb03059603f3ca1e44333bfd31a"
+      "bytes": 2380,
+      "sha256": "f3f4b5197f7260f2786e7b29bf76ec5bb2f6e9a960f68d7253fd5fd3a76edef5"
     },
     {
       "path": "static-file.mjs",
@@ -2426,6 +2476,11 @@
       "path": "storage.mjs",
       "bytes": 2441,
       "sha256": "f7a470b3b7170bd5bf1c155d7128e65e495dba6ab98237cb9792babaf97052bc"
+    },
+    {
+      "path": "surf.mjs",
+      "bytes": 38996,
+      "sha256": "d08ab7b84cc1fcb305312ea5c2fa78c503864da6458bb781dcd2db15496aee36"
     },
     {
       "path": "test/all-day-normalization.test.mjs",
@@ -2446,6 +2501,11 @@
       "path": "test/calendar-labels.test.mjs",
       "bytes": 8161,
       "sha256": "cea8563a97a141ec8d28aaa0661adf947fd2b21dfbe965fcaabf3cd610609678"
+    },
+    {
+      "path": "test/calendar-overlap.test.mjs",
+      "bytes": 6363,
+      "sha256": "24eb7ae2ad64c442c07564ac2ec7133b5a5091df506de58ccc3e672e435901d7"
     },
     {
       "path": "test/chore-timers.test.mjs",
@@ -2489,8 +2549,8 @@
     },
     {
       "path": "test/phone-control.test.mjs",
-      "bytes": 13438,
-      "sha256": "afe8edf47d0531fa19ae067fba2463cee4a7a87bc99b425755176c41a1bc5042"
+      "bytes": 13357,
+      "sha256": "04a2bde6db90edeaafa2b1f86896bf108df191c9d61fbd7cab63e8248ba39bbe"
     },
     {
       "path": "test/static-media.test.mjs",
@@ -2498,9 +2558,19 @@
       "sha256": "55882b0b52814fd2fc459f8ec563395a79dad831742cc95902ac51128e579223"
     },
     {
+      "path": "test/surf-ui.test.mjs",
+      "bytes": 8366,
+      "sha256": "c63e30784adb0f3a65d75d2c32a5e060f196137f94507ff6d05b56c25002f747"
+    },
+    {
+      "path": "test/surf.test.mjs",
+      "bytes": 21129,
+      "sha256": "7082d6c4d5119dfb185127381907e4743bb035d84e3bb4b8a35cd43a76b5dc09"
+    },
+    {
       "path": "test/weather-cache.test.mjs",
-      "bytes": 7613,
-      "sha256": "56c2b071249421cc102985ac92c52c71e06d284b200f0d30fb72c721dcfb0f48"
+      "bytes": 9455,
+      "sha256": "d9e2005f201aa2361ce25afce0183c3768a58469c3398407357b7b0257909788"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -2508,8 +2578,8 @@
       "sha256": "fae7fc6d2efdca152253cc68a49493db71a6d3eeb2bb6580bd3bd7d1c6deaf30"
     }
   ],
-  "file_count": 501,
-  "total_bytes": 5374762,
+  "file_count": 515,
+  "total_bytes": 5541610,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",

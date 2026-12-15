@@ -7,7 +7,7 @@ $alreadyRunning = $false
 try { $health = Invoke-RestMethod -Uri "$mirrorUrl/health" -TimeoutSec 2; $alreadyRunning = $health.app -eq 'FamilyMirror' } catch {}
 if (-not $alreadyRunning) {
     $mirrorNode = (Get-Command node.exe -ErrorAction Stop).Source
-    if (-not (Test-Path -LiteralPath (Join-Path $mirrorRoot 'node_modules/google-auth-library'))) { throw 'Run npm install in the MagicMirror folder first.' }
+    if (-not (Test-Path -LiteralPath (Join-Path $mirrorRoot 'node_modules/google-auth-library'))) { throw 'Run npm install in the FamilyMirror folder first.' }
     New-Item -ItemType Directory -Force -Path $mirrorData | Out-Null
     $scriptPath = Join-Path $mirrorRoot 'server.mjs'
     # Phone controls are offered only on an active Windows Private network.

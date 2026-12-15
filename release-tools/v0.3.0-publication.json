@@ -1,0 +1,17 @@
+{
+  "schema": "family-mirror-numbered-source-release-v1",
+  "version": "v0.3.0",
+  "date": "2026-12-14",
+  "previous_tag": "v0.2.0",
+  "previous_release_notes": "../docs/releases/v0.2.0.md",
+  "features_added": [
+    "combined weather, surf, tide, water-quality, and US AQI alert pill",
+    "cross-calendar timed meeting overlap alert",
+    "7-column week view, streamlined 3-view calendar cycle, and hidden event counts",
+    "3-second ease-out display wake fade and instant calendar view switching",
+    "on-device MediaPipe LiteRT open-palm -> next calendar view gesture service"
+  ],
+  "installer_logic_changed": false,
+  "credentials_or_binaries_added": false,
+  "reference_mirror_verified": true
+}

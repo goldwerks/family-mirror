@@ -1,5 +1,5 @@
 // A stream carries invalidation hints only. Its heartbeat never fetches application data.
-const DOMAINS=new Set(['chores','display','calendar','weather','settings','phones','oura']);
+const DOMAINS=new Set(['chores','display','calendar','weather','settings','phones','oura','surf']);
 export function createChangeEvents({heartbeatMs=25000}={}) {
   const clients=new Set();let timer=null,closed=false;
   function remove(client) {

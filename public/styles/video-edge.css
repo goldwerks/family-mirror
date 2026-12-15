@@ -3,7 +3,7 @@
    A solid black 12px outer band brings the aperture inward on every side.
    Its 80px corner radius joins the sides with a 4px inward-only fade.
    No filter, mask, blur, animation, extra media element or forced GPU layer. */
-body:is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"]) .mirror-display::after {
+body:is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"], [data-style="aquarium-static"]) .mirror-display::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -28,14 +28,14 @@ body:is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digit
 /* The native UI is rotated CCW. Its logical rightmost column maps to the
    physical first row, which the unchanged compositor requires to stay clear.
    Leave that single pixel untouched rather than weakening the alpha guard. */
-body[data-native-video="1"]:is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"]) .mirror-display::after {
+body[data-native-video="1"]:is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"], [data-style="aquarium-static"]) .mirror-display::after {
   right: 1px;
 }
 
 /* This versioned page uses only media/fullres-v1 videos and masked posters. */
-body[data-video-edge="baked-fullres-v1"]:is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"]) .mirror-display::after { content: none !important; }
+body[data-video-edge="baked-fullres-v1"]:is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"], [data-style="aquarium-static"]) .mirror-display::after { content: none !important; }
 
 body[data-video-edge="baked-fullres-v1"][data-style="ocean"] .ocean-scene::after { display:none !important; }
 
 /* Black while a masked poster is loading; never paint the native UI backing. */
-body[data-video-edge="baked-fullres-v1"]:not([data-native-video="1"]):is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"]) :is(.mirror-display,.ocean-scene,.cyberpunk-scene,.digital-rise-scene,.deep-sea-scene,.aquarium-scene) { background-color:#000 !important; }
+body[data-video-edge="baked-fullres-v1"]:not([data-native-video="1"]):is([data-style="ocean"], [data-style="cyberpunk-retro"], [data-style="digital-rise"], [data-style="deep-sea"], [data-style="aquarium"], [data-style="aquarium-static"]) :is(.mirror-display,.ocean-scene,.cyberpunk-scene,.digital-rise-scene,.deep-sea-scene,.aquarium-scene) { background-color:#000 !important; }

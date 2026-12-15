@@ -1,0 +1,18 @@
+[Unit]
+Description=Family Mirror local camera open-palm calendar gesture
+After=network.target family-mirror.service camhub.service
+Wants=family-mirror.service
+
+[Service]
+Type=simple
+User=mirror
+Group=video
+Nice=10
+ExecStart=/usr/bin/python3 -B /usr/local/lib/family-mirror/gesture-voice-v1/mirror_gesture_voice.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

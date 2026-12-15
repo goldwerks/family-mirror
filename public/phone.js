@@ -112,7 +112,7 @@
     source.addEventListener('ready',()=>{if(liveSource!==source)return;if(recoveryTimer!==null)clearTimeout(recoveryTimer);recoveryTimer=null;queueRefresh();window.dispatchEvent(new CustomEvent('mirror-oura-change'));});
     source.addEventListener('change',event=>{
       if(liveSource!==source)return;
-      try{const change=JSON.parse(event.data);if(Array.isArray(change.domains)){if(change.domains.some(domain=>domain==='chores'||domain==='display'))queueRefresh();if(change.domains.includes('oura'))window.dispatchEvent(new CustomEvent('mirror-oura-change'));}}catch{/* Ignore malformed notices. */}
+      try{const change=JSON.parse(event.data);if(Array.isArray(change.domains)){if(change.domains.some(domain=>domain==='chores'||domain==='display'||domain==='weather'))queueRefresh();if(change.domains.includes('oura'))window.dispatchEvent(new CustomEvent('mirror-oura-change'));}}catch{/* Ignore malformed notices. */}
     });
     source.addEventListener('error',()=>{
       if(liveSource!==source)return;
@@ -142,6 +142,7 @@
     $('#pair-panel').hidden=state.paired;$('#chores-panel').hidden=!state.paired||page!=='chores';$('#add-chore').hidden=!state.paired||page!=='chores';
     $('#phone-tabs').hidden=!state.paired;$('#mirror-settings-panel').hidden=!state.paired||page!=='settings';setText('#page-title',page==='settings'&&state.paired?'Mirror settings':'Chores');
     document.querySelectorAll('[data-page]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.page===page)));
+    if($('#weather-notice'))message('#weather-notice',state.paired&&state.weather?.stale?'Mirror weather is showing the last available forecast (retrying every 30 min).':'');
     if(!state.paired){if($('#phone-chores').childElementCount)$('#phone-chores').replaceChildren();choreLabels.clear();updateDisabled();return;}
     renderDisplay();
     const now=Date.now();

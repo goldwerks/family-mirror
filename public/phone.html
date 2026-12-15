@@ -23,8 +23,8 @@
   <link rel="stylesheet" href="/styles/deep-sea-phone.css">
   <link rel="stylesheet" href="/styles/aquarium-phone.css">
   <link rel="stylesheet" href="/oura.css">
-  <script src="/styles/controls.js?v=simple-art-v1" defer></script>
-  <script src="/phone.js" defer></script>
+  <script src="/styles/controls.js?v=aquarium-static-v1" defer></script>
+  <script src="/phone.js?v=weather-status-v1" defer></script>
   <script src="/oura.js?v=incremental-cards-v1" defer></script>
 </head>
 <body>
@@ -34,6 +34,7 @@
       <button id="add-chore" type="button" class="primary" hidden>+ Add chore</button>
     </header>
     <div class="connection-bar"><p id="connection-status" role="status">Connecting to your mirror…</p><button id="retry-connection" type="button" hidden>Retry</button></div>
+    <p id="weather-notice" class="list-notice" role="status" hidden></p>
     <nav id="phone-tabs" class="page-tabs" aria-label="Home controls" hidden>
       <button type="button" data-page="chores" aria-pressed="true">Chores</button>
       <button type="button" data-page="settings" aria-pressed="false">Mirror settings</button>
@@ -69,7 +70,7 @@
           <select id="mirror-style" aria-describedby="mirror-style-description"></select>
           <p id="mirror-style-description" class="field-help"></p>
           <label for="mirror-calendar-view">Calendar</label>
-          <select id="mirror-calendar-view"><option value="today">Today</option><option value="today-tomorrow">Today + Tomorrow</option><option value="three-days">3 days</option><option value="upcoming">Week</option></select>
+          <select id="mirror-calendar-view"><option value="today">Today</option><option value="today-tomorrow">Today + Tomorrow</option><option value="upcoming">Week</option></select>
           <label class="motion-control"><input id="mirror-motion" type="checkbox"> Animated details</label>
           <label for="mirror-motion-level">Motion</label>
           <select id="mirror-motion-level"><option value="subtle">Subtle</option><option value="lively">Lively</option></select>

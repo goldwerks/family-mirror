@@ -27,6 +27,7 @@ expected_media = {
     'digital-rise':'/home/mirror/family-mirror/public/media/fullres-v1/digital-rise-loop.mp4',
     'deep-sea':'/home/mirror/family-mirror/public/media/fullres-v1/deep-sea-loop.mp4',
     'aquarium':'/home/mirror/family-mirror/public/media/fullres-v1/aquarium-loop.mp4',
+    'aquarium-static':'/home/mirror/family-mirror/public/media/fullres-v1/aquarium-static-loop.mp4',
 }
 assert NATIVE_BACKGROUNDS == expected_media
 suffix = (' ! qtdemux ! h264parse ! v4l2slh264dec '

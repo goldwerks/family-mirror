@@ -1,0 +1,237 @@
+/* Combined Weather (left) + El Porto/MB Surf (right) pill inside the shallow
+   112px header. Air & water temps share the same font size; swell height carries
+   the 4-tier color grade (red/yellow/green/blue) with a neutral pill outline. */
+body[data-style] .mirror-display .mirror-header {
+  grid-template-columns: minmax(0, 1fr) 532px;
+  gap: 16px;
+}
+
+.mirror-display .weather-surf {
+  align-self: stretch;
+  min-width: 0;
+  height: 100%;
+  padding: 6px 14px;
+  display: grid;
+  grid-template-columns: 234px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  border-radius: 18px;
+  border: 1px solid #ffffff16;
+  background: rgba(255, 255, 255, .04);
+  color: var(--text, #f5f5f7);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Left half: Air + Water temps side-by-side at identical size, condition & range below. */
+body[data-style] .mirror-display .mirror-header .weather-surf .weather {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  height: 100%;
+  padding-right: 12px;
+  border-right: 1px solid #ffffff18;
+  text-align: left;
+  font-size: 15px;
+  line-height: 17px;
+}
+
+.mirror-display .weather-temps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 10px;
+  align-items: end;
+  margin-bottom: 2px;
+}
+.mirror-display .weather-temps:has([data-aqi-alert]:not([hidden])) {
+  grid-template-columns: 28px repeat(2, minmax(0, 1fr));
+  column-gap: 6px;
+}
+
+.mirror-display .temp-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.mirror-display .temp-label {
+  font-size: 10px;
+  line-height: 11px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--muted, #a9adb6);
+  margin-bottom: 1px;
+  text-align: center;
+}
+
+body[data-style] .mirror-display .mirror-header .weather-surf .weather-symbol {
+  display: none !important;
+  animation: none !important;
+}
+
+body[data-style] .mirror-display .mirror-header .weather-surf .weather-temperature,
+.mirror-display .weather-surf .water-temperature {
+  font-size: 38px;
+  line-height: 38px;
+  font-weight: 550;
+  letter-spacing: -.045em;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.mirror-display .weather-surf .water-temperature {
+  color: #9ed8e8;
+}
+
+.mirror-display .weather-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mirror-display .weather-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mirror-display .water-alert,
+.mirror-display .aqi-alert {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 800;
+  border: 3px solid transparent;
+}
+.mirror-display .water-alert {
+  margin-right: 39px;
+}
+.mirror-display .aqi-alert {
+  align-self: end;
+  margin-bottom: 5px;
+}
+.mirror-display .water-alert[hidden],
+.mirror-display .aqi-alert[hidden] { display: none !important; }
+.mirror-display .water-alert[data-status="caution"],
+.mirror-display .aqi-alert[data-status="caution"] {
+  color: #fde38a;
+  border-color: #f2cf5b;
+  background: rgba(242, 207, 91, .20);
+}
+.mirror-display .water-alert[data-status="warning"],
+.mirror-display .aqi-alert[data-status="warning"] {
+  color: #ffc2c2;
+  border-color: #f06e6e;
+  background: rgba(240, 110, 110, .26);
+}
+
+body[data-style] .mirror-display .mirror-header .weather-surf #weather-condition {
+  font-size: 15px;
+  line-height: 17px;
+  color: var(--text, #f5f5f7);
+  opacity: .9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-style] .mirror-display .mirror-header .weather-surf #weather-range {
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--muted, #a9adb6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-style] .mirror-display .mirror-header .weather-surf .weather:has(.weather-error:not([hidden])) .weather-temperature,
+body[data-style] .mirror-display .mirror-header .weather-surf .weather:has(.weather-error:not([hidden])) .water-temperature {
+  font-size: 32px;
+  line-height: 32px;
+}
+body[data-style] .mirror-display .mirror-header .weather-surf .weather-error {
+  font-size: 12px;
+  line-height: 14px;
+  margin: 0;
+}
+
+/* Right half: color-graded surf height, swell direction + degrees + period, L & H tides. */
+.mirror-display .surf-section {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.mirror-display .surf-row {
+  min-width: 0;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mirror-display .surf-height {
+  font-size: 32px;
+  line-height: 34px;
+  font-weight: 550;
+  letter-spacing: -.035em;
+  color: var(--text, #f5f5f7);
+}
+
+.mirror-display .surf-swell {
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--text, #f5f5f7);
+  opacity: .92;
+}
+
+.mirror-display .surf-tide {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--muted, #a9adb6);
+}
+
+/* 4-tier color grading on surf height only (pill outline stays neutral). */
+.mirror-display .weather-surf[data-grade="red"] .surf-height { color: #f06e6e; }
+.mirror-display .weather-surf[data-grade="yellow"] .surf-height { color: #f2cf5b; }
+.mirror-display .weather-surf[data-grade="green"] .surf-height { color: #54dd8e; }
+.mirror-display .weather-surf[data-grade="blue"] .surf-height { color: #4ec0ff; }
+
+.mirror-display .weather-surf[data-stale="true"] .surf-tide {
+  color: #e2c89b;
+}
+
+/* Base Style 1 on the physical mirror stays pure black behind its neutral outline. */
+body.display-mode[data-style="base-style-1"] .mirror-display .weather-surf {
+  background: transparent;
+  box-shadow: none;
+  border-color: #ffffff14;
+}
+
+/* Transparent-header video styles keep dark readable backing underneath. */
+body[data-style="deep-sea"] .mirror-display .weather-surf,
+body[data-style="aquarium"] .mirror-display .weather-surf,
+body[data-style="ocean"] .mirror-display .weather-surf,
+body[data-style="cyberpunk-retro"] .mirror-display .weather-surf,
+body[data-style="digital-rise"] .mirror-display .weather-surf {
+  background: rgba(6, 16, 27, .52);
+  border-color: #6da6ab38;
+}

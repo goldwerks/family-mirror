@@ -19,7 +19,7 @@ export function defaultPhoneHost() {
 }
 
 // Paired phones receive chores, display controls and safe Oura summaries, never credentials or Google data.
-export async function createPhoneServer({host,port=8793,store,publicDirectory,getChores,mutateChores,getDisplay,mutateDisplay,getOura=()=>({configured:false,accounts:[]}),refreshOura=async()=>getOura(),onDevicesChanged=()=>{},clock=Date.now}) {
+export async function createPhoneServer({host,port=8793,store,publicDirectory,getChores,mutateChores,getDisplay,mutateDisplay,getWeatherStatus=()=>({stale:false,updatedAt:null}),getOura=()=>({configured:false,accounts:[]}),refreshOura=async()=>getOura(),onDevicesChanged=()=>{},clock=Date.now}) {
   if(!isIPv4(host)||host==='0.0.0.0')throw fail('Choose the computer\'s home-network IPv4 address.');
   if(!Number.isInteger(port)||port<0||port>65535)throw fail('Choose a valid phone control port.');
   const saved=store.read('phone.dat',{devices:[]},true);
@@ -47,7 +47,7 @@ export async function createPhoneServer({host,port=8793,store,publicDirectory,ge
     if(clock()-Date.parse(device.lastSeenAt)>=3600000){device.lastSeenAt=new Date(clock()).toISOString();persist();}
     return device;
   }
-  function state(device) {return device?{paired:true,csrfToken:device.csrf,...getChores(),display:getDisplay()}:{paired:false};}
+  function state(device) {return device?{paired:true,csrfToken:device.csrf,...getChores(),display:getDisplay(),weather:getWeatherStatus()}:{paired:false};}
   async function body(req) {
     if(!req.headers['content-type']?.startsWith('application/json'))throw fail('Send JSON.',415);
     let size=0;const chunks=[];
@@ -127,7 +127,7 @@ export async function createPhoneServer({host,port=8793,store,publicDirectory,ge
   origin=`http://${host}:${server.address().port}`;
   return {
     server,origin,
-    notify(domains){changeEvents.publish(domains.filter(domain=>domain==='chores'||domain==='display'||domain==='oura'));},
+    notify(domains){changeEvents.publish(domains.filter(domain=>domain==='chores'||domain==='display'||domain==='oura'||domain==='weather'));},
     info(){prune();return {enabled:true,url:origin+'/phone',pairedDevices:devices.map(({id,name,createdAt,lastSeenAt})=>({id,name,createdAt,lastSeenAt}))};},
     issueCode(){const code=String(randomInt(1000000)).padStart(6,'0'),expiresAt=clock()+PAIR_MS;pairing={hash:hash(code),expiresAt};return {code,expiresAt:new Date(expiresAt).toISOString(),url:origin+'/phone'};},
     revoke(input){

@@ -1,8 +1,20 @@
 # FamilyMirror
 
-A private calendar, weather and chores dashboard for a repurposed lululemon Mirror. This project keeps the original i.MX8M Mini processor board and drives a native **1080 × 1920** interface with transparent, rounded panels over animated video.
+My wife and I have a fairly busy life with a newborn, and we needed a simple way to stay organized so we could both work out, surf or swim, and get our jobs done. I thought a large calendar hanging in the living room would keep us on the same page, as long as it stayed minimal and easy to use. I wanted the mirror as large as possible with a great fit and finish, and the easiest way to do that was to take the hardware from Lululemon's Mirror, bridge the two PROG1 pads, and install Linux on it.
 
-**[Download v0.2.0](https://github.com/goldwerks/family-mirror/releases/tag/v0.2.0)** · [Release notes](RELEASE_NOTES.md) · [Installation guide](docs/START_HERE.md)
+I scoured the internet and saw a software-only takeover was possible. Once I scoped out the features I wanted, it was clear everything would work just fine on the original hardware. I think the only reason to rip out the original internals is if they actually can't get you to your final result.
+
+The mirror itself stays pretty straightforward: multiple Google Calendars, surf and ocean data, and a simple household chores list. My wife loves fishtanks, so I also got 24fps video working so the mirror can be swapped to something a bit more lively whenever she wishes. I researched an IR frame to make it a touchscreen, but in the end I went with a phone web page to control it (plus holding up a palm to switch calendar views). I didn't want to constantly clean smudges and fingerprints off the mirror.
+
+This was a super fun project, I hope it can be helpful to someone else, enjoy!
+
+-Dmitriy Golovinov
+
+---
+
+**[Download v0.3.0](https://github.com/goldwerks/family-mirror/releases/tag/v0.3.0)** · [Release notes](RELEASE_NOTES.md) · [Installation guide](docs/START_HERE.md)
+
+A private calendar, weather and chores dashboard for a repurposed lululemon Mirror. This project keeps the original i.MX8M Mini processor board and drives a native **1080 × 1920** interface with transparent, rounded panels over animated video.
 
 On the tested BOE Mirror V1.1, the native video path reaches approximately **24 advancing video frames per second** while the clock, calendar and chores remain live. The latest retained Aquarium reload test also used **1080 × 1920 video**, reporting **24.0075 advancing buffers/s** with no skipped generations. Current media recipes target **1080 × 1920**, including the rounded black edge baked into the video; the compositor retains support for older half-size assets. This is a device-specific source release, not a universal firmware image or one-click conversion kit.
 
@@ -27,12 +39,12 @@ The [owner's installation reconstruction](docs/INSTALLATION_RECONSTRUCTION.md) d
 ## What it does
 
 - Combines read-only Google calendars, including shared schedules; events are still edited in Google Calendar.
-- Offers Today, Today + Tomorrow, three-day and week views, compact all-day events and smaller finished appointments.
+- Offers Today, Today + Tomorrow, and 7-column Week views, compact all-day events, cross-calendar meeting overlap alerts, and smaller finished appointments.
 - Highlights the next timed meeting with a steady brighter outline when no timed meeting is in progress. All-day events do not receive that treatment. Calendar reads follow the server cache deadline.
 - Shares one-off and repeating chores with paired phones. Completing a repeating chore starts its next interval; it stays out of the main list until 24 hours before it is due. The phone's Timers view keeps every running timer manageable.
-- Shows a synchronized clock, weather and a daily Buddhist quote. Weather requests are cached for twelve hours.
+- Shows a synchronized clock, combined weather/surf/tide/water-temp pill with conditional US AQI and beach water-quality alerts (currently configured for South Bay Los Angeles / El Porto & Manhattan Beach), and a daily Buddhist quote. Weather requests are cached for twelve hours (with 30-minute retries on network failures, surfacing any stale-forecast notice in the phone app rather than on the mirror glass).
 - Shows two Oura accounts side by side: readiness, steps, sleep duration/score, estimated wake-ups and daytime stress. Only changed values update.
-- Includes original-board camera motion wake, brightness control and a direct USB management network. Wi-Fi operation remains independent of the USB cable.
+- Includes original-board camera motion wake (with a 3-second ease-out wake fade), on-device MediaPipe open-palm calendar view cycling (`hardware-tools/linux/gesture-voice-v1/`), brightness control, and a direct USB management network. Wi-Fi operation remains independent of the USB cable.
 - Lets a phone change the mirror's appearance and supported display settings. The phone's own theme is independent.
 - Runs locally with Node.js. Home Assistant and a cloud-hosted application server are not required.
 
@@ -91,6 +103,7 @@ Phone controls use a separate listener, normally port 8793, with pairing, sessio
 | Digital Rise | Cyan squares and short trails rising through deep navy |
 | Deep Sea | A 16-shot, roughly 4¾-minute dark Jellyfish sequence from twelve 4K sources |
 | Aquarium | Five distinct dark aquarium takes in a 5½-minute sequence |
+| Aquarium Static | Steady center-framed 25-minute deep-reef aquarium loop |
 
 Motion can be disabled and respects reduced-motion, hidden-page, dialog and display-power states. Video styles use one baked background; phone themes do not load the video.
 

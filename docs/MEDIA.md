@@ -15,6 +15,7 @@ Create `public/media/fullres-v1/` in the application folder. Copy only the compl
 | Digital Rise | `digital-rise-loop.mp4` | `digital-rise-poster.jpg` | 16 seconds |
 | Deep Sea | `deep-sea-loop.mp4` | `deep-sea-poster.jpg` | 284.5 seconds / 4:44.5 |
 | Aquarium | `aquarium-loop.mp4` | `aquarium-poster.jpg` | 330 seconds / 5:30 |
+| Aquarium Static | `aquarium-static-loop.mp4` | `aquarium-static-poster.jpg` | 1500 seconds / 25:00 |
 
 The browser uses URLs under `/media/fullres-v1/`; the native player uses the matching fixed paths under `/home/mirror/family-mirror/public/media/fullres-v1/`. That native root assumes the documented original-board setup. Do not change only one side of the path contract when adapting it.
 

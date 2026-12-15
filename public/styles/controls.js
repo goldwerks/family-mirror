@@ -9,7 +9,8 @@
     'cyberpunk-retro': { name: 'Cyberpunk Retro', description: 'Neon wireframe mountains and sweeping valleys on a black background.' },
     'digital-rise': { name: 'Digital Rise', description: 'Cyan pixels and soft light trails rising through deep navy glass.' },
     'deep-sea': { name: 'Deep Sea · Jellyfish', description: 'Colorful jellyfish drifting through near-black water behind the smaller glass pills.' },
-    'aquarium': { name: 'Aquarium', description: 'Reef fish and coral scenes behind translucent reading pills.' }
+    'aquarium': { name: 'Aquarium', description: 'Reef fish and coral scenes behind translucent reading pills.' },
+    'aquarium-static': { name: 'Aquarium Static', description: 'Steady center-framed reef tank behind translucent reading pills.' }
   };
   // Both the mirror controls and local appearance menus use this one catalog.
   document.querySelectorAll('[data-style-select], #mirror-style').forEach(select => {

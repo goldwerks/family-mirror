@@ -1,12 +1,23 @@
 # Changelog
 
+## v0.3.0 - 2026-12-14
+
+- Added combined weather + surf/tide/water-temperature pill with conditional US AQI and beach water-quality / 72-hour rain runoff `!` alerts (`surf.mjs`, `public/surf.js`, `public/surf.css`, currently configured for South Bay Los Angeles / El Porto & Manhattan Beach).
+- Added cross-calendar timed meeting-overlap alerts, a 7-column Week view, streamlined 3-view calendar cycle (`Today`, `Today + Tomorrow`, `Week`), hidden event counts, and a `3.0 s` display wake fade.
+- Added on-device MediaPipe LiteRT open-palm gesture cycling (`hardware-tools/linux/gesture-voice-v1/`, `family-mirror-gesture.service`) sharing `camhub` only while awake, with zero microphone capture or cloud traffic.
+- Added **Aquarium Static** (`aquarium-static`) full-resolution native video background theme support alongside the original 5-shot **Aquarium** theme.
+- Moved stale-weather notices off the mirror glass into the paired phone app and shortened failed weather-fetch retries from 12 hours to 30 minutes (keeping successful forecasts cached for 12 hours).
+- Hardened loopback session caps, constant-time UTF-8 token checks, streaming upstream response bounds, and gesture client session reuse.
+- Documented the occasional i.MX8M Mini `eLCDIF` (`mxsfb`) scanout phase-wrap quirk and phone theme-toggle recovery in [DISPLAY_WRAP_FIX.md](docs/DISPLAY_WRAP_FIX.md).
+- See [v0.3.0 release notes](RELEASE_NOTES.md).
+
 ## v0.2.0 - 2026-12-11
 
 - Published the matching BOE Mirror V1.1 installer, recovered laptop source, confirmed wiring reference and stock-to-dashboard instructions.
 - Included current Oura, camera wake, USB networking, phone/UI behavior and full-resolution media recipes.
 - Included the native overlay wrapping and reload-recovery fixes, with separate device evidence and passing installer CI/build records.
 - Aligned package, lockfile, staging and manifest version metadata. Runtime behavior and dependency versions were unchanged by release packaging.
-- See [v0.2.0 release notes](RELEASE_NOTES.md). The development snapshots below preserve the implementation sequence; their then-missing components are superseded by this release. [v0.1.0 notes](docs/releases/v0.1.0.md) remain historical.
+- See [v0.2.0 release notes](docs/releases/v0.2.0.md). The development snapshots below preserve the implementation sequence; their then-missing components are superseded by this release. [v0.1.0 notes](docs/releases/v0.1.0.md) remain historical.
 
 ## Development snapshot - matching-hardware stock installer
 
@@ -73,4 +84,4 @@
 
 ## v0.1.0 - public source preview
 
-See [the original release notes](RELEASE_NOTES.md). The tag preserves the initial audited source snapshot and its stated limitations.
+See [the original release notes](docs/releases/v0.1.0.md). The tag preserves the initial audited source snapshot and its stated limitations.

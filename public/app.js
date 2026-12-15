@@ -203,15 +203,41 @@
     }
     return next;
   }
+  function overlappingMeetingKeys(now) {
+    const timed = (agenda?.events || [])
+      .filter(event => !event.allDay)
+      .map(event => ({
+        key: meetingKey(event),
+        start: Date.parse(event.start),
+        end: Date.parse(event.end),
+        source: `${event.accountId || ''}|${event.calendarId || event.calendarLabel || event.calendarName || ''}`
+      }))
+      .filter(item => Number.isFinite(item.start) && Number.isFinite(item.end) && item.end > item.start && item.end > now);
+    const overlaps = new Set();
+    for (let i = 0; i < timed.length; i++) {
+      for (let j = i + 1; j < timed.length; j++) {
+        const a = timed[i], b = timed[j];
+        if (a.source === b.source) continue;
+        if (a.start < b.end && b.start < a.end) {
+          overlaps.add(a.key);
+          overlaps.add(b.key);
+        }
+      }
+    }
+    return overlaps;
+  }
   function updateMeetingNotice(now = Date.now()) {
     const next = nextMeeting(now);
     const key = next ? meetingKey(next.event) : null;
     const day = next ? calendarDay(new Date(next.startsAt)) : null;
+    const overlaps = overlappingMeetingKeys(now);
     let marked = false;
     for (const entry of meetingRows) {
       const active = !marked && entry.day === day && key !== null && entry.key === key;
       if (entry.row.classList.contains('is-starting-soon') !== active) entry.row.classList.toggle('is-starting-soon', active);
       if (active) marked = true;
+      const isOverlap = overlaps.has(entry.key);
+      if (entry.row.classList.contains('is-overlap') !== isOverlap) entry.row.classList.toggle('is-overlap', isOverlap);
     }
   }
   function renderEvent(event, key) {
@@ -363,12 +389,14 @@
   }
   function renderSplitDays(days, problem) {
     const content = $('#agenda-content');
+    const compactWeek = days.length >= 7;
     const columns = node('div', 'day-columns');
     columns.style.visibility = 'hidden';
     const measured = days.map(({key, offset, events}) => {
       const column = node('section', 'day-group day-column');
-      if (offset === 1) column.classList.add('is-tomorrow');
-      const heading = node('h3', 'day-heading', offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : dateLabel(key, {weekday:'long'}));
+      if (offset === 0) column.classList.add('is-today');
+      if (offset === 1 && days.length === 2) column.classList.add('is-tomorrow');
+      const heading = node('h3', 'day-heading', offset === 0 ? 'Today' : compactWeek ? dateLabel(key, {weekday:'short'}) : offset === 1 ? 'Tomorrow' : dateLabel(key, {weekday:'long'}));
       const date = node('span', 'day-column-date', dateLabel(key, {month:'short', day:'numeric'}));
       heading.append(date);
       const viewport = node('div', 'day-column-events');
@@ -384,7 +412,7 @@
       for (const row of day.rows) row.height = Math.ceil(parseFloat(getComputedStyle(row.element).height));
       day.pages = paginateRows(day.rows, Math.max(1, day.viewport.clientHeight - 2));
       day.renderedPage = -1;
-      if (!day.rows.length) day.viewport.replaceChildren(node('p', 'empty-state', problem ? 'Schedule unavailable' : 'No timed events'));
+      if (!day.rows.length) day.viewport.replaceChildren(node('p', 'empty-state', problem ? (compactWeek ? 'Unavailable' : 'Schedule unavailable') : (compactWeek ? 'No events' : 'No timed events')));
     }
     agendaPages = Math.max(...measured.map(day => day.pages.length));
     agendaPage = Math.min(agendaPage, agendaPages - 1);
@@ -471,8 +499,9 @@
     const selectedCount = accounts.reduce((sum, account) => sum + (account.calendars || []).filter(calendar => calendar.selected).length, 0);
     const count = $('#agenda-count');
     $('.calendar-area').classList.toggle('upcoming', view !== 'today');
-    $('.calendar-area').classList.toggle('split-days', view === 'today-tomorrow' || view === 'three-days');
+    $('.calendar-area').classList.toggle('split-days', view === 'today-tomorrow' || view === 'three-days' || view === 'upcoming');
     $('.calendar-area').classList.toggle('three-days', view === 'three-days');
+    $('.calendar-area').classList.toggle('week-days', view === 'upcoming');
     const errors = agenda?.errors || appState?.sync?.errors || [];
     const problem = Array.isArray(errors) ? errors.length > 0 : Boolean(errors);
     setMessage('#calendar-notice', problem ? `${agenda?.stale ? 'Showing the last available schedule. ' : ''}${errorsText(errors)}` : agenda?.stale ? 'This schedule may be out of date. Try Refresh to reconnect.' : '');
@@ -516,27 +545,7 @@
       });
       const allDay = (agenda.events || []).filter(event => event.allDay && days.some(day => eventOverlapsDay(event, day.key))).sort((a, b) => a.start.localeCompare(b.start) || (a.title || '').localeCompare(b.title || ''));
       renderAllDay(allDay, today);
-      if (view === 'today-tomorrow' || view === 'three-days') renderSplitDays(days, problem);
-      else {
-        const rows = measureEventRows(days);
-        const pages = paginateDays(days, Math.max(174, content.clientHeight - 6), (event, key) => rows.get(key).get(event).height);
-        agendaPages = pages.length;
-        agendaPage = Math.min(agendaPage, agendaPages - 1);
-        const pageElements = pages.map(groups => groups.map(({ key, offset, events, continued }) => {
-          const group = node('section', 'day-group');
-          const heading = node('h3', 'day-heading', offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : dateLabel(key, { weekday: 'long' }));
-          heading.append(node('span', '', `${dateLabel(key, { month: 'short', day: 'numeric' })}${continued ? ' · continued' : ''}`));
-          group.append(heading);
-          if (!events.length) group.append(node('p', 'empty-state', problem ? 'Schedule unavailable' : 'No timed events'));
-          else {
-            const list = node('ol', 'event-list');
-            events.forEach(event => list.append(rows.get(key).get(event).element));
-            group.append(list);
-          }
-          return group;
-        }));
-        renderedAgenda.show = page => content.replaceChildren(...pageElements[page]);
-      }
+      renderSplitDays(days, problem);
     }
     renderTimedPage();
     updateMeetingNotice(now);
@@ -685,7 +694,8 @@
       setText('#weather-condition', description);
       setText('#weather-range', typeof weather.high === 'number' && typeof weather.low === 'number' ? `H ${Math.round(weather.high)}° · L ${Math.round(weather.low)}°` : '');
     }
-    setMessage('#weather-error', weather?.stale ? 'Last available forecast' : weather?.error ? 'Refresh to try again' : '');
+    const weatherNotice = weather?.stale ? 'Last available forecast' : weather?.error ? 'Refresh to try again' : '';
+    setMessage('#weather-error', displayMode ? '' : weatherNotice);
     const panel = $('.weather'), label = `Weather for ${place}, ${weather?.units || appState?.config?.units || 'fahrenheit'}`;
     if (panel.getAttribute('aria-label') !== label) panel.setAttribute('aria-label', label);
   }
@@ -738,8 +748,18 @@
     clockDisplayAwake = event.detail.awake;
     syncClock();
     if (clockDisplayAwake && appState) { renderAgenda(); renderChores(); }
-    if (mirrorSleeping()) { stopAgendaRefresh(); agendaQueued = true; }
-    else if (wasSleeping && appState && !agendaBusy) loadAgenda();
+    if (mirrorSleeping()) {
+      document.body.classList.add('mirror-asleep');
+      stopAgendaRefresh();
+      agendaQueued = true;
+    } else {
+      if (wasSleeping && typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => { if (!mirrorSleeping()) document.body.classList.remove('mirror-asleep'); });
+      } else {
+        document.body.classList.remove('mirror-asleep');
+      }
+      if (wasSleeping && appState && !agendaBusy) loadAgenda();
+    }
   });
   window.addEventListener('mirror-oura-layout', () => { if (appState) renderChores(true); });
   document.addEventListener('visibilitychange', syncClock);
@@ -934,7 +954,9 @@
   function applySharedDisplay() {
     if (!displayMode || !appState) return;
     const next = appState.config.display?.calendarView;
-    if (calendarViews.includes(next) && next !== view) { view = next; agendaPage = 0; allDayPage = 0; }
+    if (calendarViews.includes(next) && next !== view) {
+      view = next; agendaPage = 0; allDayPage = 0;
+    }
     window.dispatchEvent(new CustomEvent('mirror-display-settings', {detail:appState.config.display}));
   }
   async function loadState(force = false) {
@@ -946,7 +968,7 @@
       if (version !== stateReadVersion || writes !== writeVersion) return false;
       const previousChores = new Map((appState?.chores || []).map(chore => [chore.id, Boolean(chore.done)]));
       appState = nextState;
-      window.dispatchEvent(new CustomEvent('mirror-data-session', { detail: { csrfToken: appState.csrfToken, paired: true, timezone: appState.config?.timezone } }));
+      window.dispatchEvent(new CustomEvent('mirror-data-session', { detail: { csrfToken: appState.csrfToken, paired: true, timezone: appState.config?.timezone, units: appState.config?.units } }));
       applySharedDisplay();
       const newlyCompleted = appState.chores.filter(chore => chore.done && previousChores.get(chore.id) === false).length;
       setMessage('#connection-alert', '');
@@ -1060,6 +1082,7 @@
       if (['state','settings','weather'].some(domain => domains.has(domain))) reads.push(loadWeather());
       if (domains.has('phones') && $('#settings-dialog').open) reads.push(loadPhoneControls());
       if (domains.has('oura')) window.dispatchEvent(new CustomEvent('mirror-oura-change'));
+      if (domains.has('surf')) window.dispatchEvent(new CustomEvent('mirror-surf-change'));
       await Promise.all(reads);
     } finally {
       liveDrainBusy = false;
@@ -1076,7 +1099,7 @@
       if (liveSource !== source) return;
       if (liveRecoveryTimer !== null) clearTimeout(liveRecoveryTimer);
       liveRecoveryTimer = null;
-      queueLiveChanges(['state','phones','oura']);
+      queueLiveChanges(['state','phones','oura','surf']);
     });
     source.addEventListener('change', event => {
       if (liveSource !== source) return;
@@ -1104,6 +1127,7 @@
     if (enabled) url.searchParams.set('display', '1'); else url.searchParams.delete('display');
     history.replaceState({}, '', url);
     renderChores(true); renderAgenda();
+    document.body.classList.toggle('mirror-asleep', mirrorSleeping());
     if (mirrorSleeping()) { stopAgendaRefresh(); agendaQueued = true; }
     else if (agendaQueued && !agendaBusy) loadAgenda();
     fitMirror();
@@ -1170,6 +1194,7 @@
       await api('/api/refresh', {});
       await loadState(true);
       await Promise.all([loadAgenda(), loadWeather()]);
+      window.dispatchEvent(new CustomEvent('mirror-surf-change'));
       showToast(agenda?.errors?.length ? 'Refreshed with calendar errors. Check the message above your schedule.' : 'Mirror refreshed.');
     } catch (error) { showToast(error.message, true); }
     finally { button.disabled = false; button.textContent = 'Refresh'; }

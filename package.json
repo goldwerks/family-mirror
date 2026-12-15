@@ -1,6 +1,6 @@
 {
   "name": "family-mirror-local",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Local calendar and chores mirror for Windows and Raspberry Pi",

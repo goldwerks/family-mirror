@@ -141,7 +141,7 @@ fullres_background_style(const char *style)
 {
     return style && (strcmp(style, "ocean") == 0 || strcmp(style, "cyberpunk-retro") == 0 ||
         strcmp(style, "digital-rise") == 0 || strcmp(style, "deep-sea") == 0 ||
-        strcmp(style, "aquarium") == 0);
+        strcmp(style, "aquarium") == 0 || strcmp(style, "aquarium-static") == 0);
 }
 
 static bool

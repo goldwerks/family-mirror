@@ -9,6 +9,7 @@ NATIVE_BACKGROUNDS = {
     'digital-rise': '/home/mirror/family-mirror/public/media/fullres-v1/digital-rise-loop.mp4',
     'deep-sea': '/home/mirror/family-mirror/public/media/fullres-v1/deep-sea-loop.mp4',
     'aquarium': '/home/mirror/family-mirror/public/media/fullres-v1/aquarium-loop.mp4',
+    'aquarium-static': '/home/mirror/family-mirror/public/media/fullres-v1/aquarium-static-loop.mp4',
 }
 STYLES = {'base-style-1', 'fui-cyan', 'fui-cinematic', 'fui-amber', *NATIVE_BACKGROUNDS}
 

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Your local family mirror: calendars, weather, and chores.">
   <title>Mirror · Your day at a glance</title>
-  <link rel="stylesheet" href="/style.css?v=next-meeting-highlight-v1">
+  <link rel="stylesheet" href="/style.css?v=view-instant-v1">
   <link rel="stylesheet" href="/styles/controls.css">
   <link rel="stylesheet" href="/styles/fui-cyan.css">
   <link rel="stylesheet" href="/styles/fui-cinematic.css">
@@ -21,12 +21,14 @@
   <link rel="stylesheet" href="/styles/cyberpunk-retro.css?v=fullres-v1">
   <link rel="stylesheet" href="/styles/digital-rise.css?v=fullres-v1">
   <link rel="stylesheet" href="/styles/deep-sea.css?v=jellyfish-five-minute-v1">
-  <link rel="stylesheet" href="/styles/aquarium.css?v=fullres-v1">
-  <link rel="stylesheet" href="/styles/video-edge.css?v=jellyfish-five-minute-v1">
+  <link rel="stylesheet" href="/styles/aquarium.css?v=aquarium-static-v1">
+  <link rel="stylesheet" href="/styles/video-edge.css?v=aquarium-static-v1">
   <link rel="stylesheet" href="/oura.css">
-  <script src="/styles/controls.js?v=simple-art-v1" defer></script>
-  <script src="/app.js?v=calendar-deadline-v1" defer></script>
+  <link rel="stylesheet" href="/surf.css">
+  <script src="/styles/controls.js?v=aquarium-static-v1" defer></script>
+  <script src="/app.js?v=view-instant-v1" defer></script>
   <script src="/oura.js?v=incremental-cards-v1" defer></script>
+  <script src="/surf.js" defer></script>
   <script src="/styles/fui-motion.js" defer></script>
   <script src="/styles/fui-instruments.js" defer></script>
   <script src="/styles/fui-rails.js?v=simple-art-v1" defer></script>
@@ -34,7 +36,7 @@
   <script src="/styles/cyberpunk-scene.js?v=fullres-v1" defer></script>
   <script src="/styles/digital-rise-scene.js?v=fullres-v1" defer></script>
   <script src="/styles/deep-sea-scene.js?v=jellyfish-five-minute-v1" defer></script>
-  <script src="/styles/aquarium-scene.js?v=fullres-v1" defer></script>
+  <script src="/styles/aquarium-scene.js?v=aquarium-static-v1" defer></script>
 </head>
 <body data-video-edge="baked-fullres-v1">
   <header class="toolbar" aria-label="Mirror controls">
@@ -42,14 +44,13 @@
     <nav class="view-switch" aria-label="Calendar view">
       <button type="button" data-view="today" aria-pressed="true">Today</button>
       <button type="button" data-view="today-tomorrow" aria-pressed="false">Today + Tomorrow</button>
-      <button type="button" data-view="three-days" aria-pressed="false">3 days</button>
       <button type="button" data-view="upcoming" aria-pressed="false">Week</button>
     </nav>
     <div class="toolbar-actions">
       <button type="button" id="refresh-button">Refresh</button>
       <button type="button" id="fullscreen-button">Full screen</button>
       <button type="button" id="mirror-mode-button" title="Hide controls. Press Escape to return.">Mirror mode</button>
-      <label class="style-quick-label"><span>Visual style</span><select data-style-select><option value="base-style-1">Base Style 1</option><option value="fui-cyan">FUI Cyan</option><option value="fui-cinematic">FUI Cinematic</option><option value="fui-amber">FUI Amber</option><option value="ocean">Ocean</option><option value="cyberpunk-retro">Cyberpunk Retro</option><option value="digital-rise">Digital Rise</option><option value="deep-sea">Deep Sea</option><option value="aquarium">Aquarium</option></select></label>
+      <label class="style-quick-label"><span>Visual style</span><select data-style-select><option value="base-style-1">Base Style 1</option><option value="fui-cyan">FUI Cyan</option><option value="fui-cinematic">FUI Cinematic</option><option value="fui-amber">FUI Amber</option><option value="ocean">Ocean</option><option value="cyberpunk-retro">Cyberpunk Retro</option><option value="digital-rise">Digital Rise</option><option value="deep-sea">Deep Sea</option><option value="aquarium">Aquarium</option><option value="aquarium-static">Aquarium Static</option></select></label>
       <button type="button" id="settings-button">Settings</button>
     </div>
   </header>
@@ -64,13 +65,35 @@
           <p id="mirror-date" class="eyebrow">Your day at a glance</p>
           <p class="mirror-time"><span id="clock-value"><span id="clock-hours-minutes">—</span><span id="clock-seconds">:--</span></span><span id="clock-period"></span></p>
         </div>
-        <div class="weather" aria-label="Weather">
-          <span id="weather-symbol" class="weather-symbol" aria-hidden="true">☁</span>
-          <p id="weather-temperature" class="weather-temperature">—</p>
-          <p id="weather-condition">Loading weather</p>
-          <p id="weather-range"></p>
-          <p id="weather-location" hidden>London</p>
-          <p id="weather-error" class="weather-error" hidden></p>
+        <div class="weather-surf" data-surf-pill data-level="loading" aria-label="Weather and El Porto surf">
+          <div class="weather" aria-label="Air and water weather">
+            <div class="weather-temps">
+              <span id="weather-symbol" class="weather-symbol" aria-hidden="true">☁</span>
+              <span class="aqi-alert" data-aqi-alert hidden role="status" aria-label="Air quality alert">!</span>
+              <div class="temp-col temp-air">
+                <span class="temp-label">Air</span>
+                <p id="weather-temperature" class="weather-temperature">—</p>
+              </div>
+              <div class="temp-col temp-water">
+                <span class="temp-label">Water</span>
+                <p class="water-temperature" data-surf-water-temp>—</p>
+              </div>
+            </div>
+            <div class="weather-footer">
+              <div class="weather-meta">
+                <p id="weather-condition">Loading weather</p>
+                <p id="weather-range"></p>
+              </div>
+              <span class="water-alert" data-water-alert hidden role="status" aria-label="Manhattan Beach water quality warning">!</span>
+            </div>
+            <p id="weather-location" hidden>London</p>
+            <p id="weather-error" class="weather-error" hidden></p>
+          </div>
+          <div class="surf-section" aria-label="El Porto and Manhattan Beach surf">
+            <p class="surf-row surf-height" data-surf-height>—</p>
+            <p class="surf-row surf-swell" data-surf-swell>El Porto surf…</p>
+            <p class="surf-row surf-tide" data-surf-tide></p>
+          </div>
         </div>
       </header>
 
@@ -120,7 +143,7 @@
     <section class="settings-section" aria-labelledby="appearance-heading">
       <h3 id="appearance-heading">Appearance</h3>
       <div class="appearance-options">
-        <label>Mirror style<select data-style-select><option value="base-style-1">Base Style 1</option><option value="fui-cyan">FUI Cyan</option><option value="fui-cinematic">FUI Cinematic</option><option value="fui-amber">FUI Amber</option><option value="ocean">Ocean</option><option value="cyberpunk-retro">Cyberpunk Retro</option><option value="digital-rise">Digital Rise</option><option value="deep-sea">Deep Sea</option><option value="aquarium">Aquarium</option></select></label>
+        <label>Mirror style<select data-style-select><option value="base-style-1">Base Style 1</option><option value="fui-cyan">FUI Cyan</option><option value="fui-cinematic">FUI Cinematic</option><option value="fui-amber">FUI Amber</option><option value="ocean">Ocean</option><option value="cyberpunk-retro">Cyberpunk Retro</option><option value="digital-rise">Digital Rise</option><option value="deep-sea">Deep Sea</option><option value="aquarium">Aquarium</option><option value="aquarium-static">Aquarium Static</option></select></label>
         <p class="style-description" data-style-description></p>
         <label class="motion-control"><input type="checkbox" data-style-motion checked> Animated details</label>
         <label>Motion style<select data-motion-level><option value="subtle">Subtle</option><option value="lively">Lively</option></select></label>
@@ -152,7 +175,7 @@
       <p class="muted">Connect your accounts, then choose which calendars appear together. Events are edited in Google Calendar.</p>
       <div id="google-setup" class="setup-box">
         <h4>One-time Google setup</h4>
-        <p>Create a Google Cloud project, enable the Calendar API, and create a <strong>Desktop app</strong> OAuth client. For separate accounts, choose an External audience and add both of you as test users.</p>
+        <p>Create a Google Cloud project, enable the Calendar API, and create a <strong>Desktop app</strong> OAuth client. For separate accounts, choose an External audience and add each household member as a test user.</p>
         <a href="/setup.html" target="_blank" rel="noopener">Open the step-by-step setup guide</a>
         <label class="file-label" for="google-client-file">Import the downloaded client JSON</label>
         <input type="file" id="google-client-file" accept="application/json,.json">

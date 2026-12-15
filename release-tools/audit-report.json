@@ -1,9 +1,9 @@
 {
   "schema": "family-mirror-public-release-audit-v1",
   "passed": true,
-  "file_count": 501,
-  "total_bytes": 5374762,
-  "source_files": 387,
+  "file_count": 515,
+  "total_bytes": 5541610,
+  "source_files": 399,
   "release_transformations": [
     {
       "path": "design-presets/base-style-1/index.html",
@@ -82,15 +82,21 @@
       ]
     },
     {
+      "path": "lib.mjs",
+      "changes": [
+        "Normalize line endings to LF"
+      ]
+    },
+    {
       "path": "package-lock.json",
       "changes": [
-        "Public source release version 0.2.0 and authorized MIT metadata"
+        "Public source release version 0.3.0 and authorized MIT metadata"
       ]
     },
     {
       "path": "package.json",
       "changes": [
-        "Public source release version 0.2.0 and authorized MIT metadata"
+        "Public source release version 0.3.0 and authorized MIT metadata"
       ]
     },
     {
@@ -103,19 +109,25 @@
       "path": "public/index.html",
       "changes": [
         "Neutral location placeholder",
-        "Neutral Oura account-label examples instead of household names"
+        "Neutral Oura display-name examples and household-neutral wording"
       ]
     },
     {
       "path": "public/phone.html",
       "changes": [
-        "Normalize CRLF to LF for reproducible public source text"
+        "Normalize line endings to LF"
       ]
     },
     {
       "path": "public/setup.html",
       "changes": [
         "Household-neutral setup wording"
+      ]
+    },
+    {
+      "path": "public/styles/aquarium-phone.css",
+      "changes": [
+        "Normalize line endings to LF"
       ]
     },
     {
@@ -152,6 +164,12 @@
       "path": "test/live-events.test.mjs",
       "changes": [
         "Settings-change fixture uses nondefault units in the release"
+      ]
+    },
+    {
+      "path": "test/phone-control.test.mjs",
+      "changes": [
+        "Normalize line endings to LF"
       ]
     },
     {

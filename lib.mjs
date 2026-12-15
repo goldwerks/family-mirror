@@ -1,7 +1,7 @@
 import {randomUUID} from 'node:crypto';
 
 export const DISPLAY_DEFAULTS=Object.freeze({style:'fui-amber',motionEnabled:true,motionLevel:'subtle',brightness:1,wakeEnabled:false,wakeTimeoutSeconds:300,calendarView:'today'});
-const DISPLAY_STYLES=new Set(['base-style-1','fui-cyan','fui-cinematic','fui-amber','ocean','cyberpunk-retro','digital-rise','deep-sea','aquarium']);
+const DISPLAY_STYLES=new Set(['base-style-1','fui-cyan','fui-cinematic','fui-amber','ocean','cyberpunk-retro','digital-rise','deep-sea','aquarium','aquarium-static']);
 export function updateDisplay(current,input) {
   if(!input||typeof input!=='object'||Array.isArray(input))throw new Error('Send mirror settings as an object.');
   if(Object.keys(input).some(key=>!Object.hasOwn(DISPLAY_DEFAULTS,key)))throw new Error('Unknown mirror setting.');

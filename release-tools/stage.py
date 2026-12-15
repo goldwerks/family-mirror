@@ -56,14 +56,14 @@ def release_text(rel, data, source):
     changes = []
     if rel in ('package.json', 'package-lock.json'):
         package = json.loads(text)
-        package['version'] = '0.2.0'
+        package['version'] = '0.3.0'
         if rel == 'package.json':
             package['license'] = 'MIT'
         elif '' in package.get('packages', {}):
-            package['packages']['']['version'] = '0.2.0'
+            package['packages']['']['version'] = '0.3.0'
             package['packages']['']['license'] = 'MIT'
         text = json.dumps(package, indent=2) + '\n'
-        changes.append('Public source release version 0.2.0 and authorized MIT metadata')
+        changes.append('Public source release version 0.3.0 and authorized MIT metadata')
     if rel == 'server.mjs':
         pattern = r"const DEFAULTS=\{config:\{timezone:'[^']+',units:'[^']+',location:\{name:'[^']+',latitude:[-\d.]+,longitude:[-\d.]+\}\},chores:\[\]\};"
         after = "const DEFAULTS={config:{timezone:'Europe/London',units:'celsius',location:{name:'London, United Kingdom',latitude:51.5074,longitude:-0.1278}},chores:[]};"
@@ -84,7 +84,8 @@ def release_text(rel, data, source):
             text = text.replace('id="time-zone" type="text" value="America/Los_Angeles"', 'id="time-zone" type="text" value="Europe/London"')
             text = re.sub(r'name="label" value="[^"]+"', 'name="label" value="Person 1"', text)
             text = re.sub(r'<datalist id="oura-person-labels">.*?</datalist>', '<datalist id="oura-person-labels"><option value="Person 1"><option value="Person 2"></datalist>', text)
-            changes.append('Neutral Oura display-name examples')
+            text = text.replace('add both of you as test users', 'add each household member as a test user')
+            changes.append('Neutral Oura display-name examples and household-neutral wording')
     if rel == 'test/weather-cache.test.mjs':
         text = text.replace("timezone:'America/Los_Angeles',units:'fahrenheit'", "timezone:'Europe/London',units:'celsius'")
         location = re.search(r"name:'([^']+)',latitude:[-\d.]+,longitude:[-\d.]+", text)

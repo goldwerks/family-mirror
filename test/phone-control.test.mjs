@@ -67,7 +67,8 @@ test('paired phones share chore changes with the mirror and keep timer behavior 
   const now=Date.parse('2026-12-04T20:00:00Z'),app=await setup({clock:()=>now});
   try {
     const a=await app.pair('Phone A'),b=await app.pair('Phone B');
-    assert.deepEqual(Object.keys(a.state).sort(),['paired','csrfToken','timezone','chores','display'].sort());
+    assert.deepEqual(Object.keys(a.state).sort(),['paired','csrfToken','timezone','chores','display','weather'].sort());
+    assert.deepEqual(Object.keys(a.state.weather).sort(),['stale','updatedAt'].sort());
     const added=await (await app.asPhone(a,'/api/chores',{action:'add',title:'Water plants',repeat:'interval',intervalDays:7})).json();
     const id=added.chores[0].id;
     assert.equal((await (await app.phoneGet(b)).json()).chores[0].title,'Water plants');

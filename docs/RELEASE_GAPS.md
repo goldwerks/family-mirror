@@ -1,6 +1,6 @@
 # Reproduction status and remaining qualification
 
-The public tree now includes the running-mirror application features and the [matching BOE Mirror V1.1 installer](../installer/README.md). These are packaged in [v0.2.0](https://github.com/goldwerks/family-mirror/releases/tag/v0.2.0). The original `v0.1.0` tag remains historical; `main` carries subsequent development.
+The public tree now includes the running-mirror application features and the [matching BOE Mirror V1.1 installer](../installer/README.md). These are packaged in [v0.3.0](https://github.com/goldwerks/family-mirror/releases/tag/v0.3.0). Earlier `v0.1.0` and `v0.2.0` tags remain historical; `main` carries subsequent development.
 
 ## Included
 

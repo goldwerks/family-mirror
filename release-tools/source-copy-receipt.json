@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "Start Mirror.ps1",
-      "source_sha256": "2fbf49112bf3a4ea6312949ebfb2dcc7b8818cb03059603f3ca1e44333bfd31a",
-      "release_sha256": "2fbf49112bf3a4ea6312949ebfb2dcc7b8818cb03059603f3ca1e44333bfd31a",
-      "bytes": 2379,
+      "source_sha256": "f3f4b5197f7260f2786e7b29bf76ec5bb2f6e9a960f68d7253fd5fd3a76edef5",
+      "release_sha256": "f3f4b5197f7260f2786e7b29bf76ec5bb2f6e9a960f68d7253fd5fd3a76edef5",
+      "bytes": 2380,
       "transformations": []
     },
     {
@@ -18,9 +18,9 @@
     },
     {
       "path": "change-events.mjs",
-      "source_sha256": "13049f03535607eb4ef07925a5abcff9e7b8ae829d02b8dac9cb052c9e5e6528",
-      "release_sha256": "13049f03535607eb4ef07925a5abcff9e7b8ae829d02b8dac9cb052c9e5e6528",
-      "bytes": 2189,
+      "source_sha256": "d55146784ad71e6dd4d9750425dd297e79a0a453c20907b6cd390417ec7d882d",
+      "release_sha256": "d55146784ad71e6dd4d9750425dd297e79a0a453c20907b6cd390417ec7d882d",
+      "bytes": 2196,
       "transformations": []
     },
     {
@@ -1310,6 +1310,48 @@
       "transformations": []
     },
     {
+      "path": "hardware-tools/linux/gesture-voice-v1/README.md",
+      "source_sha256": "dbc8c6267bdce502eda5d7b2f92d50cb352e89c74772e79cb285d86327e1a6ae",
+      "release_sha256": "dbc8c6267bdce502eda5d7b2f92d50cb352e89c74772e79cb285d86327e1a6ae",
+      "bytes": 2651,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/gesture-voice-v1/family-mirror-gesture.service",
+      "source_sha256": "ce8620cdaee859a4649e8376ffec0b78be56eacc1adb5a78bdf8fba91310195a",
+      "release_sha256": "ce8620cdaee859a4649e8376ffec0b78be56eacc1adb5a78bdf8fba91310195a",
+      "bytes": 419,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/gesture-voice-v1/hand_pose.py",
+      "source_sha256": "87e72ecdf3f78ab6292d65e41872591abdde5b5418403add04770f62b279913b",
+      "release_sha256": "87e72ecdf3f78ab6292d65e41872591abdde5b5418403add04770f62b279913b",
+      "bytes": 10316,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/gesture-voice-v1/mirror_gesture_voice.py",
+      "source_sha256": "fd07037d77fab9077aed1954e195db0d27c8ff8f34b6724c5808e3e4ace08a93",
+      "release_sha256": "fd07037d77fab9077aed1954e195db0d27c8ff8f34b6724c5808e3e4ace08a93",
+      "bytes": 18451,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/gesture-voice-v1/palm_detector.py",
+      "source_sha256": "49f90ec7c7ce157d21b2968afb4046baad37b8bb242a682fe0d20e12e2351a6e",
+      "release_sha256": "49f90ec7c7ce157d21b2968afb4046baad37b8bb242a682fe0d20e12e2351a6e",
+      "bytes": 6814,
+      "transformations": []
+    },
+    {
+      "path": "hardware-tools/linux/gesture-voice-v1/test_gesture_voice.py",
+      "source_sha256": "eaf38fb5335fb67e92f595390c6cfa60d59edd0eb24aed29f9a31fcc18ce4add",
+      "release_sha256": "eaf38fb5335fb67e92f595390c6cfa60d59edd0eb24aed29f9a31fcc18ce4add",
+      "bytes": 4588,
+      "transformations": []
+    },
+    {
       "path": "hardware-tools/linux/gtk-opaque-runtime-v1.json",
       "source_sha256": "2f387162221496e09b48d8f5fc99674bb0e8db67af4ef01fb17dbc957adf5a5b",
       "release_sha256": "2f387162221496e09b48d8f5fc99674bb0e8db67af4ef01fb17dbc957adf5a5b",
@@ -1387,9 +1429,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/cage-source/cached-overlay.c",
-      "source_sha256": "5042c85cab1745b5129b05b584aaf224a924ae35b1b49d52486d80fcedfb1ddc",
-      "release_sha256": "5042c85cab1745b5129b05b584aaf224a924ae35b1b49d52486d80fcedfb1ddc",
-      "bytes": 36541,
+      "source_sha256": "36ff25639ca617c1b3eb06762cfc26affdc421defd6361f03113fe333bc8c877",
+      "release_sha256": "36ff25639ca617c1b3eb06762cfc26affdc421defd6361f03113fe333bc8c877",
+      "bytes": 36582,
       "transformations": []
     },
     {
@@ -1613,30 +1655,30 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/live_common.py",
-      "source_sha256": "d640c8b5abf4bbd37c6974c1a7eb919eb91b8ae0e3872b97e6bc6fb664039b31",
-      "release_sha256": "d640c8b5abf4bbd37c6974c1a7eb919eb91b8ae0e3872b97e6bc6fb664039b31",
-      "bytes": 4394,
+      "source_sha256": "4e974999a3dd9d91eccdd37ac2d5eedcb687784be1623bbfa26423a14f79c2b2",
+      "release_sha256": "4e974999a3dd9d91eccdd37ac2d5eedcb687784be1623bbfa26423a14f79c2b2",
+      "bytes": 4496,
       "transformations": []
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/native-player.py",
-      "source_sha256": "778d06ef7289e337bd02b9905318dc30e96af5897757db2fe9c8653b56cc9d85",
-      "release_sha256": "778d06ef7289e337bd02b9905318dc30e96af5897757db2fe9c8653b56cc9d85",
-      "bytes": 8372,
+      "source_sha256": "3567c493ff18e61d1d786ff9410b300fbfd05ca54696c6e9d2c3e5da1d4983cf",
+      "release_sha256": "3567c493ff18e61d1d786ff9410b300fbfd05ca54696c6e9d2c3e5da1d4983cf",
+      "bytes": 8418,
       "transformations": []
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/native-ui-bridge.js",
-      "source_sha256": "f57472d22a8770ae9b0013d26d2a51453e7ec996baadc3782154ba733c4a9307",
-      "release_sha256": "f57472d22a8770ae9b0013d26d2a51453e7ec996baadc3782154ba733c4a9307",
-      "bytes": 2855,
+      "source_sha256": "91448eaa6ce449590641d9450c179732d58e341ca2a3de8b48807773d57218b1",
+      "release_sha256": "91448eaa6ce449590641d9450c179732d58e341ca2a3de8b48807773d57218b1",
+      "bytes": 2874,
       "transformations": []
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/native-ui.css",
-      "source_sha256": "f5bdb2f500d2de7f2c1ef8a86a1fd97a3bc6655b4c3e1f9d6aa047cdc75db934",
-      "release_sha256": "f5bdb2f500d2de7f2c1ef8a86a1fd97a3bc6655b4c3e1f9d6aa047cdc75db934",
-      "bytes": 2356,
+      "source_sha256": "fc5e5f02531dfdb495a996ca2282441919e14fb04199affd3f3f9eb46ce1b26c",
+      "release_sha256": "fc5e5f02531dfdb495a996ca2282441919e14fb04199affd3f3f9eb46ce1b26c",
+      "bytes": 2383,
       "transformations": []
     },
     {
@@ -1648,9 +1690,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/supervisor.py",
-      "source_sha256": "44eb930e7898da3a4b4e70371248f30a57c30b3a7bb76d0a6253d98194495985",
-      "release_sha256": "44eb930e7898da3a4b4e70371248f30a57c30b3a7bb76d0a6253d98194495985",
-      "bytes": 11650,
+      "source_sha256": "7ed5edc4425c6485698bc44240bcddd973f1fa6af19e686386a8110ade45746e",
+      "release_sha256": "7ed5edc4425c6485698bc44240bcddd973f1fa6af19e686386a8110ade45746e",
+      "bytes": 11765,
       "transformations": []
     },
     {
@@ -1704,9 +1746,9 @@
     },
     {
       "path": "hardware-tools/linux/live-dashboard-v1/verify-player.py",
-      "source_sha256": "26835e662ade5c1de0cfe82cb788eb5b27534a255421eeedfc7d8fead7233fca",
-      "release_sha256": "26835e662ade5c1de0cfe82cb788eb5b27534a255421eeedfc7d8fead7233fca",
-      "bytes": 7077,
+      "source_sha256": "95009dccbd869ec5f04f21257b343a2625cc2195bd4d4e2b40e43baba27b5672",
+      "release_sha256": "95009dccbd869ec5f04f21257b343a2625cc2195bd4d4e2b40e43baba27b5672",
+      "bytes": 7178,
       "transformations": []
     },
     {
@@ -2300,10 +2342,12 @@
     },
     {
       "path": "lib.mjs",
-      "source_sha256": "95e78d1d1a8b00b72aa621ccf0c0ddb541999ba10ea615db1467a91917dd20ba",
-      "release_sha256": "95e78d1d1a8b00b72aa621ccf0c0ddb541999ba10ea615db1467a91917dd20ba",
-      "bytes": 11791,
-      "transformations": []
+      "source_sha256": "80f30ac86bc0fc6a44b51e9cfb555f73ec6dfcb802c9d60267a44210786d8d93",
+      "release_sha256": "5e43ef390a130ffd3bd1a85880e1fa3f5b27c35553fdf7c849dbcb66f5e2b004",
+      "bytes": 11642,
+      "transformations": [
+        "Normalize line endings to LF"
+      ]
     },
     {
       "path": "oura.mjs",
@@ -2315,45 +2359,45 @@
     {
       "path": "package-lock.json",
       "source_sha256": "1077ab199a0d1ec9038319e01ddcc2610aa8bc35811a222393c6933e1de0c510",
-      "release_sha256": "a6f73ed6fe4b035e1705f3c523993b0575852d2a80db24ce31f93b91e604b852",
+      "release_sha256": "243f1853256e0b5713a32f8c474d9f64bfadc700d4ed7448fbb048ba77d2338c",
       "bytes": 10731,
       "transformations": [
-        "Public source release version 0.2.0 and authorized MIT metadata"
+        "Public source release version 0.3.0 and authorized MIT metadata"
       ]
     },
     {
       "path": "package.json",
       "source_sha256": "8d42af420d1670b5c4a33a987b2180ddb2cc624cb85c2fafc833c08b501e2007",
-      "release_sha256": "159fe457a369cae79c6ec4ea63b3b802364a3e82dbe2c8944338c5e99917c586",
+      "release_sha256": "b0b4205a504e6aad09caa964b14c6eb55e3baad978038654d3a9b3899db7e19b",
       "bytes": 377,
       "transformations": [
-        "Public source release version 0.2.0 and authorized MIT metadata"
+        "Public source release version 0.3.0 and authorized MIT metadata"
       ]
     },
     {
       "path": "phone-server.mjs",
-      "source_sha256": "9f8da1569b16402b2f63bc5697d502fa647aecf724f06cb6ff770a729928ec0d",
-      "release_sha256": "9f8da1569b16402b2f63bc5697d502fa647aecf724f06cb6ff770a729928ec0d",
-      "bytes": 11634,
+      "source_sha256": "5759522590b311ceb4be9899330a067eead1a59c65fa11e000f5822c337b87d1",
+      "release_sha256": "5759522590b311ceb4be9899330a067eead1a59c65fa11e000f5822c337b87d1",
+      "bytes": 11733,
       "transformations": []
     },
     {
       "path": "public/app.js",
-      "source_sha256": "433406f6a261e081965ea6bffb8c85bdecc4fa278cdb8c5940320006e12de569",
-      "release_sha256": "8ff578b29a4e40c22151683573f678ed0a5241e85d28e08145847a3a6abb552c",
-      "bytes": 72962,
+      "source_sha256": "6af2e13a7c020c9c4152ec77dd73241dc3b9e62bd1552035b4c62279b35976aa",
+      "release_sha256": "c92f18081a58262c53af4f3aa4d63dffb82e558bdf040a2163bd57c5f5d4fa70",
+      "bytes": 73810,
       "transformations": [
         "Neutral location placeholder"
       ]
     },
     {
       "path": "public/index.html",
-      "source_sha256": "78ff6a5f378ea6202929f5f1be4cc5801a3688eeb82a55fc2fc604ab2c2e4a6c",
-      "release_sha256": "57741b0df0b06dfaad0805b84418d7bf0a52501968c9d0fa24073d2f9d41d082",
-      "bytes": 17280,
+      "source_sha256": "2fef6d63d1ba16853aecc9b460a6a8e1943c9feab052421a423fad46d81eedf7",
+      "release_sha256": "905ee0a1a9ba2a0032e642a9eac1f91b69fb4dd3d08b11f2e1dd4839080bc01c",
+      "bytes": 18629,
       "transformations": [
         "Neutral location placeholder",
-        "Neutral Oura account-label examples instead of household names"
+        "Neutral Oura display-name examples and household-neutral wording"
       ]
     },
     {
@@ -2386,18 +2430,18 @@
     },
     {
       "path": "public/phone.html",
-      "source_sha256": "9e8a95bd91137ff918f989caab3377bd815cac9d8ebe083844fea5c1053be95d",
-      "release_sha256": "011b93314d5b8e99e61593c1e091f394e25fe31219377bdaf49a28b25ac18acd",
-      "bytes": 9434,
+      "source_sha256": "5a16870af98d22ce1769d3dacd65fec55c55921084a326fdfddc5f9c715da5bc",
+      "release_sha256": "2f96858c904f909df0c8bb27bfeee47796f971e7f3e4b170def3202da41e83a8",
+      "bytes": 9490,
       "transformations": [
-        "Normalize CRLF to LF for reproducible public source text"
+        "Normalize line endings to LF"
       ]
     },
     {
       "path": "public/phone.js",
-      "source_sha256": "14a56d22d3235bcf0c6e9a489adb1e20f8f147d3ad4c2d984a02648878ff5045",
-      "release_sha256": "14a56d22d3235bcf0c6e9a489adb1e20f8f147d3ad4c2d984a02648878ff5045",
-      "bytes": 24242,
+      "source_sha256": "56860505a3714355bdb103f9357adb60aff9bbd072a427472e11e5ec2b51b0f3",
+      "release_sha256": "56860505a3714355bdb103f9357adb60aff9bbd072a427472e11e5ec2b51b0f3",
+      "bytes": 24437,
       "transformations": []
     },
     {
@@ -2411,30 +2455,32 @@
     },
     {
       "path": "public/style.css",
-      "source_sha256": "716fa556f4d6f400054ee4e34f3324f3a61ceed2c7d86f1285ce65875021282f",
-      "release_sha256": "716fa556f4d6f400054ee4e34f3324f3a61ceed2c7d86f1285ce65875021282f",
-      "bytes": 48111,
+      "source_sha256": "e2e2536401fd82dbc190bbb0d1e8840dcb0baf5359913373388fc07f951bb525",
+      "release_sha256": "e2e2536401fd82dbc190bbb0d1e8840dcb0baf5359913373388fc07f951bb525",
+      "bytes": 52305,
       "transformations": []
     },
     {
       "path": "public/styles/aquarium-phone.css",
-      "source_sha256": "cb319d9fe65b30fc23a359c7a82ebe89a7f71531034c4ea340497b8b7dbd9c93",
-      "release_sha256": "cb319d9fe65b30fc23a359c7a82ebe89a7f71531034c4ea340497b8b7dbd9c93",
-      "bytes": 2317,
-      "transformations": []
+      "source_sha256": "ab35abe7868ee2107ce3ce214ad17e42749c57b37aaa0fc7385e5405eef37237",
+      "release_sha256": "8c223d440ee8f00ff48e8b7bb30e12cab28100067017e95075973640bfa419bf",
+      "bytes": 2986,
+      "transformations": [
+        "Normalize line endings to LF"
+      ]
     },
     {
       "path": "public/styles/aquarium-scene.js",
-      "source_sha256": "301a84e9f1ddb3548fd30fccc8c05b4f275b09bc11382001696c89d849f918f7",
-      "release_sha256": "301a84e9f1ddb3548fd30fccc8c05b4f275b09bc11382001696c89d849f918f7",
-      "bytes": 6897,
+      "source_sha256": "f307657700dc12c9b1e49ad4e72ed3b8992f5a1c15aaa10afa5372b73ca00dc5",
+      "release_sha256": "f307657700dc12c9b1e49ad4e72ed3b8992f5a1c15aaa10afa5372b73ca00dc5",
+      "bytes": 7346,
       "transformations": []
     },
     {
       "path": "public/styles/aquarium.css",
-      "source_sha256": "c6927d4c0f88c96877f033fce13976d8c22b922579baf4bbc669e9df94ae4eed",
-      "release_sha256": "c6927d4c0f88c96877f033fce13976d8c22b922579baf4bbc669e9df94ae4eed",
-      "bytes": 5580,
+      "source_sha256": "e3056391ddcf59c0c6a2605f2918c69455e199b5f4479673b3a2263b64f93cc3",
+      "release_sha256": "e3056391ddcf59c0c6a2605f2918c69455e199b5f4479673b3a2263b64f93cc3",
+      "bytes": 7132,
       "transformations": []
     },
     {
@@ -2446,9 +2492,9 @@
     },
     {
       "path": "public/styles/controls.js",
-      "source_sha256": "a1d5f958832c6a7c739d449a786b10048894c5c633e332d767eba45298cd5fa9",
-      "release_sha256": "a1d5f958832c6a7c739d449a786b10048894c5c633e332d767eba45298cd5fa9",
-      "bytes": 6154,
+      "source_sha256": "8b161e8b89d5302067d08d3f102910631b795e2dbbc20c90870d984856ac4916",
+      "release_sha256": "8b161e8b89d5302067d08d3f102910631b795e2dbbc20c90870d984856ac4916",
+      "bytes": 6287,
       "transformations": []
     },
     {
@@ -2629,16 +2675,30 @@
     },
     {
       "path": "public/styles/video-edge.css",
-      "source_sha256": "deb63c6edf27d9e835b565a0003342d5db99e50a91f1a9e52107b0116dec0d4c",
-      "release_sha256": "deb63c6edf27d9e835b565a0003342d5db99e50a91f1a9e52107b0116dec0d4c",
-      "bytes": 3200,
+      "source_sha256": "0727f39e1336a5dd4f841d68ba228ca1a1d72720e8146031b8f982e45b829e66",
+      "release_sha256": "0727f39e1336a5dd4f841d68ba228ca1a1d72720e8146031b8f982e45b829e66",
+      "bytes": 3328,
+      "transformations": []
+    },
+    {
+      "path": "public/surf.css",
+      "source_sha256": "ec73ce2e4d61b85d278cb55464be7b875287b0ee0a3e3069ea19f4e0248ca001",
+      "release_sha256": "ec73ce2e4d61b85d278cb55464be7b875287b0ee0a3e3069ea19f4e0248ca001",
+      "bytes": 6270,
+      "transformations": []
+    },
+    {
+      "path": "public/surf.js",
+      "source_sha256": "4f87a69c2d359e3c2d37c0046b0babec7f71c5f997b32e4b31c882e791310acd",
+      "release_sha256": "4f87a69c2d359e3c2d37c0046b0babec7f71c5f997b32e4b31c882e791310acd",
+      "bytes": 12917,
       "transformations": []
     },
     {
       "path": "server.mjs",
-      "source_sha256": "d8b49abc29289f980010cb9439110bd71842246a99ebe9f0fb76e2435406b148",
-      "release_sha256": "b4262e5da83992f4ee40b030894ddd5535aee09b4c6f783a17aa8f20d47059fc",
-      "bytes": 31953,
+      "source_sha256": "d7856b590c11749def62146bd8d33f2c30988da59b76c2437eae44acb759d77f",
+      "release_sha256": "a4a90452f98436a3899b0985e9dec2ac12e5a1a7ffb105d086a8f0992b3199cd",
+      "bytes": 33366,
       "transformations": [
         "Neutral example location, Celsius and Europe/London defaults"
       ]
@@ -2655,6 +2715,13 @@
       "source_sha256": "f7a470b3b7170bd5bf1c155d7128e65e495dba6ab98237cb9792babaf97052bc",
       "release_sha256": "f7a470b3b7170bd5bf1c155d7128e65e495dba6ab98237cb9792babaf97052bc",
       "bytes": 2441,
+      "transformations": []
+    },
+    {
+      "path": "surf.mjs",
+      "source_sha256": "d08ab7b84cc1fcb305312ea5c2fa78c503864da6458bb781dcd2db15496aee36",
+      "release_sha256": "d08ab7b84cc1fcb305312ea5c2fa78c503864da6458bb781dcd2db15496aee36",
+      "bytes": 38996,
       "transformations": []
     },
     {
@@ -2683,6 +2750,13 @@
       "source_sha256": "cea8563a97a141ec8d28aaa0661adf947fd2b21dfbe965fcaabf3cd610609678",
       "release_sha256": "cea8563a97a141ec8d28aaa0661adf947fd2b21dfbe965fcaabf3cd610609678",
       "bytes": 8161,
+      "transformations": []
+    },
+    {
+      "path": "test/calendar-overlap.test.mjs",
+      "source_sha256": "24eb7ae2ad64c442c07564ac2ec7133b5a5091df506de58ccc3e672e435901d7",
+      "release_sha256": "24eb7ae2ad64c442c07564ac2ec7133b5a5091df506de58ccc3e672e435901d7",
+      "bytes": 6363,
       "transformations": []
     },
     {
@@ -2745,10 +2819,12 @@
     },
     {
       "path": "test/phone-control.test.mjs",
-      "source_sha256": "afe8edf47d0531fa19ae067fba2463cee4a7a87bc99b425755176c41a1bc5042",
-      "release_sha256": "afe8edf47d0531fa19ae067fba2463cee4a7a87bc99b425755176c41a1bc5042",
-      "bytes": 13438,
-      "transformations": []
+      "source_sha256": "ce8f819675903f40d36a465430b435b7c33711832691a65c44334cbc081668f6",
+      "release_sha256": "04a2bde6db90edeaafa2b1f86896bf108df191c9d61fbd7cab63e8248ba39bbe",
+      "bytes": 13357,
+      "transformations": [
+        "Normalize line endings to LF"
+      ]
     },
     {
       "path": "test/static-media.test.mjs",
@@ -2758,10 +2834,24 @@
       "transformations": []
     },
     {
+      "path": "test/surf-ui.test.mjs",
+      "source_sha256": "c63e30784adb0f3a65d75d2c32a5e060f196137f94507ff6d05b56c25002f747",
+      "release_sha256": "c63e30784adb0f3a65d75d2c32a5e060f196137f94507ff6d05b56c25002f747",
+      "bytes": 8366,
+      "transformations": []
+    },
+    {
+      "path": "test/surf.test.mjs",
+      "source_sha256": "7082d6c4d5119dfb185127381907e4743bb035d84e3bb4b8a35cd43a76b5dc09",
+      "release_sha256": "7082d6c4d5119dfb185127381907e4743bb035d84e3bb4b8a35cd43a76b5dc09",
+      "bytes": 21129,
+      "transformations": []
+    },
+    {
       "path": "test/weather-cache.test.mjs",
-      "source_sha256": "5e40f9ac67d5d46cab0dc6970fe4757d8d4cd8caa7c4d1af6cef996d895542e9",
-      "release_sha256": "56c2b071249421cc102985ac92c52c71e06d284b200f0d30fb72c721dcfb0f48",
-      "bytes": 7613,
+      "source_sha256": "c3a476e7aad01b9b7e8c2ce79a51bedd61c5326b9f5450e87c6797180d33e8f5",
+      "release_sha256": "d9e2005f201aa2361ce25afce0183c3768a58469c3398407357b7b0257909788",
+      "bytes": 9455,
       "transformations": [
         "Cache fixture aligned with neutral release defaults"
       ]

@@ -137,6 +137,27 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   opacity: 1;
   pointer-events: none;
 }
+/* Steady cross-calendar meeting overlap cue; preserves calendar color left bar and row height. */
+.mirror-display .event-row.is-overlap .event-info {
+  border-top-color: #f2cf5b99;
+  border-right-color: #f2cf5b99;
+  border-bottom-color: #f2cf5b99;
+}
+.mirror-display .event-row.is-overlap .event-meta::before {
+  content: "Overlap";
+  display: inline-block;
+  margin-right: 7px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid #f2cf5b99;
+  background: rgba(242, 207, 91, .18);
+  color: #fde38a;
+  font-size: .82em;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.2;
+  vertical-align: baseline;
+}
 .mirror-display .day-heading { font-weight: 600; letter-spacing: -.025em; }
 .mirror-display .day-heading span { color: #92929a; font-weight: 400; }
 .mirror-display .chore-area { padding: 22px; border-radius: 30px; grid-template-rows: 58px minmax(0, 1fr) 34px 48px; }
@@ -455,5 +476,125 @@ body[data-style] .mirror-display .daily-quote cite { font-size: 15px; line-heigh
 }
 .mirror-display .calendar-area.split-days.three-days .day-column .event-time.continues {
   font-size: 12px; line-height: 20px;
+}
+
+/* Full 7-day week view: same column layout as Today + Tomorrow and 3 days,
+   tightened with compact stacked time/card typography to fit 7 equal columns. */
+.mirror-display .calendar-area.split-days.week-days .day-columns {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.mirror-display .calendar-area.split-days.week-days .day-heading {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  flex-basis: 42px;
+  height: 42px;
+  padding: 0 2px 5px;
+  font-size: 17px;
+  line-height: 1.15;
+  border-bottom: 1px solid #ffffff1a;
+}
+.mirror-display .calendar-area.split-days.week-days .day-column.is-today .day-heading {
+  color: #fff;
+  border-bottom-color: #ffffff4d;
+}
+.mirror-display .calendar-area.split-days.week-days .day-heading span {
+  font-size: 11px;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.mirror-display .calendar-area.split-days.week-days .day-column .event-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 3px 0;
+}
+.mirror-display .calendar-area.split-days.week-days .day-column .event-time {
+  font-size: 12px;
+  line-height: 14px;
+  color: #b7c2d3;
+  white-space: nowrap;
+  padding-left: 2px;
+}
+.mirror-display .calendar-area.split-days.week-days .day-column .time-period {
+  display: inline;
+  font-size: 10px;
+  line-height: 14px;
+  margin: 0 0 0 2px;
+}
+.mirror-display .calendar-area.split-days.week-days .day-column .event-time.continues,
+.mirror-display .calendar-area.split-days.week-days .day-column .event-time.all-day {
+  font-size: 11px;
+  line-height: 14px;
+}
+.mirror-display .calendar-area.split-days.week-days .day-column .event-info {
+  min-width: 0;
+  padding: 4px 6px 4px 7px;
+  border-radius: 10px;
+  border-left-width: 3px;
+}
+.mirror-display .calendar-area.split-days.week-days .day-column .event-title {
+  font-size: 14px;
+  line-height: 16px;
+  max-height: 48px;
+}
+.mirror-display .calendar-area.split-days.week-days .day-column .event-meta {
+  font-size: 11px;
+  line-height: 13px;
+  margin-top: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mirror-display .calendar-area.split-days.week-days .day-column .event-row.is-overlap .event-meta::before {
+  font-size: 9px;
+  padding: 0 4px;
+  margin-right: 4px;
+}
+.mirror-display .calendar-area.split-days.week-days .day-group .empty-state {
+  font-size: 13px;
+  line-height: 1.3;
+  padding: 8px 2px;
+}
+.mirror-display .calendar-area.split-days.week-days .day-column .event-row.is-past {
+  height: auto;
+  min-height: 0;
+  padding: 2px 0;
+  opacity: 0.65;
+}
+.mirror-display .calendar-area.split-days.week-days .event-row.is-past .event-time {
+  font-size: 11px;
+  line-height: 13px;
+}
+.mirror-display .calendar-area.split-days.week-days .event-row.is-past .event-info {
+  height: auto;
+  padding: 2px 6px 2px 7px;
+}
+.mirror-display .calendar-area.split-days.week-days .event-row.is-past .event-title {
+  font-size: 12px;
+  line-height: 15px;
+  max-height: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Smooth 3-second ease-out fade when waking from camera sleep (no bright flash
+   when the backlight turns on; UI stays at opacity 0 while sleeping). */
+body.display-mode .mirror-display {
+  opacity: 1;
+  transition: opacity 3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.display-mode.mirror-asleep .mirror-display {
+  opacity: 0;
+  transition: none;
+}
+
+/* Hide redundant event count labels at the top right of the calendar. */
+.mirror-display #agenda-count,
+.mirror-display #all-day-count {
+  display: none;
 }
 

@@ -143,12 +143,17 @@ sudo systemctl enable family-mirror-usb.service
 
 Disconnecting USB only removes that management route; the mirror's local app/display and Wi-Fi continue independently. Confirm that behavior and reconnect the cable using the [installation acceptance checklist](INSTALL_ACCEPTANCE.md). To remove the USB gadget, stop/disable `family-mirror-usb.service` from a Wi-Fi SSH session or local console, since doing it through USB cuts that session. Its stop hook unbinds and removes only its named configfs gadget. Do not enable internet sharing or bridging for this setup.
 
+## Optional open-palm calendar gesture (`family-mirror-gesture.service`)
+
+An optional on-device MediaPipe LiteRT service shares `camhub`'s `/dev/video10` stream only while the display backlight is awake so holding an open palm cycles calendar views (`Today → Today + Tomorrow → Week → Today`). See [hardware-tools/linux/gesture-voice-v1/README.md](../hardware-tools/linux/gesture-voice-v1/README.md) for dependencies, model placement, systemd installation, and offline unit tests.
+
 ## Offline validation and evidence limits
 
 ```sh
 python3 -B hardware-tools/linux/camera-demand-v1/test_camera_demand.py
 python3 -B hardware-tools/linux/camera-services/presence.py --self-test
 python3 -B hardware-tools/linux/test_usb_network.py
+python3 -B hardware-tools/linux/gesture-voice-v1/test_gesture_voice.py
 ```
 
 These tests use synthetic frames, temporary files and mocked process/network effects. They do not read a real camera, touch the real backlight or change networking. The reference owner confirmed physical automatic sleep and walk-up wake, and current installed script hashes were checked when preparing this package. The demand wrapper's measured disabled-camera service CPU reduction is recorded in its README. Public packaging checks are not a fresh camera test, a cold-boot guarantee or evidence that another sensor/kernel will work unchanged.

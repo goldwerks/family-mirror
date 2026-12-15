@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createMirror} from '../server.mjs';
 
 const TWELVE_HOURS=12*60*60*1000;
+const THIRTY_MINUTES=30*60*1000;
 const START=Date.parse('2026-12-09T20:00:00Z');
 class MemoryStore {
   constructor(seed={}){this.values=structuredClone(seed);}
@@ -78,7 +79,7 @@ test('only weather-relevant configuration changes invalidate the cache',async()=
   }finally {await app.close();}
 });
 
-test('failed refresh keeps last successful weather and persists its twelve-hour retry limit',async()=>{
+test('failed refresh keeps last successful weather and retries after thirty minutes',async()=>{
   let now=START,calls=0,failed=false;
   const store=new MemoryStore(),options={store,clock:()=>now,fetchImpl:async()=>{calls++;if(failed)throw new Error('offline');return forecast(60+calls);}};
   let app=await setup(options);
@@ -87,11 +88,11 @@ test('failed refresh keeps last successful weather and persists its twelve-hour 
     failed=true;now+=TWELVE_HOURS;
     const stale=await app.getWeather();
     assert.equal(stale.stale,true);assert.equal(stale.temperature,first.temperature);assert.equal(stale.updatedAt,first.updatedAt);
-    assert.equal(stale.nextRefreshAt,new Date(now+TWELVE_HOURS).toISOString());
+    assert.equal(stale.nextRefreshAt,new Date(now+THIRTY_MINUTES).toISOString());
     assert.deepEqual(store.values['weather.json'].cache,saved);assert.equal(calls,2);
     await app.close();app=await setup(options);
     assert.deepEqual(await app.getWeather(),stale);assert.equal(calls,2);
-    now+=TWELVE_HOURS-1;await app.getWeather();assert.equal(calls,2);
+    now+=THIRTY_MINUTES-1;await app.getWeather();assert.equal(calls,2);
     now++;failed=false;
     assert.equal((await app.getWeather()).stale,false);assert.equal(calls,3);
   }finally {await app.close();}
@@ -135,4 +136,30 @@ test('an old location request cannot overwrite a newer location cache',async()=>
     assert.deepEqual(await app.getWeather(),current);assert.equal(calls,2);
     assert.equal(app.store.values['weather.json'].cache.value.location,'New city');
   }finally {release();await app.close();}
+});
+
+test('paired phone sees stale weather status after a failed refresh and clears on recovery',async()=>{
+  let now=START,failed=false;
+  const store=new MemoryStore();
+  const app=await createMirror({port:0,store,weatherClock:()=>now,phone:{host:'127.0.0.1',port:0},phoneClock:()=>now,fetchImpl:async()=>{if(failed)throw new Error('offline');return forecast(64);}});
+  try {
+    const stateRes=await fetch(app.origin+'/api/state'),cookie=stateRes.headers.get('set-cookie').split(';')[0],local=await stateRes.json();
+    const code=(await (await fetch(app.origin+'/api/phone/code',{method:'POST',headers:{Cookie:cookie,Origin:app.origin,'X-CSRF-Token':local.csrfToken,'Content-Type':'application/json'},body:'{}'})).json()).code;
+    const pairRes=await fetch(app.phoneOrigin+'/api/pair',{method:'POST',headers:{Origin:app.phoneOrigin,'Content-Type':'application/json'},body:JSON.stringify({code,name:'Test'})});
+    const phoneCookie=pairRes.headers.get('set-cookie').split(';')[0];
+    const phoneState=async()=> (await fetch(app.phoneOrigin+'/api/state',{headers:{Cookie:phoneCookie}})).json();
+
+    assert.equal((await (await fetch(app.origin+'/api/weather',{headers:{Cookie:cookie}})).json()).stale,false);
+    assert.equal((await phoneState()).weather.stale,false);
+
+    failed=true;now+=TWELVE_HOURS;
+    assert.equal((await (await fetch(app.origin+'/api/weather',{headers:{Cookie:cookie}})).json()).stale,true);
+    const stalePhone=await phoneState();
+    assert.equal(stalePhone.weather.stale,true);
+    assert.equal(stalePhone.weather.location,undefined);
+
+    failed=false;now+=THIRTY_MINUTES;
+    assert.equal((await (await fetch(app.origin+'/api/weather',{headers:{Cookie:cookie}})).json()).stale,false);
+    assert.equal((await phoneState()).weather.stale,false);
+  }finally {await app.close();}
 });

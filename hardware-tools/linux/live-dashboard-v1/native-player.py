@@ -93,7 +93,7 @@ def main():
             gst.seek_full = gst.bind('gst_element_seek',[C.c_void_p,C.c_double,C.c_int,C.c_int,C.c_int,C.c_int64,C.c_int,C.c_int64],C.c_int)
             gst.get_state = gst.bind('gst_element_get_state',[C.c_void_p,C.POINTER(C.c_int),C.POINTER(C.c_int),C.c_uint64],C.c_int)
             error = C.c_void_p()
-            selected_style = os.environ.get('MIRROR_LIVE_BACKGROUND_STYLE', 'ocean')
+            selected_style = os.environ.get('MIRROR_LIVE_PLAYER_STYLE') or os.environ.get('MIRROR_LIVE_BACKGROUND_STYLE', 'ocean')
             pipeline = gst.parse(pipeline_for(selected_style).encode(),C.byref(error))
             if error.value:
                 gst.error_free(error)

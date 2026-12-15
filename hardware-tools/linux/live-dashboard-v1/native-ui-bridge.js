@@ -15,7 +15,7 @@
     const motionLevel = body.dataset.motionLevel === 'subtle' ? 'subtle' : 'lively';
     const visible = pageActive && !document.hidden;
     const dialogOpen = Boolean(document.querySelector('dialog[open]'));
-    const active = ['ocean', 'cyberpunk-retro', 'digital-rise', 'deep-sea', 'aquarium'].includes(style) && awake && visible && motionEnabled &&
+    const active = ['ocean', 'cyberpunk-retro', 'digital-rise', 'deep-sea', 'aquarium', 'aquarium-static'].includes(style) && awake && visible && motionEnabled &&
       !reduced.matches && !dialogOpen && body.classList.contains('style-motion-active');
     const value = {version: 1, style, motionEnabled, motionLevel, awake, visible,
       reduced: reduced.matches, dialogOpen, active, rate: motionLevel === 'subtle' ? 0.7 : 1};

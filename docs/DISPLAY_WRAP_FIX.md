@@ -41,6 +41,15 @@ The [selective update record](../release-tools/display-wrap-update.json) records
 
 A controller FIFO/startup-sequence explanation was also researched, but no FIFO reset, timing adjustment or kernel change was used for this fix. Linux's separate underflow-recovery code describes another possible persistent-wrap condition; that is not evidence that it caused this instance. [Linux underflow-recovery discussion](https://github.com/gregkh/linux/blob/v6.18.60/drivers/gpu/drm/mxsfb/mxsfb_kms.c#L160-L187)
 
+## Known hardware quirk: occasional eLCDIF (`mxsfb`) scanout phase wrap
+
+Even with the 64-byte prefix active, the i.MX8M Mini `eLCDIF` display controller can occasionally experience a FIFO underflow during heavy memory bursts (most notably when restarting both the Node server and native full-resolution H.264 kiosk simultaneously). When that happens, the hardware scanout pointer slips horizontally — which on the 90°-rotated portrait panel looks like the entire UI wrapped vertically (for example, chores appearing at the top and the quote in the middle), even though WebKit DOM geometry and DRM plane checks remain completely normal.
+
+Because `mxsfb-drm` does not notify userspace of the slip, the app cannot auto-detect it without kernel/DTB changes. Any fresh DRM modeset snaps the scanout back to pixel zero immediately:
+
+- **From the phone app:** in `Mirror settings`, switch the theme to `Base Style 1` (wait ~2 seconds), then switch back to your video theme.
+- **Over SSH:** run `sudo systemctl restart family-mirror-kiosk`.
+
 ## Updating an existing original-board installation
 
 1. Retain the previous installed compositor and supervisor for rollback. Build the updated Cage source using [build-private-cage.sh](../hardware-tools/linux/live-dashboard-v1/build-private-cage.sh) and the matching wlroots development headers described in the [runtime guide](../hardware-tools/linux/live-dashboard-v1/README.md#device-and-binary-dependencies).
