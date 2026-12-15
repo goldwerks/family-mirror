@@ -14,8 +14,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 490,
-      "sha256": "a0416cf69ba78578cea27c8d9ac71f292b7155f9061f04294fbb46791401e339"
+      "bytes": 772,
+      "sha256": "fe2f82ad1da8173bc6309762301d37c805c3db5ef16a4c2086cb0bace479b51d"
     },
     {
       "path": "change-events.mjs",
@@ -2614,7 +2614,7 @@
     }
   ],
   "file_count": 522,
-  "total_bytes": 6715368,
+  "total_bytes": 6715650,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",
