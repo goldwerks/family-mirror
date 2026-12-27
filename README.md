@@ -87,7 +87,7 @@ The [owner's installation reconstruction](docs/INSTALLATION_RECONSTRUCTION.md) d
 - Shares one-off and repeating chores with paired phones. Completing a repeating chore starts its next interval; it stays out of the main list until 24 hours before it is due. The phone's Timers view keeps every running timer manageable.
 - Shows a synchronized clock, combined weather/surf/tide/water-temp pill with conditional US AQI and beach water-quality alerts (currently configured for South Bay Los Angeles / El Porto & Manhattan Beach), and a daily Buddhist quote. Weather requests are cached for twelve hours (with 30-minute retries on network failures, surfacing any stale-forecast notice in the phone app rather than on the mirror glass).
 - Shows two Oura accounts side by side: readiness, steps, sleep duration/score, estimated wake-ups and daytime stress. Only changed values update.
-- Includes original-board camera motion wake (with a 3-second ease-out wake fade), on-device MediaPipe open-palm calendar view cycling (`hardware-tools/linux/gesture-voice-v1/`), brightness control, and a direct USB management network. Wi-Fi operation remains independent of the USB cable.
+- Includes original-board camera motion wake (with a 3-second ease-out wake fade on static themes and instant HUD wake on video backgrounds), on-device MediaPipe open-palm calendar view cycling (`hardware-tools/linux/gesture-voice-v1/`), brightness control, and a direct USB management network. Wi-Fi operation remains independent of the USB cable.
 - Lets a phone change the mirror's appearance and supported display settings. The phone's own theme is independent.
 - Runs locally with Node.js. Home Assistant and a cloud-hosted application server are not required.
 

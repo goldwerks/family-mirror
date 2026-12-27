@@ -2393,11 +2393,12 @@
     {
       "path": "public/index.html",
       "source_sha256": "2fef6d63d1ba16853aecc9b460a6a8e1943c9feab052421a423fad46d81eedf7",
-      "release_sha256": "905ee0a1a9ba2a0032e642a9eac1f91b69fb4dd3d08b11f2e1dd4839080bc01c",
-      "bytes": 18629,
+      "release_sha256": "38d4399a126a93a408e7ef89bdf3449f1c2235e4713cceedbe72ca06582ee9a2",
+      "bytes": 18635,
       "transformations": [
         "Neutral location placeholder",
-        "Neutral Oura display-name examples and household-neutral wording"
+        "Neutral Oura display-name examples and household-neutral wording",
+        "Cache-busted /style.css?v=wake-video-instant-v1 for instant video-background wake"
       ]
     },
     {
@@ -2456,9 +2457,11 @@
     {
       "path": "public/style.css",
       "source_sha256": "e2e2536401fd82dbc190bbb0d1e8840dcb0baf5359913373388fc07f951bb525",
-      "release_sha256": "e2e2536401fd82dbc190bbb0d1e8840dcb0baf5359913373388fc07f951bb525",
-      "bytes": 52305,
-      "transformations": []
+      "release_sha256": "b3ade14c0c013ab379f13079830625fb7bc41ba29af1ec5276bd15cc6f160bf8",
+      "bytes": 53077,
+      "transformations": [
+        "Instant HUD wake (no opacity fade) on video background themes and native video mode; preserves 3s ease-out wake fade on static themes"
+      ]
     },
     {
       "path": "public/styles/aquarium-phone.css",

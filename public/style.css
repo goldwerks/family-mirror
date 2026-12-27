@@ -581,14 +581,38 @@ body[data-style] .mirror-display .daily-quote cite { font-size: 15px; line-heigh
   text-overflow: ellipsis;
 }
 
-/* Smooth 3-second ease-out fade when waking from camera sleep (no bright flash
-   when the backlight turns on; UI stays at opacity 0 while sleeping). */
+/* Smooth 3-second ease-out fade when waking from camera sleep on static themes
+   (no bright flash when the backlight turns on; UI stays at opacity 0 while sleeping). */
 body.display-mode .mirror-display {
   opacity: 1;
   transition: opacity 3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 body.display-mode.mirror-asleep .mirror-display {
   opacity: 0;
+  transition: none;
+}
+/* Instant HUD wake on video backgrounds: keep the overlay opaque with zero
+   opacity transition so CPU-rasterized WebKit layers over native video never
+   stutter through multi-second software repaints on wake. */
+body.display-mode:is(
+  [data-native-video="1"],
+  [data-style="ocean"],
+  [data-style="cyberpunk-retro"],
+  [data-style="digital-rise"],
+  [data-style="deep-sea"],
+  [data-style="aquarium"],
+  [data-style="aquarium-static"]
+) .mirror-display,
+body.display-mode.mirror-asleep:is(
+  [data-native-video="1"],
+  [data-style="ocean"],
+  [data-style="cyberpunk-retro"],
+  [data-style="digital-rise"],
+  [data-style="deep-sea"],
+  [data-style="aquarium"],
+  [data-style="aquarium-static"]
+) .mirror-display {
+  opacity: 1;
   transition: none;
 }
 

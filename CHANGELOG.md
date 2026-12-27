@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Made camera motion wake instant (no opacity fade) for video background themes (`ocean`, `cyberpunk-retro`, `digital-rise`, `deep-sea`, `aquarium`, `aquarium-static`, and native video mode) so CPU-rasterized WebKit HUD overlays stay crisp on wake, while preserving the 3-second ease-out wake fade on static themes.
+
 ## v0.3.0 - 2026-12-14
 
 - Added combined weather + surf/tide/water-temperature pill with conditional US AQI and beach water-quality / 72-hour rain runoff `!` alerts (`surf.mjs`, `public/surf.js`, `public/surf.css`, currently configured for South Bay Los Angeles / El Porto & Manhattan Beach).
