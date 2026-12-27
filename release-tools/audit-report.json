@@ -2,7 +2,7 @@
   "schema": "family-mirror-public-release-audit-v1",
   "passed": true,
   "file_count": 522,
-  "total_bytes": 6715743,
+  "total_bytes": 6720019,
   "source_files": 399,
   "release_transformations": [
     {
@@ -109,7 +109,8 @@
       "path": "public/index.html",
       "changes": [
         "Neutral location placeholder",
-        "Neutral Oura display-name examples and household-neutral wording"
+        "Neutral Oura display-name examples and household-neutral wording",
+        "Cache-busted /style.css?v=wake-video-instant-v1 for instant video-background wake"
       ]
     },
     {
@@ -122,6 +123,12 @@
       "path": "public/setup.html",
       "changes": [
         "Household-neutral setup wording"
+      ]
+    },
+    {
+      "path": "public/style.css",
+      "changes": [
+        "Instant HUD wake (no opacity fade) on video background themes and native video mode; preserves 3s ease-out wake fade on static themes"
       ]
     },
     {

@@ -24,8 +24,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 12598,
-      "sha256": "59a5a5ed184c38f10a0501e1cd5716c28f86705f8432f9e2003c4c10cf0f9454"
+      "bytes": 12930,
+      "sha256": "18a59aee948a9d35e524f3a14493e56367f34f8753bc9358b8121637e232e52c"
     },
     {
       "path": "design-presets/aquarium/aquarium-phone.css",
@@ -2154,8 +2154,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 18629,
-      "sha256": "905ee0a1a9ba2a0032e642a9eac1f91b69fb4dd3d08b11f2e1dd4839080bc01c"
+      "bytes": 18635,
+      "sha256": "38d4399a126a93a408e7ef89bdf3449f1c2235e4713cceedbe72ca06582ee9a2"
     },
     {
       "path": "public/media/SOURCE.md",
@@ -2194,8 +2194,8 @@
     },
     {
       "path": "public/style.css",
-      "bytes": 52305,
-      "sha256": "e2e2536401fd82dbc190bbb0d1e8840dcb0baf5359913373388fc07f951bb525"
+      "bytes": 53077,
+      "sha256": "b3ade14c0c013ab379f13079830625fb7bc41ba29af1ec5276bd15cc6f160bf8"
     },
     {
       "path": "public/styles/aquarium-phone.css",
@@ -2359,8 +2359,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 19511,
-      "sha256": "a0bb12670a5656742ec8785daa01fac0c5095a074732affcbd0d5c48fa6808ed"
+      "bytes": 19570,
+      "sha256": "c60329bdb15b748d4f9c2d13d6a231ec10d6a1292dcee08466b2cb2e7fc4562a"
     },
     {
       "path": "release-tools/admission.json",
@@ -2434,8 +2434,8 @@
     },
     {
       "path": "release-tools/source-copy-receipt.json",
-      "bytes": 126440,
-      "sha256": "f31e04863ac4d0b0d86b231520d46f026efbde546b4aaf20ef5ebdd48c73c9a1"
+      "bytes": 129547,
+      "sha256": "1c4b82a77ee995f2358a24b60f3542e23d892b6738d46bd93765801a224776c7"
     },
     {
       "path": "release-tools/source-freeze.json",
@@ -2614,7 +2614,7 @@
     }
   ],
   "file_count": 522,
-  "total_bytes": 6715743,
+  "total_bytes": 6720019,
   "excludes_self_and_derived_reports": [
     "RELEASE_MANIFEST.json",
     "release-tools/FILE_LIST.md",
